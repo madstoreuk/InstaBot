@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
+import { processRestockJobs, queueRestockJobs } from "@/lib/instagram/restock";
 import {
   answerTelegramCallback,
   sendTelegramMessage,
@@ -125,9 +126,30 @@ async function handleUpdate(update: TelegramUpdate) {
     return;
   }
 
+  const { data: currentProduct, error: currentError } = await supabaseAdmin
+    .from("products")
+    .select("name,availability_status,restock_cycle")
+    .eq("id", productId)
+    .single();
+
+  if (currentError || !currentProduct) {
+    await answerTelegramCallback(callback.id, "Товар не знайдено");
+    return;
+  }
+
+  const becameAvailable =
+    status === "in_stock" && currentProduct.availability_status !== "in_stock";
+  const nextCycle = becameAvailable
+    ? Number(currentProduct.restock_cycle ?? 0) + 1
+    : Number(currentProduct.restock_cycle ?? 0);
+
   const { data: product, error } = await supabaseAdmin
     .from("products")
-    .update({ availability_status: status, updated_at: new Date().toISOString() })
+    .update({
+      availability_status: status,
+      restock_cycle: nextCycle,
+      updated_at: new Date().toISOString(),
+    })
     .eq("id", productId)
     .select("name")
     .single();
@@ -137,8 +159,30 @@ async function handleUpdate(update: TelegramUpdate) {
     return;
   }
 
+  let queued = 0;
+  if (becameAvailable) {
+    try {
+      queued = await queueRestockJobs(productId, nextCycle);
+    } catch (queueError) {
+      console.error("Could not queue restock notifications", queueError);
+    }
+  }
+
   await answerTelegramCallback(callback.id, "Наявність оновлено");
-  await sendTelegramMessage(chatId, `✅ ${product.name}\nНовий статус: ${availabilityLabels[status]}`);
+  await sendTelegramMessage(
+    chatId,
+    `✅ ${product.name}\nНовий статус: ${availabilityLabels[status]}${queued ? `\n🔔 Сповіщень у черзі: ${queued}` : ""}`,
+  );
+
+  if (queued > 0) {
+    after(async () => {
+      try {
+        await processRestockJobs();
+      } catch (processError) {
+        console.error("Restock notification processing failed", processError);
+      }
+    });
+  }
 }
 
 export async function POST(request: NextRequest) {
