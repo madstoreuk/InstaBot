@@ -12,10 +12,13 @@ function pageCredentials() {
 async function graphPost(path: string, body: Record<string, unknown>) {
   const { accessToken } = pageCredentials();
   const response = await fetch(
-    `https://graph.facebook.com/${graphVersion()}/${path}?access_token=${encodeURIComponent(accessToken)}`,
+    `https://graph.facebook.com/${graphVersion()}/${path}`,
     {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${accessToken}`,
+      },
       body: JSON.stringify(body),
       cache: "no-store",
     },
@@ -55,6 +58,7 @@ export async function requestRestockMarketingOptIn(input: {
   const { pageId } = pageCredentials();
   return graphPost(`${pageId}/messages`, {
     recipient: { id: input.instagramUserId },
+    messaging_type: "RESPONSE",
     message: {
       attachment: {
         type: "template",
@@ -77,6 +81,7 @@ export async function sendStandardRestockMessage(input: {
   const { pageId } = pageCredentials();
   return graphPost(`${pageId}/messages`, {
     recipient: { id: input.instagramUserId },
+    messaging_type: "RESPONSE",
     message: { text: input.text },
   });
 }
