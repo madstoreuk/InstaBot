@@ -77,6 +77,17 @@ export async function sendStandardRestockMessage(input: {
   const { pageId } = pageCredentials();
   return graphPost(`${pageId}/messages`, {
     recipient: { id: input.instagramUserId },
+    message: { text: input.text },
+  });
+}
+
+export async function sendMarketingRestockMessage(input: {
+  token: string;
+  text: string;
+}) {
+  const { pageId } = pageCredentials();
+  return graphPost(`${pageId}/messages`, {
+    recipient: { notification_messages_token: input.token },
     message: {
       attachment: {
         type: "template",
@@ -91,16 +102,5 @@ export async function sendStandardRestockMessage(input: {
         },
       },
     },
-  });
-}
-
-export async function sendMarketingRestockMessage(input: {
-  token: string;
-  text: string;
-}) {
-  const { pageId } = pageCredentials();
-  return graphPost(`${pageId}/messages`, {
-    recipient: { notification_messages_token: input.token },
-    message: { text: input.text },
   });
 }
