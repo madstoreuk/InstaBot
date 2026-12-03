@@ -141,3 +141,19 @@ Before building a custom AI responder, check whether the account has access to M
 Meta's current Instagram messaging architecture uses Conversation Routing; the older Handover Protocol is no longer supported for Instagram. Any custom handoff must respect thread ownership and current routing controls. Also distinguish the one-message Private Reply opportunity after a comment (within seven days) from the normal 24-hour messaging window after the customer starts/replies to a conversation. Click-to-Instagram-Direct ad conversations have a documented extended window up to seven days.
 
 The account-specific checks remain open: actual Commerce country/eligibility, how the mother creates orders, whether payment is collected or merely marked Paid, catalogue/shop availability, Meta Business Agent access, and approved API permissions. No Meta settings, tokens, webhooks, deployment, customer-facing assets or Supabase schema were changed during this audit.
+
+
+## Instagram account inspection — 3 December 2026
+
+A direct inspection of the shop's Instagram Professional account was recorded in [INSTAGRAM_ACCOUNT_INSPECTION.md](INSTAGRAM_ACCOUNT_INSPECTION.md). The account owner reports that the app exposes native saved replies, a first-contact automatic response, a separate welcome message, up to four FAQ questions with automatic answers, and message-request settings. The **Allow access to messages** control under Connected tools is currently OFF.
+
+**Implementation decisions from this inspection:**
+- Prefer Instagram-native first-contact greeting and static FAQ answers. Do not build duplicate greeting/FAQ settings in InstaBot unless a specific API or workflow gap is demonstrated.
+- Do not enable both first-contact greeting mechanisms without testing; they may create duplicate greetings. Leave account settings unchanged during development.
+- Keep dynamic product lookup, variant/availability checks, comment-to-Direct routing, product-specific restock subscriptions, and compliant notification orchestration in InstaBot, subject to approved API access.
+- Do not switch on **Allow access to messages** until the Meta app, permissions, asset access and webhook configuration are ready and the owner explicitly approves the connection.
+- The connected Facebook identity visible in Accounts Center belongs to the user's mother. The user reports that there is no separate Facebook Page for the shop. This does not by itself block the Instagram Login API route, but it leaves the Page-dependent Marketing Messages/restock path unresolved.
+- The user will personally complete Meta for Developers registration. App creation, asset linking, permission requests, webhook registration and customer-facing changes remain separate steps requiring deliberate approval.
+
+**Still unverified:** whether the professional account subtype is Business or Creator; whether a Facebook Page is linked anywhere outside the inspected screens; the precise controls/limits available in FAQ configuration beyond the observed four-question limit; account eligibility for Instagram Messaging API, Marketing Messages and Meta Business Agent; and whether the built-in FAQ/automation tools can be managed through an API.
+
