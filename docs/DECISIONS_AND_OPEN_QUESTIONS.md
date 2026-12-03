@@ -89,3 +89,12 @@ See OLX_RESEARCH.md. In particular:
 - OLX Ukraine Partner API identified as a potential integration, pending account-type and app-approval checks.
 - User explicitly requested that Instagram Shop remain completely invisible to customers at first; added an unpublished-by-default rollout rule.
 - User clarified that payment method is undecided and likely handled by the manager sending payment details; documented manual payment instructions managed through admin, with manual payment confirmation and no initial payment gateway.
+
+
+## Implementation status — 2026-12-03
+
+- Added the first Telegram admin code slice on `feature/admin-foundation`: protected webhook, manager ID allowlist, product listing, and three-state availability updates through Supabase.
+- Added server-only Supabase client and Telegram API helper modules.
+- Added `.env.example` documenting required secrets without including actual credentials.
+- Not yet connected to a Telegram bot: token, webhook secret, manager Telegram numeric ID, Supabase server credentials, webhook registration, build verification and live test are still outstanding.
+- Orders, customer handover controls and notifications are not implemented yet.
