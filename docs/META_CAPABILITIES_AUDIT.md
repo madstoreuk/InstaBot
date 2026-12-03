@@ -32,6 +32,12 @@ Meta's official Business Suite Inbox learning material documents:
 
 Official source: https://www.facebook.com/business/learn/lessons/meta-business-suite-inbox-insights
 
+### Instagram app's own inbox (separate from Business Suite)
+
+Meta's Instagram business messaging guidance also documents native Primary, General and Requests folders, unread/flagged filtering, saved replies and suggested replies in the Instagram professional inbox. These may be the tools the owner describes as labels or categories; inspect the exact control in the real account rather than assuming she is using Business Suite's custom labels.
+
+Official source: https://en-gb.facebook.com/business/learn/lessons/instagram-dm-ads
+
 ## 2. Instagram APIs: what can be built
 
 ### Instagram API with Instagram Login
@@ -66,6 +72,12 @@ Official sources:
 - https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
 - https://developers.facebook.com/docs/messenger-platform/send-messages/
 - https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/
+
+### Custom labels and persistent menu — API nuance
+
+The Instagram Messaging API changelog records restoration of Custom Labels API access for businesses operating in Europe (October 2023), and records Persistent Menu support for Instagram Messaging (March 2022). These entries show that labels/menu functionality has existed in the platform API, so it would be inaccurate to categorically say there is no API support. However, the changelog alone does not establish compatibility with the newer Instagram API with Instagram Login, the required permission set, or this account's eligibility. Verify the exact endpoint/auth flow before building or promising label synchronization or permanent menu buttons.
+
+Official source: https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
 
 ### Human handoff
 
