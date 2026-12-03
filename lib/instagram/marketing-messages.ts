@@ -1,0 +1,90 @@
+const graphVersion = () => process.env.META_GRAPH_API_VERSION ?? "v27.0";
+
+function pageCredentials() {
+  const pageId = process.env.INSTAGRAM_PAGE_ID;
+  const accessToken = process.env.INSTAGRAM_PAGE_ACCESS_TOKEN;
+  if (!pageId || !accessToken) {
+    throw new Error("Instagram Marketing Messages require INSTAGRAM_PAGE_ID and INSTAGRAM_PAGE_ACCESS_TOKEN");
+  }
+  return { pageId, accessToken };
+}
+
+async function graphPost(path: string, body: Record<string, unknown>) {
+  const { accessToken } = pageCredentials();
+  const response = await fetch(
+    `https://graph.facebook.com/${graphVersion()}/${path}?access_token=${encodeURIComponent(accessToken)}`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+      cache: "no-store",
+    },
+  );
+  const result = (await response.json()) as {
+    recipient?: string | { id?: string };
+    message_id?: string;
+    error?: { message?: string; code?: number; error_subcode?: number };
+  };
+  if (!response.ok || result.error || !result.message_id) {
+    throw new Error(
+      result.error?.message ??
+        `Meta Graph API request failed with status ${response.status}`,
+    );
+  }
+  return { messageId: result.message_id };
+}
+
+export function isInsideInstagramStandardWindow(lastMessageAt: string | null | undefined) {
+  if (!lastMessageAt) return false;
+  const timestamp = new Date(lastMessageAt).getTime();
+  return Number.isFinite(timestamp) && Date.now() - timestamp <= 24 * 60 * 60 * 1000;
+}
+
+export async function requestRestockMarketingOptIn(input: {
+  instagramUserId: string;
+  productId: string;
+  lastMessageAt: string | null;
+}) {
+  if (!isInsideInstagramStandardWindow(input.lastMessageAt)) {
+    throw new Error("Meta Marketing Messages opt-in must be requested inside the standard messaging window");
+  }
+
+  const { pageId } = pageCredentials();
+  return graphPost(`${pageId}/messages`, {
+    recipient: { id: input.instagramUserId },
+    message: {
+      attachment: {
+        type: "template",
+        payload: {
+          template_type: "notification_messages",
+          title: "Повідомлення про наявність товарів",
+          notification_messages_cta_text: "GET_UPDATES",
+          notification_messages_timezone: "Europe/Kyiv",
+          payload: `restock:${input.productId}`,
+        },
+      },
+    },
+  });
+}
+
+export async function sendStandardRestockMessage(input: {
+  instagramUserId: string;
+  text: string;
+}) {
+  const { pageId } = pageCredentials();
+  return graphPost(`${pageId}/messages`, {
+    recipient: { id: input.instagramUserId },
+    message: { text: input.text },
+  });
+}
+
+export async function sendMarketingRestockMessage(input: {
+  token: string;
+  text: string;
+}) {
+  const { pageId } = pageCredentials();
+  return graphPost(`${pageId}/messages`, {
+    recipient: { notification_messages_token: input.token },
+    message: { text: input.text },
+  });
+}
