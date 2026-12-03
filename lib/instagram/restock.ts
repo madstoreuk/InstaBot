@@ -47,14 +47,41 @@ export async function subscribeCustomerToRestock(input: {
 
   const { data: conversation } = await supabaseAdmin
     .from("customer_conversations")
-    .select("last_message_at")
+    .select("last_message_at,restock_marketing_optin_requested_at")
     .eq("platform", "instagram")
     .eq("platform_user_id", input.instagramUserId)
     .maybeSingle();
 
+  const { data: activeToken } = await supabaseAdmin
+    .from("instagram_marketing_tokens")
+    .select("id")
+    .eq("instagram_user_id", input.instagramUserId)
+    .eq("status", "active")
+    .limit(1)
+    .maybeSingle();
+
+  const lastOptInRequestAt = conversation?.restock_marketing_optin_requested_at
+    ? new Date(conversation.restock_marketing_optin_requested_at).getTime()
+    : 0;
+  const requestCooldownPassed = Date.now() - lastOptInRequestAt >= 7 * 24 * 60 * 60 * 1000;
+
   let marketingOptInRequested = false;
-  if (isInsideInstagramStandardWindow(conversation?.last_message_at)) {
+  if (
+    !activeToken &&
+    requestCooldownPassed &&
+    isInsideInstagramStandardWindow(conversation?.last_message_at)
+  ) {
     try {
+      const { error: cooldownError } = await supabaseAdmin
+        .from("customer_conversations")
+        .update({
+          restock_marketing_optin_requested_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        })
+        .eq("platform", "instagram")
+        .eq("platform_user_id", input.instagramUserId);
+      if (cooldownError) throw cooldownError;
+
       await requestRestockMarketingOptIn({
         instagramUserId: input.instagramUserId,
         productId: input.productId,
