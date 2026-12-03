@@ -132,6 +132,16 @@ Keep the customer experience short and conversational; do not build a large FAQ 
 - Keep customer-facing text Ukrainian, friendly and concise.
 - Shop publication is a deliberate launch action, never a side effect of saving a product.
 
+## 8A. Meta-native capabilities — audit required before duplicating features
+
+See [Meta capabilities audit](META_CAPABILITIES_AUDIT.md). Meta Business Suite Inbox already documents labels, filters, customer notes/reminders, simple automations and Inbox-created order records with manually updated statuses. Do not reproduce these features in InstaBot unless inspection of the actual account shows a concrete gap.
+
+Before implementing local order/order-item workflows, inspect how the shop currently creates orders and what “payment” means. The Inbox order status is not proof that Meta processes payment. Use Commerce APIs only if the actual account has an eligible Commerce account and the required reviewed permissions.
+
+Before implementing a custom AI responder, check whether Meta Business Agent is enabled/available for this Instagram Professional account. Meta announced Instagram rollout in 2026 but says availability is initially limited to selected businesses. Use it if it meets the approved customer-support requirements; otherwise proceed with InstaBot AI.
+
+For custom Instagram human handoff, use current Conversation Routing/thread-control semantics, not the retired Instagram Handover Protocol. Respect conversation ownership, Meta Business Agent handoffs and messaging windows. A comment Private Reply (one message within seven days) is distinct from the standard 24-hour conversation window.
+
 ## 9. Implementation order
 
 1. Verify the current GitHub branch and starter files; do not assume an earlier status message was accurate without checking.
@@ -139,7 +149,7 @@ Keep the customer experience short and conversational; do not build a large FAQ 
 3. Connect the existing Supabase tables safely; review RLS and storage access before exposing any data.
 4. Connect the Instagram account using official Meta authorization and webhooks.
 5. Implement comment trigger → private reply → Direct conversation, including failed-delivery fallback.
-6. Implement manager takeover and the basic order flow.
+6. Inspect the real account's existing Inbox/Commerce order and payment workflow. Implement local order/order-item handling only if Meta's existing workflow is insufficient and the required data/actions are accessible through an approved API. Implement manager takeover using the current Conversation Routing model.
 7. Build the compact Telegram manager bot and its essential notifications/actions.
 8. Investigate Meta catalogue / Instagram Shopping eligibility in Commerce Manager, keeping the Shop unpublished and inaccessible during development.
 9. Only after explicit owner approval, enable the agreed customer access path (shared product links and/or a visible profile Shop surface) and test it on the real account.
