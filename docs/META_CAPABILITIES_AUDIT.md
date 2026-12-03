@@ -24,7 +24,7 @@ Meta's official Business Suite Inbox learning material documents:
 - Customer profile information, notes, activity history and reminders.
 - Create an order directly from a conversation by entering amount, currency and description, then send the order as a message.
 - Mark that Inbox order as paid and update its status using Ordered, Paid, Shipped or Booked.
-- Built-in Inbox automations: away status/messages, first-contact replies, keyword or message-triggered responses, and custom rules with conditions such as new message, assignment or label added; actions include send message, add label and mark follow-up.
+- Built-in Inbox automations: away status/messages, first-contact and away replies, and custom rules with conditions such as new message, assignment or label added; actions include send message, add label and mark follow-up.
 
 **Important payment distinction:** the documented Inbox order flow is an order record/message and a manually updated Paid status. This documentation does not establish that Meta collects or processes the customer's money. The account may separately have a payment link, external checkout or other payment integration; inspect the actual flow before deciding.
 
@@ -119,7 +119,7 @@ Public documentation cannot establish the actual account's available checkout, p
 
 ## 6. Comparison with current InstaBot implementation
 
-Verified current branch: `feature/admin-foundation`, HEAD `197cff41b0074271a0efece55d8917920b0abf8e`.
+Audit baseline branch: `feature/admin-foundation`, HEAD `197cff41b0074271a0efece55d8917920b0abf8e`. After the audit documentation commits, the branch HEAD is `dd5b8aa0772a978e9496077d429c57488641839c`.
 
 Current GitHub code includes:
 - Server-only Supabase admin client.
@@ -144,9 +144,9 @@ Verified Supabase project contains these empty tables (all currently zero rows):
 - `orders`, `order_items`
 - `customer_conversations`, `webhook_events`
 
-No data needs migrating at present. The `orders` and `order_items` tables are currently only schema groundwork; they are not a live order system. The `customer_conversations` table only stores basic identity and handoff state, not full message history.
+No data needs migrating at present. The `orders` and `order_items` tables are currently only schema groundwork; they are not a live order system. The `customer_conversations` table only stores basic identity and handoff state, not full message history. All eight public tables have RLS enabled; there are currently zero public RLS policies, zero Storage buckets and zero public-schema functions. The current server-side service-role approach is therefore the only existing database access path; do not expose these tables directly to client roles without designing explicit policies and grants.
 
-No code or database changes were made as part of this audit. No Meta account settings, app, tokens, webhooks, deployments or customer-facing assets were changed.
+No application code or database schema/data was changed as part of this audit. Only project documentation was updated. No Meta account settings, app, tokens, webhooks, deployments or customer-facing assets were changed.
 
 ## 7. Revised implementation recommendation
 
