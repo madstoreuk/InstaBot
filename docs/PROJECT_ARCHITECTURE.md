@@ -7,7 +7,7 @@ Scope: Instagram shop automation and its internal management panel. This is a st
 
 - Build only what is needed for the first usable version.
 - Prefer the fewest services, screens, tables and moving parts that solve the real task.
-- Do not add Telegram administration, a separate public webshop, extra integrations or complex automation unless a confirmed need justifies them.
+- Telegram is the manager's admin interface; keep its workflows compact. Do not add a separate public webshop, extra integrations or complex automation unless a confirmed need justifies them.
 - Do not invent requirements. Mark unknowns as **To investigate** and proposals as **Proposal**.
 - Preserve decisions already approved; discuss material changes before implementing them.
 
@@ -18,7 +18,7 @@ Help the shop sell through its existing Instagram business account:
 - The system identifies the linked product, replies publicly where appropriate and attempts an allowed private reply in Instagram Direct.
 - If the customer replies or starts a Direct conversation, the bot can continue with product information and the order flow.
 - A human manager can take over conversations and later resume automation.
-- The manager maintains products and handles orders from a simple mobile-friendly web admin panel.
+- The manager manages the shop through a compact Telegram admin bot. Do not assume a separate web admin is required for the first version.
 
 The existing Instagram account, audience, posts and Reels remain in place. This project does not rebuild the Instagram presence.
 
@@ -34,11 +34,11 @@ Keep these separate:
 
 ### Initial visibility requirement — approved
 
-**At the beginning, Instagram Shop must not be visible to customers at all.**
-- Do not publish the Shop.
-- Do not expose a Shop tab/button or product tags during initial development and testing.
+**During development, Instagram Shop must remain unpublished and inaccessible to customers. After launch, customer access should be controlled and may begin through a product link sent in Direct (for example, after a “ЦІНА” comment) or another deliberate shared link, rather than exposing a prominent Shop surface on the profile by default.**
+- Do not publish the Shop or expose customer-facing product links during development and testing.
+- At launch, enable only the agreed access path. A direct product link should be tested on the real account; do not assume that hiding the profile Shop surface also hides or enables direct product links.
 - Products may be prepared in InstaBot's own database and, if useful, in a Meta catalogue that is not published as a customer-facing Shop.
-- Keep the public Shop disabled until the owner explicitly approves launch after reviewing the products and confirming Meta eligibility.
+- Keep the public Shop disabled until the owner explicitly approves launch after reviewing the products and confirming Meta eligibility. Launch approval must specify whether access is limited to shared product links or also includes a visible profile Shop surface.
 - Do not mistake a hidden/unpublished Shop for a disabled Instagram account or disabled Direct automation. Comment-to-Direct automation can be developed and tested separately, subject to Meta permissions.
 - If Meta requires shop submission/review before a Shop can remain unpublished, verify that exact workflow before submitting anything. Do not submit or publish assets without explicit approval.
 
@@ -67,19 +67,17 @@ Before enabling anything, check the actual commerce account country, Instagram p
 
 A separate public website/storefront is not a default requirement. Do not build one by default. Revisit only if Instagram/Meta limitations or a clear business need make it necessary.
 
-## 4. Internal web admin
+## 4. Telegram manager admin
 
-A small mobile-first web panel is for the manager, not a replacement customer storefront.
+Telegram is the manager-facing admin interface, not a customer sales channel. Keep it mobile-friendly and simple. Do not build a parallel web admin unless a concrete limitation makes it necessary.
 
 First useful scope:
-- Create, edit, publish/unpublish and archive products in InstaBot's own catalogue.
-- Product name, price, short description, availability, photos and optional variants.
-- Link a product to relevant existing Instagram post/Reel(s), so comments can resolve to the right product.
-- View incoming orders and their status.
-- View conversations needing a human response; pause automation during human takeover.
-- Simple settings for approved trigger words and customer-facing answers.
-- Payment settings for manager-maintained payment instructions; manual confirmation of payment.
-- Keep Meta Shop visibility behind a separate explicit launch control; adding or editing products must never publish the Shop automatically.
+- Manage product availability (В наявності / Уточнити наявність / Немає в наявності); product creation and photo-heavy editing can use a simple supporting interface only if Telegram proves unsuitable.
+- View incoming orders and their status; perform the few essential manager actions.
+- Receive useful, low-noise notifications for new orders, conversations needing a human, and important Instagram/API delivery failures.
+- Open a conversation and take over; pause automation during human handling and resume it afterwards.
+- Maintain payment instructions and manually confirm payment.
+- Keep Meta Shop publication behind a separate explicit launch action; adding or editing products must never publish the Shop automatically.
 
 Availability values:
 - В наявності
@@ -106,13 +104,24 @@ Do not add complex analytics, promotions/discounts, Telegram admin, bulk import 
 
 Keep the initial system to:
 - **Instagram / Meta APIs:** account connection, comment events, allowed private replies, Direct messaging, and catalogue integration if eligible.
-- **One application:** mobile admin interface plus server-side API/webhooks.
+- **One application:** Instagram integration, server-side API/webhooks and the customer messaging logic; Telegram bot is the manager interface.
 - **One Supabase project:** product, image, variant, order, conversation and webhook data already provisioned for InstaBot.
 - **Vercel:** hosting for the application and server-side routes.
 
 Use official Meta APIs and documented permissions. Never try to bypass Instagram privacy or messaging restrictions. Record delivery/API errors and provide a public fallback prompt asking the customer to message the account themselves.
 
-## 7. Data and workflow principles
+## 7. Instagram Direct customer experience
+
+Keep the customer experience short and conversational; do not build a large FAQ or a multi-level menu.
+
+- After a matching comment such as “ЦІНА”, send a friendly Ukrainian greeting and, once launch is approved, a direct link to the relevant product card.
+- During development, test the flow without making the Shop or product cards publicly accessible.
+- Offer a small set of actions: “Запитати про товар” and “Доставка та оплата”. The customer can also type a question freely at any time.
+- Place “Написати менеджеру” inside the “Запитати про товар” flow rather than as a prominent top-level menu item. The bot may also offer a manager when it cannot answer reliably or the request is unusual.
+- When a manager takes over, pause automated replies for that customer until the manager resumes automation.
+- Answer from approved product/store information only. Do not invent availability, product details, delivery terms or payment facts.
+
+## 8. Data and workflow principles
 
 - One product record is the source of truth for the bot and admin.
 - Instagram content links connect existing posts/Reels to products.
@@ -123,7 +132,7 @@ Use official Meta APIs and documented permissions. Never try to bypass Instagram
 - Keep customer-facing text Ukrainian, friendly and concise.
 - Shop publication is a deliberate launch action, never a side effect of saving a product.
 
-## 8. Implementation order
+## 9. Implementation order
 
 1. Verify the current GitHub branch and starter files; do not assume an earlier status message was accurate without checking.
 2. Build the smallest working admin: authentication, product list, create/edit product, photo upload and manual availability.
@@ -131,21 +140,20 @@ Use official Meta APIs and documented permissions. Never try to bypass Instagram
 4. Connect the Instagram account using official Meta authorization and webhooks.
 5. Implement comment trigger → private reply → Direct conversation, including failed-delivery fallback.
 6. Implement manager takeover and the basic order flow.
-7. Investigate Meta catalogue / Instagram Shopping eligibility in Commerce Manager, but keep the Shop unpublished and invisible.
-8. Only after explicit owner approval, configure and publish the Shop and enable product tagging where eligible.
-9. Test with a small set of products and real account permissions before expanding.
+7. Build the compact Telegram manager bot and its essential notifications/actions.
+8. Investigate Meta catalogue / Instagram Shopping eligibility in Commerce Manager, keeping the Shop unpublished and inaccessible during development.
+9. Only after explicit owner approval, enable the agreed customer access path (shared product links and/or a visible profile Shop surface) and test it on the real account.
 
-## 9. Out of scope unless explicitly approved
+## 10. Out of scope unless explicitly approved
 
 - MadStore resources or code.
 - A separate public webshop.
-- Telegram admin bot.
 - Rebuilding the Instagram profile or migrating its existing content.
 - Automatic stock reduction, discounts or promotions.
-- Public Shop visibility before explicit launch approval.
+- Public Shop/product-link access before explicit launch approval.
 - OLX integration in the first Instagram release (OLX is a separate research track; see OLX_RESEARCH.md).
 
-## 10. Current infrastructure notes
+## 11. Current infrastructure notes
 
 These are project-specific identifiers; do not expose secrets in documentation:
 - GitHub: madstoreuk/InstaBot
