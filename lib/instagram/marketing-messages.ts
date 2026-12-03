@@ -30,7 +30,7 @@ async function graphPost(path: string, body: Record<string, unknown>) {
   };
   const messageId =
     result.message_id ??
-    (typeof result.recipient === "object" ? result.recipient.message_id : undefined);
+    (result.recipient && typeof result.recipient === "object" ? result.recipient.message_id : undefined);
   if (!response.ok || result.error || !messageId) {
     throw new Error(
       result.error?.message ??
@@ -48,7 +48,6 @@ export function isInsideInstagramStandardWindow(lastMessageAt: string | null | u
 
 export async function requestRestockMarketingOptIn(input: {
   instagramUserId: string;
-  productId: string;
   lastMessageAt: string | null;
 }) {
   if (!isInsideInstagramStandardWindow(input.lastMessageAt)) {
@@ -67,7 +66,7 @@ export async function requestRestockMarketingOptIn(input: {
           title: "Повідомлення про наявність товарів",
           notification_messages_cta_text: "GET_UPDATES",
           notification_messages_timezone: "Europe/Kyiv",
-          payload: `restock:${input.productId}`,
+          payload: "product_restock_updates",
         },
       },
     },
