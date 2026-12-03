@@ -128,3 +128,16 @@ See OLX_RESEARCH.md. In particular:
 - A customer's restock opt-in does not override Meta's messaging window. If a later DM is not permitted, keep the subscription pending and do not claim delivery or switch channels.
 - Open technical question: identify whether Meta offers an approved Instagram-specific opt-in/notification capability for this account and use case. Until verified, do not promise guaranteed out-of-window restock DMs.
 
+
+
+## Meta capability audit — 3 December 2026
+
+A public-documentation audit was added at [META_CAPABILITIES_AUDIT.md](META_CAPABILITIES_AUDIT.md). It confirms that Meta Business Suite Inbox already provides labels, filters, customer notes/reminders, simple automations, and an Inbox order record with manual Paid/Shipped-style status updates. The documented Inbox order action is not proof of payment processing.
+
+**Revised implementation guardrail:** do not build duplicate CRM, labels, notes, Inbox filters, simple auto-replies or order-status management until the actual account workflow has been inspected. Existing `orders`, `order_items` and `customer_conversations` tables are empty schema groundwork; leave them in place, but defer implementing the local order workflow. No data migration is currently needed.
+
+Before building a custom AI responder, check whether the account has access to Meta Business Agent, announced for Instagram in 2026 but initially limited to selected businesses. If it is available and adequate, prefer using it for basic product questions and human handoff; otherwise evaluate InstaBot's own AI responder.
+
+Meta's current Instagram messaging architecture uses Conversation Routing; the older Handover Protocol is no longer supported for Instagram. Any custom handoff must respect thread ownership and current routing controls. Also distinguish the one-message Private Reply opportunity after a comment (within seven days) from the normal 24-hour messaging window after the customer starts/replies to a conversation. Click-to-Instagram-Direct ad conversations have a documented extended window up to seven days.
+
+The account-specific checks remain open: actual Commerce country/eligibility, how the mother creates orders, whether payment is collected or merely marked Paid, catalogue/shop availability, Meta Business Agent access, and approved API permissions. No Meta settings, tokens, webhooks, deployment, customer-facing assets or Supabase schema were changed during this audit.
