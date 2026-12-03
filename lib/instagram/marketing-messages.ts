@@ -21,17 +21,20 @@ async function graphPost(path: string, body: Record<string, unknown>) {
     },
   );
   const result = (await response.json()) as {
-    recipient?: string | { id?: string };
+    recipient?: string | { id?: string; message_id?: string };
     message_id?: string;
     error?: { message?: string; code?: number; error_subcode?: number };
   };
-  if (!response.ok || result.error || !result.message_id) {
+  const messageId =
+    result.message_id ??
+    (typeof result.recipient === "object" ? result.recipient.message_id : undefined);
+  if (!response.ok || result.error || !messageId) {
     throw new Error(
       result.error?.message ??
         `Meta Graph API request failed with status ${response.status}`,
     );
   }
-  return { messageId: result.message_id };
+  return { messageId };
 }
 
 export function isInsideInstagramStandardWindow(lastMessageAt: string | null | undefined) {
@@ -74,7 +77,20 @@ export async function sendStandardRestockMessage(input: {
   const { pageId } = pageCredentials();
   return graphPost(`${pageId}/messages`, {
     recipient: { id: input.instagramUserId },
-    message: { text: input.text },
+    message: {
+      attachment: {
+        type: "template",
+        payload: {
+          template_type: "generic",
+          elements: [
+            {
+              title: "Товар знову в наявності",
+              subtitle: input.text,
+            },
+          ],
+        },
+      },
+    },
   });
 }
 
