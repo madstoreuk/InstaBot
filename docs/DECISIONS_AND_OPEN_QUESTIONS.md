@@ -8,19 +8,35 @@ Last updated: 3 December 2026.
 - The project is **InstaBot**, separate from MadStore.
 - The existing Instagram business account and its existing content remain in use.
 - Customer-facing communication is Ukrainian, friendly and concise.
-- The first product goal is Instagram comment-to-Direct automation plus a simple mobile manager panel.
+- The first product goal is Instagram comment-to-Direct automation plus a compact Telegram bot as the manager admin interface.
 - The manager manually controls availability: В наявності, Уточнити наявність, Немає в наявності.
 - No automatic stock decrement, discounts or promotions.
 - Unusual questions and requests for extra photos/video/measurements go to a human manager.
 - The manager can pause automation during a human takeover and resume it afterwards.
 - Instagram-native Shopping/catalogue is the preferred option to investigate, subject to Meta country/account eligibility.
-- **Initial public visibility is explicitly disabled:** do not publish an Instagram Shop, expose a Shop tab/button or enable product tags during initial development. Keep all Shop-facing features hidden until the owner explicitly approves launch.
+- **During development, customer access to Instagram Shop/product cards is disabled:** do not publish the Shop or expose customer-facing product links. After explicit launch approval, the intended initial access can be via direct product links sent in Direct after a matching comment such as “ЦІНА” or via a deliberately shared link. Whether to also expose a Shop tab/profile surface is a separate launch choice.
 - Product catalogue preparation and comment-to-Direct automation can be developed independently of public Shop publication.
 - **Payments are manual at first; provider and method are undecided.** The manager is expected to send payment details to the customer. Provide a convenient admin setting to maintain/edit those details and a simple way to copy/send them in Direct. No payment gateway/card checkout in the first version. The manager confirms payment manually; the bot must not infer that sending details means the order is paid.
 - A separate public webshop is not a default requirement.
-- Telegram admin is not required for the first version.
+- Telegram is the approved manager admin interface; do not build a parallel web admin unless a real limitation justifies it.
 - OLX Ukraine is a separate research track, not a dependency for the Instagram release.
 - Keep the architecture simple; avoid speculative features and unnecessary services.
+
+## Confirmed — customer Direct experience
+
+- Keep Direct simple and conversational; no large FAQ or multi-level customer menu.
+- After a matching comment (e.g. “ЦІНА”), send a short friendly Ukrainian greeting and the relevant product-card link, but only after the owner approves launch and the link is verified.
+- The compact entry actions are “Запитати про товар” and “Доставка та оплата”. Customers can type free-form questions without navigating a menu.
+- “Написати менеджеру” belongs inside “Запитати про товар”, not as a prominent top-level button. The bot can also offer a manager when it cannot answer confidently or the request is unusual.
+- During manager takeover, pause automation for that customer; manager can resume it.
+- Bot answers only from approved product/store information and must not invent facts.
+
+## Confirmed — Telegram manager admin
+
+- Telegram bot is the manager-facing admin, not a customer sales channel.
+- Manager controls product availability, reviews/orders and conversations needing attention.
+- Keep notifications useful and low-noise (e.g. new order, manager handover needed, important Instagram/API delivery failure); do not notify on every ordinary message.
+- Keep manager actions compact. Do not build a parallel web admin unless Telegram proves unsuitable for a necessary workflow.
 
 ## To investigate — Instagram / Meta
 
@@ -54,8 +70,8 @@ See OLX_RESEARCH.md. In particular:
 
 - One application and one database for the first Instagram use case.
 - Use official APIs; no privacy bypasses, scraping or fake delivery claims.
-- No public storefront unless later approved as a response to a proven limitation.
-- No Telegram admin unless a real workflow need appears.
+- No public customer access to the Shop/product cards during development. At launch, the owner must explicitly approve the access path: shared product links only, or shared links plus a visible profile Shop surface.
+- Telegram manager admin is approved; keep it simple and avoid duplicating it with a web admin.
 - Keep OLX credentials and data separate from Instagram credentials and permissions.
 - Never put API secrets or tokens in GitHub.
 - Suggestions are not approved requirements until explicitly accepted.
@@ -65,6 +81,9 @@ See OLX_RESEARCH.md. In particular:
 ## Change log
 
 ### 2026-12-03
+- Clarified Instagram Shop rollout: keep it inaccessible during development; after launch, customer access may initially be through product links sent in Direct after “ЦІНА” or other shared links. A visible profile Shop surface is a separate decision.
+- Approved Telegram as the manager admin interface (not a customer channel); keep management and notifications compact, and avoid a duplicate web admin unless needed.
+- Approved a concise, conversational Direct experience instead of a large FAQ/menu: free-text questions, “Запитати про товар” and “Доставка та оплата”; put “Написати менеджеру” inside the product-question flow, with automatic handover when the bot cannot answer reliably and pause/resume automation during human takeover.
 - Initial architecture and research records created.
 - Instagram-native Shopping identified as a feature to investigate, not a guaranteed capability.
 - OLX Ukraine Partner API identified as a potential integration, pending account-type and app-approval checks.
