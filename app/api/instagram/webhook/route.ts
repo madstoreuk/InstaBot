@@ -102,7 +102,11 @@ async function updateLastCustomerInteraction(instagramUserId: string, timestamp?
 
 async function handleCustomerEvent(event: InstagramMessagingEvent) {
   const instagramUserId = event.sender?.id;
-  if (!instagramUserId || event.message?.is_echo) return false;
+  if (
+    !instagramUserId ||
+    event.message?.is_echo ||
+    (!event.message && !event.postback)
+  ) return false;
 
   const payload = event.postback?.payload ?? event.message?.quick_reply?.payload;
   await updateLastCustomerInteraction(instagramUserId, event.timestamp);
