@@ -78,6 +78,7 @@ First useful scope:
 - View incoming orders and their status.
 - View conversations needing a human response; pause automation during human takeover.
 - Simple settings for approved trigger words and customer-facing answers.
+- Payment settings for manager-maintained payment instructions; manual confirmation of payment.
 - Keep Meta Shop visibility behind a separate explicit launch control; adding or editing products must never publish the Shop automatically.
 
 Availability values:
@@ -89,7 +90,19 @@ No automatic stock decrement. The manager controls availability manually.
 
 Do not add complex analytics, promotions/discounts, Telegram admin, bulk import of old Instagram posts, or elaborate roles unless later approved.
 
-## 5. Main system pieces
+
+## 5. Payments — manual at first, provider undecided
+
+**Approved initial approach:** payment method is not decided. The working assumption is that the manager will send payment details to the customer manually or through a prepared admin action in Instagram Direct.
+
+- Do not integrate a payment provider or online card checkout in the first version.
+- Add an admin settings area where the manager can maintain payment instructions/details and edit them without code changes.
+- Make it convenient to copy or send the current payment instructions in the customer conversation; do not hard-code bank details into bot prompts or source code.
+- The exact payment methods, currencies, recipient details and wording remain **To investigate / not decided**. Do not invent or prefill them.
+- The bot must not mark an order as paid automatically. Payment is marked/confirmed manually by the manager.
+- Keep payment instructions separate from order status: sending details does not mean payment was received.
+
+## 6. Main system pieces
 
 Keep the initial system to:
 - **Instagram / Meta APIs:** account connection, comment events, allowed private replies, Direct messaging, and catalogue integration if eligible.
@@ -99,7 +112,7 @@ Keep the initial system to:
 
 Use official Meta APIs and documented permissions. Never try to bypass Instagram privacy or messaging restrictions. Record delivery/API errors and provide a public fallback prompt asking the customer to message the account themselves.
 
-## 6. Data and workflow principles
+## 7. Data and workflow principles
 
 - One product record is the source of truth for the bot and admin.
 - Instagram content links connect existing posts/Reels to products.
@@ -110,7 +123,7 @@ Use official Meta APIs and documented permissions. Never try to bypass Instagram
 - Keep customer-facing text Ukrainian, friendly and concise.
 - Shop publication is a deliberate launch action, never a side effect of saving a product.
 
-## 7. Implementation order
+## 8. Implementation order
 
 1. Verify the current GitHub branch and starter files; do not assume an earlier status message was accurate without checking.
 2. Build the smallest working admin: authentication, product list, create/edit product, photo upload and manual availability.
@@ -122,7 +135,7 @@ Use official Meta APIs and documented permissions. Never try to bypass Instagram
 8. Only after explicit owner approval, configure and publish the Shop and enable product tagging where eligible.
 9. Test with a small set of products and real account permissions before expanding.
 
-## 8. Out of scope unless explicitly approved
+## 9. Out of scope unless explicitly approved
 
 - MadStore resources or code.
 - A separate public webshop.
@@ -132,7 +145,7 @@ Use official Meta APIs and documented permissions. Never try to bypass Instagram
 - Public Shop visibility before explicit launch approval.
 - OLX integration in the first Instagram release (OLX is a separate research track; see OLX_RESEARCH.md).
 
-## 9. Current infrastructure notes
+## 10. Current infrastructure notes
 
 These are project-specific identifiers; do not expose secrets in documentation:
 - GitHub: madstoreuk/InstaBot
