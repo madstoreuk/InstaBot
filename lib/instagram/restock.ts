@@ -1,10 +1,73 @@
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import {
   isInsideInstagramStandardWindow,
+  requestRestockMarketingOptIn,
   sendMarketingRestockMessage,
   sendStandardRestockMessage,
 } from "@/lib/instagram/marketing-messages";
 import { decryptMarketingToken } from "@/lib/instagram/token-crypto";
+
+export async function subscribeCustomerToRestock(input: {
+  productId: string;
+  instagramUserId: string;
+}) {
+  const { data: product, error: productError } = await supabaseAdmin
+    .from("products")
+    .select("id,availability_status")
+    .eq("id", input.productId)
+    .single();
+
+  if (productError || !product) throw new Error("Product was not found");
+  if (product.availability_status === "in_stock") {
+    throw new Error("This product is already in stock");
+  }
+
+  const { data: existing, error: existingError } = await supabaseAdmin
+    .from("restock_subscriptions")
+    .select("id")
+    .eq("product_id", input.productId)
+    .eq("instagram_user_id", input.instagramUserId)
+    .eq("status", "active")
+    .maybeSingle();
+
+  if (existingError) throw existingError;
+  if (existing) return { subscriptionId: existing.id, created: false, marketingOptInRequested: false };
+
+  const { data: subscription, error: insertError } = await supabaseAdmin
+    .from("restock_subscriptions")
+    .insert({
+      product_id: input.productId,
+      instagram_user_id: input.instagramUserId,
+      status: "active",
+    })
+    .select("id")
+    .single();
+
+  if (insertError || !subscription) throw insertError ?? new Error("Could not create restock subscription");
+
+  const { data: conversation } = await supabaseAdmin
+    .from("customer_conversations")
+    .select("last_message_at")
+    .eq("platform", "instagram")
+    .eq("platform_user_id", input.instagramUserId)
+    .maybeSingle();
+
+  let marketingOptInRequested = false;
+  if (isInsideInstagramStandardWindow(conversation?.last_message_at)) {
+    try {
+      await requestRestockMarketingOptIn({
+        instagramUserId: input.instagramUserId,
+        productId: input.productId,
+        lastMessageAt: conversation?.last_message_at ?? null,
+      });
+      marketingOptInRequested = true;
+    } catch (error) {
+      console.warn("Could not request Marketing Messages opt-in", error);
+    }
+  }
+
+  return { subscriptionId: subscription.id, created: true, marketingOptInRequested };
+}
 
 type PendingJob = {
   id: string;
