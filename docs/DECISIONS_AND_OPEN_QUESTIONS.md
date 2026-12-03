@@ -98,3 +98,14 @@ See OLX_RESEARCH.md. In particular:
 - Added `.env.example` documenting required secrets without including actual credentials.
 - Not yet connected to a Telegram bot: token, webhook secret, manager Telegram numeric ID, Supabase server credentials, webhook registration, build verification and live test are still outstanding.
 - Orders, customer handover controls and notifications are not implemented yet.
+
+ 
+## Confirmed — Telegram product management and quiet notifications
+
+- Products are created, photos uploaded, edited and availability managed through the Telegram admin bot. No separate web admin for routine catalogue management.
+- Product creation should be a short guided flow with a review-and-save confirmation. Saving a product never publishes Instagram Shop.
+- Uploaded photos must be moved into durable project storage and have usable image URLs; Telegram file IDs alone are not treated as permanent public product image URLs.
+- Keep Telegram notifications low-noise: notify for new orders and customer handover to a human; send a single alert when an integration incident starts and a recovery alert when resolved, suppressing repeats.
+- No notifications for every message, product edit, availability change, payment instruction or routine order status change.
+- Notification categories should be configurable in admin settings.
+
