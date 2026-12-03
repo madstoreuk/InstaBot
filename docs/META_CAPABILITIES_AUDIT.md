@@ -194,6 +194,42 @@ No application code or database schema/data was changed as part of this audit. O
 
 No order, catalogue, payment, AI agent, Shop publication or webhook setting should be changed during this inspection.
 
+
+## 9. Direct inspection of the actual shop Instagram account — 3 December 2026
+
+The account owner inspected the professional account's messaging tools directly in the Instagram mobile/tablet app. Detailed observations are maintained in [INSTAGRAM_ACCOUNT_INSPECTION.md](INSTAGRAM_ACCOUNT_INSPECTION.md). These are account-owner observations, not assumptions based on generic Meta documentation.
+
+### Native features visible in this account
+
+- **Saved replies:** Instagram exposes recommended replies and saved replies.
+- **First-contact automatic response:** a toggle, currently OFF, described as sending a greeting to people who message the account for the first time. The screen also offers an option to exclude Story replies (currently OFF). The editable example text is a generic acknowledgement.
+- **Welcome message:** a separate toggle, currently OFF. The description says it can send an individual automatic response and images to people who message for the first time. The screen showed a 140-character message field. No button/branching capability was observed.
+- **FAQ:** the account can configure up to **four** suggested questions at the start of a chat, each with an optional automatic answer. The observed example text refers to Pacific Time and is only the app's placeholder/example, not the shop's approved hours.
+- **Message settings:** message requests from Instagram followers and other users are directed to Requests; group-chat invitation settings are available.
+- **Connected tools:** **Allow access to messages** is currently OFF. The screen says approved Facebook Page access, Meta Business Suite, Pages Manager, Business Manager, Creator Studio and third-party apps can view and send messages when enabled.
+- **Ads that open messaging:** the account has entry points to create and manage click-to-message ads.
+- **Response-time indicator:** Instagram currently shows “Usually responds within a few minutes.” This is a platform response indicator, not a bot capability.
+
+The account owner also reports that a mother's Facebook profile is visible in Accounts Center, but there is no separate Facebook Page for the shop. This does not conclusively establish whether a Page is linked elsewhere in Meta settings.
+
+### Product decision
+
+Use Instagram's own first-contact greeting and static FAQ features where they meet the shop's needs. Do not add duplicate greeting/FAQ configuration to InstaBot. Avoid enabling both first-contact greeting options until tested, because duplicate first-contact messages are possible.
+
+InstaBot remains responsible for dynamic operations that require project data or custom orchestration: identify the product from a comment keyword such as “ЦІНА”, look up the exact product, provide its current price/variants/availability, handle product-specific restock subscriptions, and route uncertain or exceptional conversations to a manager. All such behavior remains subject to Meta permissions, messaging windows, account eligibility and API review.
+
+Do not enable **Allow access to messages** yet. Enable it only after the app and required permissions are configured, the exact account/assets are confirmed, and the owner explicitly approves the connection. Merely enabling the toggle does not register a webhook or connect InstaBot.
+
+### Meta developer onboarding status
+
+The user intends to register personally at https://developers.facebook.com/ using their own Facebook identity. As of this inspection, developer registration is not yet confirmed complete; no new Meta app has been created, no permissions have been requested, no assets have been linked, and no webhook has been registered.
+
+The Instagram Login API route can be used without a linked Facebook Page. However, the currently documented Marketing Messages path for out-of-window restock notifications has separate Page/Facebook Login prerequisites. Because the shop Page/link status and account eligibility are not established, do not promise out-of-window restock delivery. Keep this as an explicit integration decision gate.
+
+### Account metrics snapshot (owner-provided)
+
+For 26 November–2 December 2026, Instagram showed 17.8K views, 573 interactions and 1,687 total followers; published content in that period was 1 post, 17 Stories, 18 Reels and 6 ads. This is a dated snapshot only, not a product requirement or performance target.
+
 ## Sources
 
 - Meta Business Suite Inbox, labels, automations and Inbox orders: https://www.facebook.com/business/learn/lessons/meta-business-suite-inbox-insights
