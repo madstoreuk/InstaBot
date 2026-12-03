@@ -216,8 +216,8 @@ This is code groundwork, not a connected live bot yet. The required environment 
 
 ### Messaging channel and delivery restrictions
 - Keep notification logic separate from the Instagram conversation logic, behind a channel-neutral notification service. Instagram Direct is the first channel where policy and messaging window permit it.
-- Instagram API messaging is restricted by Meta's messaging windows and approved use cases. A customer's request to be notified is not, by itself, a guarantee that Instagram will allow a later automated DM after the standard messaging window expires. Do not bypass these rules.
-- If Instagram cannot legally/technically deliver the restock message, preserve the subscription and report that Instagram delivery is unavailable rather than falsely marking it sent.
-- A separate channel (for example, email, SMS or WhatsApp Business) may be investigated for restock notifications, but no provider/channel is approved yet. It requires the customer to voluntarily provide the relevant contact detail and explicitly consent to that channel, plus a review of provider costs and applicable privacy/messaging rules. Do not silently copy Instagram identities into another channel or send cross-channel messages without opt-in.
-- Keep the channel abstraction so another compliant channel can be added later without rewriting product/subscription logic.
+- Instagram Direct is the only approved customer messaging and restock-notification channel. Do not add email, SMS, WhatsApp or other external notification channels.
+- Keep a separate internal notification mechanism inside InstaBot: store customer-to-product subscriptions, detect a manager's availability change in Telegram, queue eligible notifications, send only through Instagram Direct, and record delivery/failure outcomes.
+- Meta's Instagram messaging window and permitted message types still apply. A restock opt-in does not guarantee that Instagram will permit a later automated DM after the standard window expires. Never bypass Meta restrictions or mark an undelivered message as sent.
+- If Instagram cannot send a restock message at that time, preserve the subscription and record it as pending/blocked by the messaging window. Do not switch to another channel.
 
