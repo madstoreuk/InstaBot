@@ -15,3 +15,13 @@ Keep the first version simple. Build only what is needed for the Instagram workf
 ## Current work
 
 See branch feature/admin-foundation.
+
+
+## First implementation slice
+
+The Telegram webhook foundation is in place on `feature/admin-foundation`:
+- `POST /api/telegram/webhook` with webhook-secret validation and manager ID allowlist.
+- `/start`, `/menu`, and `/products` commands.
+- Product list and inline availability controls backed by the InstaBot Supabase database.
+
+See `.env.example` for the required environment variable names. No credentials are stored in the repository. The bot is not connected until its secrets are configured and the Telegram webhook is registered. Build and live verification are still pending.
