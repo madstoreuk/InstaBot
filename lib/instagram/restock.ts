@@ -76,6 +76,24 @@ type PendingJob = {
   stock_cycle: number;
 };
 
+export async function cancelRestockSubscription(input: {
+  productId: string;
+  instagramUserId: string;
+}) {
+  const { error } = await supabaseAdmin
+    .from("restock_subscriptions")
+    .update({
+      status: "cancelled",
+      cancelled_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("product_id", input.productId)
+    .eq("instagram_user_id", input.instagramUserId)
+    .eq("status", "active");
+
+  if (error) throw error;
+}
+
 export async function queueRestockJobs(productId: string, stockCycle: number) {
   const { data: subscriptions, error } = await supabaseAdmin
     .from("restock_subscriptions")
@@ -105,6 +123,20 @@ export async function queueRestockJobs(productId: string, stockCycle: number) {
 }
 
 async function processOneJob(job: PendingJob) {
+  const { data: claimed } = await supabaseAdmin
+    .from("restock_notification_jobs")
+    .update({
+      status: "sending",
+      attempt_count: 1,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", job.id)
+    .eq("status", "pending")
+    .select("id")
+    .maybeSingle();
+
+  if (!claimed) return;
+
   const { data: subscription, error: subscriptionError } = await supabaseAdmin
     .from("restock_subscriptions")
     .select("id,instagram_user_id,status")
@@ -209,7 +241,6 @@ async function processOneJob(job: PendingJob) {
         send_method: sendMethod,
         message_id: result.messageId,
         sent_at: new Date().toISOString(),
-        attempt_count: 1,
         last_error: null,
         updated_at: new Date().toISOString(),
       })
@@ -234,7 +265,7 @@ export async function processRestockJobs() {
     .eq("status", "pending")
     .lte("scheduled_at", new Date().toISOString())
     .order("created_at", { ascending: true })
-    .limit(20);
+    .limit(100);
 
   if (error) throw error;
   for (const job of (jobs ?? []) as PendingJob[]) {
