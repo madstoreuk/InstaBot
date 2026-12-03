@@ -121,11 +121,10 @@ See OLX_RESEARCH.md. In particular:
 - When the manager changes product availability to **В наявності** in Telegram, automatically queue restock notifications to subscribed customers. No manual contact list or individual manager messages.
 - Track actual delivery results, prevent duplicates, and never claim a notification was delivered unless the channel confirms it.
 
-## To investigate — outbound notification channels
+## Approved — customer notifications stay in Instagram Direct
 
-- Instagram Direct is the first channel, but later automated messages are subject to Meta's messaging window and permitted message types. A restock opt-in does not guarantee that Instagram will permit a later automated message outside the allowed window.
-- Keep restock notification logic channel-neutral so a separate compliant channel can be added.
-- Investigate email, SMS or WhatsApp Business as possible independent channels only if needed. No channel/provider is selected or approved yet.
-- Any alternate channel requires the customer to provide the contact detail voluntarily and explicitly opt in to receiving restock notifications on that channel. Assess provider costs, privacy/data handling and applicable messaging rules before choosing.
-- Do not send cross-channel messages using Instagram identity alone or silently collect phone/email details.
+- Instagram Direct is the only customer-facing messaging channel for the bot, including restock notifications. No email, SMS, WhatsApp or other external channel.
+- Use a separate internal InstaBot notification mechanism to save product subscriptions, detect availability changes made by the manager in Telegram, queue messages, send through Instagram Direct when Meta permits, and track delivery outcomes.
+- A customer's restock opt-in does not override Meta's messaging window. If a later DM is not permitted, keep the subscription pending and do not claim delivery or switch channels.
+- Open technical question: identify whether Meta offers an approved Instagram-specific opt-in/notification capability for this account and use case. Until verified, do not promise guaranteed out-of-window restock DMs.
 
