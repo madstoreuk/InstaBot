@@ -109,3 +109,23 @@ See OLX_RESEARCH.md. In particular:
 - No notifications for every message, product edit, availability change, payment instruction or routine order status change.
 - Notification categories should be configurable in admin settings.
 
+
+
+## Confirmed — unified customer information, Direct shortcuts and restock alerts (3 December 2026)
+
+- No separate customer request flow for extra photos, close-up photos of toy parts or videos. Reels and Stories are the shop's video content.
+- The bot answers ordinary questions from one shared shop information source: products, prices, variants, availability, delivery, payment, returns/exchanges and store policies. Free-text questions remain supported; answers must be grounded in maintained information.
+- Keep small persistent/static Direct shortcuts visible where Instagram supports them: **Доставка**, **Оплата**, **Повернення**, **Зв'язатися з менеджером**. These are quick answers, not a large FAQ/menu. Verify actual UI support; do not promise a pinned menu if the API does not support it.
+- If a customer asks about an out-of-stock product, say it is unavailable and offer **Повідомити мене, коли товар з'явиться**.
+- On explicit opt-in, save a subscription for that customer and exact product. Avoid duplicate subscriptions; support cancellation.
+- When the manager changes product availability to **В наявності** in Telegram, automatically queue restock notifications to subscribed customers. No manual contact list or individual manager messages.
+- Track actual delivery results, prevent duplicates, and never claim a notification was delivered unless the channel confirms it.
+
+## To investigate — outbound notification channels
+
+- Instagram Direct is the first channel, but later automated messages are subject to Meta's messaging window and permitted message types. A restock opt-in does not guarantee that Instagram will permit a later automated message outside the allowed window.
+- Keep restock notification logic channel-neutral so a separate compliant channel can be added.
+- Investigate email, SMS or WhatsApp Business as possible independent channels only if needed. No channel/provider is selected or approved yet.
+- Any alternate channel requires the customer to provide the contact detail voluntarily and explicitly opt in to receiving restock notifications on that channel. Assess provider costs, privacy/data handling and applicable messaging rules before choosing.
+- Do not send cross-channel messages using Instagram identity alone or silently collect phone/email details.
+
