@@ -128,7 +128,7 @@ Keep the customer experience short and conversational; do not build a large FAQ 
 - Product availability is manually managed.
 - Store only the customer/order data needed to fulfil an order.
 - Never claim a private reply was delivered unless the API confirms success.
-- When a user asks for unavailable photos, video, measurements or an unusual answer, hand over to a manager instead of inventing details.
+- Answer ordinary product/store questions from the shared store information source. Do not create separate photo/video request workflows; Reels and Stories are the shop's video content. Escalate only when the bot cannot answer reliably or a genuinely exceptional case needs a human.
 - Keep customer-facing text Ukrainian, friendly and concise.
 - Shop publication is a deliberate launch action, never a side effect of saving a product.
 
@@ -192,3 +192,32 @@ This is code groundwork, not a connected live bot yet. The required environment 
 - Important integration failure may generate one alert when the problem starts and one recovery alert when it is resolved; suppress repeated identical failure alerts while the incident remains active.
 - Do not notify on every customer message, product edit, availability change, payment-instruction send, or routine status update.
 - Notification preferences (at minimum enable/disable actionable event categories) should be manageable without code changes. Start with conservative defaults and keep the menu quiet.
+
+
+## 10. Customer information, persistent Direct shortcuts and restock notifications — approved 3 December 2026
+
+### One shared information source
+- The bot answers customer questions using the shop's shared, maintained information: product details, price, variants/availability, delivery, payment, returns/exchanges and other store policies.
+- Do not create separate customer workflows for requesting extra product photos, close-ups, individual toy parts or videos. Existing Reels and Stories are the shop's video content; customers can be directed to relevant existing content where useful.
+- Customers may ask naturally in free text. The bot should answer concisely from known information and must not invent missing facts.
+
+### Always-available Direct shortcuts
+- Keep a small set of persistent/static quick-access buttons visible in the Direct experience where Instagram's supported UI permits: **Доставка**, **Оплата**, **Повернення**, **Зв'язатися з менеджером**.
+- These are shortcuts to concise answers, not a large FAQ or multi-level menu.
+- The actual presentation/persistence must be verified against the supported Instagram Messaging API capabilities; do not promise a permanently pinned custom menu if Meta does not expose that UI for this account.
+
+### Out-of-stock response and restock subscription
+- When a customer asks about a product that is out of stock (including a price/comment trigger), the bot must clearly say that it is currently unavailable; it must not present it as purchasable/available.
+- Offer an explicit opt-in action such as **Повідомити мене, коли товар з'явиться**.
+- On consent, save a subscription linked to the Instagram customer identity and exact product ID. Prevent duplicate active subscriptions for the same customer/product and allow cancellation.
+- When the manager changes availability to **В наявності** in Telegram, the system should automatically find active subscribers and enqueue a restock notification. The manager must not manually message each person or maintain a separate list.
+- Track notification state (queued, sent, failed, unavailable channel/window) and do not claim delivery unless the channel confirms it.
+- Send one restock notification per subscription/product availability cycle; avoid duplicate sends. If the product goes out of stock again and later returns, a new notification may be sent only according to a renewed/active subscription policy.
+
+### Messaging channel and delivery restrictions
+- Keep notification logic separate from the Instagram conversation logic, behind a channel-neutral notification service. Instagram Direct is the first channel where policy and messaging window permit it.
+- Instagram API messaging is restricted by Meta's messaging windows and approved use cases. A customer's request to be notified is not, by itself, a guarantee that Instagram will allow a later automated DM after the standard messaging window expires. Do not bypass these rules.
+- If Instagram cannot legally/technically deliver the restock message, preserve the subscription and report that Instagram delivery is unavailable rather than falsely marking it sent.
+- A separate channel (for example, email, SMS or WhatsApp Business) may be investigated for restock notifications, but no provider/channel is approved yet. It requires the customer to voluntarily provide the relevant contact detail and explicitly consent to that channel, plus a review of provider costs and applicable privacy/messaging rules. Do not silently copy Instagram identities into another channel or send cross-channel messages without opt-in.
+- Keep the channel abstraction so another compliant channel can be added later without rewriting product/subscription logic.
+
