@@ -84,7 +84,6 @@ export async function subscribeCustomerToRestock(input: {
 
       await requestRestockMarketingOptIn({
         instagramUserId: input.instagramUserId,
-        productId: input.productId,
         lastMessageAt: conversation?.last_message_at ?? null,
       });
       marketingOptInRequested = true;
