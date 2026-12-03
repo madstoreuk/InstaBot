@@ -174,3 +174,21 @@ The first Telegram admin slice has been added to `feature/admin-foundation`:
 - Orders menu is intentionally a placeholder for the next implementation slice.
 
 This is code groundwork, not a connected live bot yet. The required environment variables are listed in `.env.example`. No bot token or service-role key has been added to GitHub, no webhook has been registered with Telegram, and no Vercel environment variables or deployment settings have been changed. Build/runtime verification and the first live Telegram test remain pending.
+
+
+## 9. Telegram product management and notification policy — approved 3 December 2026
+
+### Product management
+- Product creation, photo upload, editing and availability changes are handled through the Telegram manager bot. Do not create a separate web admin for routine product management.
+- Use a short guided conversation: start a new product, send its photos, enter name and price, optionally add a short description, set availability, review a summary, then explicitly save.
+- Editing an existing product should be available from the product list in Telegram.
+- The bot must make it clear when a product is a draft and must not publish anything to Instagram Shop as a side effect of saving.
+- Photo storage and public image URL handling must be implemented safely before relying on uploaded photos in a Meta catalogue. Telegram file IDs alone are not a permanent public product-image URL; investigate/implement secure transfer into project storage.
+- Keep product entry compact; optional details can be added later by editing the product.
+
+### Notification policy
+- Avoid a noisy Telegram feed. Menu and product/order management actions are initiated by the manager; ordinary actions do not generate separate notification messages.
+- Send notifications only for actionable events: a new order and a customer conversation that needs human attention.
+- Important integration failure may generate one alert when the problem starts and one recovery alert when it is resolved; suppress repeated identical failure alerts while the incident remains active.
+- Do not notify on every customer message, product edit, availability change, payment-instruction send, or routine status update.
+- Notification preferences (at minimum enable/disable actionable event categories) should be manageable without code changes. Start with conservative defaults and keep the menu quiet.
