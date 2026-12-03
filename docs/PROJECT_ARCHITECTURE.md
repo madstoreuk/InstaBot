@@ -161,3 +161,16 @@ These are project-specific identifiers; do not expose secrets in documentation:
 - Supabase project ref: pycwcdtvuqvtgekponkq
 
 No credentials, access tokens, service-role keys or secrets belong in Git.
+
+
+## 8. Implementation progress — 3 December 2026
+
+The first Telegram admin slice has been added to `feature/admin-foundation`:
+- Server-only Supabase client in `lib/supabase-admin.ts`, using the service-role key only on the server.
+- Telegram Bot API helpers in `lib/telegram.ts`.
+- Telegram webhook at `POST /api/telegram/webhook`, protected by Telegram's webhook secret header and an explicit numeric manager allowlist.
+- `/start` and `/menu` open a compact menu; `/products` lists up to 30 products from Supabase.
+- Inline buttons let the authorized manager set a product to `in_stock`, `check` or `out_of_stock`; the change is written to `products.availability_status`.
+- Orders menu is intentionally a placeholder for the next implementation slice.
+
+This is code groundwork, not a connected live bot yet. The required environment variables are listed in `.env.example`. No bot token or service-role key has been added to GitHub, no webhook has been registered with Telegram, and no Vercel environment variables or deployment settings have been changed. Build/runtime verification and the first live Telegram test remain pending.
