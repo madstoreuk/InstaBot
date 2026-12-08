@@ -99,3 +99,16 @@ This is a proposed navigation structure, not a final screen-by-screen specificat
 
 ## Superseded legacy direction
 The earlier 3 December plan included comment-to-Direct automation, bot-led customer conversations, bot handoff/pause-resume, Telegram product management and automated restock messaging. Those items are postponed and are not current first-phase requirements. Their old implementation notes should not guide new work unless the user explicitly reopens that scope.
+
+
+## Current continuation point — 8 December 2026, 22:20 UTC
+
+The active work remains the internal Products register. The next session should resume in this order:
+
+1. **Think through a lightweight visual AliExpress parser** as an investigation proposal: one product URL; render/inspect the visible UK storefront regardless of the administrator's physical location; use accessible visible text and imagery (including generated AliExpress content if present); translate useful information into Ukrainian; do not collect prices/discounts; do not automatically extract variants; do not bypass access controls, CAPTCHA or anti-bot restrictions.
+2. Discuss and agree the product card's information blocks, order, and add/edit interaction. Product variants/options are entered manually; exact editor design remains open.
+3. Inspect the current Preview application and current product schema/RLS. Existing inspected product tables had RLS enabled but no policies; do not expose browser CRUD until a safe manager-access design is in place.
+4. Implement only the agreed Products scope in `feature/admin-foundation`, then verify the actual Preview result.
+5. Move to another admin section only after Products is working and the next scope is agreed.
+
+**Important:** the visual-parser idea is a proposal to investigate, not approval to build a full scraper or to start coding it immediately. Do not work on authentication/Passkey now; that is deferred to the final Production/account-creation stage. Do not touch Production. No application code, Supabase schema/settings, credentials or deployment were changed in this planning update.
