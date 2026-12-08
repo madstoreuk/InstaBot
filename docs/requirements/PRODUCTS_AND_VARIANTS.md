@@ -233,3 +233,9 @@ This clarification supersedes any wording above that could imply a customer-faci
 
 ### Terminology correction
 Use “saved product record” or “internal product card”. Do not use “Draft” to imply publication state, and do not describe a publish/unpublish action for these internal cards.
+
+
+### Further clarification — supplier links only (8 December 2026)
+- A product may have multiple saved supplier URLs, simply listed under that product.
+- Do not add seller-rating fields, verification labels, promotion/discount status, notes, reminders, last-checked metadata or other supplier-evaluation features. Managers will open the saved links and inspect offers themselves.
+- The requirement is only to keep the URLs conveniently available on the internal product card.
