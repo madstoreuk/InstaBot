@@ -227,3 +227,24 @@ Prioritize a small, independent InstaBot product-import slice that accepts one s
 
 ---
 Last updated: 8 December 2026.
+
+
+## 11. AliExpress locale and redirect behaviour — 8 December 2026
+
+### Confirmed by user
+- The supplier/shop's AliExpress pages appear to be the Ukrainian-market version, possibly displayed in Russian (the exact language setting is not yet confirmed).
+- When the user opens the same links from the UK, AliExpress redirects or switches the page to the UK region.
+- Therefore, the page the user sees in the UK may not represent the supplier's original Ukrainian-market view, prices, currency, shipping destination or available variants.
+
+### Implementation implications — to investigate
+- Do not assume the browser's automatically selected country is the shop's target market. InstaBot's product import is for the Ukrainian shop and must not inherit MadStore's GB/GBP settings or the user's current UK location.
+- Preserve the exact supplier URL received from the manager, and separately record the resolved/canonical product URL and product ID where available.
+- Investigate whether the Scrape.ly/Make request can explicitly set AliExpress destination country to Ukraine and locale/currency independently (likely Ukrainian-market settings, with Russian or Ukrainian language to be confirmed). Do not rely only on query-string parameters or the manager's browser session.
+- The parser should distinguish supplier-listed/original price from a price or promotion shown after regional redirect, and record the currency and destination context used for every extracted price/shipping value.
+- If the source cannot be fetched reliably for Ukraine, return a clear diagnostic rather than silently importing UK prices, GBP values or UK delivery estimates.
+- Keep the original source text and extracted source values for review; do not translate or rewrite them until the source extraction is complete. Customer-facing copy can then be prepared separately in the shop's approved language.
+
+### Status
+- UK redirect when opening the supplier's AliExpress links: **Confirmed by user**.
+- Supplier's exact AliExpress language and account/market settings: **To confirm / investigate**.
+- Ukraine destination and locale handling in the InstaBot parser: **Required design consideration; implementation details to verify**.
