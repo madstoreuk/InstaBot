@@ -139,9 +139,11 @@ The user explicitly moved administrator authentication hardening (mandatory Pass
 Resume the Products section discussion and implementation first. The confirmed direction is an internal, mobile-first visual product register (not a public shop/catalogue), with product cards, expanded details, individually copyable text blocks, manually entered UAH selling price, physical stock and separate expected incoming quantity, simple unavailable/out-of-stock state, and supplier URLs (multiple links per product). Product details and open questions are recorded in `docs/requirements/PRODUCTS_AND_VARIANTS.md`.
 
 ### Practical next sequence
-1. Finish agreeing the product card fields/blocks and the add/edit interaction; keep Orders, sales, Instagram automation, OLX and authentication out of this Products stage.
-2. Inspect the current Preview app and product schema/RLS before implementation. The inspected Supabase tables had RLS enabled but no policies, so do not add browser CRUD until safe authenticated-admin policies are designed.
-3. Implement the agreed Products UI and safe data layer in the feature branch, then verify it in Preview.
-4. Only after Products is working, move to the next separately agreed admin section.
+
+1. **First: think through a lightweight visual AliExpress page parser.** The intended input is one product URL. The tool should open/render the UK storefront consistently even when the administrator is physically in Ukraine, then inspect the visible page text and imagery (including AliExpress-generated product content where it is actually visible and accessible). Its purpose is to collect useful product information, not prices, discounts or other commercial data. Translate the collected information into Ukrainian. This is a feasibility/design investigation first, not approval to build a full scraper. Do not bypass login, CAPTCHA, anti-bot measures or technical restrictions. Check how UK region/language/delivery settings can be made consistent and what happens when cookies or account settings override them.
+2. Agree the product card fields/blocks and add/edit interaction. Product variants must be added manually in the admin; do not make automatic variant extraction a requirement for the lightweight visual parser.
+3. Inspect the current Preview app and product schema/RLS before implementation. The inspected Supabase tables had RLS enabled but no policies, so do not add browser CRUD until safe authenticated-admin policies are designed.
+4. Implement the agreed Products UI and safe data layer in the feature branch, then verify it in Preview.
+5. Only after Products is working, move to the next separately agreed admin section. Keep Orders, sales, Instagram automation, OLX and authentication out of this Products stage.
 
 Production remains untouched. No code, Supabase settings/schema, auth users, or deployments were changed as part of this priority update.
