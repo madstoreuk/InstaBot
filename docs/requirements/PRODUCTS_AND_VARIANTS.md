@@ -211,3 +211,25 @@ The point at which an order changes stock, if and when that workflow is designed
 ### Scope reminder
 
 This section does not define order handling, sales, accounting, Instagram comment automation, notifications, OLX or customer-facing pre-orders. Those topics must be discussed separately and added to their own documents only when appropriate.
+
+
+## Clarification — internal visual product register, multiple supplier offers (8 December 2026)
+
+This clarification supersedes any wording above that could imply a customer-facing catalogue, online shop publication, or an AI-generated import workflow.
+
+### Confirmed by user
+- The Products area is an **internal visual product register inside the admin**, intended to replace the practical role of an Excel product/stock table. Product cards are for the managers' own reference and organisation; they are not public product pages.
+- There is no product publication or customer-facing visibility status in this Products workflow. The earlier use of the word “draft” was misleading: saving a product simply means saving its internal admin record. It does not publish anything anywhere.
+- One shop product may have **multiple supplier/seller links**, including different AliExpress and Temu sellers. Managers compare offers, inspect sellers and look for promotions/temporary deals. Multiple links are reference options for the same product, not an instruction to purchase from every seller.
+- The internal product record is also a source of prepared information for later social-media content. Managers may copy the product name, selling price, variants, description and characteristics from the admin when preparing TikTok or Instagram posts/videos.
+- Final shop selling price is entered manually in UAH. Product options/variants are recorded when applicable. Physical stock and expected incoming quantity remain separate.
+- No AI service or AI-generated product copy is currently wanted as a requirement. Managers may write or edit descriptions themselves. Do not add AI as an assumed part of product creation.
+
+### Product record implications
+- Support a repeatable list of supplier offers/links under one internal product, with enough context to distinguish seller/source and compare the offers. Exact fields (e.g. seller name, observed supplier price, promotion note, checked date) remain to be discussed.
+- Preserve the distinction between supplier reference information and the shop's own manually managed selling price, product details and stock.
+- Product copy blocks should be easy to copy individually on a phone for use outside the admin.
+- Product cards and their expanded details remain internal admin UI only.
+
+### Terminology correction
+Use “saved product record” or “internal product card”. Do not use “Draft” to imply publication state, and do not describe a publish/unpublish action for these internal cards.
