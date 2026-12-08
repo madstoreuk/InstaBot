@@ -238,3 +238,30 @@ This is a new dated snapshot and supersedes neither the earlier 26 November–2 
 5. Inspect **Advertising tools** and **Ad statistics** only if needed after the organic account capability inventory.
 
 No account setting, scheduled post, ad, monetization enrollment or customer-facing content was changed during this inspection.
+
+
+## 13. Account Status inspection — 8 December 2026
+
+**Source:** owner-provided screenshot of the Instagram app's “Статус аккаунта” page, captured on 8 December 2026 at approximately 16:28 UTC. Direct account UI observation.
+
+Instagram displays the overall message:
+
+> Ваш аккаунт соответствует нашим правилам
+
+The explanatory text says there is no removed content or messages, no feature restrictions and no recommendation restrictions.
+
+All five visible categories have green checkmarks:
+1. **Функции**
+2. **Удаление контента и сообщений**
+3. **Соответствие условиям для рекомендаций**
+4. **Доступность для людей младше 18 лет**
+5. **Монетизация**
+
+Interpretation:
+- At the time of inspection, the account status page reports no current restrictions in these five categories.
+- The green check beside Monetization indicates a positive account-status check in this section; it does **not** establish eligibility for every monetization product, enrollment, or earnings.
+- The screenshot does not show the detailed subpages behind each category. Those details remain uninspected.
+- Do not appeal, change account settings, or enrol in monetization as part of this inspection.
+
+### Next inspection
+Continue with the **Scheduled content** card from Professional Dashboard. Inspect supported formats and management actions (view, edit, reschedule, delete) without changing or publishing any scheduled item. To conserve screenshot allowance, the owner can type the visible options/statuses instead of sending another screenshot.
