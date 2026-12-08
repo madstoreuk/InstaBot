@@ -11,8 +11,8 @@ This folder is a parking area for useful ideas that are not part of the currentl
 
 ## Current parked topics
 
-- Customer-facing Instagram bot and automation — postponed to a later phase.
-- Instagram comment-to-Direct product responses and restock notifications — postponed.
+- [Instagram customer-facing bot](INSTAGRAM_BOT_LATER_PHASE.md) — postponed.
+- [Earlier Direct product/restock flow archive](INSTAGRAM_DIRECT_PRODUCT_FLOW_ARCHIVE.md) — historical requirements, postponed.
 - Telegram manager bot — legacy prototype; not the current admin.
 - Reels/video creation helper — secondary idea, workflow not approved.
-- OLX account integration — research topic; not yet an approved implementation.
+- OLX account integration — research topic; no implementation approved yet.
