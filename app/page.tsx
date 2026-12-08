@@ -1,98 +1,102 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
+type Variant = { id: number; label: string; stock: string; price: string; active: boolean };
+type Product = { id: number; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
 type Section = "products" | "orders" | "customers" | "settings";
 
 const navigation: { id: Section; label: string; icon: string }[] = [
-  { id: "products", label: "Товари", icon: "▦" },
-  { id: "orders", label: "Замовлення", icon: "▤" },
-  { id: "customers", label: "Діалоги", icon: "◌" },
-  { id: "settings", label: "Налаштування", icon: "⚙" }
+  { id: "products", label: "Товари", icon: "▦" }, { id: "orders", label: "Замовлення", icon: "▤" },
+  { id: "customers", label: "Діалоги", icon: "◌" }, { id: "settings", label: "Налаштування", icon: "⚙" }
 ];
+const demoProducts: Product[] = [
+  { id: 1, title: "Інтерактивна іграшка", price: "890", source: "Temu", status: "Чернетка", stock: "4", photo: "", variants: [{ id: 11, label: "Рожевий", stock: "2", price: "", active: true }, { id: 12, label: "Блакитний", stock: "2", price: "", active: true }] },
+  { id: 2, title: "Дитяча піжама", price: "650", source: "AliExpress", status: "Опубліковано", stock: "0", photo: "", variants: [{ id: 21, label: "Розмір 110", stock: "0", price: "", active: true }, { id: 22, label: "Розмір 120", stock: "0", price: "", active: true }] }
+];
+const emptyForm = { title: "", price: "", source: "Власний товар", stock: "0", photo: "", description: "" };
 
 export default function Home() {
   const [section, setSection] = useState<Section>("products");
+  const [products, setProducts] = useState<Product[]>([]);
+  const [showDemo, setShowDemo] = useState(false);
+  const [editing, setEditing] = useState<Product | null>(null);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [form, setForm] = useState(emptyForm);
+  const [variants, setVariants] = useState<Variant[]>([]);
+  const [variantInput, setVariantInput] = useState("");
+  const [message, setMessage] = useState("");
 
-  const title = navigation.find((item) => item.id === section)?.label ?? "Товари";
+  const visibleProducts = useMemo(() => showDemo ? [...demoProducts, ...products] : products, [showDemo, products]);
+  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: "" }); setVariants(product.variants); setVariantInput(""); setMessage(""); setEditorOpen(true); };
+  const saveProduct = () => {
+    if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
+    const next: Product = { id: editing?.id ?? Date.now(), title: form.title.trim(), price: form.price, source: form.source, status: editing?.status ?? "Чернетка", stock: form.stock, photo: form.photo, variants };
+    setProducts(old => editing ? old.map(p => p.id === editing.id ? next : p) : [next, ...old]);
+    setEditorOpen(false); setMessage("Товар збережено в демонстраційному перегляді.");
+  };
+  const addVariant = () => {
+    if (!variantInput.trim()) return;
+    setVariants(old => [...old, { id: Date.now(), label: variantInput.trim(), stock: "0", price: "", active: true }]);
+    setVariantInput("");
+  };
+  const updateVariant = (id: number, patch: Partial<Variant>) => setVariants(old => old.map(v => v.id === id ? { ...v, ...patch } : v));
+  const title = navigation.find(item => item.id === section)?.label ?? "Товари";
 
   return (
     <main className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="InstaBot головна">
-          <span className="brand-mark">i</span>
-          <span><strong>InstaBot</strong><small>Панель магазину</small></span>
-        </a>
+        <a className="brand" href="/" aria-label="InstaBot головна"><span className="brand-mark">i</span><span><strong>InstaBot</strong><small>Панель магазину</small></span></a>
         <div className="side-label">КЕРУВАННЯ</div>
         <nav className="nav-list" aria-label="Головна навігація">
-          {navigation.map((item) => (
-            <button
-              key={item.id}
-              className={section === item.id ? "nav-item active" : "nav-item"}
-              onClick={() => setSection(item.id)}
-              type="button"
-            >
-              <span className="nav-icon">{item.icon}</span>
-              {item.label}
-            </button>
-          ))}
+          {navigation.map(item => <button key={item.id} className={section === item.id ? "nav-item active" : "nav-item"} onClick={() => setSection(item.id)} type="button"><span className="nav-icon">{item.icon}</span>{item.label}</button>)}
         </nav>
-        <div className="sidebar-bottom">
-          <span className="status-dot" />
-          <span>Панель готова до налаштування</span>
-        </div>
+        <div className="sidebar-bottom"><span className="status-dot" /><span>Демонстраційний режим</span></div>
       </aside>
-
       <section className="main-area">
-        <header className="topbar">
-          <div className="mobile-brand"><span className="brand-mark">i</span><strong>InstaBot</strong></div>
-          <div className="breadcrumb">Магазин <span>/</span> {title}</div>
-          <div className="manager"><span className="avatar">М</span><span>Менеджер</span></div>
-        </header>
-
+        <header className="topbar"><div className="mobile-brand"><span className="brand-mark">i</span><strong>InstaBot</strong></div><div className="breadcrumb">Магазин <span>/</span> {title}</div><div className="manager"><span className="avatar">М</span><span>Менеджер</span></div></header>
         <div className="content">
-          <div className="page-heading">
-            <div>
-              <p className="eyebrow">РОБОЧИЙ ПРОСТІР</p>
-              <h1>{title}</h1>
-              <p className="subheading">Керуйте товарами та зверненнями покупців в одному місці.</p>
+          <div className="page-heading"><div><p className="eyebrow">РОБОЧИЙ ПРОСТІР</p><h1>{title}</h1><p className="subheading">Товари магазину та їхня наявність для відповідей покупцям у Direct.</p></div>{section === "products" && <button className="primary-button" type="button" onClick={openNew}>＋ Додати товар</button>}</div>
+          {section === "products" && <>
+            <div className="notice"><span>ⓘ</span><div><strong>Перший робочий макет</strong><small>Можна додавати й редагувати картки та варіанти. Поки це демонстраційні дані — постійне збереження підключимо наступним кроком.</small></div><button type="button" onClick={() => setShowDemo(!showDemo)}>{showDemo ? "Приховати приклади" : "Показати приклади"}</button></div>
+            {message && <div className="success-message">{message}</div>}
+            <div className="stats-grid">
+              <article className="stat-card"><span>Усього товарів</span><strong>{visibleProducts.length}</strong><small>У каталозі</small></article>
+              <article className="stat-card"><span>Опубліковано</span><strong>{visibleProducts.filter(p => p.status === "Опубліковано").length}</strong><small>Статус у макеті</small></article>
+              <article className="stat-card"><span>В наявності</span><strong>{visibleProducts.filter(p => Number(p.stock) > 0 || p.variants.some(v => Number(v.stock) > 0)).length}</strong><small>За кількістю в макеті</small></article>
             </div>
-            {section === "products" && <button className="primary-button" type="button" disabled title="Підключення збереження буде наступним кроком">＋ Додати товар</button>}
-          </div>
-
-          {section === "products" && (
-            <>
-              <div className="stats-grid">
-                <article className="stat-card"><span>Усього товарів</span><strong>0</strong><small>У каталозі</small></article>
-                <article className="stat-card"><span>В наявності</span><strong>0</strong><small>Доступні покупцям</small></article>
-                <article className="stat-card"><span>Потрібно уточнити</span><strong>0</strong><small>Наявність у менеджера</small></article>
-              </div>
-              <section className="panel">
-                <div className="panel-heading"><div><h2>Каталог товарів</h2><p>Товари, які бот зможе надсилати покупцям у Direct</p></div><span className="count-pill">0 товарів</span></div>
-                <div className="empty-state">
-                  <div className="empty-icon">▦</div>
-                  <h3>Каталог поки порожній</h3>
-                  <p>Тут з’являться товари магазину. Додамо картку товару, фото, ціну, опис, варіанти та статус наявності.</p>
-                  <span className="muted-note">Збереження товарів ще не підключене</span>
-                </div>
-              </section>
-            </>
-          )}
-
-          {section === "orders" && <EmptySection title="Замовлень поки немає" description="Коли покупець оформить замовлення через Direct, воно з’явиться тут." />}
-          {section === "customers" && <EmptySection title="Діалогів поки немає" description="Тут будуть звернення покупців, передані менеджеру, та історія спілкування." />}
-          {section === "settings" && <EmptySection title="Налаштування магазину" description="Підключення Instagram, правила доставки та оплати налаштуємо окремим кроком." />}
+            <section className="panel">
+              <div className="panel-heading"><div><h2>Каталог товарів</h2><p>Натисніть на товар, щоб відкрити редактор</p></div><span className="count-pill">{visibleProducts.length} товарів</span></div>
+              {visibleProducts.length === 0 ? <div className="empty-state"><div className="empty-icon">▦</div><h3>Каталог поки порожній</h3><p>Додайте перший товар вручну. Посилання на AliExpress або Temu можна зберегти як джерело.</p></div> :
+                <div className="product-list">{visibleProducts.map(p => <button type="button" className="product-row" key={p.id} onClick={() => openEdit(p)}><span className="product-thumb">{p.photo ? <img src={p.photo} alt="" /> : "▧"}</span><span className="product-main"><strong>{p.title}</strong><small>{p.source} · {p.variants.length ? p.variants.length + " варіантів" : "Без варіантів"}</small></span><span className="product-price">{Number(p.price).toLocaleString("uk-UA")} ₴</span><span className={p.status === "Опубліковано" ? "status published" : "status draft"}>{p.status}</span><span className="row-arrow">›</span></button>)}</div>}
+            </section>
+          </>}
+          {section === "orders" && <EmptySection title="Замовлення" description="Тут з’являтимуться замовлення та їхній статус. Підключимо після базового каталогу." />}
+          {section === "customers" && <EmptySection title="Діалоги покупців" description="Тут буде історія звернень і передача розмов менеджеру." />}
+          {section === "settings" && <EmptySection title="Налаштування магазину" description="Підключення Instagram та правила магазину налаштуємо окремим кроком." />}
           <footer className="footer">InstaBot <span>•</span> Адмін-панель магазину</footer>
         </div>
       </section>
+      <nav className="mobile-nav" aria-label="Мобільна навігація">{navigation.map(item => <button key={item.id} className={section === item.id ? "mobile-nav-item active" : "mobile-nav-item"} onClick={() => setSection(item.id)} type="button"><span>{item.icon}</span><small>{item.label}</small></button>)}</nav>
 
-      <nav className="mobile-nav" aria-label="Мобільна навігація">
-        {navigation.map((item) => (
-          <button key={item.id} className={section === item.id ? "mobile-nav-item active" : "mobile-nav-item"} onClick={() => setSection(item.id)} type="button">
-            <span>{item.icon}</span><small>{item.label}</small>
-          </button>
-        ))}
-      </nav>
+      {editorOpen && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setEditorOpen(false); }}>
+        <section className="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+          <div className="editor-header"><div><p className="eyebrow">КАРТКА ТОВАРУ</p><h2 id="editor-title">{editing ? "Редагувати товар" : "Новий товар"}</h2></div><button className="close-button" type="button" onClick={() => setEditorOpen(false)}>×</button></div>
+          <div className="editor-body">
+            <label className="field-label">Назва товару<input value={form.title} onChange={e => setForm({...form, title:e.target.value})} placeholder="Наприклад, інтерактивна іграшка" /></label>
+            <div className="field-grid"><label className="field-label">Ціна продажу, ₴<input type="number" min="0" value={form.price} onChange={e => setForm({...form, price:e.target.value})} placeholder="890" /></label><label className="field-label">Джерело товару<select value={form.source} onChange={e => setForm({...form, source:e.target.value})}><option>Власний товар</option><option>AliExpress</option><option>Temu</option><option>Інше</option></select></label></div>
+            <label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label>
+            <label className="field-label">Опис<textarea value={form.description} onChange={e => setForm({...form, description:e.target.value})} placeholder="Короткий опис, характеристики, важливі деталі" rows={3} /></label>
+            <div className="section-divider"><div><strong>Наявність</strong><small>Якщо товар без варіантів — вкажіть загальну кількість</small></div><label className="stock-input">Кількість<input type="number" min="0" value={form.stock} onChange={e => setForm({...form, stock:e.target.value})} /></label></div>
+            <div className="section-divider variant-title"><div><strong>Варіанти товару</strong><small>Додавайте тільки ті варіанти, які реально продає магазин</small></div></div>
+            <div className="add-variant"><input value={variantInput} onChange={e => setVariantInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addVariant(); } }} placeholder="Наприклад: Рожевий / Розмір 110 / Набір 2 шт." /><button type="button" onClick={addVariant}>Додати</button></div>
+            {variants.length > 0 && <div className="variant-list">{variants.map(v => <div className="variant-row" key={v.id}><label className="variant-check"><input type="checkbox" checked={v.active} onChange={e => updateVariant(v.id,{active:e.target.checked})} /><span>{v.label}</span></label><label>К-сть<input type="number" min="0" value={v.stock} onChange={e => updateVariant(v.id,{stock:e.target.value})} /></label><label>Ціна ₴<input type="number" min="0" placeholder={form.price || "—"} value={v.price} onChange={e => updateVariant(v.id,{price:e.target.value})} /></label><button type="button" className="remove-variant" onClick={() => setVariants(old => old.filter(x => x.id !== v.id))}>×</button></div>)}</div>}
+            {message && <p className="form-message">{message}</p>}
+          </div>
+          <div className="editor-footer"><button type="button" className="secondary-button" onClick={() => setEditorOpen(false)}>Скасувати</button><button type="button" className="primary-button" onClick={saveProduct}>Зберегти чернетку</button></div>
+        </section>
+      </div>}
     </main>
   );
 }
