@@ -4,18 +4,21 @@ This folder is organised by purpose. Read the top-level project documents first;
 
 ## Source-of-truth order
 
-1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — collaboration rules and project boundaries.
+1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — project rules, boundaries and collaboration approach.
 2. [Project Architecture](PROJECT_ARCHITECTURE.md) — high-level system structure.
 3. [Project Status](../PROJECT_STATUS.md) — current implementation and next step.
-4. [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed requirements and unresolved decisions.
+4. [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed decisions and unresolved business questions.
 5. [Section requirements](requirements/README.md) — detailed scope, one admin section/stage per document.
 6. [Ideas](ideas/README.md) — proposals and later-phase concepts, not approved requirements.
 7. [Working Discussion Log](WORKING_DISCUSSION_LOG_2026-12-08.md) — historical context.
 
-## Current reference documents
+## Current requirement documents
 
-- [Admin order and accounting direction](ADMIN_ORDER_ACCOUNTING_DIRECTION.md)
-- [Product import and variant model](PRODUCT_IMPORT_AND_VARIANT_MODEL.md)
+- [Products, source import, variants and stock](requirements/PRODUCTS_AND_VARIANTS.md)
+- [Orders, manual payments and delivery](requirements/ORDERS_PAYMENTS_AND_DELIVERY.md)
+
+## Research and account references
+
 - [OLX Ukraine research](OLX_RESEARCH.md)
 - [Instagram account inspection](INSTAGRAM_ACCOUNT_INSPECTION.md)
 
