@@ -334,3 +334,75 @@ Do not implement a duplicate inbox, scheduler, analytics dashboard, or order CRM
 ### Confirmed by owner — 8 December 2026, 16:26 UTC
 
 The owner checked Meta for Developers → My Apps and confirmed that the list is empty: developer registration exists, but **no Meta app has been created yet**. This is the confirmed current state. Do not instruct the owner to register again. App creation remains intentionally deferred until the required Instagram API capabilities and permissions are selected.
+
+
+## 11. Consolidated capability map and practical direction — 8 December 2026
+
+This section supersedes the earlier suggestion to keep asking the owner to inspect every Instagram dashboard screen before progressing. Use official public Meta documentation for the general platform inventory. Ask the owner for account-specific checks only when an eligibility toggle, connected asset, payment flow or real-world workflow cannot be established from public documentation.
+
+### A. What Instagram / Meta already offers
+
+| Area | Native Meta capability | Consequence for InstaBot |
+|---|---|---|
+| Content creation and publishing | Instagram app creative tools; Meta Business Suite can plan, draft, schedule and publish posts, Stories and Reels | Do not build a second generic publisher/calendar |
+| Content organisation | Business Suite Planner, calendar, drafts, media/file manager, scheduled content | Reuse Meta's planner; the separate video-editing helper remains a potential gap |
+| Insights | Account, post, Story, Reel and video insights; Business Suite reporting | Do not build duplicate analytics unless a specific operational report is missing |
+| Direct inbox | Instagram inbox and Business Suite Inbox, saved replies, suggested replies, folders, filters and message management | Do not recreate a general inbox or saved replies |
+| Simple automation | Native first-contact/away/FAQ tools and Business Suite Inbox automations | Keep simple static greeting/FAQ natively; use custom code only for product-aware logic |
+| Comments | Native moderation/replies and official API comment management/webhooks subject to access requirements | API can support keyword-triggered comment workflows, but test the exact endpoint and webhook path before promising automation |
+| Advertising | Instagram ad tools, Ads Manager and click-to-message ads | Use Meta Ads tools; InstaBot need not become an ads manager |
+| Monetization | Professional dashboard exposes monetization/account status entry points | Availability of each monetization product must be checked separately |
+| Commerce/catalogue | Separate catalog/Commerce Manager and Commerce API products, permissions and country eligibility | Not required as a prerequisite for the current manual-payment Instagram shop |
+| AI sales agent | Meta Business Agent announced for Instagram; can answer business questions, recommend catalogue products, qualify leads and hand off, but availability/third-party integrations must be verified | Evaluate before building a custom AI responder; do not assume it is available or has the exact data integration we need |
+
+Official Meta sources:
+- Business Suite features, content calendar, Planner, drafts, scheduling, file manager and insights: https://en-gb.facebook.com/business/learn/lessons/introduction-meta-business-suite
+- Instagram Business setup and professional tools: https://secure.facebook.com/business/instagram/getting-started
+- Instagram Story publishing and Insights: https://en-gb.facebook.com/business/learn/lessons/instagram-stories
+- Insights API endpoints and access levels: https://developers.facebook.com/docs/insights/overview and https://developers.facebook.com/docs/insights/references/
+- Meta Business Agent: https://about.fb.com/news/2026/06/meta-business-agent/
+- Instagram API with Instagram Login: https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/
+- Instagram Messaging API and changelog: https://developers.facebook.com/documentation/business-messaging/instagram-messaging and https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
+
+### B. What the official APIs can support
+
+1. **Account/media data and insights:** account-level and media-level insight endpoints exist, including Reels/video insights. Some production capabilities require Advanced Access and App Review.
+2. **Content publishing:** the Instagram Login API includes a dedicated content-publishing permission. This does not expose every in-app creative feature (for example, do not assume the API can select licensed trending audio or reproduce the full Instagram editor).
+3. **Comments:** the API has comment-management permission and comment-related webhooks/endpoints. Exact webhook setup, access level and supported media types must be checked for the selected Instagram Login route.
+4. **Direct messaging:** official Instagram Messaging API supports receiving and sending messages through permissions, webhooks and Send API, subject to account/app eligibility and policy.
+5. **Conversation control:** Meta's current Instagram Conversation Routing/thread-control model must be used. Do not build around the obsolete Instagram Handover Protocol.
+6. **No Page requirement for Instagram Login:** Meta explicitly states the Instagram API with Instagram Login does not require a linked Facebook Page. This is the preferred candidate for a standalone Instagram professional account, subject to the exact permissions/features we choose.
+7. **Messaging windows:** the standard window is 24 hours after the user's interaction. Meta's current changelog says Click-to-Instagram-Direct ad conversations can have up to seven days from the user's first message after clicking the ad. A comment private reply is a separate limited mechanism; it is not blanket permission for repeated promotional messages. Never design arbitrary out-of-window restock marketing on the assumption that opt-in alone overrides policy.
+
+### C. Proposed InstaBot division of responsibilities (working recommendation, not yet user-approved specification)
+
+**Leave to Instagram / Meta:**
+- customer-facing profile, posts, Stories, Reels and Live;
+- native creative editor, music/effects and publishing surfaces;
+- ordinary inbox, requests/folders, simple saved replies and static FAQ;
+- scheduling/calendar and standard analytics;
+- ads and advertising performance tools;
+- any native Meta Business Agent capability that proves available and sufficient.
+
+**InstaBot should add value in areas tied to the shop's own product data and workflows:**
+- the user's AliExpress product parser (user-originated requirement; not an assistant suggestion);
+- product catalogue maintained for the bot: product facts, images, options/variants, price and availability;
+- matching a comment/Direct request to the correct product and its current data;
+- product-specific customer flows and restock-interest records, within Meta messaging policy;
+- structured sales/order records and export, if the existing Meta Inbox order workflow does not meet the mother's reporting needs;
+- human handoff and reliable event/error logging;
+- the proposed low-cost Python/FFmpeg Reels assembly helper, separate from the Instagram messaging bot and not an AI video generator.
+
+The Reels helper's workflow and content-source permissions remain to be designed; no scraping, DRM bypass or unlicensed reuse is assumed.
+
+### D. Immediate implementation sequence — no more repetitive screen-by-screen audit
+
+1. **Freeze the scope boundary:** Instagram stays the public shop; no separate public webshop; no payment gateway requirement at this stage; manual payment can remain outside the bot.
+2. **Prepare the Instagram API integration plan:** use Instagram Login as the leading candidate because it does not require a Facebook Page; map only basic account access, messaging, comments and (only if needed) publishing permissions. Do not request all permissions by default.
+3. **Create the Meta app only when ready to configure the selected product and permissions.** The owner has confirmed there is currently no app in My Apps. Do not ask them to register again.
+4. **Build the smallest testable vertical slice:** Meta OAuth connection → receive a test Direct message through webhook → store the event safely → send a permitted reply. This proves the core integration before building advanced bot flows.
+5. **Then add the user's parser and product-aware Direct flow**, keeping product data as the source of truth.
+6. **Only then decide order capture/export** by comparing the mother's actual order-recording needs with Business Suite Inbox orders.
+7. **Treat Reels helper as a separate workstream** with Python/FFmpeg and rights-safe source assets.
+
+No app, token, webhook, permission, account setting, deployment or customer-facing behavior was changed by this documentation update.
