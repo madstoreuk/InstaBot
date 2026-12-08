@@ -1,6 +1,6 @@
 # InstaBot — administrator authentication and Passkey protection
 
-**Status:** Confirmed requirements; implementation approach requires technical validation  
+**Status:** Confirmed requirements — deferred until the final Production/account-creation stage; do not implement now  
 **Last updated:** 8 December 2026  
 **Scope:** Internal administrator access only. This document does not authorize changes to Supabase, application code, or Production.
 
@@ -44,7 +44,11 @@ Official references checked:
 - https://supabase.com/docs/guides/auth/auth-mfa
 - https://supabase.com/docs/reference/javascript/auth-passkey
 
+## Scheduling decision — 8 December 2026
+- The user explicitly postponed all Passkey implementation and further technical investigation until the final stage, when Production and administrator accounts are being prepared.
+- Do not spend current development time on authentication/Passkey. Revisit this document at the Production-readiness stage and re-check current Supabase/WebAuthn support then, because the technical situation may change.
+
 ## Implementation boundary
 - Current Preview email/password authentication remains a testing foundation; do not break or replace it as part of this requirements note.
 - Do not change Supabase project settings, database schema, auth users, credentials, application code, or Production while recording this requirement.
-- First produce a technical implementation plan and verify the WebAuthn approach in Preview. Production rollout requires separate verification and approval.
+- At the final Production-readiness stage, first produce a technical implementation plan and verify the WebAuthn approach in Preview. Production rollout requires separate verification and approval.
