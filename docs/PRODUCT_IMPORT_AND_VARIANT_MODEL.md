@@ -72,3 +72,16 @@ The exact table names, migration plan and compatibility path for existing produc
 3. Build the mobile-first product editor selection experience against that model.
 4. Add the supplier URL import pipeline with Ukraine as the target destination, preserving source locale/currency and reporting redirects or missing data.
 5. Test a real supplier product with non-rectangular / partially selected variants before declaring the import flow ready.
+
+
+## Database review findings — 8 December 2026
+
+Read-only inspection of the InstaBot Supabase project confirmed:
+- products.price is required and has a non-negative check; it is suitable as the manager-entered default selling price.
+- product_variants currently stores one label/value per row and optional price_override. It cannot by itself encode which multiple option values form one exact combination.
+- product_images and product_variants reference products.id. Existing order_items also references products, so preserve current product IDs and relationships.
+- The relevant product tables have RLS enabled, but the read-only inspection returned no policies for products, product_variants or product_images. Do not expose direct browser access or add public policies as a shortcut. Keep privileged access server-side and design authenticated manager authorization/RLS deliberately before enabling product editing.
+- The live database has the product/order/restock tables, while the migration history visible through Supabase lists only the two 3 December restock/conversation migrations. The origin of the pre-existing product schema is not represented in the listed migration history. Reconcile schema provenance before applying migrations; do not assume a clean migration baseline.
+- No schema, policy, table or data was changed during this inspection.
+
+This confirms that the next change should be a backward-compatible schema design plus a proper migration baseline review, not an immediate destructive rewrite of product_variants.
