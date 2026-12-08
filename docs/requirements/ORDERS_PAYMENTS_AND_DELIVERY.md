@@ -1,0 +1,161 @@
+<!-- Moved into the section requirements folder on 8 December 2026. This document is a working requirements record; confirm current status before implementation. -->
+
+# Admin-centred shop operations — confirmed direction and working outline
+
+**Discussion date:** 8 December 2026  
+**Status:** This document records the user's current direction and separates it from workflow details that still need to be designed. It supersedes older assumptions that the customer-facing bot or Telegram manager bot is the centre of the project.
+
+## 1. Confirmed direction from the user
+
+- **The bot is postponed to a later phase.** Do not build customer-facing automated conversations, automatic Instagram replies, comment-to-DM automation or bot-driven customer support as part of the current scope.
+- **The admin panel remains.** It is the internal working system for the shop and its managers.
+- The mother and aunt will both have access to the same admin panel and shared records.
+- Customer conversations continue manually in the existing Instagram account's Direct messages. The admin panel is not a chat client and does not need to contain customer conversations.
+- The main problem to solve is unreliable, fragmented record-keeping: money/sales are tracked one way, stock/quantities another way, and some records are still kept on paper.
+- The admin should centralise product/stock records, orders, payment state, delivery information and sales history so that both managers work from the same data.
+- No direct card payment gateway or online transaction processing is required at this stage. Customers transfer money manually to the shop's payment details.
+- The customer-facing order form is sent manually by the mother/aunt after they have discussed the purchase with the customer in Instagram Direct.
+- Shipping options for Ukraine are **Nova Poshta** and **Ukrposhta**. Exact service types, tariffs and integrations are not decided.
+- Do not turn this into a separate public webshop by default. The existing Instagram account remains the shop's customer-facing presence; the order form is a focused way to collect order details.
+
+## 2. Proposed high-level customer/order workflow
+
+This is the working outline inferred from the user's explanation. The exact statuses, form fields, notifications and payment rules remain to be agreed.
+
+1. **Manual consultation:** the mother or aunt speaks with the customer in Instagram Direct.
+2. **Order form:** when the customer is ready, the manager sends a link to a form. The customer submits the order details.
+3. **Admin order record:** the submitted order appears in the shared admin panel with a unique order number and all submitted information.
+4. **Manager review:** a manager checks the order and marks it accepted or requests correction/cancellation.
+5. **Payment instructions:** the admin displays the correct shop payment details and amount for the manager to send to the customer. The customer makes a manual bank transfer.
+6. **Customer payment confirmation:** the customer may use a button/link in the order flow to say that payment has been sent. This is only a customer declaration, **not proof that money arrived**.
+7. **Manager payment verification:** the mother/aunt checks the actual incoming payment outside the system and then marks the order as paid in the admin.
+8. **Dispatch:** after packing and handing over the parcel, the manager selects Nova Poshta or Ukrposhta, enters the tracking number and marks the order as dispatched.
+9. **Order history:** the record remains available for later sales, payment, stock and fulfilment reporting.
+
+## 3. Admin panel responsibilities
+
+### Shared access
+- Both managers should see the same products, stock quantities, orders and order history.
+- Changes made by either manager must be reflected for the other.
+- The system should record which manager created or changed important records, where practical.
+- Authentication, access roles and account setup still need design.
+
+### Products and stock
+- Keep a shared product catalogue for internal operations.
+- Allow managers to correct product information and manage available quantities.
+- For products with options/variants, stock should be tracked at the sellable option/combination level where necessary.
+- Stock should not be reduced merely because a customer submitted a form. The exact point at which stock is reserved or deducted needs an explicit rule.
+- Do not treat supplier stock as the shop's actual stock.
+
+### Orders
+- Show a clear order list with status, customer, date, amount and delivery method.
+- Order details should include customer-provided contact and delivery information, selected products/options, quantities, prices, payment instructions/status, delivery service and tracking number.
+- Preserve a full order history rather than relying on paper notes or chat history.
+- Support cancellations/refusals and returns/failed-delivery cases, but the detailed rules are still open.
+
+### Payments
+- No payment gateway is part of the current direction.
+- Payment details/requisites should be maintained in admin settings and selected/displayed for the relevant order.
+- The order should distinguish at least:
+  - payment instructions not yet sent;
+  - payment expected / instructions sent;
+  - customer says payment sent (unverified);
+  - payment verified by manager;
+  - refund or other adjustment, if later required.
+- Never automatically mark an order paid just because the customer clicked “I have paid”.
+- Whether payment details vary by payment method, manager, deposit/full payment or order type remains to be decided.
+
+### Delivery
+- Initial delivery service choices: Nova Poshta and Ukrposhta.
+- The manager enters the tracking number after dispatch.
+- The admin should clearly show whether delivery is paid, whether a delivery prepayment/deposit was collected, and any amount still due if the user confirms those rules.
+- No shipping API integration or automatic label purchase is assumed in the first version.
+
+## 4. Order form — design later
+
+The user explicitly said the form will be defined during the project. Do not invent a final form or force the user to decide every field now.
+
+Likely fields to evaluate later:
+- customer name;
+- phone number;
+- Instagram username (if useful and voluntarily provided);
+- delivery service: Nova Poshta / Ukrposhta;
+- city/town;
+- branch/post office or parcel locker details as appropriate;
+- selected products, variants/options and quantities;
+- any delivery/payment choice required by the agreed business rules.
+
+The form should collect only what is genuinely needed to fulfil the order. The final field list, customer privacy notice, validation and whether the form can be edited after submission remain open.
+
+## 5. Automatic customer notifications — open design
+
+The user described the idea that after a manager accepts an order, a confirmation message/email should be sent automatically.
+
+This is not yet a final channel decision:
+- An email requires the form to collect and validate an email address.
+- Instagram Direct messaging may be constrained by Meta's messaging permissions and messaging windows. Do not assume that an order event gives permission to send an arbitrary Instagram message outside the allowed window.
+- The first implementation can show the manager a prepared confirmation message to copy into Instagram, unless a permitted notification channel is agreed and verified.
+- The same applies to payment instructions and dispatch/tracking notifications: do not assume they can always be sent automatically through Instagram.
+
+Before implementing automatic notifications, verify the current official Meta API rules and choose a reliable customer contact channel. The admin order workflow must remain useful even if notifications are manual.
+
+## 6. Delivery prepayment, refusals and losses — unresolved business rules
+
+The user explained that delivery is paid and that a parcel may be refused after dispatch, creating a return-delivery cost. The shop sometimes asks the customer to pay an amount in advance approximately equal to the delivery cost to reduce this risk.
+
+This requires a clear policy before implementation. Questions to settle later:
+- Is the prepayment always collected, or only for selected customers/orders?
+- Is it a delivery deposit, an advance toward the order, or a separate amount?
+- Is it refundable, retained against actual delivery/return costs, or applied to the final amount?
+- What happens if the customer collects the parcel?
+- What happens if the customer refuses/does not collect it?
+- How are actual outbound and return shipping charges recorded?
+- Who approves a refund or deduction?
+
+The admin should eventually record the amounts and outcome transparently, but it must not invent or automate a deposit policy before the owner defines it.
+
+## 7. Reports and export
+
+The mother's stated need is to have sales and money records available in one place and be able to export them. The aunt needs a reliable quantity/stock record rather than paper tracking.
+
+Candidate reports to define:
+- orders by period and status;
+- sales totals by period;
+- amounts expected, customer-reported and manager-verified as paid;
+- delivery/prepayment/refusal/return costs;
+- current stock and stock movement;
+- export to a spreadsheet format such as CSV or XLSX.
+
+Revenue, cash received, outstanding payments, delivery deposits and profit must not be conflated. Profit reporting requires a trustworthy product cost basis, which is not defined in this document.
+
+## 8. Explicitly out of current scope
+
+- Customer-facing AI/chatbot or automatic Instagram conversation.
+- Automatic comment-to-DM sales flow.
+- A separate public online shop with cart/checkout.
+- Direct card processing/payment gateway.
+- Automatic bank/payment verification.
+- Automatic shipping-label purchase or courier integration.
+- Assuming all customer notifications can be sent automatically through Instagram.
+- Reels/video editing helper as a required part of the current admin/order scope.
+
+These may be reconsidered separately only if the user asks.
+
+## 9. Open topics to return to
+
+- OLX: the user said they will explain the OLX topic separately. Bring this up in a future planning conversation; do not assume what integration or workflow is wanted.
+- Exact order form fields and whether a customer email is collected.
+- Payment methods, requisites, full payment vs partial payment, and how the amount is calculated.
+- Delivery prepayment policy and refusal/return handling.
+- Order status names and transitions.
+- Whether an order reserves stock on submission, acceptance or payment confirmation.
+- What the automatic “order accepted” confirmation should be and which channel is permitted.
+- Manager access, roles and audit trail.
+- Reports and export format.
+- Whether product management needs import/parser features in the first admin release.
+
+## 10. Implementation principle
+
+Build this as a simple, mobile-friendly, shared internal admin system. Start with accurate shared product/stock records and a dependable order lifecycle. Do not add a chatbot, a public webshop or payment integrations. Before coding, inspect the current InstaBot repository and Supabase schema and reconcile older documents so that cancelled bot assumptions do not accidentally drive implementation.
+
+**No application code, database schema, Meta settings, production deployment or customer-facing behaviour is changed by this document.**
