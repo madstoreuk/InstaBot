@@ -129,3 +129,19 @@ Detailed requirements and acceptance checks: `docs/requirements/ADMIN_AUTHENTICA
 - Current official Supabase JavaScript MFA guide lists TOTP authenticator and phone as supported second factors; it does not document Passkey as a stable JS MFA factor.
 - Therefore the exact requested password + Passkey gate should not be represented as a ready-made stable Supabase MFA feature. Investigate experimental WebAuthn/MFA support for the installed SDK or a dedicated WebAuthn layer integrated with the existing Supabase session.
 - No application code, Supabase settings, database schema, credentials, or Production resources were changed for this decision. This is documentation and research only.
+
+
+## Latest priority decision — 8 December 2026, 22:16 UTC
+
+The user explicitly moved administrator authentication hardening (mandatory Passkey) to the **final Production/account-creation stage**. The requirement has been saved in `docs/requirements/ADMIN_AUTHENTICATION.md`; it is not cancelled, but it is deferred. Do not implement Passkey, alter auth configuration, or spend current development time researching it now. Revisit and re-check the then-current Supabase/WebAuthn support immediately before Production readiness.
+
+### Current active priority: Products
+Resume the Products section discussion and implementation first. The confirmed direction is an internal, mobile-first visual product register (not a public shop/catalogue), with product cards, expanded details, individually copyable text blocks, manually entered UAH selling price, physical stock and separate expected incoming quantity, simple unavailable/out-of-stock state, and supplier URLs (multiple links per product). Product details and open questions are recorded in `docs/requirements/PRODUCTS_AND_VARIANTS.md`.
+
+### Practical next sequence
+1. Finish agreeing the product card fields/blocks and the add/edit interaction; keep Orders, sales, Instagram automation, OLX and authentication out of this Products stage.
+2. Inspect the current Preview app and product schema/RLS before implementation. The inspected Supabase tables had RLS enabled but no policies, so do not add browser CRUD until safe authenticated-admin policies are designed.
+3. Implement the agreed Products UI and safe data layer in the feature branch, then verify it in Preview.
+4. Only after Products is working, move to the next separately agreed admin section.
+
+Production remains untouched. No code, Supabase settings/schema, auth users, or deployments were changed as part of this priority update.
