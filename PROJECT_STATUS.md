@@ -116,3 +116,16 @@ The selected Instagram-only route DOES document both `comments` and `messages` w
 The earlier blocker was caused by applying the legacy Facebook Login webhook setup requirements to Instagram Login. Its Page-subscription requirement and explicit “Reels are not supported” limitation do not automatically apply to Instagram Login. The Instagram Login guide documents comments on owned media generally and has no Reels exclusion; validate with an actual Reel once app setup is complete.
 
 Therefore the Meta route is technically viable for the required incoming Direct messages and comment activity without creating a Facebook Page. Meta app creation and account authorization are still not done, so live event delivery has not yet been tested. User must create/authorize the app before we can test actual account events.
+
+
+## Administrator authentication decision and technical finding — 8 December 2026
+
+The user confirmed that email/password may establish a persistent Supabase session, but **Passkey must be required whenever an administrator enters/opens the admin panel**. A saved session alone must not unlock the panel. Internal navigation after successful entry should not repeatedly request credentials. The owner must be able to revoke a lost Passkey/session and restore access through controlled replacement enrollment. Google Password Manager may store Passkeys; Google Login, Telegram, KeePass and invitation codes are excluded.
+
+Detailed requirements and acceptance checks: `docs/requirements/ADMIN_AUTHENTICATION.md`.
+
+### Supabase capability check
+- Current official Supabase Passkey documentation describes WebAuthn registration and passwordless Passkey sign-in, and labels the feature experimental.
+- Current official Supabase JavaScript MFA guide lists TOTP authenticator and phone as supported second factors; it does not document Passkey as a stable JS MFA factor.
+- Therefore the exact requested password + Passkey gate should not be represented as a ready-made stable Supabase MFA feature. Investigate experimental WebAuthn/MFA support for the installed SDK or a dedicated WebAuthn layer integrated with the existing Supabase session.
+- No application code, Supabase settings, database schema, credentials, or Production resources were changed for this decision. This is documentation and research only.
