@@ -73,7 +73,7 @@ export default function Home() {
             </section>
           </>}
           {section === "orders" && <EmptySection title="Замовлення" description="Тут з’являтимуться замовлення та їхній статус. Підключимо після базового каталогу." />}
-          {section === "customers" && <EmptySection title="Діалоги покупців" description="Тут буде історія звернень і передача розмов менеджеру." />}
+          {section === "customers" && <DialogHandoffSection />}
           {section === "settings" && <EmptySection title="Налаштування магазину" description="Підключення Instagram та правила магазину налаштуємо окремим кроком." />}
           <footer className="footer">InstaBot <span>•</span> Адмін-панель магазину</footer>
         </div>
@@ -103,4 +103,37 @@ export default function Home() {
 
 function EmptySection({ title, description }: { title: string; description: string }) {
   return <section className="panel empty-panel"><div className="empty-state"><div className="empty-icon">◌</div><h3>{title}</h3><p>{description}</p></div></section>;
+}
+
+
+function DialogHandoffSection() {
+  return <>
+    <div className="notice handoff-notice">
+      <span>ⓘ</span>
+      <div>
+        <strong>Як працюватиме передача адміністратору</strong>
+        <small>Покупець просить людину — бот ставить діалог на паузу, звернення з’являється тут, а мамі приходить сповіщення в Telegram.</small>
+      </div>
+    </div>
+    <section className="panel">
+      <div className="panel-heading">
+        <div><h2>Звернення до адміністратора</h2><p>Тут будуть лише діалоги, де потрібна участь мами або іншого менеджера.</p></div>
+        <span className="count-pill">0 активних</span>
+      </div>
+      <div className="empty-state">
+        <div className="empty-icon">◌</div>
+        <h3>Поки немає звернень</h3>
+        <p>Коли покупець попросить адміністратора в Instagram Direct, тут з’явиться його ім’я, останнє повідомлення та кнопка переходу до Instagram-профілю.</p>
+      </div>
+    </section>
+    <section className="panel handoff-steps">
+      <div className="panel-heading"><div><h2>Що робить менеджер</h2><p>Переписка залишається в звичайному Instagram Direct.</p></div></div>
+      <ol>
+        <li><strong>Відкрити Instagram-профіль покупця</strong><span>Мама переходить за посиланням із картки звернення та сама натискає «Написати».</span></li>
+        <li><strong>Відповісти в Instagram</strong><span>Бот не втручається, поки звернення передано менеджеру.</span></li>
+        <li><strong>Повернути бота</strong><span>Після завершення розмови мама вручну відновлює автоматичні відповіді тут.</span></li>
+      </ol>
+    </section>
+    <p className="integration-footnote">Демонстраційний екран. Instagram API, збереження звернень і кнопки керування ще не підключені.</p>
+  </>;
 }
