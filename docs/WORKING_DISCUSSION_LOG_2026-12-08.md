@@ -486,43 +486,37 @@ Still relevant and retained:
 No application code, database schema, credentials, Meta settings, OLX accounts, integrations or deployments were changed during this documentation cleanup.
 
 
-## 15. Products discussion — product cards, expected stock and stock history (20:21 UTC)
+## 15. Products discussion — product cards and expected stock (20:21 UTC)
 
 ### Confirmed by user
+- The discussion at this point is limited to the Products section. Orders and sales are separate admin sections.
+- Products is part of the internal web admin, not a separate public product page.
+- The Products list has an Add product action; added products appear as cards.
+- A product card should show physical stock.
+- Selecting a card expands its details inline in the admin.
+- The expanded card contains full product information in blocks. The exact block structure remains open.
+- Relevant text blocks (for example, characteristics) need individual Copy buttons for convenient phone use.
+- The expanded card has a Delete action with a confirmation prompt. Permanent deletion versus archive remains undecided.
+- The product editor/card must allow the manager to record expected supplier quantity separately from physical stock (example: 2 available, 15 expected).
+- When expected goods arrive, the manager records receipt and the quantity becomes physical stock.
+- A product can be marked unavailable / out of stock.
 
-- The current discussion is deliberately limited to the Products section; do not mix it with order-form, accounting, OLX or bot design.
-- Products is a section inside the internal web admin application, not a separate public product page.
-- The Products list should have an Add product action. Newly added products appear as cards in the list.
-- A product card should show stock quantity.
-- Opening/selecting a card should expand its details inline in the admin interface rather than navigating to a separate standalone product page.
-- The expanded card contains full product information, organised into blocks. The exact information architecture is still to be discussed.
-- Relevant text blocks (the user gave product characteristics as an example) need individual Copy buttons, so managers can copy just that block without selecting text on a phone.
-- The expanded card needs a Delete action with a confirmation prompt.
-- The stock model must distinguish physically available quantity from quantity ordered from a supplier but not yet received. Example: 2 available and 15 expected.
-- When expected stock arrives, a manager records receipt and the quantity becomes actual stock.
-- The user wants the product data and sales records to contribute to consolidated bookkeeping/accounting across the shop's sales channels in the future.
-- The desired sales outcome is that a sale reduces the relevant product stock. The exact trigger/status for decrement is not yet decided and belongs to the Orders workflow.
+### Explicit boundary
+- Customer orders, order acceptance, sales, order-driven stock decrement, reservations, cancellations, returns and order-linked accounting belong to the separate Orders section, not Products.
+- Reserved stock and pre-orders are not part of the current Products scope.
+- The user asked whether stock movement history is necessary. No decision was made; it is not a confirmed requirement.
+- Google Sheets is not approved as a second stock database. Any export or integration is a separate future discussion.
 
-### Assistant proposals — not approved yet
+### Assistant suggestions still undecided
+- Consider archive instead of permanent deletion when a product has historical references.
+- Consider optional stock movement history only if it proves useful; do not assume it is required.
 
-- Keep a durable stock movement ledger with reasons (supplier receipt, sale, correction, return, write-off, cancellation reversal) rather than silently overwriting stock quantities.
-- Track quantities per sellable variant/combination when variants have separate stock; otherwise track at product level.
-- Consider a separate reserved quantity for accepted orders, but only after order statuses and reservation rules are agreed.
-- For products already referenced by orders or stock history, prefer archive/deactivation over destructive deletion to preserve accounting history. Permanent deletion might be limited to unused drafts; needs user decision.
-- Keep Supabase/database as the single source of truth. If Google Sheets is useful, begin with controlled exports; do not create two independently editable stock ledgers or an unplanned two-way sync.
-- Keep detailed bookkeeping screens outside the Products section. Products should provide accurate source records and stock history; orders/accounting consume those records.
+### Open Products questions
+- Exact blocks in the expanded card.
+- Mandatory versus optional fields in Add product.
+- Whether expected stock is one quantity or separate incoming deliveries.
+- Delete/archive behaviour.
+- Whether stock movement history is useful enough to add.
 
-### Open questions
-
-- Exact product-card blocks and their order.
-- Required and optional fields in Add product.
-- Whether expected stock is a simple quantity or multiple expected deliveries with supplier/date notes.
-- Whether to reserve stock for accepted orders.
-- Exact stock-decrement event and reversal rules for cancellation, non-payment, return and exchange.
-- Exact delete/archive rules.
-
-### Documentation updates planned from this discussion
-
-- Add the confirmed direction and open questions to `docs/requirements/PRODUCTS_AND_VARIANTS.md`.
-- Park the user's possible future pre-order idea in `docs/ideas/EXPECTED_STOCK_AND_PREORDERS.md`; it is not approved for current implementation.
-- No code, database, integrations or deployments changed during this discussion.
+### Documentation correction
+The earlier draft of this discussion incorrectly mixed sales, order acceptance, stock reservations and accounting into the Products requirements. That wording has been replaced with the boundary above. Those workflows must be discussed under their own sections. No application code or database was changed.
