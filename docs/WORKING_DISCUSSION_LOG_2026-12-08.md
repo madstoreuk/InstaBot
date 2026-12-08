@@ -540,3 +540,13 @@ The earlier draft of this discussion incorrectly mixed sales, order acceptance, 
 
 ### Terminology correction
 The earlier assistant description of a saved product as a “Draft” was inaccurate for this use case. It is simply an internal saved product card. No publishing process is involved.
+
+
+## 17. Supplier links — keep it simple (20:45 UTC)
+
+### Confirmed by user
+- Multiple supplier URLs may be saved under one internal product card.
+- The URLs are simply kept there for convenient access so the managers can open and inspect the offers themselves.
+- Do **not** add seller verification/rating, promotion status, “sale ended” labels, notes, reminders, last-checked dates or similar metadata. Those were assistant suggestions and the user explicitly rejected them.
+
+No code or database changes.
