@@ -10,11 +10,12 @@ Instagram shop automation and a lightweight mobile management panel.
 - [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md) — features and settings verified directly in the shop's Instagram app, current connection state, and next checks.
 - [Instagram restock notifications](docs/INSTAGRAM_RESTOCK_NOTIFICATIONS.md) — official Marketing Messages opt-in flow, prerequisites and restrictions.
 - [OLX Ukraine research](docs/OLX_RESEARCH.md) — aunt's OLX account type, Partner API access, approval and validation plan.
-- [Working discussion log — 8 December 2026](docs/WORKING_DISCUSSION_LOG_2026-12-08.md) — today's Reels helper proposal, sales-recording concern, unresolved points and rules for preserving future discussions.
+- [Admin-centred order and stock workflow](docs/ADMIN_ORDER_ACCOUNTING_DIRECTION.md) — current direction: no customer-facing bot; shared internal admin for two managers, order forms, manual payments, stock and delivery.
+- [Working discussion log — 8 December 2026](docs/WORKING_DISCUSSION_LOG_2026-12-08.md) — discussion history, proposals, unresolved points and rules for preserving future decisions.
 
-## First principle
+## Current product direction
 
-Keep the first version simple. Build only what is needed for the Instagram workflow. Do not mix this project with MadStore.
+The customer-facing bot is cancelled for the current scope. The existing Instagram account remains the customer communication channel, handled manually by the mother and aunt. The web admin is the shared internal system for products, stock, orders, payment records, delivery and reporting. See `docs/ADMIN_ORDER_ACCOUNTING_DIRECTION.md`. Do not build a public webshop or payment gateway by default. Keep this project separate from MadStore.
 
 ## Current work
 
