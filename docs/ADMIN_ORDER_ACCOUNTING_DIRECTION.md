@@ -5,7 +5,7 @@
 
 ## 1. Confirmed direction from the user
 
-- **The bot is cancelled for now.** Do not build customer-facing automated conversations, automatic Instagram replies, comment-to-DM automation or bot-driven customer support as part of the current scope.
+- **The bot is postponed to a later phase.** Do not build customer-facing automated conversations, automatic Instagram replies, comment-to-DM automation or bot-driven customer support as part of the current scope.
 - **The admin panel remains.** It is the internal working system for the shop and its managers.
 - The mother and aunt will both have access to the same admin panel and shared records.
 - Customer conversations continue manually in the existing Instagram account's Direct messages. The admin panel is not a chat client and does not need to contain customer conversations.
