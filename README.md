@@ -22,9 +22,6 @@ See branch feature/admin-foundation.
 
 ## First implementation slice
 
-The Telegram webhook foundation is in place on `feature/admin-foundation`:
-- `POST /api/telegram/webhook` with webhook-secret validation and manager ID allowlist.
-- `/start`, `/menu`, and `/products` commands.
-- Product list and inline availability controls backed by the InstaBot Supabase database.
+The project includes an earlier Telegram webhook prototype on `feature/admin-foundation` (protected webhook, manager allowlist, product commands and availability controls). **This is not the approved manager workflow anymore**: the web admin is the main manager workspace and Telegram is for notifications with links into the admin. Do not expand the Telegram product-management interface unless the owner changes this decision.
 
-See `.env.example` for the required environment variable names. No credentials are stored in the repository. The bot is not connected until its secrets are configured and the Telegram webhook is registered. Build and live verification are still pending.
+The current Dialogs screen is a static handoff prototype only. Instagram webhooks, Supabase handoff persistence, profile lookup, Telegram notifications and pause/resume actions are not connected yet. See `.env.example` for environment variable names; no credentials are stored in the repository.
