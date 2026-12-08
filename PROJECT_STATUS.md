@@ -6,7 +6,7 @@
 
 ## Overall status
 
-<badge>Planning / foundation stage</badge>
+<badge>Foundation implementation in progress</badge>
 
 The project direction has been reset to **admin-first**. The shared internal admin is the foundation; modules will be designed and implemented gradually, each with its own requirements document.
 
@@ -55,9 +55,25 @@ Detailed business rules for the order form, statuses, deposits, returns and stoc
 - `docs/ideas/` — unapproved proposals and later-phase ideas.
 - `docs/WORKING_DISCUSSION_LOG_2026-12-08.md` — historical discussion record.
 
+## Authentication foundation — 8 December 2026
+
+### Implemented in branch feature/admin-foundation
+- Added a dedicated Ukrainian manager login screen using Supabase email/password authentication.
+- Added Supabase SSR browser client setup and Next.js middleware session validation.
+- Protected the admin routes; left the Instagram and Telegram webhook endpoints reachable by their external providers.
+- Added a sign-out control to the admin header.
+- Added the required public Supabase environment-variable names to .env.example.
+- No manager accounts were created and no credentials were added to Vercel.
+
+### Verified blockers / not yet complete
+- Vercel project instabot currently has no environment variables configured. The preview login cannot authenticate until NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are added to the Preview environment.
+- Supabase public tables have RLS enabled but the read-only policy inspection returned no policies. Do not enable product CRUD until authenticated-manager policies are deliberately designed and tested.
+- No Supabase schema or RLS policy was changed in this authentication slice.
+- The latest Preview deployment for commit d8bf620c9d6d763e4fa93bd0c90ae9c0afebb837 was queued at the time of this update; build success has not yet been verified.
+
 ## Current next step
 
-Continue discussing the overall admin foundation and decide its first section together. Do not begin implementing a new module until its scope and requirements have been discussed and recorded.
+Complete the Preview authentication setup and test a real manager login. Then design and apply the narrowly scoped authenticated-manager policies and the backward-compatible product schema needed by the agreed internal product register. Do not touch the Production deployment or alter legacy order/Instagram data as part of this step.
 
 ## Important working rule
 
