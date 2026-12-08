@@ -10,6 +10,7 @@ Instagram shop automation and a lightweight mobile management panel.
 - [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md) — features and settings verified directly in the shop's Instagram app, current connection state, and next checks.
 - [Instagram restock notifications](docs/INSTAGRAM_RESTOCK_NOTIFICATIONS.md) — official Marketing Messages opt-in flow, prerequisites and restrictions.
 - [OLX Ukraine research](docs/OLX_RESEARCH.md) — aunt's OLX account type, Partner API access, approval and validation plan.
+- [Working discussion log — 8 December 2026](docs/WORKING_DISCUSSION_LOG_2026-12-08.md) — today's Reels helper proposal, sales-recording concern, unresolved points and rules for preserving future discussions.
 
 ## First principle
 
