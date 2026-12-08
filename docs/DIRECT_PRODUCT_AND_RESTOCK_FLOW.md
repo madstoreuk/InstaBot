@@ -52,7 +52,8 @@ If the customer has opted in to restock alerts but Meta does not permit an autom
 - Create a manager notification in the Telegram admin bot.
 - The notification should identify the product, customer/Instagram conversation reference, and reason automatic sending is unavailable (for example, messaging window closed or API rejected the send).
 - Prepare the exact Ukrainian message text for the manager.
-- Provide a **Copy message** action so the manager can copy the prepared text and send it manually from the Instagram app.
+- Provide a **copy-ready message** that the manager can copy and send manually from the Instagram app.
+- Important UI constraint: a normal Telegram Bot API message cannot directly write arbitrary text into the phone's clipboard. The simplest reliable first version is to send the prepared text as a separate Telegram message that the manager can copy using Telegram's native text-selection/copy action. A true one-tap clipboard button would require a suitable Telegram Mini App/client-side interface and is not assumed for the initial bot.
 - Track the fallback as **awaiting manual send** until the manager confirms it was sent; do not mark it delivered automatically.
 - Avoid flooding the manager: group or batch pending restock alerts where practical, while preserving a clear per-customer send state.
 
