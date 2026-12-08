@@ -1,48 +1,78 @@
-# Instagram comment notifications
+# Instagram notifications and handoff to order form
 
 **Date:** 8 December 2026  
-**Status:** User-confirmed direction; technical feasibility and exact trigger rules remain to be investigated.  
-**Scope:** Admin-first phase of InstaBot. This document supersedes the earlier idea of an in-admin Instagram dialogue workflow.
+**Status:** User-confirmed product direction; Meta API setup and technical details remain to be investigated.  
+**Scope:** Admin-first phase of InstaBot.
+
+## Confirmed customer workflow
+
+1. A customer either sends a message to the shop's Instagram Direct or leaves a relevant comment under the shop's Instagram post/reel (example trigger: «ЦІНА»).
+2. InstaBot receives the relevant event through Meta's API/webhooks and creates an admin notification.
+3. The administrator opens Instagram and conducts the entire customer conversation manually in the normal Instagram app.
+4. When the customer is ready to order, the administrator sends a link to an InstaBot-hosted mobile order form.
+5. The customer opens and completes the form.
+6. The form submits the order data to the InstaBot backend/database.
+7. The submitted order appears in the admin for the administrator to review and process.
 
 ## Confirmed by user
 
-- Instagram customer conversations remain entirely in Instagram Direct and are handled manually by the administrators.
-- The admin does **not** need a «Діалоги» section or an Instagram inbox.
-- The required feature is notification-only: alert administrators when a person leaves a relevant comment under an Instagram post, especially comments asking for the price or product information.
-- The example trigger phrase is «ЦІНА» / «ціна». The exact trigger words, matching rules and whether other phrases (for example, requests for information) should trigger an alert are still open.
-- A relevant comment should create a notification inside the admin.
-- A push notification should also reach the administrator's phone, including when the admin is closed.
-- From the notification, the administrator should be able to open the relevant Instagram conversation in Direct and reply there manually.
-- There is no bot-to-human handoff because there is no customer-facing bot in the current phase.
-- There are no automated replies implied by this requirement.
+- The current Instagram account is a professional Business account; the account's capabilities were checked in earlier project discussions.
+- A separate Facebook business Page is not a requirement of the product concept. Do not assume one must be created. Investigate the appropriate Meta API onboarding path for the actual Instagram account; Meta's Instagram API with Instagram Login is a possible route that does not require a linked Facebook Page.
+- There is no Meta developer app for InstaBot created yet. Do not claim that an app, permissions, webhooks or App Review have already been configured.
+- Customer communication stays in the ordinary Instagram Direct app and is handled manually by the administrator.
+- The admin does not need an Instagram inbox, chat UI, full conversation history or message composer.
+- Admin notifications are wanted for new incoming Direct messages as well as relevant comments.
+- Comment trigger example: «ЦІНА» / «ціна». Exact keywords and matching rules remain open.
+- Notifications are for awareness and navigation; they do not send a reply to the customer.
+- When possible, a notification should link to the relevant Instagram destination. Exact-thread deep linking is not yet verified. Profile/post fallback is acceptable if a direct-thread link is unavailable.
+- The administrator sends the order-form link manually during the Instagram conversation. The form submission, not the Instagram message, creates the order/request record in InstaBot.
+
+## Important distinction: API messaging window
+
+The Meta 24-hour standard messaging window applies to messages sent through the messaging API. The current product direction does not require InstaBot to send customer messages through the API: the administrator replies manually in Instagram. Therefore, the API's 24-hour sending window should not be treated as a blocker for the administrator manually continuing a conversation in Instagram the following day.
+
+The API integration in this phase is intended to receive notifications/events, not to automate or send customer replies.
+
+## Order form — separate capability
+
+The order form is an InstaBot-hosted mobile web form, not necessarily a native form embedded inside Instagram Direct. The administrator shares its URL in Direct. The customer fills it in a browser, and submission is sent to the InstaBot backend/database so the resulting order appears in the admin.
+
+Exact form fields, product selection behaviour, validation and order statuses are separate requirements to define. Do not assume these are already finalised.
+
+Meta Instant Forms used in advertising are a separate product and are not required for this ordinary Direct-to-external-form workflow.
 
 ## Explicitly out of scope
 
-- In-admin customer messaging or chat.
-- An Instagram Direct inbox inside the admin.
-- Storing or displaying full conversation histories.
+- An in-admin Instagram Direct inbox or conversation UI.
+- Storing or displaying full Instagram conversation histories.
 - Bot conversations, escalation or handoff to a human.
 - Automatic replies to comments or Direct messages.
-- Moving customer communication from Instagram into the admin.
+- Sending routine customer replies from InstaBot through the Meta API.
+- Requiring customers to fill out an advertising Instant Form.
+- Treating the 24-hour API sending window as a restriction on manual replies in the Instagram app.
 
 ## Notification information — to investigate / define
 
-The useful minimum is likely to identify the commenter, show the comment text and identify the post/product. Whether Instagram provides a reliable direct link from a comment notification to the exact Direct thread must be verified; do not promise this behaviour until tested against the connected account and approved Meta API capabilities. If a direct thread link is unavailable, determine the best supported fallback that takes the administrator to the relevant Instagram profile or post.
+The useful minimum is likely to include event type (new Direct message or matching comment), sender username/identifier where available, comment/message preview where permitted, post/product reference for comments and timestamp. Determine which fields are available through the selected Instagram API and permissions.
 
 ## Technical and product questions still open
 
-1. Which exact comment keywords/phrases trigger notifications (starting example: «ЦІНА»).
-2. Whether matching should ignore case, punctuation, spaces and common spelling variations.
-3. Whether notifications should cover all posts/reels or only selected product publications.
-4. Whether one notification is created per matching comment, and how duplicate webhook events are handled.
-5. Whether the notification should include commenter username, comment text, post link/preview and timestamp.
-6. What exact Instagram destination can be opened from the notification (Direct thread, profile, or post).
-7. Meta account/API permissions, webhook availability, app review requirements and policy limits for comment events.
-8. Push delivery implementation, permission/onboarding flow and behaviour when notifications are disabled or the device is offline.
+1. Which Meta API onboarding route best fits the already-existing Instagram Business account (including Instagram Login).
+2. Which permissions and App Review / Advanced Access steps are required for incoming-message and comment webhooks.
+3. Whether the selected API path can receive both new Direct message events and comment events without a linked Facebook business Page.
+4. Which exact comment keywords/phrases trigger notifications (starting example: «ЦІНА»).
+5. Whether matching should ignore case, punctuation, spaces and common spelling variations.
+6. Whether notifications should cover all posts/reels or only selected product publications.
+7. Whether one notification is created per matching comment/message and how duplicate webhook events are handled.
+8. Which notification fields can be reliably shown.
+9. What exact Instagram destination can be opened from a notification (Direct thread, profile or post).
+10. Push delivery implementation, permission/onboarding flow and behaviour when notifications are disabled or the device is offline.
 
 ## Implementation boundary
 
-Do not build or retain a «Діалоги» module on the assumption that it is needed for customer communication. The intended admin capability is a notifications area (final navigation label to be decided) plus mobile push delivery. No code, database schema, Meta settings or deployment changes are authorised by this requirements document alone.
+Do not build or retain a «Діалоги» module for customer communication. The intended capability is an admin notifications area (final navigation label to be decided) plus mobile push delivery. The order form is a separate customer-facing web form whose submissions create order records in the admin.
+
+No code, database schema, Meta settings, API app, permissions, webhook configuration or deployment changes are authorised by this requirements document alone.
 
 ## UI language
 
