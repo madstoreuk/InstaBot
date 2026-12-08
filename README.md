@@ -1,31 +1,31 @@
 # InstaBot
 
-Shared internal admin and operations system for the Instagram shop.
+The shared internal admin and operations system for the shop. The admin is the foundation; sections and integrations are designed gradually, one at a time.
 
-## Current direction
+The mother and aunt currently handle customer conversations manually in Instagram Direct. The customer-facing bot is postponed to a later phase. This is not a public webshop, and no payment gateway is in the current scope.
 
-The mother and aunt continue customer conversations manually in the existing Instagram Direct account. The web admin is the shared internal workspace for the shop's product catalogue, stock, orders, manual payment confirmation, delivery and reporting.
+## Start here
 
-The customer-facing bot is postponed to a later phase. Do not build automated Instagram conversations, comment-to-Direct or Telegram-based product management now.
+1. [Master Project Prompt](MASTER_PROJECT_PROMPT.md) — project rules, boundaries and collaboration approach.
+2. [Project Architecture](docs/PROJECT_ARCHITECTURE.md) — high-level structure.
+3. [Project Status](PROJECT_STATUS.md) — what currently exists and the next step.
+4. [Documentation map](docs/README.md) — where decisions, requirements, research and ideas belong.
 
-This is not a public webshop. No payment gateway is required in the current scope. Keep InstaBot separate from MadStore.
+## Current requirements and research
 
-## Project documents
+- [Decisions and open questions](docs/DECISIONS_AND_OPEN_QUESTIONS.md)
+- [Products, variants and source import](docs/requirements/PRODUCTS_AND_VARIANTS.md)
+- [Orders, manual payments and delivery](docs/requirements/ORDERS_PAYMENTS_AND_DELIVERY.md)
+- [OLX Ukraine research](docs/OLX_RESEARCH.md)
+- [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md)
 
-- [Project architecture](docs/PROJECT_ARCHITECTURE.md) — current scope, admin modules, data boundaries and implementation sequence.
-- [Decisions and open questions](docs/DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed direction and unresolved business rules.
-- [Admin-centred order and stock workflow](docs/ADMIN_ORDER_ACCOUNTING_DIRECTION.md) — order form, manual payment, delivery and accounting workflow.
-- [Product import and variant model](docs/PRODUCT_IMPORT_AND_VARIANT_MODEL.md) — supplier data, manual UAH prices, selectable variants and stock.
-- [OLX Ukraine research](docs/OLX_RESEARCH.md) — official API investigation for two separately owned accounts and separation of shop vs personal sales.
-- [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md) — dated observations about the existing Instagram account and its native tools.
-- [Working discussion log](docs/WORKING_DISCUSSION_LOG_2026-12-08.md) — historical discussion and proposals. Older ideas are not current requirements unless reaffirmed in the current decision documents.
+## Ideas and history
 
-## Current work
+- [Ideas folder](docs/ideas/README.md) — later-phase ideas, not approved current work.
+- [Working discussion log](docs/WORKING_DISCUSSION_LOG_2026-12-08.md) — chronological background; current decisions take precedence.
 
-See branch `feature/admin-foundation`.
+## Development
 
-## Existing code status
+Work on branch `feature/admin-foundation`. Before changing code or database structure, read the Master Project Prompt, Project Architecture, Project Status and the requirements for the specific section being worked on.
 
-The repository contains earlier Telegram webhook and Dialogs/handoff prototype code from the previous bot-first direction. These are legacy prototypes, not approved current workflows. Do not expand them as part of the current scope. Before removing or repurposing code, inspect dependencies and confirm a safe implementation plan.
-
-No live Instagram messaging integration, OLX connection, customer order form, or complete accounting workflow should be assumed to be implemented merely because it is described in project documents.
+The existing app includes earlier bot-first prototypes. The agreed direction is to rebuild the application cleanly in controlled stages rather than extend obsolete flows. Do not delete code or database history blindly; inspect dependencies and preserve data/migration history.
