@@ -71,9 +71,9 @@ Detailed business rules for the order form, statuses, deposits, returns and stoc
 - No Supabase schema or RLS policy was changed in this authentication slice.
 - Preview deployment for commit 12c7dae888c47d8540edfde78e43272f9ebb073c compiled successfully, passed type checking and generated all static pages; final deployment readiness was still pending at last check.
 
-## Current next step
+## Previous implementation note — superseded by latest priority
 
-Complete the Preview authentication setup and test a real manager login. Then design and apply the narrowly scoped authenticated-manager policies and the backward-compatible product schema needed by the agreed internal product register. Do not touch the Production deployment or alter legacy order/Instagram data as part of this step.
+The earlier instruction to complete Preview authentication immediately is no longer the active next step. Passkey/authentication hardening is deferred to the final Production/account-creation stage. Resume with the Products sequence recorded at the end of this file. Before any product CRUD, inspect current Preview state and design safe authenticated-manager access/RLS; do not assume the existing empty-policy state has been resolved.
 
 ## Important working rule
 
