@@ -34,15 +34,20 @@
 
 ### Manual pricing
 - Product selling price is entered by the manager; no multiplier, rounding formula, automatic markup, or currency conversion.
+- All customer-facing selling prices are entered in Ukrainian hryvnia (UAH, ₴). No GBP fields or automatic currency conversion.
 - Existing product-level price remains the default selling price.
-- Optional combination-level selling price override is manually entered and is blank unless the manager needs a different price for that combination.
+- Optional combination-level selling price override is manually entered in UAH and is blank unless the manager needs a different price for that combination.
 - Extracted supplier price and currency are kept separately as source/reference data and are never shown to customers as the shop's price.
 - No automatic sale/discount price generation.
 
-### Availability
-- Product-level availability remains manager-controlled.
-- Combination availability is also manager-controlled and applies only to combinations the shop has selected to sell.
-- Do not automatically decrement stock or assume supplier availability equals the shop's availability.
+### Availability and stock editing
+- Availability and stock must be editable in the product editor, not left for a later separate workflow.
+- Product-level availability remains manager-controlled for products without variants.
+- Every selected sellable combination has its own manager-editable availability and stock quantity.
+- A combination with quantity 0 remains in the product data and is shown as out of stock; do not delete or silently hide it.
+- The manager can change a combination from out of stock to available by editing its quantity/status.
+- Do not automatically decrement stock in the first version unless a later order workflow explicitly implements and verifies it. Do not assume supplier availability equals the shop's stock.
+- If the shop does not track an exact quantity for an item, allow a simple in-stock / out-of-stock state rather than forcing a fabricated number.
 
 ## Proposed data model direction (not yet implemented)
 
@@ -85,3 +90,37 @@ Read-only inspection of the InstaBot Supabase project confirmed:
 - No schema, policy, table or data was changed during this inspection.
 
 This confirms that the next change should be a backward-compatible schema design plus a proper migration baseline review, not an immediate destructive rewrite of product_variants.
+
+
+## Additional confirmed corrections — 8 December 2026
+
+### Currency
+- The shop's selling currency is Ukrainian hryvnia (UAH, ₴), not GBP.
+- The manager enters all final selling prices manually in UAH. No automatic pricing formula, markup, rounding or currency conversion.
+- Supplier source prices may be preserved separately with their original currency/context for reference only.
+
+### Stock and availability in the editor
+- The product editor must include stock/availability controls as part of the same variant editing experience.
+- For each selected combination, the manager can set its own quantity and/or a simple in-stock/out-of-stock state.
+- Quantity 0 means out of stock, but the combination remains saved and can be re-enabled by editing its stock.
+- For products without variants, provide product-level stock/availability controls.
+- Supplier stock must not overwrite shop stock. Automatic stock decrement is not part of the first implementation slice unless separately approved and tied to verified order events.
+
+### Parser cost and approach
+- Do not make the paid MadStore Make.com/Scrape.ly pipeline a prerequisite for InstaBot.
+- Do not rebuild the same paid dependency under a different name.
+- Investigate a low-cost, preferably free-first assisted import approach before choosing a provider:
+  1. Fetch the supplier URL server-side and inspect page metadata, embedded structured data and available page text where legally and technically accessible.
+  2. Extract image/video URLs and option/SKU data when present in the page response.
+  3. Use lightweight parsing and normalization for common fields; preserve raw source data and report missing/uncertain fields.
+  4. Consider optional image text/visual analysis only if it materially reduces manual work and its actual API cost/free quota is known. Do not assume paid Gemini or another AI API is free.
+  5. Provide a practical review/edit form so the manager only fills missing or uncertain fields instead of retyping everything.
+- Investigate AliExpress region/language handling separately: Ukraine destination, source locale (Russian/Ukrainian to be confirmed), original URL preservation, and price currency/context. The user's UK browser redirect must not set the shop's market.
+- Compare realistic access, reliability, maintenance burden and cost of direct page parsing versus any third-party service. Do not bypass login, CAPTCHA, DRM, anti-bot controls or other access restrictions. If page extraction is blocked or incomplete, return a clear diagnostic and allow assisted manual completion.
+- No parser provider, paid plan, Make scenario or API subscription is approved yet.
+
+### Status
+- UAH selling prices: **Confirmed by user**.
+- Per-combination stock/availability editable in product editor: **Confirmed by user**.
+- Avoid making paid MadStore parser pipeline mandatory: **Confirmed direction from user**.
+- Specific free/low-cost extraction technology: **To investigate; not selected**.
