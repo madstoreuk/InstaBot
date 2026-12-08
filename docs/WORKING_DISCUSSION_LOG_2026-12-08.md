@@ -520,3 +520,23 @@ No application code, database schema, credentials, Meta settings, OLX accounts, 
 
 ### Documentation correction
 The earlier draft of this discussion incorrectly mixed sales, order acceptance, stock reservations and accounting into the Products requirements. That wording has been replaced with the boundary above. Those workflows must be discussed under their own sections. No application code or database was changed.
+
+
+## 16. Products clarification — internal visual register and multiple supplier links (20:27 UTC)
+
+### Confirmed by user
+- Products is an internal visual register inside the admin, essentially a convenient visual alternative to an Excel table. It is not a public catalogue or storefront.
+- Product cards are never published to customers. Saving a card only saves the internal record; the earlier “Draft” wording was confusing and should not be used as a publication status.
+- The same product may have several links to different suppliers/sellers (for example, AliExpress and Temu). The managers compare sellers and offers and look for promotions/discounts. These links are alternatives to review, not multiple mandatory purchase sources.
+- The internal product information will later help managers prepare TikTok and Instagram videos/posts. They can copy product details, selling price, variants, description and other prepared text from the admin.
+- Selling price is manually entered in UAH; variants are recorded if the product has them; physical quantity and expected incoming quantity are tracked separately.
+- The user does not want AI integration or AI-generated copy treated as a requirement. Managers may write descriptions themselves.
+
+### Assistant design implications — not all fields approved
+- A product record should support multiple supplier-offer links attached to one product. The exact metadata for each offer (seller, observed price/currency, promotion note, last checked date, etc.) is still open.
+- Keep supplier offer prices/links separate from the shop's manually set UAH selling price.
+- Keep product information organised in copyable blocks so the managers can reuse it for social-media content from a phone.
+- Do not introduce customer-facing publication status, public product pages, or AI generation into this internal Products workflow.
+
+### Terminology correction
+The earlier assistant description of a saved product as a “Draft” was inaccurate for this use case. It is simply an internal saved product card. No publishing process is involved.
