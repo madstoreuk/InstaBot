@@ -2,6 +2,7 @@
 
 import { type CSSProperties, type FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -43,6 +44,7 @@ export default function LoginPage() {
           {error && <p role="alert" style={{fontSize:13,color:"#b42318",margin:0}}>{error}</p>}
           <button disabled={busy || setupMissing} type="submit" style={{border:0,borderRadius:12,padding:14,background:"#263653",color:"#fff",fontWeight:700,fontSize:15,opacity:busy || setupMissing ? 0.6 : 1}}>{busy?"Входимо…":"Увійти"}</button>
         </form>
+        <p style={{marginTop:18,fontSize:13,color:"#737d8e"}}>Перший вхід? <Link href="/setup" style={{color:"#263653",fontWeight:600}}>Створити обліковий запис власника</Link></p>
       </section>
     </main>
   );
