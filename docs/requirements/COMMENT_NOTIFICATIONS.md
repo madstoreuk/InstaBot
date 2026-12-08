@@ -77,3 +77,25 @@ No code, database schema, Meta settings, API app, permissions, webhook configura
 ## UI language
 
 Use «адміністратор» for the role throughout the user interface. Do not expose family relationships or personal names/roles in the interface.
+
+
+## 11. Additional user-confirmed event coverage — 8 December 2026
+
+- The admin activity/notifications view should show **all available incoming comments** on the shop's posts/reels, not only comments containing «ЦІНА». Do not make keyword matching a prerequisite for showing a comment.
+- It should also show incoming Instagram Direct message events (message preview/text where Meta makes it available and permitted). The admin is not an inbox: do not build a reply composer or reproduce the full conversation history.
+- A Direct message that appears to say the customer has sent payment should be highlighted/labelled as a **customer-reported payment**, associated with the matching order where a reliable relationship exists, and surfaced as an admin notification.
+- Wording/keyword detection is only a convenience for prioritisation. It must not mark an order as paid or change stock. The administrator verifies the bank receipt and confirms payment in the order.
+- Notifications should retain enough context to identify the customer and relevant order and provide an Instagram navigation action. Prefer a verified exact-thread destination; otherwise clearly use a profile/post fallback.
+- The activity feed should distinguish comments, ordinary incoming Direct messages and likely payment-reported messages. Avoid duplicate notifications when Meta retries webhook delivery.
+- Keep the 24-hour API messaging-window distinction: InstaBot receives events and prepares/copies message text; the administrator sends messages manually in Instagram. Do not send payment details or tracking messages through the API as part of this workflow.
+
+## 12. Revised technical questions
+
+1. Confirm the supported webhook fields/events for all comments on the shop's Instagram posts/reels and incoming Direct messages under the Instagram Login route applicable to the existing Business account.
+2. Confirm what message text, sender identifiers, media/attachment metadata and timestamps are available, and the required permissions/App Review.
+3. Verify whether a stable URL can open the exact Direct thread from mobile admin. If not, document the best reliable fallback.
+4. Define reliable order-to-Instagram identity matching. Prefer a signed/opaque order-form handoff token tied to the originating Instagram interaction if the platform flow permits; otherwise ask for/collect an Instagram handle and show that matching may require administrator confirmation. Do not silently match orders by display name alone.
+5. Implement idempotent event storage/notification handling so webhook retries do not create duplicates.
+6. Decide retention/privacy rules for message previews and comment data; store only what the admin needs, not full conversation history.
+
+All of the above remain subject to technical verification against Meta's current API. No Meta app or webhook configuration is yet confirmed as created.
