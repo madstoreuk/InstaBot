@@ -550,3 +550,10 @@ The earlier assistant description of a saved product as a “Draft” was inaccu
 - Do **not** add seller verification/rating, promotion status, “sale ended” labels, notes, reminders, last-checked dates or similar metadata. Those were assistant suggestions and the user explicitly rejected them.
 
 No code or database changes.
+
+
+## 2026-12-08 — Нейтральные роли в интерфейсе
+
+**Согласовано:** в пользовательском интерфейсе админ-панели не использовать семейные роли и личные обращения вроде «мама» или «тётя». Использовать нейтральные рабочие обозначения: «менеджер», «администратор», «участник команды». Это относится ко всем разделам, уведомлениям, подсказкам и описаниям действий. Семейные отношения могут оставаться только во внутреннем контексте обсуждения, не в интерфейсе.
+
+**Статус:** текст раздела «Діалоги» исправлен в `app/page.tsx`; проверка остальных UI-текстов и Preview — отдельно.
