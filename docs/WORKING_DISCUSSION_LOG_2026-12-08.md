@@ -107,22 +107,25 @@ To prevent ideas being lost or confused with decisions:
 
 ## 6. Next useful investigation (not yet approved for implementation)
 
-A practical next step is to map the mother's real sales workflow from first customer message to payment and fulfilment, and identify which steps can be captured automatically through approved Instagram APIs or a simple manager confirmation. Separately, test the feasibility of a Reels draft pipeline using the mother's own clips and supplier-authorised media before attempting automated downloads from social platforms.
+First, complete the Instagram account/platform audit: establish what the existing professional/business account can already do natively, what its limits and restrictions are, and what approved Meta APIs can and cannot automate. The user previously asked for this before deciding the bot's behaviour. Only after that audit should we define the bot's responsibilities and map the mother's sales/order workflow. The user's AliExpress/product parser idea is a separate candidate capability to consider in that design.
 
 
-## 7. New clarification — AliExpress parser is not assumed to be necessary
+## 7. Correction — AliExpress parser is the user's idea
 
-The user is unsure whether the mother actually needs a complex AliExpress parser. This is an explicit uncertainty, not approval to build one.
+The previous wording incorrectly implied that the AliExpress parser was an assistant-originated idea and should be set aside. Correction:
 
-- Treat a complex AliExpress parser as an **assistant proposal / unvalidated assumption**, not a requirement.
-- Do not build or design around parsing AliExpress pages until the mother's actual workflow demonstrates that it saves meaningful time.
-- A simpler starting point may be enough: the manager sends a product name, a link, a few photos or a short description; the bot stores the supplied information and helps with the next task.
-- The bot should not force the mother to provide data that she does not already have or that the system does not genuinely need.
-- Compare the effort and reliability of manual minimal input, a lightweight link reader, and a full parser only if there is a concrete use case.
-- The broader goal remains reducing repetitive work through the bot, including possible automatic sales/order recording. Reels assistance and sales automation are separate workflows and should not be conflated.
+- The AliExpress/product parser is the **user's own idea** for InstaBot.
+- The user has a separate MadStore project where a similar parser is nearly implemented. MadStore must remain untouched; InstaBot is a separate project. Only portable concepts or independently designed components may be considered for InstaBot.
+- Do not downgrade the parser to an unwanted assistant suggestion. Its exact scope, data sources and implementation approach still need to be defined for InstaBot, but the idea itself came from the user.
+- Do not assume a complex parser is unnecessary; equally, do not assume the MadStore implementation can simply be copied. First establish what the Instagram account and its native tools already provide, then decide how the parser fits the bot.
 
-**Open question:** What does the mother actually need to send the bot when she wants to prepare content or record a sale? Do not demand an answer immediately; observe and map the real workflow first.
+## 8. Correct project sequence
 
+1. Audit the existing Instagram professional/business account: native features, settings, limits and restrictions.
+2. Audit the relevant official Meta API capabilities and limitations, distinguishing native app features from API-accessible automation.
+3. Based on that verified picture, decide what InstaBot should add and what it should leave to Instagram.
+4. Then define the product parser, sales/order recording, Direct workflows, Reels assistance and manager interface. Keep confirmed requirements separate from proposals.
+5. Do not touch MadStore or assume its code is being reused.
 
 ---
 Last updated: 8 December 2026.
