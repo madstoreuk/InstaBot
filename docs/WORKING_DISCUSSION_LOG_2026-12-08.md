@@ -484,3 +484,45 @@ Still relevant and retained:
 - This working log — historical context only; older proposals and decisions are not automatically current.
 
 No application code, database schema, credentials, Meta settings, OLX accounts, integrations or deployments were changed during this documentation cleanup.
+
+
+## 15. Products discussion — product cards, expected stock and stock history (20:21 UTC)
+
+### Confirmed by user
+
+- The current discussion is deliberately limited to the Products section; do not mix it with order-form, accounting, OLX or bot design.
+- Products is a section inside the internal web admin application, not a separate public product page.
+- The Products list should have an Add product action. Newly added products appear as cards in the list.
+- A product card should show stock quantity.
+- Opening/selecting a card should expand its details inline in the admin interface rather than navigating to a separate standalone product page.
+- The expanded card contains full product information, organised into blocks. The exact information architecture is still to be discussed.
+- Relevant text blocks (the user gave product characteristics as an example) need individual Copy buttons, so managers can copy just that block without selecting text on a phone.
+- The expanded card needs a Delete action with a confirmation prompt.
+- The stock model must distinguish physically available quantity from quantity ordered from a supplier but not yet received. Example: 2 available and 15 expected.
+- When expected stock arrives, a manager records receipt and the quantity becomes actual stock.
+- The user wants the product data and sales records to contribute to consolidated bookkeeping/accounting across the shop's sales channels in the future.
+- The desired sales outcome is that a sale reduces the relevant product stock. The exact trigger/status for decrement is not yet decided and belongs to the Orders workflow.
+
+### Assistant proposals — not approved yet
+
+- Keep a durable stock movement ledger with reasons (supplier receipt, sale, correction, return, write-off, cancellation reversal) rather than silently overwriting stock quantities.
+- Track quantities per sellable variant/combination when variants have separate stock; otherwise track at product level.
+- Consider a separate reserved quantity for accepted orders, but only after order statuses and reservation rules are agreed.
+- For products already referenced by orders or stock history, prefer archive/deactivation over destructive deletion to preserve accounting history. Permanent deletion might be limited to unused drafts; needs user decision.
+- Keep Supabase/database as the single source of truth. If Google Sheets is useful, begin with controlled exports; do not create two independently editable stock ledgers or an unplanned two-way sync.
+- Keep detailed bookkeeping screens outside the Products section. Products should provide accurate source records and stock history; orders/accounting consume those records.
+
+### Open questions
+
+- Exact product-card blocks and their order.
+- Required and optional fields in Add product.
+- Whether expected stock is a simple quantity or multiple expected deliveries with supplier/date notes.
+- Whether to reserve stock for accepted orders.
+- Exact stock-decrement event and reversal rules for cancellation, non-payment, return and exchange.
+- Exact delete/archive rules.
+
+### Documentation updates planned from this discussion
+
+- Add the confirmed direction and open questions to `docs/requirements/PRODUCTS_AND_VARIANTS.md`.
+- Park the user's possible future pre-order idea in `docs/ideas/EXPECTED_STOCK_AND_PREORDERS.md`; it is not approved for current implementation.
+- No code, database, integrations or deployments changed during this discussion.
