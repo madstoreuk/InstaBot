@@ -495,3 +495,40 @@ Keep a compact static FAQ in Instagram's native FAQ feature where suitable. Dyna
 - No code, database, deployment or customer-facing behavior was changed.
 - The exact native Instagram Shop deep-link mechanism remains **unverified**.
 - Sending an ordinary URL in Direct through Instagram Login is **confirmed by official documentation**.
+
+
+## 13. Country correction — Ukrainian shop, 8 December 2026
+
+**Correction to Section 12.D:** the shop's relevant market is **Ukraine**. The user is physically in the UK, but this does not make the shop British. Do not use UK Shop eligibility, UK commerce-account assumptions or UK customer-market rules for this project.
+
+The account/business context to use for this research is:
+- Instagram shop account: Ukrainian account.
+- Business and customer market: Ukraine.
+- User's temporary/current physical location in the UK: not the shop's country and must not be used as a substitute.
+
+### Ukraine-specific Shop availability
+
+Meta's official Commerce Manager setup material says Shop eligibility is country-dependent and that the business must meet commerce eligibility requirements. The official setup guide also says a Shop requires a catalogue, a business portfolio, an Instagram professional profile and a website where customers can complete purchase:
+- https://uk-ua.facebook.com/business/learn/lessons/how-to-set-up-a-shop-in-commerce-manager
+- https://uk-ua.facebook.com/business/goals/enable-shopping-on-meta-technologies
+
+The current supported-country list surfaced in secondary summaries of Meta's country guidance places **Ukraine in the limited Shops functionality group**, not the full/open-beta group. The available summary reports limited Shops and no Shops ads for Ukraine. This is a useful current warning, but the authoritative final answer for the actual account is the eligibility result shown by Meta in Commerce Manager; country lists and product rollouts can change.
+- Secondary summary cross-check: https://www.relevantaudience.com/meta/instagram-shopping-ads/
+- Secondary summary cross-check: https://indm.social/blog/how-to-set-up-instagram-shop
+
+**Working conclusion:** do not assume a Ukrainian account can create a full customer-facing Instagram Shop with product tags and product detail pages. Treat full Shop availability and exact product-card links as **unconfirmed and potentially restricted** for Ukraine until the account's Commerce Manager eligibility result proves otherwise.
+
+### Website and payment implications
+
+Meta's Ukrainian-language setup guide describes the Shop as a product discovery/cart experience that sends the buyer to the seller's website to complete checkout, and lists a website where customers can complete purchase as a prerequisite. This conflicts with the current project constraint of no separate public webshop and manual payment outside the bot.
+
+Do not interpret a catalogue, product feed, product tag, or ordinary URL as proof that the account has an approved Instagram Shop or a native Shop product detail link. Do not create an external checkout/site or substitute another link without the owner's explicit approval.
+
+### Revised next research direction
+
+1. Establish the precise Ukraine-specific Commerce Manager eligibility and supported Shop features from Meta's current country documentation.
+2. Separate features that may still be available in Ukraine (catalogue management, catalog-based ads, product data, any limited product tagging) from the full Instagram Shop storefront and native product-card links.
+3. Confirm whether the Instagram account can expose any exact product detail URL to a customer in Ukraine.
+4. Only then decide whether the user's desired Direct → exact Shop card link can be delivered. If not, present the limitation and request a decision; do not silently replace the requested experience.
+
+No account country, business asset, Commerce Manager setting, catalogue, Shop, product, app, permission, token or webhook was changed.
