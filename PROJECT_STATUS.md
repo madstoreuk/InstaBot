@@ -78,3 +78,30 @@ Complete the Preview authentication setup and test a real manager login. Then de
 ## Important working rule
 
 The user's preference is to rebuild obsolete application code cleanly rather than spend time patching the old bot-first prototype. This is a direction for the rebuild, not permission to delete code or alter the database blindly. First establish what data, routes and deployed behaviour depend on the existing code; then replace it in controlled stages and remove superseded code after the replacement is verified.
+
+
+## Order and Instagram workflow clarification — 8 December 2026
+
+The user has clarified the intended operational workflow:
+- The customer submits an order form; the order is created in the admin.
+- Prepared payment instructions and tracking messages are displayed on the order and copied manually into Instagram Direct.
+- Incoming Direct messages reporting that payment was sent must surface in admin activity and be associated with the order where reliable matching is possible. This is an unverified customer report; the administrator still verifies the bank receipt and confirms payment.
+- A paid order remains awaiting dispatch. Carrier and tracking number are entered later; the administrator copies the tracking message and opens the same customer's Instagram destination. Dispatch is separate from sale recognition.
+- The admin activity view should include all comments that the selected Meta API actually exposes, not only keyword-trigger comments, and incoming Direct message events. It is not an inbox and does not store full conversation histories.
+
+### Current technical inspection
+- Supabase project `pycwcdtvuqvtgekponkq` is active and contains empty `products`, `orders`, `order_items`, `customer_conversations`, and `webhook_events` tables among others. Existing `orders` columns do not yet contain the full payment/dispatch workflow fields.
+- RLS is enabled on the inspected public tables, but a live `pg_policies` query returned no policies. Do not wire browser CRUD or apply order/product mutations until an authenticated-admin access policy is designed and verified.
+- The current Instagram webhook route is legacy restock-oriented: it processes incoming messaging events only to update conversation timestamps and restock subscriptions; it does not persist general message activity or payment reports, and it does not process comment webhook changes.
+- No Meta Developer app has been created/configured for InstaBot. No live Instagram integration is confirmed.
+- Official Meta docs show Instagram Login does not require a Facebook Page for the API connection itself. However, the published general comments-webhook setup lists Page subscriptions and Page-related permissions, and states that Reels are not supported on that webhook path. The exact comments webhook route for the existing Instagram-only Business account must be verified before promising full post/Reels coverage.
+- The Instagram Messaging webhook reference supports incoming `messages` events. Meta's optional `payment_received` handoff reason is documented for Meta Business Agent handoffs, not as a guaranteed classifier for ordinary customer messages.
+
+### Next implementation sequence
+1. Resolve the exact Meta Instagram Login webhook capabilities for incoming Direct messages and comments on the existing account, including Reels and deep links.
+2. Design and test authenticated-admin RLS policies for the shared admin.
+3. Implement order form submission, order list/detail and lifecycle using the existing schema only after designing a safe forward migration for missing fields.
+4. Implement incoming activity persistence, payment-report flags, copyable message templates and Instagram navigation actions.
+5. Verify the whole flow in Preview. Do not touch Production.
+
+No database schema, RLS policy, Meta app, webhook subscription or application code was changed during this documentation/inspection step.
