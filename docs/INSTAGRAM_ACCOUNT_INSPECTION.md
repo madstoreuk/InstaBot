@@ -161,9 +161,9 @@ The above are project goals, not claims that the current code is already fully i
 
 ## 9. Meta developer and API status
 
-- The user will personally register at [Meta for Developers](https://developers.facebook.com/).
-- Registration has not yet been confirmed complete.
-- No new Meta app has been created as part of this account inspection.
+- The owner has registered at [Meta for Developers](https://developers.facebook.com/).
+- Developer registration was confirmed by the owner on 4 December 2026.
+- The owner checked My Apps on 8 December and confirmed that no Meta app has been created yet.
 - No app permissions have been requested or approved.
 - No Instagram account/Page/business assets have been connected to a new app.
 - No Instagram webhook has been registered.
@@ -195,3 +195,46 @@ Until explicitly approved:
 - Do not request permissions, connect business assets, register webhooks or send customer-facing test messages.
 - Do not publish Instagram Shop or expose product links to customers.
 - Do not store credentials, access tokens or recovery codes in GitHub.
+
+
+## 12. Professional Dashboard inspection — 8 December 2026
+
+**Source:** owner-provided screenshot of the Instagram app's “Ваша панель” (Professional Dashboard), captured on 8 December 2026 at approximately 16:27 UTC. These are direct visual observations from this account.
+
+### Tabs visible
+- Главная (Home)
+- Результативность (Performance)
+- Контент (Content)
+- Аудитория (Audience)
+
+### Home summary visible
+The selected period is **30 days**. The dashboard shows:
+- Views: **85,283**, with **+24.2%** compared with the previous period.
+- Followers: **1,701**, with **+4.9%** compared with the previous period.
+- Net follower growth: **+77**.
+- A views trend chart spanning 8 November to 7 December.
+
+This is a new dated snapshot and supersedes neither the earlier 26 November–2 December seven-day snapshot nor any other historical snapshot. The periods differ.
+
+### Professional Dashboard tool cards visible
+- Account status — green check indicator.
+- Advertising tools.
+- Ad statistics.
+- Monetization.
+- Monthly overview.
+- Scheduled content.
+
+**Interpretation limits:**
+- The green check is an observed positive account-status indicator; the detailed account status/restrictions page has not yet been opened.
+- The Monetization card proves the dashboard exposes a monetization entry point, not that the account is eligible for any specific monetization product or currently earns money.
+- Scheduled content proves a scheduled-content entry point exists; the exact supported content types, editing controls and limits have not yet been inspected.
+- The screenshot does not establish what features are available inside Performance, Content or Audience tabs.
+
+### Next inspection actions
+1. Open **Account status** and inspect whether all sections show eligible/green status and whether any restrictions or recommendation limitations are listed. Do not appeal or change anything.
+2. Open **Scheduled content** and inspect supported post types, calendar/list view, editing, rescheduling and deletion options. Do not modify or publish anything.
+3. Inspect **Content**, **Performance** and **Audience** tabs and record the metrics, filters and available breakdowns.
+4. Open **Monetization** only to inspect which products/features are listed and any eligibility status; do not enrol or activate anything.
+5. Inspect **Advertising tools** and **Ad statistics** only if needed after the organic account capability inventory.
+
+No account setting, scheduled post, ad, monetization enrollment or customer-facing content was changed during this inspection.
