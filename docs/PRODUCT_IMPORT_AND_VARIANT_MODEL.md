@@ -124,3 +124,29 @@ This confirms that the next change should be a backward-compatible schema design
 - Per-combination stock/availability editable in product editor: **Confirmed by user**.
 - Avoid making paid MadStore parser pipeline mandatory: **Confirmed direction from user**.
 - Specific free/low-cost extraction technology: **To investigate; not selected**.
+
+
+## Additional source platforms — 8 December 2026
+
+### Confirmed by user
+- The shop sources products not only from AliExpress but also from Temu.
+- The import capability must therefore not be designed as AliExpress-only.
+
+### Product-source design
+- The manager should be able to submit a product URL and the system should identify the source platform where possible.
+- Use source-specific import adapters behind one common, category-neutral product draft format. Initial source candidates include AliExpress and Temu; keep the design extensible for additional supplier websites.
+- The shared draft format should cover title, source description/text, image/video references, general attributes, option groups/values, actual combinations/SKU data when legitimately and reliably available, source price with original currency/context, original URL, resolved URL and extraction diagnostics.
+- Do not assume the same extraction method, page structure, locale controls or available fields work on both platforms.
+- Do not invent missing fields or combinations. The manager reviews and completes only what could not be extracted.
+- Store manager-approved Ukrainian product copy, UAH selling price, selected sellable combinations and shop stock separately from supplier-source data.
+
+### Terms and access constraints to investigate
+- Temu's published Terms of Use include restrictions on automated access/crawling/scraping and on commercial use of information/content from its services without permission. The exact applicable terms depend on the relevant market/entity and must be reviewed before implementing any automated Temu extraction.
+- Do not build a Temu adapter that bypasses access controls, anti-bot systems, login, CAPTCHA or other technical restrictions, or that violates applicable platform terms.
+- Investigate whether Temu offers an expressly permitted affiliate, seller, partner, export or other product-data route suitable for this use. If no permitted automated route exists, use a user-assisted import path (e.g. URL plus manager-provided product details/media or a permitted export) rather than pretending direct scraping is approved.
+- AliExpress and Temu must be evaluated separately for access permission, technical feasibility, region/language handling, reliability, maintenance and cost.
+
+### Status
+- AliExpress and Temu as product sources: **Confirmed by user**.
+- One universal product draft format with separate source-specific adapters: **Assistant technical proposal**.
+- Automated Temu extraction: **Not approved / legal and platform-terms feasibility to investigate first**.
