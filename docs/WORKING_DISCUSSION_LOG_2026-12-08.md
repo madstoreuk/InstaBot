@@ -248,3 +248,34 @@ Last updated: 8 December 2026.
 - UK redirect when opening the supplier's AliExpress links: **Confirmed by user**.
 - Supplier's exact AliExpress language and account/market settings: **To confirm / investigate**.
 - Ukraine destination and locale handling in the InstaBot parser: **Required design consideration; implementation details to verify**.
+
+
+## 12. Manual selling price and manager-selected product variants — 8 December 2026
+
+### Confirmed by user
+- InstaBot must not use a formula to calculate the selling price. The shop/manager will enter the final price manually.
+- The supplier may offer many colours, sizes or other options, but the shop does not necessarily offer all of them.
+- The admin must make it convenient to select which option values and combinations the shop will actually sell.
+
+### Design implications
+- Supplier price may be extracted for reference, but must remain separate from the shop's manually entered selling price. No multiplier, automatic markup, rounding formula or automatic currency conversion.
+- Keep a manually entered product-level selling price as the default. Allow a manually entered per-combination override only when a particular combination needs a different selling price.
+- The parser must preserve the supplier's full extracted option data as source information. The manager's selected shop options are a separate layer; importing a product must not automatically make every supplier option sellable.
+- Use category-neutral option groups (e.g. colour, size, model, set/configuration or source-provided labels), not a fixed Color/Size-only structure.
+- Where the supplier provides actual SKU combinations, show those combinations and let the manager include/exclude each one. Where only independent option lists exist, do not pretend every possible cross-product combination is confirmed; label inferred combinations clearly and require review.
+- Product and combination availability remain manager-controlled. Supplier stock is not automatically the shop's stock.
+
+### Repository/database inspection
+- The InstaBot admin page on feature/admin-foundation is still a starter shell: the Add Product button is disabled and the product catalogue is not yet connected to data.
+- The current InstaBot Supabase database contains products with a required product-level price and a simple product_variants table with label/value plus optional price_override. This simple row model does not fully represent a selected multi-option combination matrix.
+- Existing product_variants is referenced by current product relationships and must not be dropped or repurposed without a compatibility plan.
+- Supabase migration history currently lists only the two 3 December restock/conversation migrations. The product tables already exist in the database, so schema history is incomplete relative to the live schema; inspect provenance/RLS before applying a new schema change.
+- No Supabase schema or production data was changed during this inspection.
+
+### Documentation saved
+- Added docs/PRODUCT_IMPORT_AND_VARIANT_MODEL.md with confirmed rules, proposed editor behaviour, data-model direction and implementation sequence.
+- Commit: 31d1ff2a58873cc3c845a628d70727dced0e2323
+- File: https://github.com/madstoreuk/InstaBot/blob/feature/admin-foundation/docs/PRODUCT_IMPORT_AND_VARIANT_MODEL.md
+
+### Next implementation slice
+Review the existing product table constraints, foreign keys and RLS policies, then design a backward-compatible normalized model for source options, manager-selected option values and explicit combinations. Build the selection UI only against that agreed model. Keep manual pricing and all products unpublished by default.
