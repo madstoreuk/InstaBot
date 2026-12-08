@@ -1,96 +1,87 @@
-# OLX Ukraine — research and integration assessment
+# OLX Ukraine — API research and integration assessment
 
-Status: research required; no OLX integration approved or implemented.  
-Date: 3 December 2026.  
-This is a separate future workstream from the initial Instagram bot. Do not let it delay the first Instagram release.
+**Last updated:** 8 December 2026  
+**Status:** research only. No OLX integration has been approved, connected or implemented.
 
-## 1. Why investigate
+## 1. Current user need
 
-A family member (the user's aunt) already sells through OLX Ukraine. The current seller workflow is reportedly inconvenient. We want to find out whether a simple management interface could make listing and buyer-message handling easier, while retaining her existing OLX account and audience.
+There are two independently owned OLX Ukraine accounts:
+- The mother's OLX account.
+- The aunt's OLX account.
 
-Do not assume that buyers should be moved off OLX. OLX can remain its own sales channel.
+Each account is used for two kinds of listings:
+1. Products sold as part of the shop.
+2. The account owner's personal belongings sold privately.
 
-## 2. What official documentation confirms
+The user wants to investigate whether both accounts can be managed from the shared InstaBot admin, potentially including listings and buyer conversations. The two account owners must remain distinguishable.
 
-OLX Ukraine has an official **OLX Partner API**:
-- Official docs: https://developer.olx.ua/docs
+**Critical accounting rule:** only shop-product activity may feed the shop catalogue, stock, orders, revenue and reports. Personal-item listings and sales must remain outside shop accounting.
+
+## 2. Official OLX API starting points
+
+OLX Ukraine publishes an official Partner API:
+- Documentation: https://developer.olx.ua/docs
 - API reference: https://developer.olx.ua/api-reference
 - Developer Portal: https://developer.olx.ua/
 
-The official documentation describes API support for publishing/managing adverts and communicating with OLX users through OLX's internal messaging system.
+The public documentation describes API capabilities for advert management and communication with OLX users through OLX's internal messaging system. Exact current endpoints/scopes, approval requirements and availability for this use case must be rechecked before implementation.
 
-Access requirements described by OLX:
-1. A partner registers in the Developer Portal and provides partner/company and contact details.
-2. An application is registered with its purpose, website and HTTPS redirect URI.
-3. OLX reviews the application; it can become active or be declined.
-4. Once approved, the app receives a client ID and client secret.
-5. The seller/user connects their own OLX account through OAuth authorization. The app then acts on behalf of that user, within granted scopes.
+## 3. Two-account authorisation model — to verify
 
-Important distinction from OLX terminology:
-- **Partner** = the organisation/person responsible for the integration and its terms.
-- **Application / Client** = our software registered in the Developer Portal.
-- **User / seller / lister** = the aunt's OLX account that authorizes our application.
-- In the API docs, “Client” does not mean the end customer or necessarily a business seller account.
+Investigate whether:
+- One approved application can support two separate OAuth authorisations.
+- The mother can authorise only her OLX account and the aunt only hers.
+- Each account's tokens can be stored and used separately and securely.
+- The admin can show which account owns each listing and conversation.
+- Account owners can revoke access without affecting the other account.
 
-The docs describe user-context OAuth for account actions such as managing adverts and messages. Client-credentials access is for reference/configuration data and cannot itself publish adverts.
+Never ask either person to share an OLX password. Do not automate login or bypass OLX's authorisation flow.
 
-## 3. Critical unanswered question: aunt's account type
+## 4. Required capability checks
 
-We must establish whether the aunt uses:
-- a private/personal OLX account; or
-- a business/company account or OLX business profile/package.
+Check the current official API docs and, if necessary, ask OLX Developer Support about:
+- Listing/ad read, create, update, archive and delete.
+- Existing listing import and media/photo management.
+- Buyer conversation/message read and reply.
+- Notifications or webhooks for new messages, orders or listing changes.
+- Order/transaction data, if OLX exposes it for the relevant categories/account types.
+- Category attributes, posting limits, paid listing rules and fees.
+- Whether personal/private seller accounts and business accounts have different access.
+- Whether an approved app may connect two separately owned accounts under one admin product.
 
-**Do not assume a business account is required.** The public Partner API documentation describes authorization of an OLX seller/user account and does not clearly state that only business seller accounts can connect. However, API approval, account status, category restrictions, commercial terms or OLX-specific eligibility may affect the actual use case.
+Do not assume that all capabilities described generally by the API are available to every account, category or approved app.
 
-Before implementation, verify directly with OLX:
-- Can a private/personal Ukrainian seller account authorize an approved Partner API app?
-- Are there differences in available API operations between private and business accounts?
-- Does the account need a paid OLX business package or other seller status?
-- Can the aunt's existing adverts be read/managed after OAuth consent?
-- Are the relevant toy/product categories open to API posting?
-- Are there posting limits, paid listing rules or other fees unaffected by API access?
+## 5. Shop vs personal classification
 
-Do not ask the aunt to change account type or buy a package until these points are confirmed.
+Every connected listing must be classified explicitly:
+- **Shop product:** link to a central product record. If a real shop order/sale is created, it may feed shop stock and accounting according to the agreed order workflow.
+- **Personal item:** owned by the relevant manager and kept in a separate personal-sales area. It must not create a shop product, shop order, shop revenue or shop stock movement.
 
-## 4. Proposed small first use case
+Do not infer that a listing belongs to the shop merely because it appears in one of the two OLX accounts. Do not merge personal proceeds into shop revenue. Keep account owner, listing type and any linked shop product visible.
 
-If OLX approves access and the account is eligible, investigate a minimal panel for the aunt:
-- Connect her existing OLX account via OAuth.
-- View her own adverts and their statuses.
-- Create/edit an advert using required OLX category attributes.
-- Upload/select advert photos if supported by the API flow.
-- View and reply to buyer messages.
-- Keep OLX price and text independent from Instagram product content.
-- Avoid accidental duplicate adverts and clearly show API errors.
+## 6. Fallback if OLX API access is limited
 
-No automatic cross-posting from Instagram in the first version. First prove that managing the aunt's existing OLX account through the API is permitted and useful.
+- If listing management is available but messaging is not, manage listings in the admin and continue conversations in the native OLX app/site.
+- If the API cannot connect both accounts, do not share passwords or use unofficial browser automation; report the limitation and keep the unsupported account in its native app.
+- If API approval is declined or too costly, keep OLX separate and allow managers to record only shop-originated orders in the admin using the standard order workflow.
+- Never scrape OLX or bypass platform protections as a substitute for an approved API.
 
-## 5. Suggested validation sequence
+## 7. Suggested investigation sequence
 
-1. Ask the aunt which account type/package she currently has and whether she has active adverts.
-2. Record the account type and the categories in which she sells.
-3. Read the current OLX Partner API access, OAuth, adverts, images and messaging documentation.
-4. Contact OLX Developer Portal/support with the account-type questions above.
-5. Register an application only after the partner requirements and approval path are understood.
-6. Connect the aunt's account only with her explicit consent.
-7. Test with one low-risk listing/account workflow before considering broader integration.
+1. Re-read current official Partner API access and OAuth documentation.
+2. Build a capability matrix for adverts, media, messaging, notifications and order data.
+3. Confirm whether one app can support two independent seller authorisations.
+4. Confirm account-type and category requirements with OLX.
+5. Estimate partner approval effort, implementation complexity, rate limits and fees.
+6. Present findings and limitations before requesting either manager to authorise an account.
+7. Only after approval, test with one account and a low-risk listing; add the second account after the first flow is verified.
 
-## 6. Risks and boundaries
-
-- API access is not guaranteed; app approval is required.
-- API credentials and OAuth tokens are secrets and must remain server-side.
-- Each OLX country/site uses its own credentials; this workstream is specifically for olx.ua.
-- The API cannot manage arbitrary sellers' adverts; the seller must authorize the app.
-- API availability does not mean listing fees, category rules or commercial restrictions disappear.
-- Do not scrape OLX pages or automate the consumer website as a substitute for an official API without a separate compliance review.
-- Do not connect the aunt's account, create listings, change adverts or send messages without her informed approval.
-
-## 7. Sources
+## 8. Sources
 
 - OLX API introduction: https://developer.olx.ua/docs
-- Getting API access and app approval: https://developer.olx.ua/docs/getting-access-to-api
+- Getting API access: https://developer.olx.ua/docs/getting-access-to-api
 - Partner, Application and User definitions: https://developer.olx.ua/docs/partner-application-user
 - API reference and OAuth details: https://developer.olx.ua/api-reference
-- OLX FAQ (countries, account authorization, categories and limits): https://developer.olx.ua/docs/faq
+- OLX FAQ: https://developer.olx.ua/docs/faq
 
-Re-check official documentation before implementation because API terms, endpoints and approval requirements can change.
+Re-check the official docs and current partner terms before implementation. This document records research targets, not a promise that the integration is available.
