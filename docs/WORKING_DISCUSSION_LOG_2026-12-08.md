@@ -185,5 +185,45 @@ The first option is the smaller proposal and is more consistent with the current
 - Using MadStore as a template: **To investigate / selective technical reference only**, not approved as a code copy or shared project.
 - No MadStore files, settings, databases or deployments were changed as part of this discussion.
 
+## 10. Product assortment and MadStore parser reuse — 8 December 2026
+
+### Confirmed by user
+- The shop assortment includes different toys, sometimes pyjamas, and other products. It is not a shop focused on one product or one narrow category.
+- The previously surfaced Mirumi item is **not** part of the shop's assortment and must not be used as a basis for product structure.
+- The user does not want the InstaBot project delayed by rebuilding functionality that already exists in MadStore. The user points out that MadStore already has a working product parser.
+- The user cannot provide more screenshots at present. Do not request further screenshots to continue this design work.
+
+### MadStore repository inspection — factual findings
+Inspected madstoreuk/MadStore_2.0, branch feature/product-color-size-skus, on 8 December 2026:
+- app/api/admin/import-preview/route.ts receives a primary AliExpress URL and sends it to the existing Make.com webhook.
+- The route sends the destination as GB and currency as GBP, and uses the Make/Scrape.ly import pipeline.
+- lib/aliexpress-import-normalizer.ts normalizes product identity, title/description, page text, images/video, general attributes, option groups, SKU combinations, variant images, delivery estimates and import diagnostics.
+- The normalizer currently accepts only Color/Colour and Size as option groups, and applies UK/GB and GBP-specific rules. Those assumptions are specific to MadStore and must not be copied unchanged into InstaBot.
+- scripts/test-aliexpress-normalizer.test.cjs contains automated coverage for URL cleaning, SKU prices, option groups, variant images, extra variant-link enrichment and related cases.
+- package.json defines test:import and a build:verify command. The MadStore import specification records that 17 normalizer tests, type checking and a production build passed on its feature branch, while also noting that a live Make/Scrape.ly import/save run had not been performed at that checkpoint.
+- The MadStore import API depends on its own Make webhook configuration. Do not edit, repoint, activate/deactivate, or otherwise change MadStore's Make scenario, secrets, Supabase, Vercel deployment or repository as part of InstaBot work.
+
+### Assistant proposal — fastest safe reuse path
+Do not rebuild the parser concept from scratch, and do not copy the entire MadStore store or its business rules.
+
+Instead:
+1. Treat the existing MadStore parser pipeline as the proven reference implementation and inspect its boundaries/dependencies.
+2. In the separate InstaBot repository, create an independently configured import pipeline. If Make/Scrape.ly is reused, it must have a separate InstaBot scenario/webhook and separate secrets/configuration; never point InstaBot at a MadStore production scenario or alter the MadStore scenario.
+3. Reuse/adapt only the portable extraction and normalization ideas/code that are appropriate after review: one supplier URL as input; structured product data; photos/video; general specifications; actual supplier variants where supplied; diagnostics and missing-field reporting.
+4. Replace MadStore-specific assumptions with a category-neutral product model suitable for toys, pyjamas and other goods. Options should be flexible rather than hard-coded to Color/Size; only create option groups actually present in the supplier data. Preserve unknown values as unknown and do not invent variants, prices, stock or specifications.
+5. Keep supplier source data separate from the Ukrainian customer-facing product copy and final approved price/availability.
+6. Keep the InstaBot import flow independent of MadStore's GBP pricing, UK shipping filters, MadStore database schema, admin UI, credentials and production infrastructure.
+
+### Status labels
+- Product assortment (different toys, sometimes pyjamas and other goods): **Confirmed by user**, exact full category list remains unknown.
+- Mirumi as a shop product: **Explicitly excluded by user**.
+- Reuse the existing MadStore parser as the starting technical reference rather than rebuilding from zero: **User's stated direction / assistant supports this approach**.
+- Copy/adapt specific parser modules into InstaBot: **Proposal; inspect dependencies and agree implementation scope before making changes**.
+- Separate InstaBot Make/Scrape.ly scenario and configuration: **Proposal / to investigate**.
+- No changes to MadStore were made during this inspection.
+
+### Immediate next implementation direction
+Prioritize a small, independent InstaBot product-import slice that accepts one supplier URL and returns a category-neutral draft with product title, description, images/video, general attributes, actual options/variants when present, and explicit missing-data diagnostics. Do not block the first version on a full visual AI agent, website, Reels helper or advanced commerce features.
+
 ---
 Last updated: 8 December 2026.
