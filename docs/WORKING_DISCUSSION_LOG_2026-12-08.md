@@ -1,0 +1,113 @@
+# Working discussion log — 8 December 2026
+
+**Purpose:** preserve the live discussion, assistant proposals, unresolved choices and the user's current thinking so they are not lost between chats.
+
+**Status:** working notes, not an approved specification. Nothing in the proposal sections below should be treated as a user-approved requirement unless explicitly marked as such.
+
+## 1. What the user clarified today
+
+- The user wants to continue building an InstaBot. The idea of helping the user's mother create Instagram Reels is an additional need to consider, not a reason to abandon the bot.
+- The mother has said she would like sales to be recorded automatically so that she can later export/download the records. She also says some tasks are easy enough for her to do herself. The user questions whether asking her to do repetitive work defeats the goal of saving her time.
+- The user wants the assistant to preserve its proposals and discussion outcomes in this GitHub repository. The user may be busy/on the move and may not read long explanations immediately.
+- The user has not approved a final feature list or implementation design in this conversation.
+
+## 2. Assistant proposals discussed — Reels/content helper
+
+These are proposals from the assistant, not confirmed requirements.
+
+### Proposed concept
+
+A low-cost Python-based helper controlled through Telegram, intended to reduce the time the mother spends preparing Reels. It is not an AI video generator and should not depend on paid AI video-generation services.
+
+### Possible workflow (proposal only)
+
+1. Manager sends an AliExpress or supplier product URL to the Telegram bot.
+2. A parser collects available product information such as title, product images, model/variant clues and search keywords.
+3. The system searches for relevant product demonstration videos or source pages on Chinese platforms and supplier sources.
+4. It presents a small set of candidate clips/links for human review.
+5. The mother can add her own phone-shot clips.
+6. A Python editing pipeline assembles a small number of short vertical Reel drafts.
+7. The bot returns MP4 draft(s) in Telegram so the mother can review, save and publish manually to Instagram.
+
+The exact workflow, platform access and automation level remain open. In particular, it has not been confirmed that the mother wants the finished MP4 delivered directly in Telegram.
+
+### Candidate source platforms mentioned
+
+- Douyin — https://www.douyin.com/
+- Kuaishou — https://www.kuaishou.com/
+- Xiaohongshu / RED — https://www.xiaohongshu.com/
+- 1688 — https://www.1688.com/
+
+These are candidate places to investigate, not confirmed sources that can reliably or lawfully be downloaded from automatically.
+
+### Possible technical building blocks
+
+- Telegram Bot for the manager-facing workflow.
+- Python for orchestration and media handling.
+- FFmpeg as the likely primary video assembly engine.
+- MoviePy as an optional higher-level editing helper if needed.
+- OpenCV for extracting frames or inspecting clips if useful.
+- Ordinary templates, cuts, timing, overlays, captions and logo placement rather than AI-generated video.
+
+AI could optionally help brainstorm concepts, scripts, captions or clip order. It is not intended to perform the video editing or generate the video.
+
+### Important feasibility and rights distinction
+
+Finding a video or a link is different from obtaining a reusable video file. A clip being visible on a Chinese platform does not make it free for commercial reuse. Before a clip is included in a Reel for the shop, the owner should have permission or a suitable licence from the creator/supplier. Prefer supplier-provided downloadable marketing assets or explicit permission. Do not design around bypassing access controls, DRM, private-account restrictions or platform protections.
+
+Meta may limit recommendations for unoriginal or minimally transformed reposts. The content workflow should therefore favour the shop's own footage and genuinely useful original editing, and should not assume that adding a logo or captions makes third-party footage safe or original.
+
+## 3. Sales and order recording — user concern to resolve
+
+The user wants a bot and is considering implementing more of the repetitive operational work in it rather than relying on the mother to perform manual data entry.
+
+The mother's stated idea:
+- Sales should be recorded automatically.
+- She should be able to export/download the resulting records.
+
+The user's concern:
+- If the system still expects the mother to do repetitive recording herself, it may not save her time.
+- The bot should reduce the work rather than merely move it into another interface.
+
+No final order workflow was decided today. Before implementation, establish what event should create a sale/order record and what information is available from Instagram Direct or the actual payment process. Do not claim a sale is paid based only on a conversation, payment instruction being sent, or a manually entered status.
+
+## 4. Relationship to the existing InstaBot direction
+
+The repository already contains earlier decisions about:
+- Instagram Direct as the customer-facing messaging channel.
+- Telegram as the manager-facing bot/admin interface.
+- Product information and availability management.
+- Comment-to-Direct automation and customer handover.
+- Restock-interest subscriptions and Instagram Direct notifications, subject to Meta policy and API eligibility.
+- Manual payment at the initial stage.
+
+Today's discussion does not cancel those records. It does mean the overall priority and scope should be reviewed with the user before implementation. In particular:
+- Do not assume Reels tooling replaces the core InstaBot.
+- Do not assume all older planned features remain top priority.
+- Do not build a separate public webshop; the shop's customer-facing presence is the existing Instagram account.
+- Do not add a paid AI video-generation service.
+- Do not implement new features, change Meta settings, deploy, or alter production integrations solely because they appear in these working notes.
+
+## 5. Working rules for future discussions
+
+To prevent ideas being lost or confused with decisions:
+
+1. Preserve substantial new proposals and discussion outcomes in GitHub, in this working log or a dedicated document when the topic becomes large.
+2. Label each item clearly:
+   - **Confirmed by user** — explicitly approved or stated by the user.
+   - **Assistant proposal** — an idea suggested by the assistant; not approved.
+   - **To investigate** — needs technical, platform, cost or policy verification.
+   - **Open question** — needs the user's decision or missing account/workflow information.
+   - **Implemented / verified** — only when repository or live evidence confirms it.
+3. Do not silently convert an assistant proposal into a requirement.
+4. When the user is busy, keep the immediate chat response short; preserve the detail in GitHub and give the exact document link.
+5. Before implementing, reread the current project documents and this log, then confirm the scope of the actual change.
+6. Keep InstaBot separate from MadStore. Do not touch MadStore resources.
+7. Never claim a GitHub change, test, deployment, Instagram connection or automation succeeded unless it has been verified.
+
+## 6. Next useful investigation (not yet approved for implementation)
+
+A practical next step is to map the mother's real sales workflow from first customer message to payment and fulfilment, and identify which steps can be captured automatically through approved Instagram APIs or a simple manager confirmation. Separately, test the feasibility of a Reels draft pipeline using the mother's own clips and supplier-authorised media before attempting automated downloads from social platforms.
+
+---
+Last updated: 8 December 2026.
