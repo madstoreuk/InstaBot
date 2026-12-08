@@ -19,7 +19,7 @@ The customer-facing bot is postponed to a later phase, not cancelled. It is not 
 - InstaBot is independent from MadStore. Never modify MadStore repositories, databases, deployments, credentials or integrations while working on InstaBot.
 - The admin is internal-only. Do not create a public webshop or customer catalogue by default.
 - Instagram Direct is the current human-operated customer communication channel. Do not build an Instagram inbox or automated customer conversations in the current phase.
-- Manual bank transfer and manager-confirmed payment are the current payment direction. Do not add a payment gateway without a new explicit decision.
+- Manual bank transfer and administrator-confirmed payment are the current payment direction. Do not add a payment gateway without a new explicit decision.
 - OLX is a potential future integration. Its two separately owned accounts and shop-vs-personal listing separation must be respected.
 - Do not connect accounts, change platform settings, publish customer-facing content or send messages without explicit approval.
 - Do not introduce paid services or recurring costs without first explaining the need and alternatives.
@@ -63,22 +63,29 @@ If documents conflict, prefer the newest explicit user-confirmed decision and up
 - Database migration history is not ordinary application code: never delete or rewrite already-applied migrations as a cleanup shortcut. Use new, reviewed migrations for future schema changes.
 - Preserve useful data and existing identifiers/relationships unless a migration plan explicitly handles them.
 - Keep secrets out of GitHub. Use environment variables and server-side access for privileged operations.
-- Keep manager authentication and authorization secure; do not expose privileged database keys to the browser.
-- Build mobile-first because managers primarily use phones/tablets.
+- Keep administrator authentication and authorization secure; do not expose privileged database keys to the browser.
+- Build mobile-first because administrators primarily use phones/tablets.
 - Prefer simple interfaces and workflows over speculative features.
 
 ## 6. Current product/business facts
 
 - Shop currency: Ukrainian hryvnia (UAH / ₴).
 - Product sources include AliExpress and Temu; source parsing must not silently change the original market/locale.
-- Selling price is entered manually by a manager; no automatic multiplier or markup formula.
-- Managers choose which supplier options/variants the shop actually sells.
+- Selling price is entered manually by an administrator; no automatic multiplier or markup formula.
+- Administrators choose which supplier options/variants the shop actually sells.
 - Supplier availability is not the shop's stock.
 - Zero stock means unavailable, not deletion.
 - Shop and personal OLX activity must remain separate. Personal-item sales do not enter shop stock, orders, revenue or accounting.
 - Current Ukraine delivery carriers mentioned by the user: Nova Poshta and Ukrposhta. Exact workflow rules remain open.
 
-## 7. How to proceed in each conversation
+## 7. User-interface terminology
+
+- The role/address shown in the admin interface must be **«адміністратор»**.
+- Do not use **«менеджер»** as the user-facing role/address.
+- Do not use family roles such as «мама» or «тётя» in the interface.
+- This terminology applies to navigation, notifications, labels, descriptions, buttons, messages and help text. Internal technical prose may use role-neutral terms where appropriate, but UI copy must say «адміністратор».
+
+## 8. How to proceed in each conversation
 
 1. Check the current Master Prompt, Architecture, Status and relevant section requirements.
 2. Restate only the immediate issue or decision being discussed.
