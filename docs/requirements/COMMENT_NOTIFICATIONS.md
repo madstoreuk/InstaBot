@@ -99,3 +99,18 @@ Use «адміністратор» for the role throughout the user interface. D
 6. Decide retention/privacy rules for message previews and comment data; store only what the admin needs, not full conversation history.
 
 All of the above remain subject to technical verification against Meta's current API. No Meta app or webhook configuration is yet confirmed as created.
+
+
+## 13. Meta capability findings checked on 8 December 2026
+
+Official Meta documentation confirms that the Instagram Messaging webhook reference includes a `messages` event with sender/recipient IDs, timestamp and message/attachment data. This supports investigating an incoming-message activity feed; it does not mean the current app is already subscribed or receiving those events.
+
+Official Instagram Login API changelog confirms that Instagram Login is an Instagram-only API route and does not require a Facebook Page for the API connection itself. However, the currently published general Instagram Graph API comments-webhook setup documentation lists Page subscriptions and Page-related permissions as prerequisites, and its limitations state that Reels are not supported for that webhook path. Therefore, **do not promise all-comments coverage for Reels or assume comment webhooks work without a Facebook Page** until the exact Instagram Login comments-webhook route is verified for this account. This is a technical blocker to resolve, not a reason to silently switch the user to Facebook Login or require a new Page.
+
+Meta's 28 October 2026 Instagram Messaging changelog documents an optional `message.handoff_reason` value, including `payment_received`, for Meta Business Agent handoffs. This is not a general guarantee that ordinary customer messages saying they paid will arrive with that field. The first implementation should retain the incoming message text/event and may use cautious text matching to flag likely payment reports; administrator verification remains mandatory.
+
+Official references checked:
+- Instagram Login API changelog (Page not required): https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/
+- Instagram Webhooks setup and comments limitations: https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram/
+- Instagram Webhooks reference (`messages` and `comments` payload fields): https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/
+- Instagram Messaging changelog (28 October 2026 `handoff_reason`): https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
