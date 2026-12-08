@@ -1,0 +1,82 @@
+"use client";
+
+import { type FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
+
+const OWNER_EMAIL = "vladislavsobkovic@gmail.com";
+
+export default function SetupPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState(OWNER_EMAIL);
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setMessage("");
+    if (email.trim().toLowerCase() !== OWNER_EMAIL) {
+      setError("Початковий обліковий запис можна створити лише для призначеної адреси власника.");
+      return;
+    }
+    if (password.length < 8) {
+      setError("Пароль має містити щонайменше 8 символів.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError("Паролі не збігаються.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const supabase = createClient();
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email: OWNER_EMAIL,
+        password,
+        options: { emailRedirectTo: window.location.origin },
+      });
+      if (signUpError) throw signUpError;
+      if (data.session) {
+        router.replace("/");
+        router.refresh();
+      } else {
+        setMessage("Запит на створення облікового запису прийнято. Перевір пошту та підтверди адресу, якщо Supabase попросить це зробити, а потім увійди.");
+      }
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Не вдалося створити обліковий запис.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f5f6f8"}}>
+      <section style={{width:"100%",maxWidth:440,background:"#fff",padding:28,borderRadius:20,boxShadow:"0 12px 40px rgba(20,30,50,.08)"}}>
+        <h1 style={{fontSize:25,margin:"0 0 8px",color:"#202b45"}}>Початкове налаштування</h1>
+        <p style={{fontSize:14,color:"#737d8e",margin:"0 0 22px"}}>Створення першого облікового запису власника InstaBot.</p>
+        <form onSubmit={submit} style={{display:"grid",gap:14}}>
+          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Електронна пошта
+            <input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} style={fieldStyle}/>
+          </label>
+          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Створи пароль
+            <input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} style={fieldStyle}/>
+          </label>
+          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Повтори пароль
+            <input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} style={fieldStyle}/>
+          </label>
+          {error && <p role="alert" style={{fontSize:13,color:"#b42318",margin:0}}>{error}</p>}
+          {message && <p role="status" style={{fontSize:13,color:"#176b45",margin:0}}>{message}</p>}
+          <button disabled={busy} type="submit" style={{border:0,borderRadius:12,padding:14,background:"#263653",color:"#fff",fontWeight:700,fontSize:15,opacity:busy?0.6:1}}>{busy?"Створюємо…":"Створити обліковий запис"}</button>
+        </form>
+        <p style={{marginTop:18,fontSize:13,color:"#737d8e"}}><Link href="/login" style={{color:"#263653",fontWeight:600}}>Повернутися до входу</Link></p>
+      </section>
+    </main>
+  );
+}
+
+const fieldStyle = {width:"100%",padding:"13px 14px",border:"1px solid #d7dce5",borderRadius:10,fontSize:16,outlineColor:"#52678d",boxSizing:"border-box" as const};
