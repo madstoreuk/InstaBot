@@ -14,6 +14,7 @@ This folder contains detailed requirements for individual admin sections and imp
 
 ## Existing requirement records
 
+- [Administrator authentication and mandatory Passkey gate](ADMIN_AUTHENTICATION.md)
 - [Products, source import, variants and stock](PRODUCTS_AND_VARIANTS.md)
 - [Orders, manual payments and delivery](ORDERS_PAYMENTS_AND_DELIVERY.md)
 
@@ -22,7 +23,6 @@ These are working records. Confirm their current status and open questions with 
 ## Future document slots
 
 Create these only when each topic is discussed:
-- Admin foundation and manager access.
 - OLX integration and personal-vs-shop separation.
 - Settings and reports.
 
