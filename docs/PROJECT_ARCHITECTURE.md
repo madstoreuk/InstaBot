@@ -231,3 +231,16 @@ This is code groundwork, not a connected live bot yet. The required environment 
 - Meta's Instagram messaging window and permitted message types still apply. A restock opt-in does not guarantee that Instagram will permit a later automated DM after the standard window expires. Never bypass Meta restrictions or mark an undelivered message as sent.
 - If Instagram cannot send a restock message at that time, preserve the subscription and record it as pending/blocked by the messaging window. Do not switch to another channel.
 
+
+
+## 9. Updated manager workspace — owner clarification, 8 December 2026
+
+**This section supersedes the earlier Telegram-first manager-interface assumption in Sections 1, 2 and 4 where they conflict.**
+
+- The **web admin panel is the main manager workspace**. It is an internal tool, not a customer-facing storefront.
+- The manager uses the admin panel for products/catalogue, variants and stock, orders and manual statuses, dialogs/human handoffs, and store settings.
+- Customers continue to communicate and place orders in Instagram Direct with the bot.
+- **Telegram is supplementary and notification-only** for the agreed first workflow: new orders, human handoff requests and important integration failures. Telegram notifications should link to the relevant record in the admin panel. Do not build a second full admin in Telegram.
+- When a customer requests a human, pause bot automation for that conversation, show the handoff in the admin panel, and provide an Instagram profile shortcut when Meta supplies a usable username. The manager continues in the native Instagram app; the admin panel tracks the handoff and provides an explicit Resume bot action.
+- Do not promise a deep link to the exact existing Direct thread. A profile link is sufficient; the manager can tap Message in Instagram.
+- See [Admin dialogue handoff](ADMIN_DIALOG_HANDOFF.md) for the detailed approved flow and API constraints.
