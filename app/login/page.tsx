@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -41,7 +41,7 @@ export default function LoginPage() {
           <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Електронна пошта<input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} style={fieldStyle} /></label>
           <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Пароль<input type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} style={fieldStyle} /></label>
           {error && <p role="alert" style={{fontSize:13,color:"#b42318",margin:0}}>{error}</p>}
-          <button disabled={busy || setupMissing} type="submit" style={{border:0,borderRadius:12,padding:14,background:"#263653",color:"#fff",fontWeight:700,fontSize:15,opacity:busy||setupMissing?.6:1}}>{busy?"Входимо…":"Увійти"}</button>
+          <button disabled={busy || setupMissing} type="submit" style={{border:0,borderRadius:12,padding:14,background:"#263653",color:"#fff",fontWeight:700,fontSize:15,opacity:busy || setupMissing ? 0.6 : 1}}>{busy?"Входимо…":"Увійти"}</button>
         </form>
       </section>
     </main>
