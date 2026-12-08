@@ -356,3 +356,37 @@ No provider, subscription, paid API, Make scenario or parser architecture is app
 - Shared draft schema plus separate source adapters: **Assistant proposal**.
 - Automated Temu extraction: **To investigate; not approved until terms/access route is clear**.
 - No MadStore resources were changed.
+
+
+## 12. Confirmed — admin-centred workflow and Instagram human handoff (17:37 UTC)
+
+### Owner-confirmed direction
+
+- The web admin panel is the main place where the mother manages the shop. It is internal-only, not a public customer-facing store/catalogue.
+- Admin sections: Products, Orders, Dialogs, Settings.
+- Instagram Direct remains where customers talk to the bot and complete the sales conversation.
+- Telegram is supplementary: notifications about new orders, human handoff requests and important incidents, with a link into the relevant admin record. It is not a second admin and routine order/handoff management is not required in Telegram.
+- When a customer requests a human (or the bot cannot reliably answer), create a handoff record in the admin, pause bot automation for that conversation, and notify the manager in Telegram.
+- The admin record should show the customer's Instagram name/username when available, latest message, timestamp and reason, plus a link to the customer's Instagram profile. The mother opens the profile and taps Message in Instagram; a deep link to the exact existing Direct thread is not required.
+- The mother handles the conversation in the native Instagram app. After finishing, she explicitly resumes the bot from the admin panel.
+- Order statuses and manual payment/fulfilment confirmations are managed in the admin panel, not in Instagram or Telegram.
+- The admin should be accessible only to approved managers eventually; exact authentication/access rules are deferred and should not block the current handoff specification.
+
+### Assistant implementation work recorded
+
+- Added `docs/ADMIN_DIALOG_HANDOFF.md` with the approved workflow and Meta API constraints.
+- Updated `docs/PROJECT_ARCHITECTURE.md` and `docs/DECISIONS_AND_OPEN_QUESTIONS.md` to supersede the older Telegram-first admin assumption.
+- Added an initial Dialogs/handoff workspace screen to `app/page.tsx` and styling to `app/globals.css`. It is a clearly labelled static prototype: no Meta connection, persistence, profile lookup, Telegram notification or working pause/resume action is connected yet.
+- Vercel detected preview deployments for the feature branch; at the time of this note, the latest styling deployment was still QUEUED. Do not claim it is live until Vercel reports READY and the page is verified.
+- No production deployment, MadStore project, Meta settings, credentials or customer-facing Instagram behaviour were changed.
+
+### Next implementation sequence
+
+1. Inspect current InstaBot routes and Supabase schema before creating new tables or endpoints.
+2. Confirm Meta's user-profile lookup fields for this app's selected login mode and verify how the Instagram username can be retrieved.
+3. Implement durable handoff records and per-conversation bot pause/resume state in Supabase.
+4. Implement the Instagram webhook path and policy-aware Conversation Routing/thread ownership.
+5. Render real handoff records in the admin and provide the Instagram profile shortcut when a username is available.
+6. Send Telegram notifications containing a link to the relevant admin record.
+7. Test with manager/tester accounts; do not enable live customer behaviour until permissions and end-to-end flow are verified.
+
