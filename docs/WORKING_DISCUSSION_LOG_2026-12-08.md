@@ -460,3 +460,27 @@ Do not infer that a listing is a shop product solely because it appears in an OL
 Earlier sections of this working log that say Instagram customers talk to a bot, that the bot performs the sales conversation, or that Telegram is the immediate manager interface describe an older direction and are **not the current first-phase plan**. The latest plan is admin-first, human-managed Instagram conversations, order-form-based order capture, and OLX feasibility research. The bot remains a possible later phase.
 
 ---
+
+
+## 14. Documentation cleanup — 8 December 2026
+
+The current project direction is admin-first, with the customer-facing bot postponed. The following obsolete bot-specific documents were removed from the active docs folder because they described workflows that are not part of the current phase:
+- `docs/ADMIN_DIALOG_HANDOFF.md` — bot-to-human handoff workflow.
+- `docs/INSTAGRAM_RESTOCK_NOTIFICATIONS.md` — automated out-of-window restock messaging.
+- `docs/META_CAPABILITIES_AUDIT.md` — broad API/automation audit written for the previous bot-first scope.
+
+Their deletion removes them from the current working documentation; Git history retains the previous versions. Do not treat their old implementation details as current requirements.
+
+The following documents were retained and aligned with the current direction:
+- `README.md` — rewritten as a concise entry point for the admin-first scope.
+- `docs/PROJECT_ARCHITECTURE.md` — rewritten as the current architecture and deferred-scope record.
+- `docs/DECISIONS_AND_OPEN_QUESTIONS.md` — rewritten to reflect current user-confirmed direction and unresolved business rules.
+- `docs/ADMIN_ORDER_ACCOUNTING_DIRECTION.md` — wording corrected: bot is postponed, not permanently cancelled.
+- `docs/OLX_RESEARCH.md` — updated for two separately owned OLX accounts and separation of shop vs personal listings/sales.
+- `docs/INSTAGRAM_ACCOUNT_INSPECTION.md` — condensed to dated factual account observations; removed obsolete bot implementation requirements.
+
+Still relevant and retained:
+- `docs/PRODUCT_IMPORT_AND_VARIANT_MODEL.md` — product import, manual UAH prices, selectable variants and stock.
+- This working log — historical context only; older proposals and decisions are not automatically current.
+
+No application code, database schema, credentials, Meta settings, OLX accounts, integrations or deployments were changed during this documentation cleanup.
