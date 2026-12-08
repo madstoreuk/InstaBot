@@ -1,12 +1,13 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { type CSSProperties, type FormEvent, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
-  const params = useSearchParams();
+  const [setupMissing, setSetupMissing] = useState(false);
+  useEffect(() => { setSetupMissing(new URLSearchParams(window.location.search).get("setup") === "missing"); }, []);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,7 +30,6 @@ export default function LoginPage() {
     }
   }
 
-  const setupMissing = params.get("setup") === "missing";
   return (
     <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f5f6f8"}}>
       <section style={{width:"100%",maxWidth:420,background:"#fff",padding:28,borderRadius:20,boxShadow:"0 12px 40px rgba(20,30,50,.08)"}}>
@@ -48,4 +48,4 @@ export default function LoginPage() {
   );
 }
 
-const fieldStyle: React.CSSProperties = {width:"100%",padding:"13px 14px",border:"1px solid #d7dce5",borderRadius:10,fontSize:16,outlineColor:"#52678d",boxSizing:"border-box"};
+const fieldStyle: CSSProperties = {width:"100%",padding:"13px 14px",border:"1px solid #d7dce5",borderRadius:10,fontSize:16,outlineColor:"#52678d",boxSizing:"border-box"};
