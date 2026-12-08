@@ -289,3 +289,44 @@ Review the existing product table constraints, foreign keys and RLS policies, th
 - Live database has product/order/restock tables, while Supabase migration history currently lists only the two 3 December migrations. Product schema provenance is therefore incomplete in migration history; reconcile before applying schema migrations.
 - No database schema, policies or data were changed.
 - Added database review findings to docs/PRODUCT_IMPORT_AND_VARIANT_MODEL.md (latest commit at time of note: df2efb4c9b7243177ca01c9ba257abf758e2a669).
+
+
+## 13. UAH pricing, editable stock and affordable product import — 8 December 2026
+
+### Confirmed by user
+- Selling prices are in Ukrainian hryvnia (UAH, ₴). GBP is incorrect for this shop.
+- The manager must be able to edit stock/availability in the product editor, including when a product has variants.
+- The shop may not sell every supplier option or combination; only manager-selected combinations are shop variants.
+- The user does not want InstaBot to depend on the paid Make.com/Scrape.ly parser setup used by MadStore. The user is concerned about cost and also does not want the manager to manually re-enter every product field.
+
+### Product editor implications
+- For a product without variants, show a product-level selling price in UAH and product-level availability/stock controls.
+- For a product with variants, show selected combinations in an editable list/table. Each combination has:
+  - manager-controlled include/sell toggle;
+  - manually entered selling price in UAH (may inherit product default unless overridden);
+  - editable stock quantity and/or simple in-stock/out-of-stock state.
+- Quantity 0 means out of stock; do not delete the combination. The manager can later increase the quantity or change availability.
+- Supplier availability must never overwrite shop availability.
+- Automatic stock decrement is not part of the first slice; it requires a separately verified order/payment event and explicit workflow decision.
+- Keep supplier source values, manager selections, selling prices and stock as distinct data. Never auto-publish a draft.
+
+### Parser approach — cost investigation, not a provider decision
+The user wants to avoid repetitive manual data entry but does not approve making the paid MadStore parser stack mandatory.
+
+Investigate a free-first/low-cost assisted import:
+1. Try server-side retrieval of the supplier URL and parse accessible HTML metadata, embedded structured data and page text.
+2. Extract image/video references and option/SKU data only when actually present in the response.
+3. Normalize common product fields and preserve raw source data; clearly report missing or uncertain fields.
+4. Evaluate optional OCR/visual AI only if it saves enough manual work and actual pricing/free quotas are checked. Do not assume Gemini or any other AI API is free.
+5. Provide an edit/review form that pre-fills what was found and asks the manager only for missing/uncertain information.
+6. Investigate AliExpress Ukraine destination and source locale independently from the user's UK browser region. Preserve original input URL and source price currency/context.
+7. Respect access controls and anti-bot restrictions; no CAPTCHA/login/DRM bypass. If extraction is blocked or incomplete, explain what could not be read and allow assisted completion.
+
+No provider, subscription, paid API, Make scenario or parser architecture is approved yet. Compare actual reliability, ongoing maintenance and cost before choosing.
+
+### Status
+- Selling currency UAH: **Confirmed by user**.
+- Editable stock/availability in the product editor: **Confirmed by user**.
+- Do not require the paid MadStore Make/Scrape.ly pipeline: **Confirmed direction from user**.
+- Free-first assisted parsing as the investigation direction: **Agreed direction; exact technology to investigate**.
+- No MadStore repository, scenario, secrets, database or deployment changed.
