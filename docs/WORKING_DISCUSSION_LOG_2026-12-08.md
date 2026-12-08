@@ -279,3 +279,13 @@ Last updated: 8 December 2026.
 
 ### Next implementation slice
 Review the existing product table constraints, foreign keys and RLS policies, then design a backward-compatible normalized model for source options, manager-selected option values and explicit combinations. Build the selection UI only against that agreed model. Keep manual pricing and all products unpublished by default.
+
+
+### Additional schema/security review — 8 December 2026
+- Read-only Supabase inspection confirms products.price is required/non-negative and can remain the manager-entered default selling price.
+- product_variants stores a single label/value row with optional price_override; it cannot represent exact multi-option combinations without an extension.
+- Existing product_images, order_items and other relationships reference products.id; preserve IDs and existing foreign keys.
+- RLS is enabled on products, product_variants and product_images, but the inspection found no policies for those tables. Do not expose direct browser access or create broad public policies; manager access must be server-side/authenticated and deliberately authorized.
+- Live database has product/order/restock tables, while Supabase migration history currently lists only the two 3 December migrations. Product schema provenance is therefore incomplete in migration history; reconcile before applying schema migrations.
+- No database schema, policies or data were changed.
+- Added database review findings to docs/PRODUCT_IMPORT_AND_VARIANT_MODEL.md (latest commit at time of note: df2efb4c9b7243177ca01c9ba257abf758e2a669).
