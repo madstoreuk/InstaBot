@@ -109,5 +109,20 @@ To prevent ideas being lost or confused with decisions:
 
 A practical next step is to map the mother's real sales workflow from first customer message to payment and fulfilment, and identify which steps can be captured automatically through approved Instagram APIs or a simple manager confirmation. Separately, test the feasibility of a Reels draft pipeline using the mother's own clips and supplier-authorised media before attempting automated downloads from social platforms.
 
+
+## 7. New clarification — AliExpress parser is not assumed to be necessary
+
+The user is unsure whether the mother actually needs a complex AliExpress parser. This is an explicit uncertainty, not approval to build one.
+
+- Treat a complex AliExpress parser as an **assistant proposal / unvalidated assumption**, not a requirement.
+- Do not build or design around parsing AliExpress pages until the mother's actual workflow demonstrates that it saves meaningful time.
+- A simpler starting point may be enough: the manager sends a product name, a link, a few photos or a short description; the bot stores the supplied information and helps with the next task.
+- The bot should not force the mother to provide data that she does not already have or that the system does not genuinely need.
+- Compare the effort and reliability of manual minimal input, a lightweight link reader, and a full parser only if there is a concrete use case.
+- The broader goal remains reducing repetitive work through the bot, including possible automatic sales/order recording. Reels assistance and sales automation are separate workflows and should not be conflated.
+
+**Open question:** What does the mother actually need to send the bot when she wants to prepare content or record a sale? Do not demand an answer immediately; observe and map the real workflow first.
+
+
 ---
 Last updated: 8 December 2026.
