@@ -406,3 +406,92 @@ The Reels helper's workflow and content-source permissions remain to be designed
 7. **Treat Reels helper as a separate workstream** with Python/FFmpeg and rights-safe source assets.
 
 No app, token, webhook, permission, account setting, deployment or customer-facing behavior was changed by this documentation update.
+
+
+## 12. Instagram Shop product-card links and Direct product questions — 8 December 2026
+
+This section records the official-documentation review prompted by the owner's explicit requirement: after a customer comments “ЦІНА” / “ІНФОРМАЦІЯ” or asks in Direct, the bot should send the exact product's Instagram Shop card link, then answer product-specific questions in the same Direct conversation and provide a compact FAQ.
+
+### A. Confirmed: Instagram Login Messaging API can send a normal URL in Direct
+
+The official **Instagram API with Instagram Login → Send Messages** guide states:
+- The account does not need a linked Facebook Page for this API route.
+- The API host is `graph.instagram.com`.
+- Required permissions include `instagram_business_basic` and `instagram_business_manage_messages`.
+- The Send API accepts a text message containing a valid URL.
+- The customer must first send a message to the professional account before the app can respond.
+- The standard messaging window is generally 24 hours; Click-to-Instagram-Direct ad conversations may have up to seven days from the user's first message after clicking the ad.
+
+Official source: https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/messaging-api
+
+**Conclusion:** a product URL can be sent through Instagram Direct using the Instagram Login API. This confirms ordinary link delivery, not a special native Instagram Shop product-card attachment or a guaranteed Shop deep link.
+
+### B. Not confirmed: generating a deep link to the native Instagram Shop product detail page
+
+Meta's current Product Item Graph API reference exposes a product `url` field and describes `mobile_link` as a mobile-optimised external product page. These fields are catalogue product data; the documentation does not identify them as a stable URL to the internal Instagram Shop product detail screen.
+
+Official source: https://developers.facebook.com/docs/marketing-api/reference/product-item
+
+The Instagram Messaging Send API guide documents text links, media, Instagram posts and templates. The Instagram Login Send Messages guide documents links and other supported message content. Neither reviewed guide establishes an API operation that resolves a catalogue item ID into a customer-facing Instagram Shop deep link, or a dedicated native Shop-card attachment that can be sent in Direct.
+
+**Do not implement a guessed URL pattern.** Do not construct links from product IDs, retailer IDs, usernames or catalogue IDs. A link only qualifies as the requested Shop card link after it has been obtained from an official supported surface and opened successfully as the exact product card in a customer account.
+
+### C. Important distinction: Instagram Shop is not a self-contained checkout
+
+Meta's current Commerce Manager learning guide says that shoppers can browse, save and add products to a cart on Instagram/Facebook, then are directed to the seller's website to complete checkout. The same setup guide lists a website where customers can complete their purchase among the prerequisites for creating a Shop.
+
+Official sources:
+- https://business.facebook.com/business/learn/lessons/how-to-set-up-a-shop-in-commerce-manager
+- https://en-gb.facebook.com/business/learn/lessons/how-to-set-up-a-shop-in-commerce-manager
+
+This matters because the current InstaBot business plan has no separate public webshop and expects manual payment outside the bot. A native Instagram Shop may therefore not be a viable replacement for the missing checkout website under Meta's current documented setup. Do not build the project around an assumption that customers can complete a purchase entirely inside Instagram Shop or Direct.
+
+### D. UK availability: possible, but not guaranteed for this account
+
+Meta's official shopping setup guidance requires checking country availability and commerce eligibility before setting up a Shop:
+- https://business.facebook.com/business/goals/enable-shopping-on-meta-technologies?locale=en_GB
+
+A current secondary summary of Meta's supported-country guidance reports that the United Kingdom is in the **open beta** group for Shops, where some sellers may not have all capabilities. This is not a guarantee that this particular account, commerce account or product catalogue will be approved. The business/commerce account country matters; the user's current physical location must not be substituted for it.
+
+Secondary reference (use only as a lead; Meta's account-level Commerce Manager eligibility/review is authoritative): https://www.relevantaudience.com/meta/instagram-shopping-ads/
+
+### E. What this means for the approved customer flow
+
+Keep the owner's requested experience unchanged as the target:
+1. Customer comments “ЦІНА” / “ІНФОРМАЦІЯ” or asks in Direct.
+2. Bot identifies the exact product from the Instagram content/Direct context.
+3. Bot replies in Direct with concise current product information and, if verified, the exact native Instagram Shop product-card link.
+4. Customer continues asking about material, sizes, measurements, colours and other product facts in the same Direct thread.
+5. Bot answers only from the parser output and approved product data; asks a short clarification if product/variant is ambiguous; hands off if the information is unavailable.
+6. A compact FAQ covers delivery, payment, returns/exchanges and manager contact. Customers can also ask free-form questions.
+7. The Shop and product cards remain unpublished during development. Publishing and customer-facing link use require explicit owner approval and a successful link-opening test.
+
+### F. Technical decision gates — do not silently substitute an external website
+
+Before implementation, resolve these points:
+- Can the account create/receive approval for an Instagram Shop in its actual commerce country?
+- Does the Shop onboarding require a checkout website for this account, and can the business meet that requirement?
+- Can the owner obtain a real customer-facing URL for one specific product card through an official Instagram/Commerce Manager surface?
+- Does that URL open the correct product card for a customer who is not an admin?
+- Can the URL be sent as a normal Instagram Login Send API text link and remain an in-app/deep-link experience when opened?
+- If the native product-card link is not supported or Shop eligibility fails, ask the owner before proposing any alternative. An external product page, profile link, product post or generic catalogue link is not an equivalent replacement and must not be substituted without approval.
+
+### G. Product Q&A and FAQ architecture direction
+
+The standard Instagram Messaging API can receive and send Direct messages, but product understanding is InstaBot application logic, not an automatic Meta catalogue feature. The planned parser/product records should be the source of truth for:
+- material/composition only when explicitly found in supplier data;
+- size labels and actual measurements (including insole length where supplied);
+- colour/variant differences;
+- current price and availability;
+- delivery/returns/payment information approved by the owner.
+
+Keep a compact static FAQ in Instagram's native FAQ feature where suitable. Dynamic product answers belong to the bot because they depend on the exact product and variant. Never invent missing specifications.
+
+### H. Implementation status and scope
+
+- This is a documentation/research update only.
+- No Meta app was created; the owner confirmed My Apps is empty.
+- No Meta permissions, tokens, webhooks, Shop, catalogue, product or publication settings were changed.
+- No code, database, deployment or customer-facing behavior was changed.
+- The exact native Instagram Shop deep-link mechanism remains **unverified**.
+- Sending an ordinary URL in Direct through Instagram Login is **confirmed by official documentation**.
