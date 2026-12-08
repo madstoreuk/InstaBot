@@ -390,3 +390,73 @@ No provider, subscription, paid API, Make scenario or parser architecture is app
 6. Send Telegram notifications containing a link to the relevant admin record.
 7. Test with manager/tester accounts; do not enable live customer behaviour until permissions and end-to-end flow are verified.
 
+
+
+
+## 13. Latest correction — admin first, bot later; Instagram and OLX operations (20:04 UTC)
+
+This section records the latest clarification and **supersedes conflicting earlier wording** that described the bot as the immediate centre of the project.
+
+### Confirmed by user
+
+- The bot is **postponed, not cancelled**. The current priority is the shared web admin and the underlying product/order/accounting data.
+- The admin must contain the shop's central product database: products, product information, variants/options, prices and stock/availability.
+- The mother and aunt will continue communicating with customers themselves for now. Instagram Direct remains their normal customer conversation channel; no customer-facing chatbot is part of the current first phase.
+- Orders should be created through an order form sent by the manager after the conversation. The customer fills in the required order/delivery details; the resulting order appears in the admin.
+- The admin is intended to organise the operational order lifecycle: order received/reviewed, accepted, payment instructions/requisites provided, customer indicates payment sent, manager verifies payment, order prepared/dispatched, tracking number recorded and order marked dispatched. Exact statuses and wording remain to be designed.
+- Payments are manual bank transfers to the shop's payment details/requisites. No payment gateway or automatic transaction processing is currently required.
+- Delivery is within Ukraine using Nova Poshta or Ukrposhta. The exact delivery fields, delivery payment/deposit rules, prepayment options and refusal/return handling remain open and must be worked out with the user.
+- The mother and aunt should both be able to access the same admin and manage the shop's records.
+- OLX is a separate operational area to investigate. The mother has her own OLX account and the aunt has her own OLX account. Each account contains both shop-product listings and listings for that person's private belongings.
+- The user wants to investigate whether OLX conversations and relevant listing/order management can be brought into the admin for both accounts, while keeping the two account owners' work distinguishable.
+- OLX sales of personal belongings must be kept separate from shop activity: they must **not** enter the shop's product stock, shop sales revenue, shop orders or shop accounting. They may still need a separate personal-sales workspace so each woman can manage her own private listings/conversations if the OLX API and permissions allow it.
+
+### Current proposed admin structure — to validate, not a final specification
+
+1. **Products** — central catalogue of shop products, source information, variants, manager-set UAH prices and stock.
+2. **Orders** — shop orders created from the customer order form; order status, customer/delivery data, payment requisites and manual payment verification, dispatch and tracking.
+3. **OLX** — investigate connecting both accounts, displaying conversations/listings and distinguishing shop listings from personal-item listings. Shop-related OLX orders may connect to shop accounting; personal-item activity must remain outside it.
+4. **Settings** — manager access, shop payment requisites, delivery defaults and other shared settings.
+
+Instagram conversations remain in Instagram for now. The admin is not intended to become an Instagram messaging inbox in this current phase. If later research finds a useful and permitted integration, it can be reconsidered separately.
+
+### Accounting boundary — essential design rule
+
+Every OLX-originated sale/listing must be classified before it can affect shop accounting:
+- **Shop product:** may link to a central shop product and, when it becomes a real order/sale, affect shop stock and shop sales records according to the agreed workflow.
+- **Personal item:** belongs to the relevant account owner (mother or aunt) and remains outside shop stock, shop revenue and shop order reports.
+
+Do not infer that a listing is a shop product solely because it appears in an OLX account. Do not merge the two OLX accounts or attribute personal-item proceeds to the shop. The exact classification UI and whether it can be inferred from selected product links remain to be designed.
+
+### To investigate — OLX
+
+- Official OLX Ukraine API availability and current documentation.
+- Whether the API supports both account owners' use cases, account authorisation, listing management, message/conversation access, order data and webhooks/notifications.
+- Partner access, approval, account-type requirements, scopes, rate limits and any fees.
+- Whether a single admin can securely connect two independently owned OLX accounts without sharing passwords or bypassing account controls.
+- Whether personal listings and shop listings can be identified reliably and kept in separate workspaces/reports.
+- If messaging access is unavailable through an approved API, keep conversations in the native OLX apps/site and avoid promising inbox integration.
+
+### To investigate — order and fulfilment details
+
+- Exact fields in the customer order form, including product/variant/quantity and recipient details.
+- Whether the order form can be sent as a link in Instagram Direct and what confirmation channel is available after submission.
+- Which customer notifications can be sent automatically, through which channel, and under what platform restrictions. Do not assume an email address exists or that Instagram permits an arbitrary follow-up message outside its messaging window.
+- Shop payment requisites, payment amount composition and how managers verify incoming transfers.
+- Nova Poshta and Ukrposhta fields and whether any delivery API integration is useful later.
+- Delivery prepayment/deposit, refused parcels, return costs and cancellation handling.
+- Export/report requirements for shop-only sales and money records.
+
+### Explicitly not in the current first phase
+
+- Customer-facing chatbot or automated sales conversation.
+- Replacing Instagram Direct with an admin inbox.
+- Online card checkout or payment gateway.
+- Treating personal OLX sales as shop sales.
+- Assuming OLX API access or message integration before official capability/permission checks.
+
+### Supersession note
+
+Earlier sections of this working log that say Instagram customers talk to a bot, that the bot performs the sales conversation, or that Telegram is the immediate manager interface describe an older direction and are **not the current first-phase plan**. The latest plan is admin-first, human-managed Instagram conversations, order-form-based order capture, and OLX feasibility research. The bot remains a possible later phase.
+
+---
