@@ -265,3 +265,8 @@ Interpretation:
 
 ### Next inspection
 Continue with the **Scheduled content** card from Professional Dashboard. Inspect supported formats and management actions (view, edit, reschedule, delete) without changing or publishing any scheduled item. To conserve screenshot allowance, the owner can type the visible options/statuses instead of sending another screenshot.
+
+
+### Follow-up clarification — 8 December 2026
+
+The owner clarified that there are no separate management buttons visible on the Professional Dashboard itself. The Scheduled content card is an entry point; its destination screen and available controls have not yet been inspected. Do not infer that scheduling controls are absent from the feature entirely based only on the dashboard card.
