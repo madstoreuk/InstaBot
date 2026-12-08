@@ -239,3 +239,31 @@ Use “saved product record” or “internal product card”. Do not use “Dra
 - A product may have multiple saved supplier URLs, simply listed under that product.
 - Do not add seller-rating fields, verification labels, promotion/discount status, notes, reminders, last-checked metadata or other supplier-evaluation features. Managers will open the saved links and inspect offers themselves.
 - The requirement is only to keep the URLs conveniently available on the internal product card.
+
+
+## Lightweight visual supplier-page parser — latest discussion, 8 December 2026
+
+**Status: investigation proposal; not yet an approved implementation requirement.**
+
+The user wants the next discussion to start by thinking through a small visual parser for AliExpress, rather than adopting a large scraper/parser pipeline.
+
+Initial intended direction:
+- The input is one product URL.
+- Investigate opening/rendering the visible product page in the **UK AliExpress storefront/market**, regardless of whether the administrator is physically in Ukraine. Do not let the administrator's physical location silently determine the target market.
+- Inspect the page visually and read visible text/images, including AliExpress-generated product content only where it is actually displayed and accessible.
+- Extract useful product information for the internal product record. Price, discounts and other commercial data are explicitly not the purpose of this lightweight parser.
+- Translate the collected information into Ukrainian.
+- Product variants/options are to be added manually by the administrator. Automatic option/variant extraction is not a requirement for this lightweight parser.
+- Preserve the original URL and make extracted information reviewable before it is saved to the product record.
+- Do not bypass login, CAPTCHA, anti-bot controls or other technical restrictions. If the page cannot be accessed through an allowed route, report the limitation and leave a manual fallback.
+
+Feasibility questions for the investigation:
+- Can the tool consistently request/render the UK market when the administrator is in Ukraine?
+- How do cookies, account state, delivery destination, language and regional redirects affect the rendered page?
+- Can a lightweight browser-rendered page plus visual/text analysis provide enough useful information without a full scraping pipeline?
+- What is the simplest permitted and maintainable technical approach, and what are its real operating costs?
+
+This proposal supersedes earlier parser discussion that assumed extraction of all supplier prices/options or a Ukraine-market target for this specific lightweight visual-parser idea. It does not change the separate requirement that AliExpress, Temu and other sources may be supplier links. Temu feasibility remains a separate investigation.
+
+### Manual variants — latest clarification
+For the current Products workflow, the administrator will add product variants/options manually. Do not make automatic variant extraction or combination-matrix parsing a prerequisite for the first Products implementation. The exact variant editor fields and layout remain to be discussed.
