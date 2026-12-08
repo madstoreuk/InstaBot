@@ -161,6 +161,8 @@ A direct inspection of the shop's Instagram Professional account was recorded in
 
 ## Confirmed — web admin as the main workspace and Instagram human handoff (8 December 2026)
 
+**This decision supersedes the earlier 3 December Telegram-first manager-admin statements in this file.** Telegram is now notification-only; the web admin is the main workspace.
+
 - The web admin panel is the manager's main workspace; it is internal-only, not a public shop or customer catalogue.
 - The admin panel owns product/catalogue management, orders and manual statuses, dialog/handoff tracking, and store settings.
 - Instagram Direct remains the customer-facing conversation and order channel.
