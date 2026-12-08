@@ -66,10 +66,10 @@ Detailed business rules for the order form, statuses, deposits, returns and stoc
 - No manager accounts were created and no credentials were added to Vercel.
 
 ### Verified blockers / not yet complete
-- Vercel project instabot currently has no environment variables configured. The preview login cannot authenticate until NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are added to the Preview environment.
+- NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY have now been added to the Preview environment for feature/admin-foundation only. Production environment variables were not changed.
 - Supabase public tables have RLS enabled but the read-only policy inspection returned no policies. Do not enable product CRUD until authenticated-manager policies are deliberately designed and tested.
 - No Supabase schema or RLS policy was changed in this authentication slice.
-- The latest Preview deployment for commit d8bf620c9d6d763e4fa93bd0c90ae9c0afebb837 was queued at the time of this update; build success has not yet been verified.
+- Preview deployment for commit 12c7dae888c47d8540edfde78e43272f9ebb073c compiled successfully, passed type checking and generated all static pages; final deployment readiness was still pending at last check.
 
 ## Current next step
 
