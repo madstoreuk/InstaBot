@@ -157,3 +157,18 @@ A direct inspection of the shop's Instagram Professional account was recorded in
 
 **Still unverified:** whether the professional account subtype is Business or Creator; whether a Facebook Page is linked anywhere outside the inspected screens; the precise controls/limits available in FAQ configuration beyond the observed four-question limit; account eligibility for Instagram Messaging API, Marketing Messages and Meta Business Agent; and whether the built-in FAQ/automation tools can be managed through an API.
 
+
+
+## Confirmed — web admin as the main workspace and Instagram human handoff (8 December 2026)
+
+- The web admin panel is the manager's main workspace; it is internal-only, not a public shop or customer catalogue.
+- The admin panel owns product/catalogue management, orders and manual statuses, dialog/handoff tracking, and store settings.
+- Instagram Direct remains the customer-facing conversation and order channel.
+- Telegram is for supplementary notifications (for example new orders, human handoff requests and important integration incidents) with links into the admin panel. Do not build a parallel full Telegram admin.
+- When a customer asks for a manager, create a handoff record in the admin, pause the bot for that conversation, and notify the manager in Telegram.
+- Provide a link to the customer's Instagram profile when a usable username is available. The manager can open the profile and tap Message in Instagram. A deep link to the exact existing Direct thread is not required and must not be promised.
+- The manager handles the conversation in Instagram and uses the admin panel to explicitly resume the bot afterwards.
+- The exact profile-field availability and Conversation Routing/thread-control implementation remain subject to official Meta API verification before production.
+
+See [Admin dialogue handoff](ADMIN_DIALOG_HANDOFF.md).
+
