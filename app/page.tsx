@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SignOutButton } from "@/components/sign-out-button";
 
 type Variant = { id: number; label: string; stock: string; price: string; active: boolean };
 type Product = { id: number; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
@@ -55,7 +56,7 @@ export default function Home() {
         <div className="sidebar-bottom"><span className="status-dot" /><span>Демонстраційний режим</span></div>
       </aside>
       <section className="main-area">
-        <header className="topbar"><div className="mobile-brand"><span className="brand-mark">i</span><strong>InstaBot</strong></div><div className="breadcrumb">Магазин <span>/</span> {title}</div><div className="manager"><span className="avatar">М</span><span>Менеджер</span></div></header>
+        <header className="topbar"><div className="mobile-brand"><span className="brand-mark">i</span><strong>InstaBot</strong></div><div className="breadcrumb">Магазин <span>/</span> {title}</div><div className="manager"><span className="avatar">М</span><span>Менеджер</span><SignOutButton /></div></header>
         <div className="content">
           <div className="page-heading"><div><p className="eyebrow">РОБОЧИЙ ПРОСТІР</p><h1>{title}</h1><p className="subheading">Товари магазину та їхня наявність для відповідей покупцям у Direct.</p></div>{section === "products" && <button className="primary-button" type="button" onClick={openNew}>＋ Додати товар</button>}</div>
           {section === "products" && <>
