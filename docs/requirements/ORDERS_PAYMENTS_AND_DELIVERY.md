@@ -159,3 +159,52 @@ These may be reconsidered separately only if the user asks.
 Build this as a simple, mobile-friendly, shared internal admin system. Start with accurate shared product/stock records and a dependable order lifecycle. Do not add a chatbot, a public webshop or payment integrations. Before coding, inspect the current InstaBot repository and Supabase schema and reconcile older documents so that cancelled bot assumptions do not accidentally drive implementation.
 
 **No application code, database schema, Meta settings, production deployment or customer-facing behaviour is changed by this document.**
+
+
+## 11. User-confirmed order workflow additions — 8 December 2026
+
+The following details were confirmed after the initial outline above and take precedence where earlier wording is less specific.
+
+### Order lifecycle
+
+1. Customer submits the order form; the order appears in the admin and is linked to the Instagram customer/conversation wherever the available Meta identifiers and form handoff allow.
+2. Administrator reviews the order and uses a prepared payment-instructions message. The message is visible in the order and can be copied with one tap. The admin also provides an action to open the relevant Instagram conversation/customer destination.
+3. Customer sends a Direct message saying that payment has been sent, or otherwise reports payment. The incoming message event must appear in the admin and be associated with the relevant order where reliable matching is possible. Show a distinct state such as **«Покупець повідомив про оплату»** and notify the administrator.
+4. A customer statement or screenshot is not proof of receipt. The administrator checks the actual bank transaction and explicitly confirms payment in the admin. Only then is the sale recorded and the applicable shop stock reduced according to the confirmed stock rule.
+5. A paid order remains visible as awaiting dispatch. It must not be marked complete merely because payment was received.
+6. After dispatch, the administrator selects the carrier, enters the tracking number and uses a prepared tracking message. The message is visible and copyable; an action opens the same customer's relevant Instagram conversation so the administrator can paste and send it manually.
+7. Once tracking information is saved and dispatch is confirmed, the order moves to **«Відправлено»** / completed fulfilment state. Preserve its order and payment history.
+
+### Admin-first manual Instagram actions
+
+- Each order must visibly identify the customer and provide an Instagram destination action associated with that order. Prefer the exact Direct thread if Meta exposes a reliable deep link; otherwise use the best verified fallback (profile or relevant Instagram destination) and do not pretend it opens the exact thread.
+- Provide one-tap copy controls for prepared messages, at minimum:
+  - payment instructions / requisites and amount;
+  - optional payment follow-up (wording to be defined);
+  - dispatch confirmation with carrier and tracking number.
+- Message text should be generated from the order's actual saved fields, shown for review, and copied to the clipboard. The administrator sends it manually in Instagram; do not send it through the Meta API.
+- The order screen should make the next required action obvious: review order, send payment details, verify reported payment, prepare/record dispatch, or send tracking details.
+- Keep the action context tied to the order (order number, customer, items) so the administrator can return to the correct record after switching to Instagram.
+
+### Status distinctions
+
+At minimum, keep these events/states distinct:
+- New order submitted.
+- Payment instructions prepared/sent manually (recording the admin action is desirable; do not claim Instagram delivery was verified).
+- Customer reported payment sent — unverified.
+- Payment verified by administrator.
+- Paid, awaiting dispatch.
+- Dispatched with carrier and tracking number.
+- Fulfilment complete.
+
+Do not collapse customer-reported payment into verified payment. Do not reduce stock twice (payment confirmation is the sale/stock event; dispatch is a separate fulfilment event).
+
+### Meta/API feasibility boundary
+
+Receiving a new incoming Direct message event and showing it in the admin is a required capability to investigate and implement subject to the actual Instagram API product, permissions, webhook subscriptions and App Review. The app may flag likely payment-related wording, but such detection is only a notification aid; it must never automatically verify payment. Do not promise that every message type, attachment or exact-thread deep link is available until tested against the selected Meta API path.
+
+The Meta 24-hour messaging window does not require the app to send these prepared messages: the administrator copies the text and sends it manually in Instagram. This is the intended approach for payment details and tracking updates.
+
+## 12. Explicitly not authorised by this requirements update
+
+This update records product requirements and does not itself authorise database migrations, Meta app creation/configuration, permissions, webhook deployment, changes to Supabase RLS, or Production deployment. Inspect current code, database state and Meta capabilities before implementing each slice. Production remains untouched.
