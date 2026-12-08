@@ -158,53 +158,56 @@ This confirms that the next change should be a backward-compatible schema design
 
 ## Product list, expanded product card and stock tracking — discussion started 8 December 2026
 
-**Status:** Discussing. The items below record the user's direction from the discussion; unresolved implementation details remain open. This section does not authorise coding yet.
+**Status:** Discussing. This section records the user's direction for the Products area only. Orders and sales workflows are explicitly out of scope here.
 
 ### Confirmed by user in this discussion
 
 #### Product list and card interaction
-- The Products area is one section of the internal web admin application.
-- It must have an obvious **Add product** action.
-- After a product is added, it appears in the Products list as a product card.
-- The user expects a card to show the current stock quantity without needing to open it.
-- Selecting a card should expand its details inline within the admin experience. It should feel like an application workspace, not navigate to a separate public product page.
-- The expanded card contains the product's full information. Its exact block structure is still being discussed.
-- The expanded information should be divided into meaningful blocks (for example, characteristics and description). Each relevant text block should have its own Copy action, so a manager can copy only that block without selecting text manually.
-- The interface must be designed mobile-first, with touch-friendly controls and copy actions.
-- The expanded card must provide a product deletion action. Deletion must require a clear confirmation step to prevent accidental removal. The final deletion/archive behaviour is still open; see the assistant proposal below.
+- Products is one section within the internal web admin application.
+- The Products list has an obvious **Add product** action.
+- After a product is added, it appears in the list as a product card.
+- The card shows the current physical stock quantity.
+- Selecting a card expands its details inline within the admin interface; it does not navigate to a separate public product page.
+- The expanded card contains the product's full information, organised into blocks. The exact block structure remains to be discussed.
+- Relevant text blocks (for example, characteristics) have their own Copy action, so the manager can copy only that block without selecting text manually on a phone.
+- The interface must be mobile-first and touch-friendly.
+- The expanded card has a Delete action with a confirmation prompt. Whether used products should be archived rather than permanently deleted remains undecided.
 
-#### Stock: available and expected
-- The product record/card must show the current physical shop stock.
-- The product editor/card must allow the manager to record an additional quantity that has been ordered from a supplier but has not arrived yet (example: 2 physically available, 15 expected).
-- Expected quantity must remain distinct from physically available quantity.
-- When the delivery arrives, the manager records receipt so the expected quantity is transferred into actual shop stock. Supplier ordering or supplier availability must not silently increase shop stock.
-- The user wants this stock information retained centrally so that later sales and accounting records can be brought together.
+#### Product availability and supplier stock expected
+- The product record/card shows the current physical stock.
+- The product editor/card allows the manager to record quantity ordered from a supplier but not yet received (example: 2 physically available, 15 expected).
+- Expected quantity is separate from physical stock and must not be presented as available stock.
+- When the delivery arrives, the manager records receipt so the quantity becomes physical stock.
+- The product area needs a simple way to mark a product unavailable / out of stock.
 
-#### Sales and future order connection
-- The intended outcome is that a completed sale reduces the relevant product stock (for example, one unit sold means one fewer unit in stock).
-- The Products section must be designed to connect to the separate Orders workflow, rather than becoming an order-management screen itself.
-- The exact event that commits a stock reduction (manager accepts order, payment confirmed, dispatch, or another explicit point) remains open and must be decided in the Orders requirements. Merely submitting an unreviewed customer order form must not silently count as a completed sale.
-- Sales and stock changes need a durable history so later reporting/accounting can be based on actual records.
+### Assistant proposals — not approved
 
-### Assistant proposals — not yet approved
+- Consider an optional stock movement history later, but it is **not currently a confirmed requirement**. The user asked whether it is necessary; no decision has been made.
+- Consider archive instead of permanent deletion for products already used elsewhere, to preserve historical references. The deletion/archive rule remains open.
+- Keep the admin database as the source of truth. If spreadsheet output is needed later, consider exports rather than two independently editable stock lists. No Google Sheets integration is approved.
 
-1. **Stock movement history (recommended):** instead of only overwriting a quantity, record each stock change with a reason and timestamp: opening balance/manual correction, supplier receipt, confirmed sale, customer return, damaged/lost/write-off, or cancellation reversal. The product card can show the current balance, while a compact history explains why it changed.
-2. **Track stock at the correct level:** if a product has selectable variants/combinations, track stock per sellable combination where the manager distinguishes them; otherwise use one product-level quantity. Avoid showing a single misleading total when the customer can order a particular size/colour/model that has a different balance.
-3. **Show three separate quantities where applicable:** physically available; expected from supplier; and optionally reserved for accepted but not yet fulfilled orders. A reserved quantity is a proposal only and should not be added until the order workflow is defined.
-4. **Preserve records when a product is removed:** prefer an Archive/Deactivate action for products already referenced by orders or stock movements. A destructive permanent delete could break historical order and accounting records. A confirmation dialog is required either way; whether permanent deletion is allowed for never-used drafts remains open.
-5. **Keep the database as the source of truth:** do not make a Google Sheet a second independently editable inventory database. If the managers need spreadsheets, add a controlled export first; consider one-way Google Sheets sync only after the required reports and ownership of edits are clear.
-6. **Keep accounting out of the product card:** the card should provide reliable product, stock and sales-related source records. Detailed income/expense, payment reconciliation and tax/bookkeeping views belong in a separate accounting/reporting area, connected to the same underlying orders and stock movements.
+### Explicit boundary: Products versus Orders
 
-### Open questions to resolve gradually
+The Products section is limited to creating and maintaining product information, availability, physical stock and expected supplier quantities.
+
+The following belong to the separate **Orders** section and must not be specified or implemented as part of Products:
+- receiving or accepting customer orders;
+- recording sales;
+- decreasing stock because an order was sold;
+- reserving stock for orders;
+- cancellations, returns and order-related stock reversals;
+- order-linked accounting.
+
+The point at which an order changes stock, if and when that workflow is designed, belongs in the Orders requirements. Reserved stock and pre-orders are not part of the current Products scope.
+
+### Open questions for the Products discussion
 
 - What exact blocks should appear in the expanded product card, and in what order?
 - Which fields are mandatory when adding a product, and which can be completed later?
-- Should expected stock be recorded as one total or as separate supplier deliveries with dates/notes?
-- Should managers be able to reserve stock for accepted orders, and when?
-- At what precise order status should stock decrease? How should cancellation, non-payment, return and exchange restore or change stock?
-- Should the list show total stock, available stock, or both when some units are reserved?
-- What is the permitted deletion behaviour for products that have already appeared in orders or accounting records?
+- Should expected stock be a simple quantity, or should the manager be able to record separate incoming supplier deliveries?
+- What should Delete do for a product already referenced elsewhere: permanent deletion, archive, or a context-dependent rule?
+- Is stock movement history worth adding, or is a simpler current-quantity plus expected-quantity model sufficient?
 
-### Scope boundary
+### Scope reminder
 
-This discussion is about Products: product creation, product information, product cards, stock and the product-side connection to sales. Customer order forms, order statuses, payment verification, detailed bookkeeping, OLX and external spreadsheet integrations remain separate topics. Do not implement those workflows as part of the Products section merely because their records connect to it.
+This section does not define order handling, sales, accounting, Instagram comment automation, notifications, OLX or customer-facing pre-orders. Those topics must be discussed separately and added to their own documents only when appropriate.
