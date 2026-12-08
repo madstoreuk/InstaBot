@@ -1,0 +1,154 @@
+<!-- Moved into the section requirements folder on 8 December 2026. This document is a working requirements record; confirm current status before implementation. -->
+
+# Product import, manual pricing and selectable variants
+
+**Status:** requirements captured on 8 December 2026. This document records the confirmed direction and a proposed implementation model. It does not authorize public Shop publication or any MadStore changes.
+
+## Confirmed by user
+
+- InstaBot must not calculate a selling price using a multiplier or other automatic pricing formula.
+- The manager/shop owner enters the final selling price manually.
+- Supplier price may be extracted for reference, but it must not be converted automatically into a selling price or treated as the approved customer price.
+- Suppliers may offer many colours, sizes, models or other option values, but the shop does not necessarily sell every value.
+- The manager must be able to choose which option values and which actual combinations the shop will offer, conveniently in the admin interface.
+- The product assortment is mixed (different toys, sometimes pyjamas and other products), so option names cannot be hard-coded to only Color and Size.
+
+## Proposed product preparation flow
+
+1. Manager submits one supplier product URL.
+2. Import stage extracts the supplier's page data, images/video, option groups/values, and real supplier SKU/combination data where available.
+3. Imported information is shown as a **draft proposal**, not published product data.
+4. Manager chooses which option groups and values the shop will offer.
+5. The UI presents only combinations supported by the supplier data where that data exists. The manager can disable unwanted combinations individually. If the source only provides independent option lists and no reliable combination matrix, the UI must clearly label combinations as inferred/potential and require manager review before they become sellable.
+6. Manager enters the final selling price manually. A single product price can be used by default; an individual combination may have its own manually entered price only when needed.
+7. Manager reviews product copy, photos, selected options, prices and availability, then explicitly saves the product as a draft. Saving never publishes an Instagram Shop or sends customer messages.
+
+## Admin interaction proposal
+
+### Option selection
+- Show each extracted option group as a section, e.g. Колір, Розмір, Модель, Комплектація, or another supplier-provided label.
+- Each value has a clear include/exclude control. Start with all source values unselected or visibly marked as suggestions; the manager deliberately selects the values the shop will sell.
+- Provide simple group-level actions such as Обрати всі / Зняти всі, while preserving the ability to choose individual values.
+- Do not force the manager to create every theoretical Cartesian combination.
+- Show actual supplier combinations as rows with their option values, source SKU/reference if available, source price (reference only), and a manager-controlled Продавати toggle.
+- The manager can exclude a colour/model/size or one specific combination without deleting the supplier's original source data.
+- If a supplier has no combination-level stock or SKU data, do not fabricate it. Allow the manager to define only the combinations they confirm.
+
+### Manual pricing
+- Product selling price is entered by the manager; no multiplier, rounding formula, automatic markup, or currency conversion.
+- All customer-facing selling prices are entered in Ukrainian hryvnia (UAH, ₴). No GBP fields or automatic currency conversion.
+- Existing product-level price remains the default selling price.
+- Optional combination-level selling price override is manually entered in UAH and is blank unless the manager needs a different price for that combination.
+- Extracted supplier price and currency are kept separately as source/reference data and are never shown to customers as the shop's price.
+- No automatic sale/discount price generation.
+
+### Availability and stock editing
+- Availability and stock must be editable in the product editor, not left for a later separate workflow.
+- Product-level availability remains manager-controlled for products without variants.
+- Every selected sellable combination has its own manager-editable availability and stock quantity.
+- A combination with quantity 0 remains in the product data and is shown as out of stock; do not delete or silently hide it.
+- The manager can change a combination from out of stock to available by editing its quantity/status.
+- Do not automatically decrement stock in the first version unless a later order workflow explicitly implements and verifies it. Do not assume supplier availability equals the shop's stock.
+- If the shop does not track an exact quantity for an item, allow a simple in-stock / out-of-stock state rather than forcing a fabricated number.
+
+## Proposed data model direction (not yet implemented)
+
+The current database has products.price and a simple product_variants table with one label/value row and optional price_override. That shape is not sufficient to represent an explicit multi-axis combination matrix cleanly.
+
+A normalized extension should distinguish:
+- **Imported source data:** raw/extracted supplier option groups, values, SKU/combination records, source prices/currency and diagnostics. Preserve what the parser found, including values the shop does not sell.
+- **Shop option groups and values:** the subset the manager elects to offer.
+- **Shop combinations:** explicit sellable combinations, each linking to the selected option values that form it; each has its own enabled/availability state and optional manually entered price override.
+
+The exact table names, migration plan and compatibility path for existing product_variants references must be designed after reviewing the current database schema, RLS policies and migration history. Do not drop or repurpose the existing table blindly.
+
+## Guardrails
+
+- Category-neutral: no fixed Color/Size-only schema.
+- No automatic selling-price formula.
+- Never silently turn supplier options into active shop variants.
+- Never invent combinations, source prices, stock, dimensions, materials or other product facts.
+- Preserve source values for audit/review; manager choices are separate from parser findings.
+- Keep InstaBot independent from MadStore's database, UK/GBP assumptions, code deployment and Make scenario.
+- Keep customer-facing Shop products unpublished until the owner explicitly approves launch.
+
+## Next implementation slice
+
+1. Review the existing InstaBot product schema, RLS and migration history.
+2. Design a backward-compatible schema extension for option groups, option values and explicit combinations.
+3. Build the mobile-first product editor selection experience against that model.
+4. Add the supplier URL import pipeline with Ukraine as the target destination, preserving source locale/currency and reporting redirects or missing data.
+5. Test a real supplier product with non-rectangular / partially selected variants before declaring the import flow ready.
+
+
+## Database review findings — 8 December 2026
+
+Read-only inspection of the InstaBot Supabase project confirmed:
+- products.price is required and has a non-negative check; it is suitable as the manager-entered default selling price.
+- product_variants currently stores one label/value per row and optional price_override. It cannot by itself encode which multiple option values form one exact combination.
+- product_images and product_variants reference products.id. Existing order_items also references products, so preserve current product IDs and relationships.
+- The relevant product tables have RLS enabled, but the read-only inspection returned no policies for products, product_variants or product_images. Do not expose direct browser access or add public policies as a shortcut. Keep privileged access server-side and design authenticated manager authorization/RLS deliberately before enabling product editing.
+- The live database has the product/order/restock tables, while the migration history visible through Supabase lists only the two 3 December restock/conversation migrations. The origin of the pre-existing product schema is not represented in the listed migration history. Reconcile schema provenance before applying migrations; do not assume a clean migration baseline.
+- No schema, policy, table or data was changed during this inspection.
+
+This confirms that the next change should be a backward-compatible schema design plus a proper migration baseline review, not an immediate destructive rewrite of product_variants.
+
+
+## Additional confirmed corrections — 8 December 2026
+
+### Currency
+- The shop's selling currency is Ukrainian hryvnia (UAH, ₴), not GBP.
+- The manager enters all final selling prices manually in UAH. No automatic pricing formula, markup, rounding or currency conversion.
+- Supplier source prices may be preserved separately with their original currency/context for reference only.
+
+### Stock and availability in the editor
+- The product editor must include stock/availability controls as part of the same variant editing experience.
+- For each selected combination, the manager can set its own quantity and/or a simple in-stock/out-of-stock state.
+- Quantity 0 means out of stock, but the combination remains saved and can be re-enabled by editing its stock.
+- For products without variants, provide product-level stock/availability controls.
+- Supplier stock must not overwrite shop stock. Automatic stock decrement is not part of the first implementation slice unless separately approved and tied to verified order events.
+
+### Parser cost and approach
+- Do not make the paid MadStore Make.com/Scrape.ly pipeline a prerequisite for InstaBot.
+- Do not rebuild the same paid dependency under a different name.
+- Investigate a low-cost, preferably free-first assisted import approach before choosing a provider:
+  1. Fetch the supplier URL server-side and inspect page metadata, embedded structured data and available page text where legally and technically accessible.
+  2. Extract image/video URLs and option/SKU data when present in the page response.
+  3. Use lightweight parsing and normalization for common fields; preserve raw source data and report missing/uncertain fields.
+  4. Consider optional image text/visual analysis only if it materially reduces manual work and its actual API cost/free quota is known. Do not assume paid Gemini or another AI API is free.
+  5. Provide a practical review/edit form so the manager only fills missing or uncertain fields instead of retyping everything.
+- Investigate AliExpress region/language handling separately: Ukraine destination, source locale (Russian/Ukrainian to be confirmed), original URL preservation, and price currency/context. The user's UK browser redirect must not set the shop's market.
+- Compare realistic access, reliability, maintenance burden and cost of direct page parsing versus any third-party service. Do not bypass login, CAPTCHA, DRM, anti-bot controls or other access restrictions. If page extraction is blocked or incomplete, return a clear diagnostic and allow assisted manual completion.
+- No parser provider, paid plan, Make scenario or API subscription is approved yet.
+
+### Status
+- UAH selling prices: **Confirmed by user**.
+- Per-combination stock/availability editable in product editor: **Confirmed by user**.
+- Avoid making paid MadStore parser pipeline mandatory: **Confirmed direction from user**.
+- Specific free/low-cost extraction technology: **To investigate; not selected**.
+
+
+## Additional source platforms — 8 December 2026
+
+### Confirmed by user
+- The shop sources products not only from AliExpress but also from Temu.
+- The import capability must therefore not be designed as AliExpress-only.
+
+### Product-source design
+- The manager should be able to submit a product URL and the system should identify the source platform where possible.
+- Use source-specific import adapters behind one common, category-neutral product draft format. Initial source candidates include AliExpress and Temu; keep the design extensible for additional supplier websites.
+- The shared draft format should cover title, source description/text, image/video references, general attributes, option groups/values, actual combinations/SKU data when legitimately and reliably available, source price with original currency/context, original URL, resolved URL and extraction diagnostics.
+- Do not assume the same extraction method, page structure, locale controls or available fields work on both platforms.
+- Do not invent missing fields or combinations. The manager reviews and completes only what could not be extracted.
+- Store manager-approved Ukrainian product copy, UAH selling price, selected sellable combinations and shop stock separately from supplier-source data.
+
+### Terms and access constraints to investigate
+- Temu's published Terms of Use include restrictions on automated access/crawling/scraping and on commercial use of information/content from its services without permission. The exact applicable terms depend on the relevant market/entity and must be reviewed before implementing any automated Temu extraction.
+- Do not build a Temu adapter that bypasses access controls, anti-bot systems, login, CAPTCHA or other technical restrictions, or that violates applicable platform terms.
+- Investigate whether Temu offers an expressly permitted affiliate, seller, partner, export or other product-data route suitable for this use. If no permitted automated route exists, use a user-assisted import path (e.g. URL plus manager-provided product details/media or a permitted export) rather than pretending direct scraping is approved.
+- AliExpress and Temu must be evaluated separately for access permission, technical feasibility, region/language handling, reliability, maintenance and cost.
+
+### Status
+- AliExpress and Temu as product sources: **Confirmed by user**.
+- One universal product draft format with separate source-specific adapters: **Assistant technical proposal**.
+- Automated Temu extraction: **Not approved / legal and platform-terms feasibility to investigate first**.
