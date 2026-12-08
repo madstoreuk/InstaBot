@@ -114,3 +114,28 @@ Official references checked:
 - Instagram Webhooks setup and comments limitations: https://developers.facebook.com/docs/graph-api/webhooks/getting-started/webhooks-for-instagram/
 - Instagram Webhooks reference (`messages` and `comments` payload fields): https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/
 - Instagram Messaging changelog (28 October 2026 `handoff_reason`): https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
+
+
+## 14. Correction: verified Instagram Login webhook route — 8 December 2026
+
+The earlier note in section 13 mixed the legacy Instagram Graph API / Facebook Login webhook setup with the separate Instagram API with Instagram Login. This distinction is important. The official **Instagram API with Instagram Login → Setup Webhooks Subscriptions** guide was opened and checked directly:
+
+https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/webhooks
+
+It explicitly documents:
+- Instagram Login webhook subscriptions on `graph.instagram.com` using an Instagram User access token.
+- The account-level subscription endpoint `POST /<IG_USER_ID>/subscribed_apps` with `subscribed_fields=comments,messages`; this is not the Page `/{page-id}/subscribed_apps` flow.
+- `comments` events for comments on media owned by the connected Instagram professional account, requiring `instagram_business_manage_comments`.
+- `messages` events for incoming Direct messages, requiring `instagram_business_manage_messages`.
+- `instagram_business_basic` is required for all webhook fields.
+- Standard Access is sufficient when the app serves the professional account it owns/manages; Advanced Access is required when serving accounts the app does not own/manage.
+- App must be in Live mode for Meta to send webhook notifications. The endpoint must handle verification and event notifications, validate signatures, and deduplicate retries.
+- Comment event subscriptions are available through the Instagram-only route; the legacy Facebook Login guide's Page-subscription requirement does not apply to this separate route.
+
+**Reels qualification:** the Instagram Login webhook guide does not state the legacy guide's blanket “Reels are not supported” limitation. The legacy Facebook Login / Instagram Graph API webhook guide does explicitly say Reels are not supported, but that statement must not be copied onto the Instagram Login route. The Instagram Login guide describes `comments` on owned Instagram media generally and gives no explicit Reels exclusion. Treat comment events for Reels as supported by the documented general scope but still verify against a real Reel after app setup; do not use the legacy limitation as a blocker.
+
+The Instagram Login guide's sample message payload includes sender-scoped ID, timestamp, text when the incoming message is text, and attachment metadata/URLs for supported attachments. This is enough to implement a lightweight activity feed and flag likely payment reports; it is not a full inbox or bank-payment verification.
+
+The older section 13's statements that the documented comment webhook necessarily requires a Facebook Page and that Reels are unsupported apply to the other/legacy route only. The selected architecture for InstaBot remains **Instagram API with Instagram Login**, not Facebook Login. No Facebook Page should be required for this integration.
+
+Implementation implication: once the user creates the Meta app, configure Instagram Login, request `instagram_business_basic`, `instagram_business_manage_comments`, and `instagram_business_manage_messages`, subscribe to `comments` and `messages`, and subscribe the Instagram professional account via its `/{ig-user-id}/subscribed_apps` endpoint. Then test ordinary post and Reel comments plus incoming Direct messages before considering this integration complete.
