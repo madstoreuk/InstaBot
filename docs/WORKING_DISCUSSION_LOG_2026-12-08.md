@@ -1,131 +1,58 @@
-# Working discussion log — 8 December 2026
-
-**Purpose:** preserve the live discussion, assistant proposals, unresolved choices and the user's current thinking so they are not lost between chats.
-
-**Status:** working notes, not an approved specification. Nothing in the proposal sections below should be treated as a user-approved requirement unless explicitly marked as such.
-
-## 1. What the user clarified today
-
-- The user wants to continue building an InstaBot. The idea of helping the user's mother create Instagram Reels is an additional need to consider, not a reason to abandon the bot.
-- The mother has said she would like sales to be recorded automatically so that she can later export/download the records. She also says some tasks are easy enough for her to do herself. The user questions whether asking her to do repetitive work defeats the goal of saving her time.
-- The user wants the assistant to preserve its proposals and discussion outcomes in this GitHub repository. The user may be busy/on the move and may not read long explanations immediately.
-- The user has not approved a final feature list or implementation design in this conversation.
-
-## 2. Assistant proposals discussed — Reels/content helper
-
-These are proposals from the assistant, not confirmed requirements.
-
-### Proposed concept
-
-A low-cost Python-based helper controlled through Telegram, intended to reduce the time the mother spends preparing Reels. It is not an AI video generator and should not depend on paid AI video-generation services.
-
-### Possible workflow (proposal only)
-
-1. Manager sends an AliExpress or supplier product URL to the Telegram bot.
-2. A parser collects available product information such as title, product images, model/variant clues and search keywords.
-3. The system searches for relevant product demonstration videos or source pages on Chinese platforms and supplier sources.
-4. It presents a small set of candidate clips/links for human review.
-5. The mother can add her own phone-shot clips.
-6. A Python editing pipeline assembles a small number of short vertical Reel drafts.
-7. The bot returns MP4 draft(s) in Telegram so the mother can review, save and publish manually to Instagram.
-
-The exact workflow, platform access and automation level remain open. In particular, it has not been confirmed that the mother wants the finished MP4 delivered directly in Telegram.
-
-### Candidate source platforms mentioned
-
-- Douyin — https://www.douyin.com/
-- Kuaishou — https://www.kuaishou.com/
-- Xiaohongshu / RED — https://www.xiaohongshu.com/
-- 1688 — https://www.1688.com/
-
-These are candidate places to investigate, not confirmed sources that can reliably or lawfully be downloaded from automatically.
-
-### Possible technical building blocks
-
-- Telegram Bot for the manager-facing workflow.
-- Python for orchestration and media handling.
-- FFmpeg as the likely primary video assembly engine.
-- MoviePy as an optional higher-level editing helper if needed.
-- OpenCV for extracting frames or inspecting clips if useful.
-- Ordinary templates, cuts, timing, overlays, captions and logo placement rather than AI-generated video.
-
-AI could optionally help brainstorm concepts, scripts, captions or clip order. It is not intended to perform the video editing or generate the video.
-
-### Important feasibility and rights distinction
-
-Finding a video or a link is different from obtaining a reusable video file. A clip being visible on a Chinese platform does not make it free for commercial reuse. Before a clip is included in a Reel for the shop, the owner should have permission or a suitable licence from the creator/supplier. Prefer supplier-provided downloadable marketing assets or explicit permission. Do not design around bypassing access controls, DRM, private-account restrictions or platform protections.
-
-Meta may limit recommendations for unoriginal or minimally transformed reposts. The content workflow should therefore favour the shop's own footage and genuinely useful original editing, and should not assume that adding a logo or captions makes third-party footage safe or original.
-
-## 3. Sales and order recording — user concern to resolve
-
-The user wants a bot and is considering implementing more of the repetitive operational work in it rather than relying on the mother to perform manual data entry.
-
-The mother's stated idea:
-- Sales should be recorded automatically.
-- She should be able to export/download the resulting records.
-
-The user's concern:
-- If the system still expects the mother to do repetitive recording herself, it may not save her time.
-- The bot should reduce the work rather than merely move it into another interface.
-
-No final order workflow was decided today. Before implementation, establish what event should create a sale/order record and what information is available from Instagram Direct or the actual payment process. Do not claim a sale is paid based only on a conversation, payment instruction being sent, or a manually entered status.
-
-## 4. Relationship to the existing InstaBot direction
-
-The repository already contains earlier decisions about:
-- Instagram Direct as the customer-facing messaging channel.
-- Telegram as the manager-facing bot/admin interface.
-- Product information and availability management.
-- Comment-to-Direct automation and customer handover.
-- Restock-interest subscriptions and Instagram Direct notifications, subject to Meta policy and API eligibility.
-- Manual payment at the initial stage.
-
-Today's discussion does not cancel those records. It does mean the overall priority and scope should be reviewed with the user before implementation. In particular:
-- Do not assume Reels tooling replaces the core InstaBot.
-- Do not assume all older planned features remain top priority.
-- Do not build a separate public webshop; the shop's customer-facing presence is the existing Instagram account.
-- Do not add a paid AI video-generation service.
-- Do not implement new features, change Meta settings, deploy, or alter production integrations solely because they appear in these working notes.
-
-## 5. Working rules for future discussions
-
-To prevent ideas being lost or confused with decisions:
-
-1. Preserve substantial new proposals and discussion outcomes in GitHub, in this working log or a dedicated document when the topic becomes large.
-2. Label each item clearly:
-   - **Confirmed by user** — explicitly approved or stated by the user.
-   - **Assistant proposal** — an idea suggested by the assistant; not approved.
-   - **To investigate** — needs technical, platform, cost or policy verification.
-   - **Open question** — needs the user's decision or missing account/workflow information.
-   - **Implemented / verified** — only when repository or live evidence confirms it.
-3. Do not silently convert an assistant proposal into a requirement.
-4. When the user is busy, keep the immediate chat response short; preserve the detail in GitHub and give the exact document link.
-5. Before implementing, reread the current project documents and this log, then confirm the scope of the actual change.
-6. Keep InstaBot separate from MadStore. Do not touch MadStore resources.
-7. Never claim a GitHub change, test, deployment, Instagram connection or automation succeeded unless it has been verified.
-
-## 6. Next useful investigation (not yet approved for implementation)
-
-First, complete the Instagram account/platform audit: establish what the existing professional/business account can already do natively, what its limits and restrictions are, and what approved Meta APIs can and cannot automate. The user previously asked for this before deciding the bot's behaviour. Only after that audit should we define the bot's responsibilities and map the mother's sales/order workflow. The user's AliExpress/product parser idea is a separate candidate capability to consider in that design.
 
 
-## 7. Correction — AliExpress parser is the user's idea
+## 9. Website for the Ukrainian Instagram shop — new proposal, not approved
 
-The previous wording incorrectly implied that the AliExpress parser was an assistant-originated idea and should be set aside. Correction:
+The user asked whether it makes sense to build a website and whether MadStore 2.0 could be used as a template. This is an open strategic question; it does **not** reverse the existing decision that a separate public webshop is not a default requirement.
 
-- The AliExpress/product parser is the **user's own idea** for InstaBot.
-- The user has a separate MadStore project where a similar parser is nearly implemented. MadStore must remain untouched; InstaBot is a separate project. Only portable concepts or independently designed components may be considered for InstaBot.
-- Do not downgrade the parser to an unwanted assistant suggestion. Its exact scope, data sources and implementation approach still need to be defined for InstaBot, but the idea itself came from the user.
-- Do not assume a complex parser is unnecessary; equally, do not assume the MadStore implementation can simply be copied. First establish what the Instagram account and its native tools already provide, then decide how the parser fits the bot.
+### What the current research changes
 
-## 8. Correct project sequence
+- Meta's general Commerce eligibility guidance says product listings must be available for direct purchase from the seller's website, and that Meta may require a single non-shortened domain and domain verification: https://www.facebook.com/business/help/2347002662267537
+- Meta's current shopping setup guide includes business eligibility, Commerce Manager/catalogue setup, Shop creation, checkout setup and domain verification: https://www.facebook.com/business/goals/enable-shopping-on-meta-technologies
+- Meta's developer onboarding documentation distinguishes offsite Shops, where checkout redirects to the seller's website, from onsite Shops: https://developers.facebook.com/docs/facebook-business-extension/fbe/get-started/commerce-onboarding
+- These are general requirements and flows. They do **not** establish that creating a website will make a Ukrainian commerce account eligible for every Shop feature. Ukraine's account/country limitations and the exact available purchase destination still need to be confirmed in the actual Commerce account.
+- A small website may therefore be useful as an independent product catalogue/order destination and may be needed for Meta commerce eligibility, but building it is not a guarantee of native Instagram Shop cards or approval.
 
-1. Audit the existing Instagram professional/business account: native features, settings, limits and restrictions.
-2. Audit the relevant official Meta API capabilities and limitations, distinguishing native app features from API-accessible automation.
-3. Based on that verified picture, decide what InstaBot should add and what it should leave to Instagram.
-4. Then define the product parser, sales/order recording, Direct workflows, Reels assistance and manager interface. Keep confirmed requirements separate from proposals.
-5. Do not touch MadStore or assume its code is being reused.
+### MadStore reuse assessment — based on repository inspection
 
----
-Last updated: 8 December 2026.
+The MadStore 2.0 repository currently contains a Next.js/React + TypeScript application, Supabase integration, a customer-facing product listing, admin sections, product editing/import flow, reusable UI components and checkout-related code.
+
+Potentially reusable as **technical reference or selected neutral components**:
+- Next.js/React/TypeScript project structure and responsive layout patterns.
+- Generic UI components and form patterns.
+- Product-card and product-detail presentation patterns, after redesigning for the Ukrainian shop.
+- General Supabase query/server-client patterns, only after security and schema review.
+- Lessons from product import/editor UX.
+
+Not suitable for blind copying:
+- MadStore's UK-specific GBP pricing, multiplier and sale logic.
+- Its product, customer, order, address, delivery and checkout assumptions.
+- UK-specific copy, legal/compliance assumptions, currencies and fulfilment.
+- Its existing Supabase database, credentials, production project, Vercel project or deployment.
+- Any code that assumes MadStore's business workflow is the same as InstaBot's.
+
+MadStore must remain untouched. Any reuse would happen only by independently selecting or adapting generic patterns into the separate InstaBot repository, after an explicit scope decision. Do not connect the two projects to the same database or production resources.
+
+### Possible website scope — proposal only
+
+If the user decides to have a website, start with the smallest useful Ukrainian-language, mobile-first site:
+1. Public product catalogue and individual product pages with stable URLs.
+2. Accurate price, variants, availability, delivery, payment, returns and contact information.
+3. A clear order/contact action matching the shop's actual manual-payment workflow at first.
+4. A basic way for the manager to keep product information and availability current, preferably reusing the same product data as the Instagram/Direct automation rather than entering it twice.
+5. Domain ownership and verification capability if required by Meta.
+
+Do not add online card payments, shipping integrations, customer accounts, complex promotions, SEO tooling or a large e-commerce feature set unless the user approves them and the real workflow needs them.
+
+### Architecture question to resolve before building
+
+If a website is approved, decide whether it is:
+- **A minimal public catalogue** that supports product information and Meta domain requirements while orders remain in Instagram Direct/manual workflow; or
+- **A full independent webshop** with cart, checkout and order management.
+
+The first option is the smaller proposal and is more consistent with the currently approved manual-payment/Instagram-first direction. The second is a larger business decision and should not be assumed.
+
+### Current status
+
+- Website: **Open question / assistant proposal**, not approved.
+- Using MadStore as a template: **To investigate / selective technical reference only**, not approved as a code copy or shared project.
+- No MadStore files, settings, databases or deployments were changed as part of this discussion.
