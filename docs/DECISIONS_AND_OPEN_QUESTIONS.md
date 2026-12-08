@@ -75,6 +75,16 @@ This is a proposed navigation structure, not a final screen-by-screen specificat
 - How will personal listings be explicitly classified and kept outside shop reports?
 - If messaging scopes are unavailable, managers will continue messaging in OLX directly; do not promise an admin inbox.
 
+## Confirmed authentication decision — 8 December 2026
+- The administrator initially authenticates with email and password; the browser may retain that session so the password does not need to be entered every time.
+- A valid saved session alone must never be enough to enter the admin panel: Passkey confirmation is required whenever the administrator opens/enters the admin panel.
+- Once inside, moving between admin sections should not trigger a new password or Passkey prompt on every internal navigation. Exact re-lock conditions need technical design and testing.
+- If a phone/Passkey device is lost, the owner can revoke the lost credential/session and restore access by enrolling a replacement Passkey through a controlled recovery process.
+- Support multiple Passkeys where technically supported, for backup convenience.
+- Google Password Manager may store/sync Passkeys; this does not mean Google Login or Google OAuth is used.
+- No Telegram factor, KeePass requirement, or invitation/secret registration code.
+- Detailed acceptance criteria and current Supabase limitations are recorded in [ADMIN_AUTHENTICATION.md](requirements/ADMIN_AUTHENTICATION.md).
+
 ## Guardrails
 - No customer-facing bot in the current phase.
 - No automated Instagram Direct messaging or comment-to-DM.
@@ -89,4 +99,3 @@ This is a proposed navigation structure, not a final screen-by-screen specificat
 
 ## Superseded legacy direction
 The earlier 3 December plan included comment-to-Direct automation, bot-led customer conversations, bot handoff/pause-resume, Telegram product management and automated restock messaging. Those items are postponed and are not current first-phase requirements. Their old implementation notes should not guide new work unless the user explicitly reopens that scope.
-
