@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname.startsWith("/login") || pathname.startsWith("/api/instagram/webhook") || pathname.startsWith("/api/telegram/webhook")) {
+  if (pathname.startsWith("/login") || pathname.startsWith("/setup") || pathname.startsWith("/api/instagram/webhook") || pathname.startsWith("/api/telegram/webhook")) {
     return NextResponse.next();
   }
 
