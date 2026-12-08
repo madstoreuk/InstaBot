@@ -329,3 +329,8 @@ Sources:
 5. Define the minimal InstaBot functions that add value beyond Instagram itself.
 
 Do not implement a duplicate inbox, scheduler, analytics dashboard, or order CRM before this comparison is complete.
+
+
+### Confirmed by owner — 8 December 2026, 16:26 UTC
+
+The owner checked Meta for Developers → My Apps and confirmed that the list is empty: developer registration exists, but **no Meta app has been created yet**. This is the confirmed current state. Do not instruct the owner to register again. App creation remains intentionally deferred until the required Instagram API capabilities and permissions are selected.
