@@ -4,7 +4,7 @@ Instagram shop automation and a lightweight mobile management panel.
 
 ## Project documents
 
-- [Project architecture](docs/PROJECT_ARCHITECTURE.md) — simple system design, Instagram-native Shopping direction, admin scope and implementation order.
+- [Admin dialogue handoff](docs/ADMIN_DIALOG_HANDOFF.md) — approved human handoff from Instagram Direct to the admin panel, with Telegram notifications.\n- [Project architecture](docs/PROJECT_ARCHITECTURE.md) — simple system design, Instagram-native Shopping direction, admin scope and implementation order.
 - [Decisions and open questions](docs/DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed direction separated from items still requiring investigation.
 - [Meta capabilities audit](docs/META_CAPABILITIES_AUDIT.md) — existing Meta Business Suite capabilities and API comparison.
 - [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md) — features and settings verified directly in the shop's Instagram app, current connection state, and next checks.
