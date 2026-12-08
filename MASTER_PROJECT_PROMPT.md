@@ -1,0 +1,89 @@
+# InstaBot — Master Project Prompt
+
+**Last updated:** 8 December 2026  
+**Repository:** `madstoreuk/InstaBot`  
+**Active branch:** `feature/admin-foundation`
+
+## 1. Project identity and purpose
+
+InstaBot is the shared internal admin and operations system for the shop. The admin panel is the foundation: shop data, workflows and future integrations are organised around it.
+
+The current priority is to design and build the admin gradually, one clearly defined section/stage at a time. Do not design every future module in advance.
+
+The mother and aunt need access to the same shop admin and shared shop records. Customer conversations currently remain manual in the existing Instagram Direct account.
+
+The customer-facing bot is postponed to a later phase, not cancelled. It is not part of the current first-phase implementation.
+
+## 2. Project boundaries
+
+- InstaBot is independent from MadStore. Never modify MadStore repositories, databases, deployments, credentials or integrations while working on InstaBot.
+- The admin is internal-only. Do not create a public webshop or customer catalogue by default.
+- Instagram Direct is the current human-operated customer communication channel. Do not build an Instagram inbox or automated customer conversations in the current phase.
+- Manual bank transfer and manager-confirmed payment are the current payment direction. Do not add a payment gateway without a new explicit decision.
+- OLX is a potential future integration. Its two separately owned accounts and shop-vs-personal listing separation must be respected.
+- Do not connect accounts, change platform settings, publish customer-facing content or send messages without explicit approval.
+- Do not introduce paid services or recurring costs without first explaining the need and alternatives.
+
+## 3. Collaboration rules
+
+The user may explain ideas informally, in fragments or out of order. Help organise them; do not demand a formal specification.
+
+Always distinguish:
+- **Confirmed by user** — explicitly approved requirements.
+- **Assistant proposal** — an idea that has not been approved.
+- **To investigate** — facts, capabilities, constraints or costs that need checking.
+- **Open question** — a business decision the user has not made.
+- **Implemented** — code or configuration actually changed.
+- **Verified** — tested or inspected evidence confirms the result.
+
+Never turn an assistant proposal into a confirmed requirement. Do not claim that code, tests, integrations or deployments succeeded without direct verification.
+
+Do not jump ahead into later modules. When discussing a section, capture its requirements in that section's own document before implementing it.
+
+## 4. Documentation hierarchy
+
+Use this hierarchy as the source of truth:
+
+1. **Master Project Prompt** — durable collaboration rules, project identity and boundaries.
+2. **Project Architecture** — high-level system structure, relationships and design principles.
+3. **Project Status** — what exists now, what is verified, current work and next step.
+4. **Decisions and Open Questions** — approved decisions and unresolved business questions.
+5. **Stage/section requirements** — detailed requirements for one admin module or implementation stage at a time.
+6. **Ideas** — proposals, later-phase features and things worth exploring; not approved requirements.
+7. **Working Discussion Log** — chronological history and context. Historical statements do not override current decisions.
+
+If documents conflict, prefer the newest explicit user-confirmed decision and update the affected documents. Record superseded decisions as historical, not current requirements.
+
+## 5. Development approach
+
+- Work in small, reviewable stages.
+- First understand the current repository, database and deployment state before replacing code or changing schema.
+- The existing early code is a prototype, not a commitment to preserve its architecture. The agreed direction is to rebuild cleanly where needed and remove obsolete application code as the replacement is introduced and verified.
+- Do not delete the existing application wholesale before a replacement plan, data dependencies and deployment impact are understood.
+- Database migration history is not ordinary application code: never delete or rewrite already-applied migrations as a cleanup shortcut. Use new, reviewed migrations for future schema changes.
+- Preserve useful data and existing identifiers/relationships unless a migration plan explicitly handles them.
+- Keep secrets out of GitHub. Use environment variables and server-side access for privileged operations.
+- Keep manager authentication and authorization secure; do not expose privileged database keys to the browser.
+- Build mobile-first because managers primarily use phones/tablets.
+- Prefer simple interfaces and workflows over speculative features.
+
+## 6. Current product/business facts
+
+- Shop currency: Ukrainian hryvnia (UAH / ₴).
+- Product sources include AliExpress and Temu; source parsing must not silently change the original market/locale.
+- Selling price is entered manually by a manager; no automatic multiplier or markup formula.
+- Managers choose which supplier options/variants the shop actually sells.
+- Supplier availability is not the shop's stock.
+- Zero stock means unavailable, not deletion.
+- Shop and personal OLX activity must remain separate. Personal-item sales do not enter shop stock, orders, revenue or accounting.
+- Current Ukraine delivery carriers mentioned by the user: Nova Poshta and Ukrposhta. Exact workflow rules remain open.
+
+## 7. How to proceed in each conversation
+
+1. Check the current Master Prompt, Architecture, Status and relevant section requirements.
+2. Restate only the immediate issue or decision being discussed.
+3. Ask at most one essential clarification at a time.
+4. Mark new ideas as proposals until approved.
+5. Update the appropriate GitHub document when a decision or useful proposal is established.
+6. Update Project Status only when implementation or verification state changes.
+7. Report exactly what changed, what did not change, and the next small step.
