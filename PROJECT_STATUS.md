@@ -105,3 +105,14 @@ The user has clarified the intended operational workflow:
 5. Verify the whole flow in Preview. Do not touch Production.
 
 No database schema, RLS policy, Meta app, webhook subscription or application code was changed during this documentation/inspection step.
+
+
+## Meta webhook route research correction — 8 December 2026
+
+Directly checked the official Instagram API with Instagram Login webhook guide: https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/webhooks
+
+The selected Instagram-only route DOES document both `comments` and `messages` webhook fields and does NOT require a Facebook Page. It uses `graph.instagram.com`, Instagram User access token, and `POST /<IG_USER_ID>/subscribed_apps?subscribed_fields=comments,messages`. Required permissions: `instagram_business_basic`, `instagram_business_manage_comments`, `instagram_business_manage_messages`. Standard Access suffices for the app's own/managed account; Live mode is required for event delivery.
+
+The earlier blocker was caused by applying the legacy Facebook Login webhook setup requirements to Instagram Login. Its Page-subscription requirement and explicit “Reels are not supported” limitation do not automatically apply to Instagram Login. The Instagram Login guide documents comments on owned media generally and has no Reels exclusion; validate with an actual Reel once app setup is complete.
+
+Therefore the Meta route is technically viable for the required incoming Direct messages and comment activity without creating a Facebook Page. Meta app creation and account authorization are still not done, so live event delivery has not yet been tested. User must create/authorize the app before we can test actual account events.
