@@ -1,112 +1,85 @@
 # InstaBot — current project architecture
 
 **Last updated:** 8 December 2026  
-**Status:** current working direction. This document supersedes the older Telegram-first and customer-facing-bot architecture.
+**Status:** current high-level direction. This document supersedes older Telegram-first and customer-facing-bot architecture.
 
-## 1. Product purpose
+## 1. Foundation
 
-Build one shared internal admin system for the shop so the mother and aunt can manage products, stock, orders, payments and delivery records in one place.
+The **internal admin panel is the foundation of InstaBot**. Shop data, operational workflows and future integrations connect to the shared admin and its central database.
 
-The existing Instagram professional account remains the main customer-facing shop and conversation channel. The managers continue answering customers themselves in Instagram Direct.
+The current goal is not to design every future feature at once. The admin will be developed gradually, section by section. Each section gets its own requirements document after it has been discussed with the user.
 
-The bot is **postponed to a later phase**, not part of the current implementation scope. Do not build customer-facing automated conversations, comment-to-DM automation, automated Direct replies or bot-driven handoff now.
+The mother and aunt need access to the same admin and shared shop records. Customer conversations remain manual in the existing Instagram Direct account for the current phase.
 
-Do not build a separate public webshop or online card checkout by default.
+The customer-facing bot is postponed to a later phase, not cancelled.
 
-## 2. Main users and access
+## 2. High-level system
 
-- Two managers: the user's mother and aunt.
-- Both use the same admin and shared shop records.
-- Each manager must have an individual authenticated account; do not share one login or expose credentials.
-- Permissions and authentication details need to be designed before production access is enabled.
+- **Admin application:** internal workspace used by the managers.
+- **Central shop data:** products, sellable variants, shop stock, orders, payments, delivery and reports.
+- **External channels:** Instagram remains the customer-facing social channel; OLX may become another sales channel if its official API supports the required workflows.
+- **Integrations:** connect external services to the central admin/data model only when the relevant section is designed and the integration is approved.
+- **Future automation:** customer-facing bot and other automation remain deferred ideas until the admin foundation is useful and stable.
 
-## 3. Admin modules — working structure
+This is a conceptual architecture, not a claim that every component is already implemented.
 
-### Products
-- Central database of shop products, independent of the sales channel.
-- Product source information (e.g. AliExpress and Temu), images, descriptions and attributes.
-- Flexible supplier options/variants; managers choose which options the shop actually sells.
-- Selling prices entered manually in UAH.
-- Manager-controlled stock/availability.
-- Supplier data and approved shop data remain distinct.
-- Imported products start as drafts and are never published automatically.
+## 3. Current business boundaries
 
-### Orders
-- Customer conversations happen manually in Instagram Direct.
-- When the customer is ready, the manager sends a focused order-form link.
-- The customer submits product/variant/quantity and recipient/delivery details.
-- The submitted order appears in the admin for review and acceptance.
-- Payment is by manual transfer to shop requisites; no payment gateway is in the current scope.
-- The customer may indicate that payment was sent; a manager must verify receipt before the order is marked paid.
-- Managers record dispatch carrier and tracking number.
-- Delivery services currently in scope: Nova Poshta and Ukrposhta.
-- Exact statuses, form fields, deposits/prepayment, returns, refusals and notifications remain to be agreed.
+- Internal admin only; no public webshop or public product catalogue by default.
+- Manual customer conversations in Instagram Direct; no admin inbox or automated replies in the current phase.
+- Manual bank transfer; a manager verifies payment receipt.
+- No payment gateway/card checkout in the current scope.
+- Current Ukraine delivery carriers mentioned: Nova Poshta and Ukrposhta. Detailed rules remain open.
+- Two separately owned OLX accounts may be investigated. Shop listings/sales must be distinguishable from each manager's personal listings/sales.
+- Personal OLX activity must not affect shop products, stock, orders, revenue or accounting.
+- Shop currency is UAH. Product selling prices are entered manually.
+- Supplier/source information remains separate from manager-approved shop data and stock.
 
-### OLX — research and possible integration
-- There are two independently owned OLX Ukraine accounts: one used by the mother and one by the aunt.
-- Each account contains both shop-product listings and personal-item listings.
-- Investigate official OLX Partner API support for connecting both accounts, listing management and buyer messages.
-- Keep account ownership and authorisation separate.
-- Shop-related OLX sales may connect to the central shop product/order/accounting records.
-- Personal-item sales must remain separate and must not affect shop products, shop stock, shop revenue or shop order reports.
-- Do not promise OLX inbox integration or automate the consumer website unless official API access and permissions are verified.
+## 4. Admin sections — working map, not a frozen specification
 
-### Settings and reports
-- Shop payment requisites and approved payment instructions.
-- Manager access and account connections.
-- Delivery defaults and other shared shop settings.
-- Shop-only sales, stock and payment reports/exports.
-- Personal OLX activity must be excluded from shop accounting.
+The exact navigation and order of development will be decided gradually. The current topics under discussion are:
 
-## 4. Data boundaries
+- Products and stock.
+- Orders and customer order form.
+- Payments and accounting.
+- Delivery and fulfilment.
+- OLX connections and shop-vs-personal separation.
+- Settings, manager access and reports.
 
-Keep these concepts distinct:
-- Product catalogue: what the shop sells.
-- Stock: quantities/availability controlled by managers.
-- Order: a customer's request to buy shop products.
-- Payment instruction: details sent to the customer.
-- Payment confirmation: manager-verified receipt of funds.
-- Fulfilment: dispatch carrier, tracking and delivery state.
-- Personal OLX listing/sale: private property of one manager, outside shop accounting.
+This list is an organising map only. It does not approve every feature or dictate implementation order.
 
-Never mark an order paid merely because payment details were sent or the customer says they transferred money. Never add a personal OLX sale to shop revenue or decrement shop stock for it.
+## 5. Architecture principles
 
-## 5. Technical principles
+- One central shop data model; channels are not separate competing product databases.
+- Secure individual manager access; do not share one login.
+- Server-side authorization for privileged operations; never expose service-role secrets to the browser.
+- Preserve source data and distinguish it from manager-approved values.
+- Use official APIs and explicit account authorization.
+- Keep personal sales separate from shop accounting.
+- Prefer simple, mobile-first workflows for phone/tablet use.
+- Avoid speculative features, unnecessary services and recurring costs.
+- Make changes in small stages with explicit acceptance checks.
+- Preserve existing business data and applied database migration history.
 
-- Keep InstaBot independent from MadStore: separate repository, Supabase project, Vercel project, credentials and integrations.
-- Use one shared application/database for the shop's central records, with proper manager authentication and server-side authorization.
-- Prefer official APIs and documented integration routes.
-- Do not scrape or bypass platform access controls.
-- Do not assume OLX API access, message scopes or multi-account approval until verified.
-- Keep supplier source data separate from manager-approved Ukrainian product copy, UAH price and stock.
-- Do not introduce paid services or recurring costs without comparing cost and value first.
-- Do not make production/customer-facing changes without explicit approval.
+## 6. Rebuild approach
 
-## 6. Deferred scope
+The current repository contains early prototypes from the previous bot-first direction. The user prefers a clean rebuild rather than spending time adapting obsolete application flows.
 
-- Customer-facing Instagram bot and automatic replies.
-- Telegram bot as a manager interface (legacy prototype may remain, but do not expand it).
-- Instagram comment-to-Direct automation and automated restock messages.
-- Automated payment processing/card checkout.
-- Public webshop.
-- Reels/video editing helper.
-- OLX integration until official API capabilities and approval requirements are verified.
+Therefore:
+1. Inspect existing code, routes, dependencies, database schema and deployment behaviour.
+2. Agree the architecture and requirements for the first admin foundation stage.
+3. Build the replacement in controlled, reviewable stages.
+4. Verify the replacement before removing superseded application code.
+5. Do not delete already-applied database migrations or rewrite database history as a code-cleanup shortcut; use deliberate forward migrations if schema changes are needed.
 
-## 7. Immediate sequence
+## 7. Documentation structure
 
-1. Audit existing repository, database schema and current admin prototype against this direction.
-2. Define manager authentication and shared access for two people.
-3. Finalise product/stock data model and product editor.
-4. Define order form fields, order states, payment verification and delivery workflow.
-5. Implement the shop order lifecycle and shop-only reports.
-6. Investigate OLX Partner API for two separately authorised accounts and personal-vs-shop separation.
-7. Revisit the bot only after the admin and accounting workflow is useful and stable.
+- `MASTER_PROJECT_PROMPT.md` — durable project boundaries and collaboration rules.
+- `PROJECT_STATUS.md` — current repository/implementation status.
+- This file — high-level architecture only.
+- `DECISIONS_AND_OPEN_QUESTIONS.md` — confirmed decisions and unresolved questions.
+- `requirements/` — one requirements document per admin section/stage.
+- `ideas/` — unapproved proposals and later-phase concepts.
+- `WORKING_DISCUSSION_LOG_2026-12-08.md` — historical context.
 
-## 8. Document authority
-
-- This file: current architecture and scope.
-- `ADMIN_ORDER_ACCOUNTING_DIRECTION.md`: detailed user-confirmed workflow and unresolved order rules.
-- `PRODUCT_IMPORT_AND_VARIANT_MODEL.md`: product import, manual pricing and selectable variants.
-- `OLX_RESEARCH.md`: OLX API research and questions, updated for two accounts and personal listings.
-- `INSTAGRAM_ACCOUNT_INSPECTION.md`: dated observations from the existing Instagram account.
-- `WORKING_DISCUSSION_LOG_2026-12-08.md`: historical discussion record. Older ideas in it are not current requirements unless reaffirmed in the current architecture or decision record.
+When documents conflict, follow the latest explicit user-confirmed decision and update the affected records. Historical notes do not automatically remain current.
