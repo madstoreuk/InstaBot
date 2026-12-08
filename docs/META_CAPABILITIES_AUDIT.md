@@ -222,7 +222,7 @@ Do not enable **Allow access to messages** yet. Enable it only after the app and
 
 ### Meta developer onboarding status
 
-The user intends to register personally at https://developers.facebook.com/ using their own Facebook identity. As of this inspection, developer registration is not yet confirmed complete; no new Meta app has been created, no permissions have been requested, no assets have been linked, and no webhook has been registered.
+The user confirmed on 4 December 2026 that they have registered at https://developers.facebook.com/. This confirms developer registration only. Creation of a Meta app, requested permissions, linked assets and webhook registration are not yet confirmed.
 
 The Instagram Login API route can be used without a linked Facebook Page. However, the currently documented Marketing Messages path for out-of-window restock notifications has separate Page/Facebook Login prerequisites. Because the shop Page/link status and account eligibility are not established, do not promise out-of-window restock delivery. Keep this as an explicit integration decision gate.
 
@@ -240,3 +240,92 @@ For 26 November–2 December 2026, Instagram showed 17.8K views, 573 interaction
 - Commerce API permissions: https://developers.facebook.com/docs/facebook-business-extension/fbe/get-started/commerce-onboarding/
 - Meta Business Agent announcement: https://about.fb.com/news/2026/06/meta-business-agent/
 - Meta Business Agent developer changelog: https://developers.facebook.com/documentation/meta-business-agent/changelog/
+
+
+## 10. Official Meta capability review — 8 December 2026
+
+This section adds current official Meta learning/documentation pages found during the 8 December review. It is a platform-level capability map, not proof that every feature is enabled on the shop account. Account type subtype, country eligibility, connected assets, app review and rollout availability still need direct verification.
+
+### Instagram professional account: native business tools
+
+Meta's official Instagram business messaging course documents:
+- Professional inbox organisation (Primary, General and Requests).
+- Message request management and unread/flagged filters.
+- Saved replies and suggested replies.
+- FAQ and messaging efficiency features for professional accounts.
+- Business messaging and click-to-Instagram-Direct advertising.
+
+Sources:
+- https://eventsmanager.facebook.com/business/learn/lessons/instagram-dm-ads
+- https://en-gb.facebook.com/business/learn/lessons/get-more-instagram-followers-for-your-business
+
+Meta's official Business Suite course documents:
+- Unified management of Instagram and other Meta business assets.
+- Content calendar / Planner.
+- Creating, publishing and scheduling Instagram posts, Stories and Reels.
+- Drafts and file manager for creative assets.
+- Reviewing scheduled/published content and performance.
+- Notifications, account management and team access.
+- Suggested posting times based on audience activity.
+
+Sources:
+- https://en-gb.facebook.com/business/learn/lessons/introduction-meta-business-suite
+- https://en-gb.facebook.com/business/learn/lessons/make-ig-posts
+- https://en-gb.facebook.com/business/tools/meta-business-suite/tips
+
+**Design implication:** before adding a content calendar, scheduler, saved replies, simple FAQ, or basic inbox organisation to InstaBot, compare with the actual native Instagram/Business Suite tools the mother can already use. The Reels editing helper is a different problem: a native scheduler does not automatically create the edited video assets the mother needs.
+
+### Insights and analytics
+
+Meta's Insights APIs expose account-level and media-level insights for Instagram professional accounts. The documented endpoints include:
+- `GET /{ig-user-id}/insights` for account metrics.
+- `GET /{ig-media-id}/insights` for media metrics.
+- Reels/video insights endpoints for individual videos.
+
+Meta notes that some features require Advanced Access and App Review; Standard Access may not be sufficient for a public production integration.
+
+Sources:
+- https://developers.facebook.com/docs/insights/overview
+- https://developers.facebook.com/docs/insights/references/
+- https://developers.facebook.com/docs/insights/guides/
+
+### Instagram API with Instagram Login — confirmed platform-level scope
+
+Meta's Instagram API changelog documents the Instagram Login route:
+- A linked Facebook Page is not required for this API route.
+- API host: `graph.instagram.com`.
+- Permissions include `instagram_business_basic`, `instagram_business_content_publishing`, `instagram_business_manage_comments`, and `instagram_business_manage_messages`.
+- New apps add the Instagram product during app creation; existing apps can add it in App Dashboard.
+
+Source:
+- https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/
+
+This does not mean every Instagram app feature is exposed through the API. Native editing tools, licensed/trending music selection and all in-app creative effects must not be assumed to be automatable through this API.
+
+### Messaging API and current policy
+
+Meta maintains a separate Instagram Messaging developer documentation set covering message types, Send API, webhooks and other messaging features. Access is governed by the relevant permissions, app mode/review, account eligibility and messaging policy.
+
+Sources:
+- https://developers.facebook.com/documentation/business-messaging/instagram-messaging
+- https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
+- https://developers.facebook.com/docs/graph-api/webhooks/reference/instagram/
+
+### Current known status for this project
+
+- Instagram professional account exists and is the customer-facing shop.
+- User confirmed Meta for Developers registration on 4 December 2026.
+- A Meta app, its products, permissions, tokens and webhooks are not yet confirmed as created/configured.
+- The actual account's precise professional subtype (Business vs Creator) should be confirmed from account settings; user refers to it as a business account.
+- On 3 December, user-observed account settings included FAQ (maximum four questions), first-contact greeting OFF, separate welcome message OFF, and **Allow access to messages** OFF. See `INSTAGRAM_ACCOUNT_INSPECTION.md`.
+- No settings should be toggled and no app connected during this documentation review.
+
+### Immediate project sequence
+
+1. Finish the native Instagram account capability inventory from the owner's actual account and current UI.
+2. Confirm the account subtype and inspect which Meta Business Suite features are actually available to this account.
+3. Create/configure a Meta app only after the desired API features and required permissions are mapped.
+4. Compare the existing native tools with the mother's real workflow.
+5. Define the minimal InstaBot functions that add value beyond Instagram itself.
+
+Do not implement a duplicate inbox, scheduler, analytics dashboard, or order CRM before this comparison is complete.
