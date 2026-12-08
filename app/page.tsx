@@ -113,12 +113,12 @@ function DialogHandoffSection() {
       <span>ⓘ</span>
       <div>
         <strong>Як працюватиме передача адміністратору</strong>
-        <small>Покупець просить людину — бот ставить діалог на паузу, звернення з’являється тут, а мамі приходить сповіщення в Telegram.</small>
+        <small>Покупець просить людину — бот ставить діалог на паузу, звернення з’являється тут, а менеджеру надходить сповіщення в Telegram.</small>
       </div>
     </div>
     <section className="panel">
       <div className="panel-heading">
-        <div><h2>Звернення до адміністратора</h2><p>Тут будуть лише діалоги, де потрібна участь мами або іншого менеджера.</p></div>
+        <div><h2>Звернення до адміністратора</h2><p>Тут будуть лише діалоги, де потрібна участь менеджера.</p></div>
         <span className="count-pill">0 активних</span>
       </div>
       <div className="empty-state">
@@ -130,7 +130,7 @@ function DialogHandoffSection() {
     <section className="panel handoff-steps">
       <div className="panel-heading"><div><h2>Що робить менеджер</h2><p>Переписка залишається в звичайному Instagram Direct.</p></div></div>
       <ol>
-        <li><strong>Відкрити Instagram-профіль покупця</strong><span>Мама переходить за посиланням із картки звернення та сама натискає «Написати».</span></li>
+        <li><strong>Відкрити Instagram-профіль покупця</strong><span>Менеджер переходить за посиланням із картки звернення та натискає «Написати».</span></li>
         <li><strong>Відповісти в Instagram</strong><span>Бот не втручається, поки звернення передано менеджеру.</span></li>
         <li><strong>Повернути бота</strong><span>Після завершення розмови мама вручну відновлює автоматичні відповіді тут.</span></li>
       </ol>
