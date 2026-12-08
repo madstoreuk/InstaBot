@@ -330,3 +330,29 @@ No provider, subscription, paid API, Make scenario or parser architecture is app
 - Do not require the paid MadStore Make/Scrape.ly pipeline: **Confirmed direction from user**.
 - Free-first assisted parsing as the investigation direction: **Agreed direction; exact technology to investigate**.
 - No MadStore repository, scenario, secrets, database or deployment changed.
+
+
+## 14. Multiple product sources: AliExpress and Temu — 8 December 2026
+
+### Confirmed by user
+- The shop sells products sourced not only from AliExpress but also from Temu.
+- InstaBot's product import must not be AliExpress-only.
+
+### Assistant proposal
+- Use one shared category-neutral product draft format, with separate source-specific adapters for AliExpress, Temu and potential future supplier sites.
+- The manager submits a product URL; the system identifies the source where possible and attempts only extraction methods permitted for that platform.
+- Shared fields: original URL, resolved URL, source name, title, description/page text, image/video references, general attributes, option groups/values, actual SKU combinations when available, source price with original currency/context, and extraction diagnostics.
+- Keep manager-approved Ukrainian copy, UAH selling price, selected shop variants and stock separate from imported source data.
+- The manager should only need to fill fields that could not be reliably extracted.
+
+### Temu terms / feasibility caution
+- The currently surfaced Temu Terms of Use include restrictions on automated crawling/scraping and copying/storing significant portions of service content; they also restrict commercial use of information from the service unless expressly permitted. The exact terms applicable to the shop's market and account must be checked before any automated extraction is built.
+- Therefore, do not assume that a generic free scraper is an acceptable Temu solution. Investigate any official/expressly permitted affiliate, seller, partner or export route first.
+- If no permitted automated Temu route exists, consider an assisted flow based on a URL plus user-provided product information/media or a permitted export. Do not bypass login, CAPTCHA, anti-bot protections or other technical controls.
+- AliExpress and Temu need separate assessments of permission, technical feasibility, Ukraine region/language support, reliability, ongoing maintenance and cost.
+
+### Status
+- AliExpress and Temu are both product sources: **Confirmed by user**.
+- Shared draft schema plus separate source adapters: **Assistant proposal**.
+- Automated Temu extraction: **To investigate; not approved until terms/access route is clear**.
+- No MadStore resources were changed.
