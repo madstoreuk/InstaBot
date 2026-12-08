@@ -10,12 +10,43 @@ This document records the customer-facing Direct behaviour that must not be lost
 
 - A customer may comment a trigger such as **«ЦІНА»** or **«ІНФОРМАЦІЯ»** on a shop post/Reel.
 - InstaBot must identify the exact product associated with that Instagram content and send the customer a relevant private reply in Instagram Direct.
-- The reply should contain the approved product information: current price, available options/variants, availability, and the next useful action or product link where appropriate.
+- The Direct reply must include a link to the **specific product detail card in Instagram Shop** when the Shop/catalogue is eligible, published and the product link is available. This is the intended customer destination, not a separate public webshop and not merely a generic profile link.
+- The message should also include a concise answer to the trigger (for example, price and current availability), so the customer does not have to open the card just to learn the price.
 - The same product-aware response logic must work when the customer asks directly in an open Direct conversation.
-- Do not send generic price text detached from the product. Do not invent price, variant, stock, delivery or other facts.
+- Do not send generic product links detached from the post/product mapping. Do not invent price, variant, stock, delivery or other facts.
+- During development, keep the Shop and product cards unpublished/inaccessible to customers as already agreed. Product-card links are used with real customers only after explicit launch approval and confirmation that the exact Instagram Shop product URL works.
+- If Instagram Shop/product-card links are unavailable for this account or country, do not silently substitute an external webshop. Flag the limitation and agree a fallback with the owner before launch.
 - The user's AliExpress product parser remains a user-originated project requirement and is a planned source of product data; this document does not redefine its detailed scope.
 
-## 2. Out-of-stock product and restock subscription
+## 2. Questions about the product in the same Direct conversation
+
+After the product link is sent, the customer should be able to continue asking questions in the same Instagram Direct thread without being forced into a separate website or a new support channel.
+
+Examples:
+- «Який матеріал?»
+- «Які розміри є?»
+- «Чим відрізняються ці варіанти?»
+- «Яка довжина устілки для розміру 38?»
+
+InstaBot should:
+- Resolve the question against the exact product already being discussed, using the conversation's product context.
+- Answer from the approved product record/parser results: material, dimensions, size chart, variant differences, included items, care or other recorded specifications.
+- Ask a short clarification if the product or size/variant is ambiguous.
+- Say honestly when a specification is not known and offer manager handoff; never guess or invent material/measurements.
+- Keep the customer in the same Direct conversation and retain the product context while the conversation remains active, subject to Meta's conversation/thread rules.
+
+## 3. FAQ within the product conversation
+
+The experience should include a compact FAQ, but not a large multi-level menu.
+
+- Provide short, useful FAQ entry points for common shop questions (for example delivery, payment, returns/exchanges and contacting the manager), using the existing approved shop information.
+- Product-specific FAQ answers should use the current product context (for example available sizes, material, dimensions and what's included).
+- Customers must also be able to type a free-form question instead of selecting a FAQ item.
+- Reuse Instagram-native FAQ/quick-question features where they are sufficient and available. Do not assume every native FAQ control is exposed through the API or can be dynamically changed per product.
+- Where native controls cannot provide product-specific/dynamic answers, handle the question through InstaBot's Direct logic.
+- Keep the agreed concise conversational experience; do not build a huge FAQ or force customers through a long menu.
+
+## 4. Out-of-stock product and restock subscription
 
 When the requested product is unavailable:
 
@@ -28,7 +59,7 @@ When the requested product is unavailable:
 
 Instagram Direct remains the only customer-facing notification channel. Do not silently switch to email, SMS, WhatsApp or another channel.
 
-## 3. Meta messaging policy: design around the real windows
+## 5. Meta messaging policy: design around the real windows
 
 The standard Instagram messaging window is generally **24 hours from the customer's qualifying interaction**. A new customer message can open/refresh the window. A customer clicking a restock-interest button is not, by itself, a blanket exemption from the policy; the integration must verify the actual qualifying event and current window before sending.
 
@@ -44,7 +75,7 @@ Official Meta references:
 - Instagram Messaging API changelog, including the 28 September 2026 Click-to-Direct ad window update and Human Agent history: https://developers.facebook.com/documentation/business-messaging/instagram-messaging/changelog/
 - Marketing Messages / opt-in requirements and Page-token prerequisites: https://developers.facebook.com/docs/messenger-platform/marketing-messages/
 
-## 4. Required fallback when Instagram cannot send the restock DM
+## 6. Required fallback when Instagram cannot send the restock DM
 
 If the customer has opted in to restock alerts but Meta does not permit an automated Direct message at the time the product returns:
 
@@ -60,22 +91,25 @@ If the customer has opted in to restock alerts but Meta does not permit an autom
 Suggested message (copy-ready, subject to final shop tone):
 «Вітаємо! Ви просили повідомити, коли товар знову буде в наявності. Раді повідомити, що він уже доступний. Якщо товар ще актуальний для вас, напишіть нам у відповідь 💛»
 
-## 5. Minimal customer experience
+## 7. Minimal customer experience and human handoff
 
 - Keep the Direct interaction conversational and compact.
-- The product answer should lead with the information the customer asked for, not a large FAQ or menu.
+- The product answer should lead with the information the customer asked for, then the exact Instagram Shop product-card link.
 - The out-of-stock path should have one obvious restock action.
 - The bot must hand over unusual questions or requests it cannot answer from approved shop data.
 - When a manager takes over a conversation, pause bot automation for that customer and resume only deliberately, while respecting Meta's current Conversation Routing/thread-control rules.
 
-## 6. Implementation gates
+## 8. Implementation gates
 
 Before production sending:
 1. Create the Meta app only after the required products and permissions are mapped.
 2. Verify Instagram Login messaging and comment permissions, webhook subscriptions, app review/access level and exact account eligibility.
 3. Verify private reply behaviour for the selected comment types and the 24-hour conversation window.
-4. Investigate Marketing Messages only if its Page/Facebook Login requirements can be met and it is worth the added approval/complexity.
-5. Implement policy-aware send eligibility checks and the Telegram copy/send fallback before enabling restock subscriptions for customers.
-6. Test with owner/tester accounts; do not send real customer notifications during development.
+4. Verify whether this account can create/publish an Instagram Shop product catalogue and generate stable, customer-accessible product detail links; confirm the exact link opens the intended product card.
+5. Keep Shop publication disabled during development; do not expose links to customers before explicit launch approval.
+6. Verify which FAQ controls are native-only and which dynamic product questions can be handled through the Messaging API.
+7. Investigate Marketing Messages only if its Page/Facebook Login requirements can be met and it is worth the added approval/complexity.
+8. Implement policy-aware send eligibility checks and the Telegram copy/send fallback before enabling restock subscriptions for customers.
+9. Test with owner/tester accounts; do not send real customer notifications during development.
 
 No Meta settings, app, permissions, tokens, webhooks, deployment or customer-facing behaviour were changed by writing this requirements record.
