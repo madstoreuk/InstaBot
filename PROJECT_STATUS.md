@@ -295,6 +295,12 @@ Implemented on `feature/admin-foundation`:
 - Added a Temu-specific input path in the existing product editor: open the saved Temu link, upload up to 8 seller-provided images, optionally paste seller-provided facts, analyse, review and save editable facts/description.
 - The URL is retained as source attribution; the route does not fetch or scrape the Temu page.
 - This is a provisional assisted workflow, not automatic Temu URL parsing. For commercial use, do not copy Temu page content unless permission is granted; prefer materials sent by the seller or manager-owned photos/measurements.
-- Fully automatic Temи URL parser remains blocked pending written permission or official API entitlement for this purpose.
+- Fully automatic Temu URL parser remains blocked pending written permission or official API entitlement for this purpose.
 - Preview deployment not yet verified; Vercel's daily API deployment quota was exhausted. Production untouched.
+
+Implementation commits for the assisted Temu path:
+- AliExpress-only automated parser guard: `aeac13bc6bc414810a2c3781bb16553dc40710f1` (follow-up URL guard correction `ecb83fdfcebfe8160ab914a1f00c7e014b4fd098`).
+- Authenticated Temu materials analysis API: `48118622016ed8afc7f9d093a8a526da0f03f8a0`; Temu URL validation: `fbbf6994d114ab2afdbaf22bdb4e8919b1f6a850`; seller-material-only prompt: `d6c6254010dcc8bf825fdd74506a3f215da5c460`; upload size guard: `f32f44070105e31609b19df97d7bd9df57afa482`.
+- Existing editor Temu capture UI: `29dfe85b4beb06fe059a510f5db6db46bb98abf9`; JSX line-break fix: `38bc3a6e3e67b3bb0e590f688cad9d64984dcf2c`; manager-supplied materials UI correction: `d6bbe0cf4d0bfd5acacc48f955d5c55f93cc998a`; upload guidance: `5e86edb1c1b0f196884424f798a819ec41946d1a`; styles: `111b7f737870e364d7c87411cfab9df8dcf28789`.
+- This code has not yet been deployed or runtime-tested because Vercel's Preview deployment API daily quota is exhausted. No Production deployment was attempted.
 
