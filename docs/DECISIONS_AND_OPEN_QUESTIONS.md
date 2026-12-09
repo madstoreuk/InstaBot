@@ -272,3 +272,19 @@ The user no longer wants the current project/product name and requested that it 
 ### Vercel Hobby commercial-use caveat — 9 December 2026
 
 The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as intended for personal, non-commercial projects; this application is being developed to support a Ukrainian commercial shop. Therefore do not assume Hobby is an appropriate plan for ongoing live business operations. Before launch/operational use, verify the applicable Vercel terms and whether Pro is required. Development-only Preview testing and production business use should be assessed separately. No upgrade or payment is approved.
+## Live hosting decision — free commercial deployment options (9 December 2026)
+
+**User requirement:** after development, seek a genuinely free hosting option that permits commercial use. Keep GitHub for source control and Supabase as the current database candidate. The domain will be purchased separately. Avoid Vercel if possible; compare its minimum paid cost only as a fallback. No provider or migration has been approved.
+
+**Current app stack verified from package.json:** Next.js 15.5.9, React 19, Supabase JS/SSR, `playwright-core`, `@sparticuz/chromium`. Declared Playwright dependencies are not proof of a successful browser runtime.
+
+**Candidates:**
+- **Netlify Free:** strongest first full-stack test candidate. Supports Next.js SSR/functions, custom domains + SSL, Git deploys; 300 credits/month with hard limits and no automatic overage on Free. Netlify support has confirmed commercial projects are allowed if the hosting service is not resold. Actual credit consumption for this admin is unknown.
+- **Cloudflare Workers Free:** technically attractive; 100k requests/day, 10 ms CPU/invocation, 128 MB memory. Cloudflare recommends vinext for Next.js, but vinext compatibility/production maturity must be checked. Verify commercial/business-critical suitability under current plan terms.
+- **Render Free:** explicitly not recommended by Render for production; experiments only.
+- **GitHub Pages:** static-only and cannot alone host current server routes/parser; not a full app host.
+- **Supabase Free:** database only, not a replacement for the web application host. Published limits: 500 MB DB, 5 GB egress, 1 GB storage, pause after one week inactivity.
+
+**Browser automation:** Cloudflare Browser Run supports Playwright but Free is limited to 10 browser minutes/day, 3 concurrent sessions, 60-second timeout. Browser Run traffic is identified as bot traffic; it is not a bot-protection bypass. This must be approved by Temu. The app host and browser runtime may be separate services.
+
+**Decision remains open.** Preferred investigation order: Netlify Free full-stack proof of concept; Cloudflare Workers/vinext compatibility review; separate browser runtime evaluation; then compare actual usage and terms. No migration, new account, paid plan, domain purchase or Production change is approved.
