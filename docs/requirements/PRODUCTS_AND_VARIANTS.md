@@ -648,3 +648,22 @@ The confirmed workflow is:
 5. Gemini Vision extracts factual information and OCR text/numbers into editable Ukrainian fields; the administrator reviews the resulting product information as part of the normal product workflow.
 
 The screenshot-taking responsibility belongs exclusively to the developer/user in this handoff path. Do not design an administrator screenshot-upload task for this path. The administrator's only handoff action is sending the product URL. This does not guarantee AI Review is available for every product/account. The direct screenshot workflow is not a substitute assumption for this link-handoff path; any separate workflow must be explicitly discussed before being added.
+
+## Current implementation correction — URL handoff + developer-owned screenshots (9 December 2026, 18:53 UTC)
+
+This is the authoritative current workflow and supersedes earlier wording wherever it says the administrator captures or uploads screenshots.
+
+- Administrator action: send only the AliExpress product URL to the developer/user. No screenshots are taken, selected, or uploaded by the administrator.
+- Developer/user action: open the URL using UK-side AliExpress access; personally capture screenshots of AI Review, specifications, description and infographics where available; upload those screenshots in the product editor for Gemini Vision analysis.
+- The product editor now has a multi-image picker, preview list, reorder/remove controls and an explicit analysis action. The upload control is labelled as a developer task.
+- Screenshots are sent to the authenticated server endpoint and are not written to Supabase Storage or saved as product photos.
+- Current endpoint limits: 1–8 images, JPG/PNG/WebP, maximum 5 MB per image and 12 MB total.
+- Gemini returns Ukrainian title/summary/factual facts/warnings in structured JSON. It is instructed to read infographic text/numbers and exclude prices, discounts, seller ratings/stock, sales counts, SKU, selectable variants and unsupported claims.
+- Returned facts are editable in the product form. Review is required before saving. Existing non-empty fields are not automatically replaced.
+
+Implementation on feature/admin-foundation:
+- app/api/products/analyse-images/route.ts — authenticated Gemini Vision analysis endpoint.
+- app/page.tsx — replaced page parsing, bookmarklet and Temu screenshot parsing controls with the developer-owned screenshot upload flow.
+- Removed obsolete app/api/products/parse/route.ts, app/api/products/parse-capture/route.ts, app/api/products/parse-temu/route.ts and lib/supplier-parser.ts.
+
+Important: screenshot analysis is implemented in code but has not yet been build-verified or tested in a live Preview session. The API requires Preview GEMINI_API_KEY and an authenticated Supabase session. No Production deployment or database changes were made.
