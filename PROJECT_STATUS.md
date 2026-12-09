@@ -506,3 +506,14 @@ The user approved starting a simpler first version of supplier information impor
 - No runtime logs were recorded for this deployment during the checked 15-minute window. The authenticated parser endpoint has therefore not yet been exercised.
 - **Still unverified:** Chromium launch in Vercel, AliExpress page capture, image/OCR extraction, Gemini response and saving parsed facts into a product record. This requires a real AliExpress URL and an authenticated Preview session.
 - Production, Supabase and MadStore remain untouched.
+
+
+### Preview configuration blocker found during first admin test — 9 December 2026
+
+- User's first attempt to open/test the parser surfaced `Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY`.
+- Traced the exact message to `lib/supabase-admin.ts`. It is raised by the shared server-side products API client, not by the AliExpress parser or Gemini. The admin page loads products through `app/api/products/route.ts`, which requires the server-only service-role client.
+- Confirmed the Preview branch had `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `GEMINI_API_KEY`, but lacked the separate server-side `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` variables.
+- Added `SUPABASE_URL=https://pycwcdtvuqvtgekponkq.supabase.co` to Vercel Preview, scoped only to `feature/admin-foundation`. No secret value was exposed.
+- Remaining blocker: `SUPABASE_SERVICE_ROLE_KEY` is not available through the connected Supabase tools. It must be added securely by the project owner in Vercel Preview environment variables; never send or paste this key into chat or source control. Do not add it to Production.
+- After the key is configured, trigger a new Preview deployment so the new environment variables are loaded, then retry the admin page. This is required before the parser route can be tested from the UI.
+- No database/schema/RLS changes were made. Production and MadStore remain untouched.
