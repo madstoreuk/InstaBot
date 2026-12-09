@@ -186,3 +186,10 @@ A product with no configured variants should show a simple product card and prod
 ## Parser implementation placement — 9 December 2026
 
 **Confirmed:** integrate supplier URL capture and visual fact extraction directly into the existing Products add/edit form on the current `feature/admin-foundation` Preview branch. Do not create a separate demo or standalone parser application. Saving the product must persist the extracted facts alongside the product record. Preview is where this is developed and tested; Production is not changed during this work.
+
+
+## Product editor content hierarchy and repeatable supplier sources — confirmed 9 December 2026
+
+The editor uses one coherent product-information hierarchy: manager-maintained product name and manual UAH selling price; a product description that may be supplier-captured and manager-edited; and factual characteristics that the parser may extract and the manager may edit, delete or add manually. These are all parts of the same product record. Do not add a redundant separate "buyer information" category. Parsed facts must become editable saved content, not remain only as an opaque result display.
+
+A single product may have multiple supplier sellers and URLs, including several AliExpress sellers and/or Temu. The editor needs a repeatable source list with an **Add source / Додати джерело** action; each entry has its own source/platform and URL and can be opened/parsed independently. All source entries remain attached to the same internal product. Parser findings from another seller must not silently overwrite manager-approved description or facts, especially where sources conflict. No seller scoring or automatic purchase workflow is implied.
