@@ -436,3 +436,6 @@ The intended flow is: submit a supplier product URL; open/render the product pag
 - AliExpress and Temu access/terms and technical feasibility must be evaluated separately. Do not assume identical behaviour on both platforms.
 - Provider/model choice, actual free quota, cost, and implementation feasibility remain to be tested. No paid service or subscription is approved.
 
+## Parser integration in the existing product editor — implementation direction (9 December 2026)
+
+The supplier parser is part of the real Products create/edit flow in the existing admin on `feature/admin-foundation` Preview. Do not create a separate demo app, temporary test UI, or parallel product workflow. The user-approved workflow is: enter supplier URL in the product editor, run visual extraction, review the returned product facts in that editor, then save the product and facts together. Preview is the development/testing environment; Production remains untouched until a deliberate release.
