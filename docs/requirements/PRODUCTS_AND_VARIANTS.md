@@ -609,3 +609,10 @@ The parser must not collect supplier prices, discounts, coupons, sales counts, s
 - `lib/supplier-parser.ts`: added scroll-based rendered-text collection and included AI Review/Overview in the extraction instruction; retained screenshot-based visual context and existing access-block detection.
 - `app/page.tsx`: supplier summary now populates the description field when it is empty; parsed facts remain editable in the product editor.
 - Runtime/Preview verification is pending. No database changes or Production deployment were made.
+
+
+## AliExpress parser fallback after CAPTCHA — 9 December 2026
+
+If the server-side Playwright browser receives AliExpress CAPTCHA/access restriction, do not attempt to bypass it. The product editor provides a user-browser capture alternative: open the product in the normal browser, scroll through the relevant sections, run the one-time bookmarklet, paste the captured URL/title/visible text/CDN image URLs into the editor and submit to the authenticated Gemini capture endpoint. The endpoint accepts only AliExpress product URLs and image URLs from AliExpress CDN hostnames. This works only when the normal browser can access the page; a CAPTCHA shown to the user is not bypassed. Manual entry remains the fallback if both routes are unavailable.
+
+The parser remains factual-only and does not extract prices, seller ratings, SKU or variant combinations.
