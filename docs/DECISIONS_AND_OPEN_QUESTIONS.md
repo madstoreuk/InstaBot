@@ -313,3 +313,13 @@ No automated supplier-page access is required for this workflow. Do not implemen
 ## Optional supplier-link handoff — UK-side AI Review (9 December 2026)
 
 The administrator may send the product URL to the developer/user for manual opening in their UK-side AliExpress account/app, where AI Review may be available. Any useful content is captured as screenshots and submitted through the same Gemini Vision upload flow. This is a human-assisted optional path; the product URL itself is not treated as parsed data, and no automated cross-region access, scraping, or guarantee of AI Review availability is implied. Direct screenshot upload by the administrator remains the normal path.
+
+### Correction — who captures supplier screenshots (9 December 2026, 18:50 UTC)
+
+The previous description incorrectly implied that the administrator might capture screenshots after sharing a link. The user clarified the exact division of work:
+
+- Administrator sends **only the product URL** to the developer/user.
+- Developer/user opens it through their UK-side AliExpress access, personally takes all required screenshots, and uploads them to the Gemini Vision screenshot-analysis flow.
+- Administrator does not take screenshots, choose screenshots from the gallery, or upload screenshots in this handoff workflow.
+
+This is the confirmed UK-side AI Review handoff, not an optional admin screenshot-capture path. Keep the administrator's action limited to sharing the link. AI Review availability is not guaranteed. No automatic page fetching, scraping, location spoofing or access-control bypass is part of this decision.
