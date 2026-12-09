@@ -558,3 +558,27 @@ The administrator may also send the supplier product URL to the developer/user, 
 The administrator sends **only the AliExpress product URL** to the developer/user. The developer/user—not the administrator—opens the link using UK-side AliExpress access, personally takes the relevant screenshots (including AI Review/specifications/infographics where available), and uploads those screenshots into the Gemini Vision analysis flow in the admin. The administrator does not take, select, or upload screenshots in this handoff path.
 
 This correction supersedes the earlier wording that could be read as asking the administrator to take screenshots. The handoff is URL-only for the administrator. AI Review may not be available for every product/account. No automated fetching, scraping, location spoofing or CAPTCHA bypass is involved.
+
+## Current checkpoint — supplier URL handoff and Gemini screenshot analysis (9 December 2026, 18:53 UTC)
+
+Current confirmed human workflow: administrator sends only the AliExpress product URL. The developer/user opens it through UK-side AliExpress access, personally takes screenshots of AI Review/specifications/description/infographics where available, and uploads those screenshots through the admin product editor. The administrator does not take, select, or upload screenshots. AI Review availability is not guaranteed. No page scraping, bookmarklet, location spoofing or CAPTCHA bypass.
+
+Code changes on feature/admin-foundation:
+- Commit 70811bc: replaced the old supplier parser UI in app/page.tsx with developer-owned screenshot upload, preview/reorder/remove and Gemini analysis controls.
+- Commit b9da3c1: added authenticated endpoint app/api/products/analyse-images/route.ts.
+- Commits 55ac5b7, b7400e0, 2663886, 7576d68: removed obsolete Playwright parser route, capture/bookmarklet route, Temu screenshot parser route and lib/supplier-parser.ts.
+- Screenshot inputs are held in request memory and passed to Gemini; no persistent screenshot storage is used.
+- Endpoint limits: 1–8 images; JPEG/PNG/WebP; 5 MB per image; 12 MB total.
+- Gemini prompt restricts extraction to factual product characteristics and OCR from infographics; excludes prices, discounts, seller ratings/stock, sales, SKU and selectable variants. It returns Ukrainian structured facts and warnings.
+
+Verification state: implementation is committed, but not yet build-verified or tested in a live Preview session. Do not tell the user to test until a Preview deployment is READY and the build/runtime are checked. Verify Preview environment variables (GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) and the configured Gemini model. Product screenshot upload is transient and does not require a database migration.
+
+Next actions:
+1. Inspect the new Preview deployment triggered by these commits and wait for a definitive READY/ERROR state.
+2. If build fails, fix only the Preview branch and record the exact failure.
+3. If READY, test authenticated screenshot upload with a small, non-sensitive sample, confirm Gemini output, error handling and that screenshots are not persisted.
+4. Review the mobile preview-list styling and accessibility.
+5. Review and remove unused Playwright dependencies from package.json and lockfile only after confirming no other code imports them.
+6. Continue from docs/CONTINUATION_REPORT_2026-12-09_SCREENSHOT_HANDOFF.md.
+
+Production, production environment variables, Supabase schema and MadStore were not changed.
