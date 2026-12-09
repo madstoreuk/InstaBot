@@ -464,3 +464,16 @@ One internal shop product can have multiple supplier offers, including several d
 - Do not limit the product to one AliExpress link, one seller, or one source platform.
 
 This clarification supersedes any editor proposal that makes a single supplier URL the only source field or treats "buyer information" as a separate duplicate content section. It does not approve automatic seller scoring, seller ratings, purchase selection, or automatic supplier-order workflows.
+
+
+## Correction: supplier platform is fixed per product — confirmed 9 December 2026
+
+The previous wording that allowed one product record to mix AliExpress and Temu sources was incorrect and is superseded by this clarification.
+
+- Each internal product is sourced from **one platform only**: either AliExpress or Temu.
+- A product may have multiple seller/offer URLs on that same platform (for example, several AliExpress sellers for one AliExpress-sourced product, or several Temu sellers for one Temu-sourced product).
+- Do not allow or design a mixed AliExpress + Temu source list within one product record. If the shop separately stocks what is effectively the same item from the other platform, it is managed as a separate product record.
+- The source-entry UI therefore has one platform/source setting for the product and a repeatable list of URLs/sellers belonging to that platform. **Add source / Додати джерело** adds another link for the already selected platform; it does not offer a different platform for each row.
+
+### Temu parser requirement
+Temu must have its own source-specific page-inspection/parser adapter, alongside the AliExpress adapter, and must collect the same approved product-information categories: supplier description where available, materials/composition, dimensions/weight, size information, package contents, features/technical facts, care/use instructions, and facts visible in product images/infographics. Use the same product-information output structure so the manager reviews and edits the result in the same product editor. Do not assume AliExpress and Temu pages work identically. Temu automation must first be checked against applicable platform terms and permitted access methods; do not bypass access controls or claim the Temu adapter is implemented until built and tested.
