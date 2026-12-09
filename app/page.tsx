@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SignOutButton } from "@/components/sign-out-button";
 
 type Variant = { id: number; label: string; stock: string; price: string; active: boolean };
-type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
+type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[]; supplierUrl?: string; facts?: any[]; description?: string };
 type Section = "products" | "orders" | "customers" | "settings";
 
 const navigation: { id: Section; label: string; icon: string }[] = [
@@ -29,9 +29,9 @@ export default function Home() {
 
   const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [] }))); };
   useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
-  const visibleProducts = useMemo(() => products, [products]);
+  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };\n  useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);\n  const visibleProducts = useMemo(() => products, [products]);
   const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
-  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const saveProduct = async () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
     try {
