@@ -332,4 +332,19 @@ The user clarified how product photos and colour variants should appear in the i
 - On receipt, the manager must be able to record the received quantity against the matching colour/size level, converting that expected quantity into physical stock at that same level. Expected stock is never presented as currently available stock.
 - The compact grid card may show an overall physical-stock summary; detailed colour/size quantities and incoming amounts belong in the expanded product card. Exact compact summary presentation remains a UI design detail.
 
+### Expanded-card variant selector — confirmed clarification (9 December 2026)
+
+The expanded product card must NOT display all colours simultaneously as separate stock blocks or a colour-by-colour stock table. Use a familiar customer-style variant selector inside the admin:
+
+- Open the product card with one colour selected by default (the default-selection rule can be chosen during UI implementation, e.g. the first configured colour).
+- Show the photo and stock information for the currently selected colour only.
+- Show the available colour choices in a compact selector (e.g. swatches or labelled chips) beneath/near the photo. Selecting another colour updates the displayed photo and the stock details in place.
+- If the selected colour has sizes, show a size selector beneath the colour selector. Selecting a size updates the displayed physical and expected quantities to that exact colour/size.
+- If a colour has no sizes, show its own physical and expected quantities directly; do not show an unnecessary size selector.
+- For size-only products, show a size selector without a colour selector. Products without variants show product-level stock.
+- Do not show the stock quantities for unselected colours or sizes in the normal expanded-card view. The manager can inspect them by switching the selector.
+
+The selector is for internal admin stock management and is not a customer checkout or order workflow. The exact visual control (swatches, chips, etc.) is a UI implementation detail; the behaviour above is confirmed.
+
+
 This is an admin information and stock-visibility requirement. It does not introduce customer-facing product galleries, photo sharing/DM delivery, automatic supplier variant extraction, or order reservations. How managers may later download/share selected photos is explicitly left for a separate discussion and is not part of this requirement.
