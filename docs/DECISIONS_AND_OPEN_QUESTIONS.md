@@ -288,3 +288,14 @@ The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as i
 **Browser automation:** Cloudflare Browser Run supports Playwright but Free is limited to 10 browser minutes/day, 3 concurrent sessions, 60-second timeout. Browser Run traffic is identified as bot traffic; it is not a bot-protection bypass. This must be approved by Temu. The app host and browser runtime may be separate services.
 
 **Decision remains open.** Preferred investigation order: Netlify Free full-stack proof of concept; Cloudflare Workers/vinext compatibility review; separate browser runtime evaluation; then compare actual usage and terms. No migration, new account, paid plan, domain purchase or Production change is approved.
+
+
+## Hosting choice clarification — 9 December 2026
+
+The priority is free hosting. Netlify Free ($0, 300 monthly credits) and Cloudflare Workers Free are the two free candidates. Netlify Personal (~$9/month) and Cloudflare Workers Paid (from $5/month) are fallback options only if a free tier proves insufficient; no payment is approved.
+
+**Preferred test order: Netlify Free first, Cloudflare Workers Free second.** Netlify is the lower-friction first test for the current Next.js 15.5.9 app. Cloudflare is not considered inferior; it remains a viable technical alternative but needs validation of its Next.js adapter path (OpenNext/vinext), auth, server routes and browser execution. Price alone is not the decision criterion.
+
+The user's expected workload is an initial entry of the products already on hand, followed by infrequent additions (often one or two products at a time). Exact initial catalogue size is unknown. Netlify's 300 credits are a shared monthly budget, not a number of products or requests. The initial import and parser calls may cause a temporary usage spike; ordinary later usage is expected to be light. Actual consumption must be measured before choosing a live plan. Free-plan hard-limit suspension is the main Netlify operational risk.
+
+No hosting provider has been selected for Production. No account, migration, paid subscription or Production change is approved. See `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md` for the next-step checklist and complete hand-off.
