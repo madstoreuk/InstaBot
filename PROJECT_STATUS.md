@@ -466,3 +466,21 @@ The expected usage pattern is modest after initial setup: managers first enter t
 Full hand-off: `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md`.
 
 No Netlify/Cloudflare account, migration, paid plan, domain purchase or Production change has been made. Production remains untouched.
+
+
+## Lightweight supplier import — implementation started (9 December 2026)
+
+The user approved starting a simpler first version of supplier information import, without AliExpress developer registration, seller/business-account setup, paid scraping services or API integration.
+
+### Implemented in `feature/admin-foundation`
+- The existing product editor remains the single workflow: paste an AliExpress URL, run the import, review editable description/facts, then save the product.
+- The AliExpress Playwright adapter now reads rendered page text while scrolling through the page, allowing lazy-loaded sections to appear before the text is sent to Gemini.
+- The parser still captures a small set of page screenshots for visual/OCR context. Gemini is instructed to extract only factual product information and ignore prices, discounts, sales, seller ratings, stock and variant combinations.
+- The extracted summary now fills the product description field when that field is empty; the manager can edit it before saving.
+- CAPTCHA/access restrictions are not bypassed. Temu automatic page scraping remains disabled; the existing seller-provided materials workflow remains the fallback until a permitted automatic route is established.
+
+### Boundaries and verification
+- The text capture uses the rendered document text (`document.body.innerText`) gathered during browser scrolling. It does not use the operating-system clipboard, and it cannot guarantee that every hidden, inaccessible or non-rendered block is included.
+- AliExpress AI Review/Overview is not yet confirmed to appear in the captured text on all sessions/locales.
+- Code is committed, but runtime behaviour and the next Preview deployment still require verification. Do not claim the parser is working end-to-end until a Preview deployment is available and the route is tested.
+- No API registration, paid service, database/schema change, Production deployment or Production resource change was made.
