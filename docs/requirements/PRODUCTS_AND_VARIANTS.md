@@ -477,3 +477,19 @@ The previous wording that allowed one product record to mix AliExpress and Temu 
 
 ### Temu parser requirement
 Temu must have its own source-specific page-inspection/parser adapter, alongside the AliExpress adapter, and must collect the same approved product-information categories: supplier description where available, materials/composition, dimensions/weight, size information, package contents, features/technical facts, care/use instructions, and facts visible in product images/infographics. Use the same product-information output structure so the manager reviews and edits the result in the same product editor. Do not assume AliExpress and Temu pages work identically. Temu automation must first be checked against applicable platform terms and permitted access methods; do not bypass access controls or claim the Temu adapter is implemented until built and tested.
+
+## Product source badge and Temu API investigation — 9 December 2026
+
+### Confirmed by user
+- In the compact Products grid, each product card must show a small, unobtrusive platform badge identifying its single source platform: **AliExpress** or **Temu**.
+- The badge is derived from the product's selected source platform. It is not inferred from an individual seller URL and does not allow mixed platforms in one product record.
+- This is a priority UI requirement alongside investigating and implementing the Temu product-information parser.
+
+### Temu API research findings
+- Temu has an official Open Platform with an EU API endpoint that covers the United Kingdom: `https://openapi-b-eu.temu.com/openapi/router`.
+- The documented Product API is primarily for merchants/ISVs to manage products in a Temu seller store (catalogue inquiry, product creation and listing management). This is not evidence of a public API that accepts an ordinary Temu consumer product URL and returns arbitrary supplier product details.
+- Temu also documents a Research API, but access requires an approved research project and issued app key, app secret and app token. It is not an automatically available general product lookup API.
+- Temu's consumer Terms of Use restrict automated crawling/scraping and commercial use of service content without permission. Therefore, do not implement browser scraping or automated page extraction as the default Temu route unless a permitted basis is confirmed for this use.
+- Next investigation: determine whether an eligible partner/research/affiliate route can lawfully provide the limited product facts needed by this internal shop admin, and what registration, approval, permissions and costs apply. If not, use a compliant assisted workflow rather than bypassing access restrictions.
+- Temu parser remains required, but implementation method is **not yet selected**. Do not claim that the seller Product API solves consumer-product extraction.
+
