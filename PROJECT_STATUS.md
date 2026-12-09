@@ -247,3 +247,10 @@ Still to verify/finish:
 Confirmed product-information hierarchy: product name and manual UAH selling price are maintained by the manager; description may be captured from a supplier page and edited; factual characteristics are parser-assisted and remain fully editable, with manual add/remove/correction. These are all components of one product record; do not create a duplicate top-level "buyer information" section. Parsed results must be saved as editable product content, not only shown as a raw parser result.
 
 Confirmed multiple-source requirement: one product can have multiple sellers and supplier URLs, including multiple AliExpress sellers and/or Temu. The editor must provide repeatable source entries and an **Add source / Додати джерело** action. Each source has its own platform and URL, can be opened/parsed independently, and remains attached to the same product. New source findings must not silently overwrite manager-approved content when seller pages conflict. No seller scoring or automatic buying workflow is included.
+
+
+### Correction — one platform per product and Temu parser (9 December 2026)
+
+The earlier statement that one product can combine AliExpress and Temu links was incorrect and is superseded. Each product record is associated with **one platform only** (AliExpress or Temu), with multiple seller/product URLs allowed within that same platform. The repeatable Add source action adds another URL for the product's selected platform; it must not mix platforms in one record. The same item sourced independently from the other platform is represented by a separate product record.
+
+Temu parser is a required follow-up implementation, not currently completed. It must collect the same approved product facts and description information as the AliExpress parser, using a separate Temu-specific adapter and the same editable result fields in the product editor. Temu access/terms and permitted automation must be checked separately before implementation/testing; no bypassing restrictions.
