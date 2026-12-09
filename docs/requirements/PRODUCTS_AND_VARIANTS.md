@@ -563,3 +563,16 @@ Hosting context: GitHub stores the code; Vercel runs the application/server-side
 Playwright is an open-source browser automation library; that does not make hosted browser execution automatically free. Investigate Vercel runtime compatibility, browser binary/deployment constraints, execution duration, memory, concurrency, cold starts, egress and any external browser-hosting costs. No paid browser provider, proxy, static-IP plan or hosting migration is approved. This is a feasibility investigation, not an implementation approval.
 
 No Temu request has been sent and no permission has been received as of this note.
+### Playwright licensing and current hosting feasibility — research update (9 December 2026)
+
+Playwright itself is open source under Apache 2.0 and has no per-use licence fee. The browser binary and server-side execution still require compute and may incur hosting costs.
+
+The linked Vercel team is currently on Hobby (free). Standard Node.js Functions have a 250 MB uncompressed bundle limit, 2 GB Hobby memory and up to 300 seconds under Fluid Compute. Vercel Large Functions public beta supports up to 5 GB for Node.js/Python and is explicitly intended to accommodate browser automation dependencies. However, Vercel states Large Functions are not currently supported with Static IPs.
+
+Vercel Static IPs are a paid Pro feature listed at $100 per project/month, with private data transfer starting at $0.15/GB (in addition to the Pro plan). Do not enable or purchase them without explicit approval.
+
+This creates two possible paths, neither yet proven:
+- If Temu accepts a scraper identifier and does not require IP allowlisting, test Playwright in a Preview-only Vercel function on the current Hobby plan, using standard or Large Functions as appropriate.
+- If Temu requires a fixed IP, investigate a separate browser worker/hosting arrangement rather than assuming Vercel Large Functions and Static IPs can be combined.
+
+Actual Playwright+Chromium deployment, launch, resource use, Temu page compatibility and total cost remain untested. No paid plan/provider, proxy, Static IP add-on or infrastructure change is approved.
