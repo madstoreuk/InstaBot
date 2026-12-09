@@ -267,3 +267,8 @@ The user no longer wants the current project/product name and requested that it 
 **Implication:** if Temu only requires an agreed scraper identifier and accepts Vercel's normal egress, a Hobby/Preview proof of concept may be the lowest-cost route, subject to browser packaging/runtime tests. If Temu requires fixed IP allowlisting, Vercel's paid Static IP route and Large Functions incompatibility may make a separate browser worker necessary. Do not assume the user's current Hobby project can provide stable egress.
 
 **Still open:** test actual Playwright+Chromium packaging and launch on a Preview-only deployment; check whether Large Functions beta is enabled/available to this existing project; measure memory/duration; establish actual usage cost; wait for Temu to state whether IP allowlisting is required. No deployment, plan change, environment variable, Static IP configuration or purchase was made.
+
+
+### Vercel Hobby commercial-use caveat — 9 December 2026
+
+The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as intended for personal, non-commercial projects; this application is being developed to support a Ukrainian commercial shop. Therefore do not assume Hobby is an appropriate plan for ongoing live business operations. Before launch/operational use, verify the applicable Vercel terms and whether Pro is required. Development-only Preview testing and production business use should be assessed separately. No upgrade or payment is approved.
