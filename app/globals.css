@@ -11,3 +11,8 @@
 
 /* Compact supplier identity on product cards */
 .product-title-line{display:flex;align-items:center;gap:7px;min-width:0}.product-title-line strong{min-width:0}.source-badge{display:inline-flex;align-items:center;flex-shrink:0;padding:3px 6px;border-radius:5px;font-size:8px;line-height:1.1;font-weight:750;letter-spacing:.1px;white-space:nowrap}.source-badge.aliexpress{background:#fff1e9;color:#d65b22}.source-badge.temu{background:#fff0ed;color:#c7472c}
+
+
+/* Temu manager-assisted source capture */
+.temu-open-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:2px 0 10px}
+.parser-help{display:block;color:var(--muted,#777);font-size:12px;line-height:1.45;margin:-4px 0 10px}
