@@ -17,7 +17,7 @@ export type SupplierParseResult = {
   warnings: string[];
 };
 
-const ALLOWED_HOSTS = ["aliexpress.com", "aliexpress.us", "temu.com"];
+const ALLOWED_HOSTS = ["aliexpress.com", "aliexpress.us"];
 
 function isAllowedSupplierUrl(raw: string) {
   try {
@@ -30,7 +30,8 @@ function isAllowedSupplierUrl(raw: string) {
 }
 
 export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParseResult> {
-  if (!isAllowedSupplierUrl(rawUrl)) throw new Error("Дозволені лише HTTPS-посилання AliExpress або Temu.");
+  if (/^https:\/\/(?:www\\.)?temu\\.com(?:\/|$)/i.test(rawUrl)) throw new Error("Для Temu використовуйте аналіз матеріалів сторінки: автоматичне зчитування Temu не ввімкнено без дозволу платформи.");
+  if (!isAllowedSupplierUrl(rawUrl)) throw new Error("Дозволені лише HTTPS-посилання AliExpress.");
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("У Vercel Preview ще не додано GEMINI_API_KEY.");
 
