@@ -72,7 +72,7 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
       screenshots.push(shot.toString("base64"));
     }
 
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const prompt = `Ти — помічник з витягання ФАКТІВ про товар із сторінки постачальника. Проаналізуй видимий текст сторінки та скриншоти. Відповідай українською і поверни лише JSON такого формату:
 {"title":string|null,"summary":string,"facts":[{"category":string,"label":string,"value":string,"source":"page_text"|"image"|"inference","confidence":"high"|"medium"|"low"}],"warnings":string[]}
 Збирай тільки: матеріали/склад; розміри та виміри; вагу; розмірні таблиці; комплектацію/кількість предметів; властивості, функції й технічні характеристики; використання та догляд; інші конкретні факти, корисні для відповіді покупцю.
