@@ -133,7 +133,7 @@ export default function Home() {
               {form.source === "Temu" ? <>
                 <a className="secondary-button temu-open-link" href={form.supplierUrl || "https://www.temu.com/"} target="_blank" rel="noreferrer">Відкрити товар на Temu ↗</a>
                 <label className="field-label">Матеріали від продавця / фото товару<input type="file" accept="image/*" multiple onChange={e => setTemuImages(Array.from(e.target.files || []).slice(0,8))} /></label>
-                <small className="parser-help">Попросіть продавця надіслати фото, інфографіку або таблицю характеристик. Також можна додати власні фото товару чи упаковки. До 8 зображень.</small>
+                <small className="parser-help">Попросіть продавця надіслати фото, інфографіку або таблицю характеристик. Також можна додати власні фото товару чи упаковки. До 8 зображень, загальний розмір — до 4 МБ.</small>
                 <label className="field-label">Текст або характеристики від продавця (необов’язково)<textarea value={temuPageText} onChange={e => setTemuPageText(e.target.value)} rows={3} placeholder="Вставте текст характеристик, який надіслав продавець" /></label>
                 <button className="secondary-button" type="button" onClick={parseTemuMaterials} disabled={parserLoading || !temuImages.length}>{parserLoading ? "Аналізуємо матеріали…" : `Проаналізувати матеріали товару (${temuImages.length})`}</button>
               </> : <button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>}
