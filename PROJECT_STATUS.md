@@ -276,3 +276,7 @@ Temu API investigation:
 - The Research API includes a mall-goods query, but it is scoped by mall name/country and requires an approved research project and issued credentials; it is not a public arbitrary product-URL lookup.
 - UK consumer terms restrict automated scraping/crawling and commercial reuse of Temu content without permission. Temu parser implementation must wait for a suitable permitted access route or use a compliant assisted workflow.
 
+### Preview deployment limit — 9 December 2026
+
+The source-badge code and documentation are committed and verified on the feature branch. A new Preview deployment was requested for the latest branch commit, but Vercel rejected deployment creation because the team's API deployment quota is exhausted (`api-deployments-free-per-day`; retry after 24 hours). The latest available READY Preview still points to an earlier commit and does not yet include the badge change. Do not claim the badge is live until a Preview deployment for the new commit reaches READY and is checked. Production was not touched.
+
