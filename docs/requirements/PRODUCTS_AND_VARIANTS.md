@@ -267,3 +267,27 @@ This proposal supersedes earlier parser discussion that assumed extraction of al
 
 ### Manual variants — latest clarification
 For the current Products workflow, the administrator will add product variants/options manually. Do not make automatic variant extraction or combination-matrix parsing a prerequisite for the first Products implementation. The exact variant editor fields and layout remain to be discussed.
+
+## Confirmed variant hierarchy — 9 December 2026
+
+**Status: confirmed mandatory requirement.** This section supersedes any earlier proposal in this document that describes a flat list of every option combination or requires the manager to manage a Cartesian combination matrix.
+
+### Required structure
+- Product variants must be represented hierarchically, not as a flat list of every possible combination.
+- **Colour is the primary selector and grouping level.** Each colour has its own distinct block/section in the product editor.
+- **Size is a secondary, nested selector inside its relevant colour block**, and is added only when that product/colour has sizes.
+- Different colours of the same product may have different available size sets. Do not assume every size exists for every colour and do not generate missing colour-size pairs.
+- If a product has colours but no sizes, show colour blocks only; do not create an empty size selector.
+- If a product has sizes but no colours, show a standalone size selector/group without a colour level.
+- If a product has neither, use product-level price and stock/availability controls.
+- Stock/availability belongs to the lowest actual level that exists: the colour block when there are no sizes, or the specific size nested within a colour when sizes exist; for size-only products, the size itself.
+- Price may be set at product level by default and overridden manually at the actual variant level when needed. Do not create artificial combination records merely to hold a default price.
+- Do not create a separate card, block or user-facing row for each theoretical colour × size combination. The interface must visually group sizes inside their colour.
+- Variants are entered manually by the manager. The lightweight supplier-page parser does not create variant groups or combinations.
+
+### Examples / acceptance criteria
+- A product with three colours and different size availability is displayed as three colour blocks; each block contains only the sizes that actually exist for that colour.
+- A product with colours only displays colour blocks and their stock, without size controls.
+- A product with sizes only displays a single size group, without colour controls.
+- A colour-size combination that does not exist is never generated or shown as an available option.
+- Database design, product create/edit UI and stock display must all preserve this hierarchy; do not flatten it during storage or rendering.
