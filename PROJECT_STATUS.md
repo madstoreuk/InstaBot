@@ -167,3 +167,10 @@ The business need is confirmed; the technical provider and route (Make, cloud br
 ## Product image information extraction — 9 December 2026
 
 The supplier-information capture requirement includes extracting text and numbers printed directly on product images and infographics, not only analysing image appearance. Product photos may contain dimensions, measurement diagrams, size charts, material labels, package contents or feature annotations that are missing from the written description. The intended analysis combines all relevant available images with the supplier AI overview and page text, detects contradictions/uncertainty, and saves useful facts in structured product fields for later reference. Product variants remain manually entered according to the approved hierarchical colour/size model.
+
+
+## Product-card photo layout and per-colour incoming stock — 9 December 2026
+
+Confirmed admin behaviour: keep the Products grid compact with one representative photo per product card. Add colour-specific photos only to identify distinct colour variants; do not display every supplier image as a gallery. In the expanded product card, show each colour as its own visual block with its associated photo, physical quantity and expected incoming quantity. Track quantities independently by colour because colours may be purchased and delivered separately. If sizes exist, nest them under the relevant colour and track quantities by size within that colour; size-only products track by size, and products without variants track at product level. Delivery receipt updates the corresponding lowest-level quantity, moving received stock from expected to physical. Detailed variant quantities belong in the expanded view; the compact card may show an overall physical-stock summary.
+
+This is separate from supplier-image OCR/AI analysis: all relevant supplier images may be analysed for product facts, while only representative/colour-identifying photos need to be displayed in the admin. Photo download/sharing or sending photos in Instagram Direct is not decided and remains outside the current scope.
