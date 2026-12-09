@@ -308,3 +308,8 @@ No hosting provider has been selected for Production. No account, migration, pai
 Use a simple phone-first workflow: the administrator opens a product in the supplier app, takes screenshots of relevant description/specification/infographic sections, selects multiple screenshots from the phone gallery in the admin product form, and submits them for Gemini Vision analysis. Gemini extracts factual information and text/numbers from the images into editable Ukrainian product fields. The administrator reviews and corrects the output before saving.
 
 No automated supplier-page access is required for this workflow. Do not implement browser bookmarklets, PWA share targets, scraping, supplier API access or CAPTCHA workarounds as prerequisites. Keep screenshots as transient analysis inputs by default; do not store them as product photos. Maintain the existing factual-only extraction scope, manual variant entry, no invented facts, and no silent overwrite of approved information. The existing parser code can be removed/disabled only after a controlled dependency review. Preview development only; Production remains untouched.
+
+
+## Optional supplier-link handoff — UK-side AI Review (9 December 2026)
+
+The administrator may send the product URL to the developer/user for manual opening in their UK-side AliExpress account/app, where AI Review may be available. Any useful content is captured as screenshots and submitted through the same Gemini Vision upload flow. This is a human-assisted optional path; the product URL itself is not treated as parsed data, and no automated cross-region access, scraping, or guarantee of AI Review availability is implied. Direct screenshot upload by the administrator remains the normal path.
