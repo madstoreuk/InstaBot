@@ -61,6 +61,8 @@ ${body.pageText.slice(0, 42000)}`
         const response = await fetch(imageUrl, { redirect: "error", signal: AbortSignal.timeout(8000), headers: { "User-Agent": "Mozilla/5.0" } });
         if (!response.ok) continue;
         const type = response.headers.get("content-type") || "";
+        const declaredSize = Number(response.headers.get("content-length") || 0);
+        if (declaredSize > 2_000_000) continue;
         const buffer = Buffer.from(await response.arrayBuffer());
         if (!type.startsWith("image/") || buffer.length > 2_000_000 || buffer.length < 100) continue;
         parts.push({ inline_data: { mime_type: type.split(";")[0], data: buffer.toString("base64") } });
