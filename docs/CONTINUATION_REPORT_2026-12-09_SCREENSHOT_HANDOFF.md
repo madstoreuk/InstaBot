@@ -91,3 +91,7 @@ Latest documentation commits:
 - PROJECT_STATUS.md: d6a7518f964fca48735813f82d5696eac540adbd
 
 **Safety boundary:** all current work is on feature/admin-foundation. Production and MadStore are untouched.
+
+### Preview deployment check — 9 December 2026, 18:54 UTC
+
+Checked Vercel for the new screenshot-analysis endpoint commit b9da3c1fee0933c0262a6d4e99561eda879f6868 on feature/admin-foundation. Vercel returned no deployment record yet for that commit. The most recent deployments returned by the branch history query were older documentation commits and had ERROR state; they do not verify this new implementation. Therefore the current screenshot workflow remains unverified and no Preview URL should be given to the user for testing yet. Recheck Vercel after the Git integration has had time to create the Preview deployment.
