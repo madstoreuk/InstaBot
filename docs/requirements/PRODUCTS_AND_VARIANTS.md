@@ -403,3 +403,36 @@ Most products in the shop are expected to be simple items (for example, toys) wi
 - Keep the full hierarchical data capability available for future products without imposing its complexity on today's ordinary products.
 
 This is a confirmed interface-priority requirement. It does not remove or simplify the underlying support for colour-only, size-only, colour-with-nested-sizes, or no-variant products.
+
+## Lightweight visual supplier-information parser — clarified scope (9 December 2026)
+
+### Confirmed by user
+The parser is a focused visual product-information assistant, not a full-featured clone of Scrape.ly and not a general supplier-data/SKU importer. Its purpose is to collect only useful product facts that managers otherwise have to look up again when answering customer questions.
+
+The intended flow is: submit a supplier product URL; open/render the product page in a browser; inspect the visible page as a person would, including relevant text, page sections and product imagery/infographics; use Gemini Vision (or another approved vision model) to extract and structure the relevant facts in Ukrainian; show the result for manager review and saving to the product record.
+
+### Information to collect
+- Materials and composition.
+- Product dimensions and measurements (length, width, height, diameter, etc.).
+- Weight, when stated.
+- Size charts and measurement tables.
+- Contents/package completeness and number of items.
+- Product properties, functions, features and technical characteristics.
+- Use, care and maintenance instructions/recommendations.
+- Other concrete product facts useful for answering ordinary customer questions, including facts printed on product images and infographics.
+
+### Explicit exclusions
+- Do not reproduce the full scope/output of Scrape.ly.
+- Do not collect supplier prices, discounts, coupons, sales counts, seller ratings or supplier stock for this information-capture task.
+- Do not generate marketing copy or invent missing facts.
+- Do not extract or generate SKU/variant combinations; product variants remain manually configured in the admin according to the separate approved model.
+- Do not add warehouse, order, inventory or stock workflows to the parser.
+
+### Technical direction and acceptance
+- Preferred direction: a self-managed visual browser workflow (e.g. Playwright) plus Gemini Vision for focused fact extraction, avoiding a paid Scrape.ly dependency or another paid scraper subscription.
+- The goal is high coverage of the listed useful facts, not identical output to Scrape.ly. Do not claim guaranteed 100% extraction before testing real supplier pages.
+- The browser should inspect the page visually, including scrolling through relevant sections and reviewing available product images/infographics, rather than relying only on raw HTML.
+- If access is blocked by CAPTCHA or another access restriction, do not bypass it. Report that the page could not be inspected; preserve any facts already obtained and allow a normal retry or manager completion.
+- AliExpress and Temu access/terms and technical feasibility must be evaluated separately. Do not assume identical behaviour on both platforms.
+- Provider/model choice, actual free quota, cost, and implementation feasibility remain to be tested. No paid service or subscription is approved.
+
