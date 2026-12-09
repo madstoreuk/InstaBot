@@ -174,3 +174,12 @@ This is supplier delivery receipt within Products, not customer order processing
 The user clarified that most current products are simple items such as toys, and variants are uncommon. The system must retain support for future colour/size products, but must not make variant management visible by default.
 
 A product with no configured variants should show a simple product card and product-level stock only. Size controls appear only if sizes are added; colour controls appear only if colours are added; sizes nested under a colour appear only for colours that actually have sizes. No empty selectors, placeholder variant sections or variant-specific stock/receipt controls should be shown on simple products. This progressive disclosure keeps the common workflow uncluttered while preserving the full hierarchical variant model for future use.
+
+## Supplier parser scope clarification — 9 December 2026
+
+**Confirmed:** build a focused visual assistant for extracting useful product characteristics, not a full Scrape.ly replacement. The desired facts are materials/composition, dimensions and measurements, weight when available, size charts, package contents, properties/functions, technical characteristics, care/use instructions, and other concrete facts useful for customer questions. It should inspect the rendered supplier page and relevant product images/infographics, then use Gemini Vision or an approved vision model to structure the findings in Ukrainian for manager review.
+
+**Explicitly excluded:** supplier prices/discounts/coupons/sales counts/seller ratings/stock; marketing copy; automatic SKU or variant extraction; warehouse/order/inventory workflows; and reproducing Scrape.ly's full output. Variants continue to be entered manually.
+
+**Technical direction:** investigate a self-managed visual browser (e.g. Playwright) plus Gemini Vision. The target is high coverage of the limited useful fact set, not identical output to Scrape.ly. Do not promise 100% extraction before real-page testing. Do not bypass CAPTCHA or other access restrictions; report blocked access and preserve any already captured facts. AliExpress and Temu must be evaluated separately. Actual model availability, free quota, costs and feasibility remain open; no paid service is approved.
+
