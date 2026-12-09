@@ -313,3 +313,14 @@ Vercel environment variables were checked without decrypting or exposing secret 
 - Current parser code defaults to `gemini-3.8-flash` unless `GEMINI_MODEL` is set.
 - The Gemini secret is present for the new Temu seller-material analysis route when the next Preview deployment becomes available.
 
+## Parser scope clarification — 9 December 2026
+
+Confirmed by user:
+- Manager supplies the original supplier URL; parser does not need to re-extract or return it.
+- Product-gallery photos are not required as stored product assets. Supplier infographics/images may be used transiently for OCR/visual fact extraction where permitted, but are not downloaded into the product gallery.
+- Physical dimensions (length/width/height/diameter, etc.) are general product facts and belong in parser output.
+- Colour choices and selectable variant sizes (S/M/L/XL, shoe/clothing sizes, etc.) are entered manually by the manager. Parser does not create variant groups, values or combinations.
+- Open investigation: whether/how colour-specific source image URLs or links can be associated with manually created colour selectors.
+
+Do not conflate physical product dimensions with selectable size variants. No tax-rate or Ukrainian sole-proprietor tax treatment has been confirmed in this requirements update; keep tax/legal research separate from parser scope.
+
