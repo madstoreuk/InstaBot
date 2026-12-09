@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const pageText = String(form.get("pageText") || "").slice(0, 18000);
     const images = form.getAll("images").filter((item): item is File => item instanceof File);
     if (!images.length) {
-      return NextResponse.json({ error: "Додайте скриншоти сторінки Temu. Можна вибрати кілька зображень." }, { status: 400 });
+      return NextResponse.json({ error: "Додайте матеріали від продавця або власні фото товару." }, { status: 400 });
     }
     if (images.length > 8 || images.some((file) => !file.type.startsWith("image/") || file.size > 7 * 1024 * 1024)) {
       return NextResponse.json({ error: "Дозволено до 8 зображень, кожне не більше 7 МБ." }, { status: 400 });
@@ -40,10 +40,10 @@ export async function POST(request: Request) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) return NextResponse.json({ error: "У Preview не налаштовано Gemini API." }, { status: 503 });
     const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
-    const prompt = `Ти — помічник магазину. Проаналізуй надані менеджером скриншоти сторінки Temu та скопійований ним текст. Це матеріали, які менеджер сам відкрив і передав для аналізу. Поверни лише JSON:
+    const prompt = `Ти — помічник магазину. Проаналізуй фото, інфографіку, таблиці та текстові характеристики, які менеджер отримав безпосередньо від продавця або створив сам (наприклад, власні фото товару чи упаковки). Не витягуй і не відтворюй вміст сторінки Temu. Поверни лише JSON:
 {"title":string|null,"summary":string,"facts":[{"category":string,"label":string,"value":string,"source":"page_text"|"image","confidence":"high"|"medium"|"low"}],"warnings":string[]}
 Відповідай українською. Витягай тільки факти про товар: матеріал/склад, розміри, вагу, розмірні таблиці, комплектацію, функції, властивості, технічні характеристики, інструкції та догляд. Читай текст і написи на інфографіці. Не вигадуй дані, не підміняй невідоме припущенням, позначай нечіткі/суперечливі відомості в warnings. Не додавай ціни, знижки, купони, рейтинг продавця, продажі, SKU, варіанти або рекламні формулювання. summary — короткий нейтральний опис лише за підтвердженими даними. URL джерела: ${url}
-Скопійований текст сторінки:
+Текст характеристик від продавця або менеджера:
 ${pageText}`;
     const parts: Array<Record<string, unknown>> = [{ text: prompt }];
     for (const file of images) {
