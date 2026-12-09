@@ -379,3 +379,28 @@ The user requested that the product/project name be changed everywhere because t
 5. Ask the user for the replacement project name before performing any renames.
 
 **Current state:** Temu has not been contacted; no permission has been granted; no email has been sent; no new hosting service or paid plan has been selected; no code, deployment, database, environment variable or Production resource was changed by this documentation update.
+## Playwright and Vercel feasibility research — verified 9 December 2026
+
+### Playwright licence
+- Microsoft Playwright is open source under Apache License 2.0; the Playwright library itself has no per-use licence fee. It is a browser automation library and can drive Chromium, Firefox or WebKit.
+- This does **not** make the browser runtime, compute, network egress, storage or third-party hosting automatically free.
+
+### Current Vercel account
+- Checked the linked Vercel Git deployment context: team `madProject` is on the **Hobby** plan; the project is `instabot` (existing technical identifier, pending future rename).
+- Hobby is the free plan. Current Vercel pricing lists Static IPs only on Pro, at **$100 per project/month**, plus private data transfer starting at **$0.15/GB**. Pro itself is listed at $20/month. No upgrade or add-on is approved.
+- Default Vercel function outbound traffic uses a changing IP pool; Static IPs are the paid stable-egress option for supported functions/builds.
+
+### Playwright on Vercel
+- Standard Node.js Vercel Functions have a 250 MB uncompressed bundle limit and Hobby memory of 2 GB. With Fluid Compute, Hobby function duration is listed up to 300 seconds.
+- Vercel announced Large Functions in public beta on 29 June 2026, allowing Node.js/Python functions up to 5 GB on Fluid Compute. Vercel specifically lists browser automation dependencies as a workload this enables. Existing projects can opt in with `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`, scoped to Preview for testing.
+- Critical limitation: Vercel's Large Functions changelog explicitly says Large Functions are **not currently supported with Static IPs**. Therefore the straightforward combination “large Playwright browser function + Vercel Static IP allowlisting” is not currently supported on the same function path.
+- This does not prove Playwright will run reliably in this project. The exact deployment bundle, browser binary, runtime launch flags, memory use, timeouts and actual Temu page behaviour still need a Preview-only proof of concept. No deployment or environment change was made for this research.
+
+### Practical conclusion
+1. Playwright itself can be used without paying a Playwright licence fee.
+2. A small, low-volume proof of concept may be possible within Vercel Hobby if its actual bundle/runtime constraints are met; Large Functions beta is a possible route for oversized browser dependencies, subject to testing.
+3. If Temu accepts an agreed scraper identifier and does not require source-IP allowlisting, the current Vercel route may remain the cheapest option, subject to runtime feasibility and usage limits.
+4. If Temu requires fixed source IPs, current Vercel Static IPs require a paid Pro setup and the Large Functions incompatibility creates an additional architecture problem. Do not upgrade or purchase anything. Investigate a separate compliant browser worker only if Temu confirms IP allowlisting is mandatory.
+5. No proxy, paid browser provider, paid Vercel plan, Static IP add-on, or hosting migration is approved.
+
+Sources checked: Playwright GitHub licence and project README; Vercel Functions limits; Vercel Large Functions changelog dated 29 June 2026; Vercel Pricing and Backend Egress guidance. This is research only, not runtime verification.
