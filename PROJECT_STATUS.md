@@ -222,3 +222,21 @@ Explicitly out of scope: supplier prices, discounts, coupons, sales counts, sell
 
 Preferred technical direction to investigate: self-managed visual browser (e.g. Playwright) + Gemini Vision, without paid Scrape.ly or another paid scraper subscription. Aim for high coverage of this limited fact set; do not claim guaranteed 100% extraction before testing. Never bypass CAPTCHA or access restrictions. AliExpress and Temu require separate feasibility checks. Free quota, model choice, cost and implementation remain unverified. No Production changes.
 
+## Current implementation progress — Products + supplier parser (9 December 2026)
+
+Work is being done directly in the existing `feature/admin-foundation` admin/Preview workflow, not in a separate demo or test application. Production has not been changed.
+
+Implemented in the current branch:
+- Added server-side visual supplier page inspection using Playwright Chromium, with page text plus a bounded set of viewport screenshots sent to Gemini Vision.
+- Parser prompt is restricted to useful product facts only: materials, dimensions, weight, size charts, package contents, features/functions, technical characteristics, care/use instructions and other concrete customer-support facts.
+- Explicitly excludes supplier prices/discounts, sales counts, seller ratings/stock, marketing copy and automatic SKU/variant extraction.
+- Added authenticated API routes for parser execution and product listing/create/update. Privileged Supabase access remains server-side after validating the signed-in user; service-role credentials are not exposed to the browser.
+- Added `supplier_url`, `supplier_source` and `product_facts` to `products`; the additive migration was applied to the existing InstaBot Supabase project and the columns were verified.
+- Integrated supplier URL and returned fact review into the existing product editor.
+
+Still to verify/finish:
+- Latest Preview build and runtime test.
+- Configure `GEMINI_API_KEY` for the Preview branch only; the key is not currently present in the Vercel Preview environment. Use a free-tier Google AI Studio key/model where available; do not enable paid billing or touch Production.
+- Test with a real AliExpress product URL and validate extracted facts/visual page coverage.
+- Complete the remaining product-editor work, including the approved hierarchical variant controls and stock receipt interaction; do not treat the old flat variant mockup as the final implementation.
+- Temu remains a separate feasibility/access check.
