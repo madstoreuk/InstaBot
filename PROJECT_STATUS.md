@@ -484,3 +484,14 @@ The user approved starting a simpler first version of supplier information impor
 - AliExpress AI Review/Overview is not yet confirmed to appear in the captured text on all sessions/locales.
 - Code is committed, but runtime behaviour and the next Preview deployment still require verification. Do not claim the parser is working end-to-end until a Preview deployment is available and the route is tested.
 - No API registration, paid service, database/schema change, Production deployment or Production resource change was made.
+
+
+### Lightweight supplier import — Preview build verification (9 December 2026, 18:19 UTC)
+
+- Vercel Preview deployment for branch `feature/admin-foundation`, commit `19a9fbbdbdb61b291e8fade7f11f9b275065002a`, reached **READY**.
+- Preview URL: https://instabot-n73ktfy39-mad-project.vercel.app
+- Vercel build log confirms `next build` completed successfully, TypeScript/lint validation stage completed, static page generation completed, and route `/api/products/parse` was included in the build.
+- Build emitted a non-fatal warning that the lockfile is missing SWC dependencies; build still succeeded. This warning should be reviewed separately if it recurs.
+- No runtime error/warning logs were present for this deployment at the time checked. This does not prove the authenticated parser route has been exercised.
+- **Still unverified:** actual browser launch in the deployed function, AliExpress text capture, AI Review capture, Gemini response, and end-to-end save into a product record. No live supplier page was opened and no test product was created.
+- Production remains untouched.
