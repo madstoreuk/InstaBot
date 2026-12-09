@@ -11,7 +11,7 @@ const navigation: { id: Section; label: string; icon: string }[] = [
   { id: "products", label: "Товари", icon: "▦" }, { id: "orders", label: "Замовлення", icon: "▤" },
   { id: "customers", label: "Діалоги", icon: "◌" }, { id: "settings", label: "Налаштування", icon: "⚙" }
 ];
-const emptyForm = { title: "", price: "", source: "Власний товар", stock: "0", photo: "", description: "", supplierUrl: "" };
+const emptyForm = { title: "", price: "", source: "AliExpress", stock: "0", photo: "", description: "", supplierUrl: "" };
 
 export default function Home() {
   const [section, setSection] = useState<Section>("products");
@@ -29,7 +29,7 @@ export default function Home() {
   const [variantInput, setVariantInput] = useState("");
   const [message, setMessage] = useState("");
 
-  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };
+  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source === "Temu" ? "Temu" : "AliExpress", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };
   useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
   const visibleProducts = useMemo(() => products, [products]);
   const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setTemuImages([]); setTemuPageText(""); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
@@ -127,7 +127,7 @@ export default function Home() {
           <div className="editor-header"><div><p className="eyebrow">КАРТКА ТОВАРУ</p><h2 id="editor-title">{editing ? "Редагувати товар" : "Новий товар"}</h2></div><button className="close-button" type="button" onClick={() => setEditorOpen(false)}>×</button></div>
           <div className="editor-body">
             <label className="field-label">Назва товару<input value={form.title} onChange={e => setForm({...form, title:e.target.value})} placeholder="Наприклад, інтерактивна іграшка" /></label>
-            <div className="field-grid"><label className="field-label">Ціна продажу, ₴<input type="number" min="0" value={form.price} onChange={e => setForm({...form, price:e.target.value})} placeholder="890" /></label><label className="field-label">Джерело товару<select value={form.source} onChange={e => setForm({...form, source:e.target.value})}><option>Власний товар</option><option>AliExpress</option><option>Temu</option><option>Інше</option></select></label></div>
+            <div className="field-grid"><label className="field-label">Ціна продажу, ₴<input type="number" min="0" value={form.price} onChange={e => setForm({...form, price:e.target.value})} placeholder="890" /></label><label className="field-label">Джерело товару<select value={form.source} onChange={e => setForm({...form, source:e.target.value})}><option>AliExpress</option><option>Temu</option></select></label></div>
             <label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label>
             <div className="supplier-parser-box">
               <label className="field-label">Посилання на товар постачальника<input value={form.supplierUrl || ""} onChange={e => setForm({...form, supplierUrl:e.target.value, source:(e.target.value.includes("temu.com") || e.target.value.includes("temu.to")) ? "Temu" : e.target.value.includes("aliexpress") ? "AliExpress" : form.source})} placeholder="https://www.aliexpress.com/item/..." /></label>
