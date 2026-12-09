@@ -451,3 +451,18 @@ The user wants to avoid Vercel for the live commercial application if a genuinel
 6. Compare actual measured monthly use and commercial terms before choosing the live host.
 
 No hosting account was created, no code migrated, no domain purchased, no paid plan selected and no Production resource changed.
+
+
+## Hosting decision clarification and continuation point — 9 December 2026
+
+The user clarified that the primary goal is **free hosting**. Netlify Free ($0, 300 credits/month) and Cloudflare Workers Free are the two free candidates. The earlier discussion of Netlify Personal (~$9/month) and Cloudflare Workers Paid (from $5/month) is only a fallback comparison if free hosting proves insufficient; it is not approval to pay.
+
+**Current recommendation: test Netlify Free first; keep Cloudflare Workers Free as the alternative.** This is based on the apparently more straightforward Next.js deployment path for the current Next.js 15.5.9 app, not because Cloudflare is inferior or because the cheaper option is worse. Cloudflare remains a valid candidate but requires a closer compatibility check (OpenNext/vinext, server routes, auth and browser runtime).
+
+The expected usage pattern is modest after initial setup: managers first enter the products already in stock, then generally add products only occasionally (possibly one or two at a time). The exact initial catalogue size is not yet known. Netlify's 300 credits are a shared usage budget, not 300 products or requests. Deployments, bandwidth, requests and server compute consume credits. This pattern makes Free plausibly sufficient, but only a real usage test can establish that. The initial catalogue population and supplier parser activity must be included in the test. Netlify Free has a hard monthly limit; exhaustion can suspend the service until reset or upgrade.
+
+**Next step:** inspect the current app for Netlify portability (routes/API, Supabase auth/session refresh, environment variables, uploads/images, Vercel-specific APIs, Chromium/Playwright packaging). Produce a checklist first. If viable, obtain user approval before creating a separate test deployment. Measure actual credit use on the initial catalogue population and later ordinary use. Compare Cloudflare Free on compatibility, not price alone.
+
+Full hand-off: `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md`.
+
+No Netlify/Cloudflare account, migration, paid plan, domain purchase or Production change has been made. Production remains untouched.
