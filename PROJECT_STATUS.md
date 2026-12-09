@@ -324,3 +324,7 @@ Confirmed by user:
 
 Do not conflate physical product dimensions with selectable size variants. No tax-rate or Ukrainian sole-proprietor tax treatment has been confirmed in this requirements update; keep tax/legal research separate from parser scope.
 
+## Future investigation: assisted variant discovery — 9 December 2026
+
+Possible later enhancement, not part of current v1 scope: after reliable and permitted supplier-data access is proven separately for AliExpress and Temu, parser may propose detected colour and selectable-size options, initially selected, for the manager to deselect before saving. It must not silently create sellable variants or invent combinations. Current variant entry remains manual. Parser access and data coverage for both platforms remain unverified.
+
