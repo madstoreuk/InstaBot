@@ -493,3 +493,20 @@ Temu must have its own source-specific page-inspection/parser adapter, alongside
 - Next investigation: determine whether an eligible partner/research/affiliate route can lawfully provide the limited product facts needed by this internal shop admin, and what registration, approval, permissions and costs apply. If not, use a compliant assisted workflow rather than bypassing access restrictions.
 - Temu parser remains required, but implementation method is **not yet selected**. Do not claim that the seller Product API solves consumer-product extraction.
 
+### Temu parser implementation route — 9 December 2026
+
+Official API review completed:
+- The EU Open Platform endpoint is `https://openapi-b-eu.temu.com/openapi/router` and includes the UK.
+- The merchant Product API manages a seller's own Temu catalogue; it is not a buyer-side arbitrary product URL lookup API. It requires partner app credentials and seller authorization.
+- The Research API method `temu.research.mall.goods.query` accepts `mallName`, `countryCode` and `pageNo` (1000 results/page), returning basic fields such as goods ID/name, price values and review/sales metrics. It does not document full product-page characteristics, images, size charts or lookup by product URL.
+- Research API use requires an approved research project and issued credentials. Temu's Data Access Portal terms restrict the approved research data to the stated research purpose and explicitly exclude commercial product/service development. Therefore it is not an eligible data source for this shop's commercial admin workflow.
+- Temu Affiliate Program materials describe referral links, selected products and promotional assets; no official affiliate product-details API was found that supplies the required specifications.
+- Consumer Terms prohibit automated crawling/scraping and commercial use of Temu service information without prior permission.
+
+Implemented provisional Temu input path in the existing editor:
+- Temu URLs are kept as source references, but the automatic Playwright page-inspection function is restricted to AliExpress.
+- A separate authenticated `/api/products/parse-temu` route analyses manager-uploaded seller-provided images/infographics and seller-provided text using the existing Gemini configuration.
+- The UI opens the Temu product link, accepts up to 8 supplier-provided images and optional seller-provided text, then fills the same editable facts/description fields.
+- This is not automatic extraction from Temu. Do not upload/copy Temu page content for commercial reuse unless Temu has granted permission. Preferred inputs are materials the seller sends directly or the manager's own photos/measurements.
+- Fully automatic Temu URL parsing remains blocked pending written permission or an official API entitlement that explicitly covers this use. Do not use undocumented endpoints, reverse-engineered APIs, CAPTCHA bypasses or paid scraping providers without approval.
+
