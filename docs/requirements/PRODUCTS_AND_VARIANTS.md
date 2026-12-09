@@ -390,3 +390,16 @@ The user confirmed that the receipt workflow should remain functionally availabl
 
 This is a presentation constraint on the already-confirmed receipt behaviour, not a change to the stock accounting rules.
 
+## Progressive disclosure for product variants — confirmed UI rule (9 December 2026)
+
+Most products in the shop are expected to be simple items (for example, toys) with no colour/size variants. The data model must support hierarchical variants, but the default product experience must not be designed around variants or make them visually prominent when they are unused.
+
+- A new product starts as a simple product with no variant selectors or empty variant sections visible.
+- For a product without variants, show only its ordinary product information and product-level physical/expected stock.
+- If the manager explicitly adds sizes, show a size selector and size-level stock only.
+- If the manager explicitly adds colours, show a colour selector and colour-level stock; if sizes are added within a particular colour, show the nested size selector only for that colour.
+- Do not show empty colour/size controls, placeholder variant panels, or variant-related stock actions for products that do not use them.
+- Variant controls and their stock/receipt actions appear progressively only after the manager has configured the relevant variant structure.
+- Keep the full hierarchical data capability available for future products without imposing its complexity on today's ordinary products.
+
+This is a confirmed interface-priority requirement. It does not remove or simplify the underlying support for colour-only, size-only, colour-with-nested-sizes, or no-variant products.
