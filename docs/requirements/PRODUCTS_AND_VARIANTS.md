@@ -317,3 +317,19 @@ The need to capture and retain product information at intake is confirmed. The e
 Supplier-assisted product information capture must analyse product images as information sources, not merely as illustrations. The system should inspect all relevant available product images, including secondary images and infographics, and extract readable text/numbers from them (OCR/vision), such as product dimensions, size charts, measurements, material labels, package contents, feature callouts and usage instructions. Important facts may appear only as text embedded in an image and may be absent from the written product description.
 
 The AI analysis should combine the supplier AI overview, relevant page text and image-derived information; distinguish what each source supports; identify contradictions between sources; and mark unclear/unreadable or unverified claims instead of guessing. Save useful extracted facts in structured Ukrainian fields in the product record for later reference. This image analysis does not authorise automatic creation of product variants: colour and size options continue to be entered manually under the approved hierarchical structure.
+
+
+## Product-card photos and colour-level stock visibility — confirmed 9 December 2026
+
+The user clarified how product photos and colour variants should appear in the internal admin:
+
+- The compact product card in the Products grid should normally show only one representative product photo. Do not fill the grid card with a gallery of every supplier image.
+- Additional variant photos are needed when the product has distinct colour options: associate the relevant photo with its colour block so managers can visually identify each colour. Do not add multiple photos merely because the supplier page contains many angles or duplicate promotional images.
+- When a product has no colour variants, one suitable product photo is sufficient for the normal admin view. Other supplier images may still be analysed as information sources during product intake (including OCR/visual analysis), but that does not mean all of them must be displayed in the product card.
+- When a manager opens/expands a product card, show the colour structure clearly. Each colour should have its own visual block with its associated photo and its own physical stock and expected incoming quantity.
+- Different colours may be ordered in separate supplier purchases/deliveries and may therefore have different physical and incoming quantities. Do not show only one misleading product-wide expected quantity when the quantities belong to individual colours.
+- If sizes exist within a colour, show the sizes nested inside that colour and track physical/expected quantity at the lowest actual level (the size within that colour). If there are no sizes, track the quantities directly on the colour. For size-only products, track quantities by size. Products without variants retain product-level quantities.
+- On receipt, the manager must be able to record the received quantity against the matching colour/size level, converting that expected quantity into physical stock at that same level. Expected stock is never presented as currently available stock.
+- The compact grid card may show an overall physical-stock summary; detailed colour/size quantities and incoming amounts belong in the expanded product card. Exact compact summary presentation remains a UI design detail.
+
+This is an admin information and stock-visibility requirement. It does not introduce customer-facing product galleries, photo sharing/DM delivery, automatic supplier variant extraction, or order reservations. How managers may later download/share selected photos is explicitly left for a separate discussion and is not part of this requirement.
