@@ -378,3 +378,15 @@ Expected stock is not just a read-only number. The manager needs a quick receipt
 
 For now, expected quantities may remain aggregated at each product/colour/size level. Separate incoming-delivery records (with individual shipment dates, tracking, or multiple batches) are not required for this first implementation and remain an open future decision. The simple receipt action and partial-receipt support are required regardless.
 
+## Compact stock receipt UI — confirmed presentation direction (9 December 2026)
+
+The user confirmed that the receipt workflow should remain functionally available but be visually minimal and pleasant to use. Do not make the expanded product card feel like a warehouse/accounting system.
+
+- In the currently selected product/colour/size view, present physical stock and expected stock as a compact summary.
+- Keep the **Получено** action visually secondary and unobtrusive beside the expected quantity; do not add permanently expanded receipt forms, delivery tables, or multiple always-visible controls.
+- On activation, open a small contextual confirmation/input. Default the received quantity to the full remaining expected amount; allow editing it for partial receipt.
+- Apply the confirmed transfer to the currently selected stock level only.
+- Keep the ordinary product-card view clean. Additional receipt details appear only when the manager chooses the receipt action.
+
+This is a presentation constraint on the already-confirmed receipt behaviour, not a change to the stock accounting rules.
+
