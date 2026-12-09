@@ -404,3 +404,8 @@ The user requested that the product/project name be changed everywhere because t
 5. No proxy, paid browser provider, paid Vercel plan, Static IP add-on, or hosting migration is approved.
 
 Sources checked: Playwright GitHub licence and project README; Vercel Functions limits; Vercel Large Functions changelog dated 29 June 2026; Vercel Pricing and Backend Egress guidance. This is research only, not runtime verification.
+
+
+### Vercel Hobby commercial-use caveat — 9 December 2026
+
+The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as intended for personal, non-commercial projects; this application is being developed to support a Ukrainian commercial shop. Therefore do not assume Hobby is an appropriate plan for ongoing live business operations. Before launch/operational use, verify the applicable Vercel terms and whether Pro is required. Development-only Preview testing and production business use should be assessed separately. No upgrade or payment is approved.
