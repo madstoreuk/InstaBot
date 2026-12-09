@@ -100,3 +100,17 @@ Vercel Static IPs are a paid Pro feature (currently listed at $100/project/month
 ### Vercel Hobby commercial-use caveat — 9 December 2026
 
 The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as intended for personal, non-commercial projects; this application is being developed to support a Ukrainian commercial shop. Therefore do not assume Hobby is an appropriate plan for ongoing live business operations. Before launch/operational use, verify the applicable Vercel terms and whether Pro is required. Development-only Preview testing and production business use should be assessed separately. No upgrade or payment is approved.
+## Hosting portability and separation of app/browser runtime — 9 December 2026
+
+The live application should not be architecturally locked to Vercel. Keep GitHub as source control, Supabase as the current database candidate, and treat the application host as replaceable. The domain is purchased separately and should be attachable to the selected host.
+
+The current application is Next.js 15.5.9 / React 19 with Supabase SSR/client packages. Hosting review must cover server-rendered routes, API route handlers, authentication cookies/session refresh, environment variables, file/image storage and build/deployment workflow.
+
+Candidate full-stack hosts:
+- Netlify Free: supports Next.js SSR/functions and custom domains; 300 credits/month; hard free-plan limits. Netlify support has confirmed commercial use is allowed provided the hosting service is not resold.
+- Cloudflare Workers Free: 100k requests/day, 10 ms CPU and 128 MB memory; Next.js via vinext (recommended by Cloudflare) or OpenNext. vinext is still a compatibility item to verify for this app. Confirm commercial/business-critical plan suitability.
+- Render Free is explicitly not for production. GitHub Pages is static-only and cannot host current server routes. Supabase remains database, not the application host.
+
+Keep browser automation separable from the app host. Cloudflare Browser Run supports Playwright but Free allows 10 browser minutes/day, 3 concurrent sessions and a 60-second timeout; traffic is identified as bot traffic. Temu approval is required before use. The existing `playwright-core` + `@sparticuz/chromium` dependencies do not mean that Chromium is portable to Cloudflare Workers; Browser Run uses a separate Cloudflare Playwright integration.
+
+No migration or paid service is approved. Prefer a separate branch/test project for portability tests; Production remains untouched.
