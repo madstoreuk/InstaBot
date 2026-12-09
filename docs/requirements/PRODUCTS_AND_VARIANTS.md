@@ -510,3 +510,24 @@ Implemented provisional Temu input path in the existing editor:
 - This is not automatic extraction from Temu. Do not upload/copy Temu page content for commercial reuse unless Temu has granted permission. Preferred inputs are materials the seller sends directly or the manager's own photos/measurements.
 - Fully automatic Temu URL parsing remains blocked pending written permission or an official API entitlement that explicitly covers this use. Do not use undocumented endpoints, reverse-engineered APIs, CAPTCHA bypasses or paid scraping providers without approval.
 
+## Supplier parser scope clarification — 9 December 2026
+
+### Confirmed by user
+
+The manager supplies the original AliExpress or Temu product URL. The parser must not redundantly extract or return that URL as product content; the entered URL is already the source reference attached to the product.
+
+The parser's purpose is to capture useful **general product facts** for the internal product record. It does not need to download, store or populate product-gallery photographs. If visual inspection/OCR of supplier-page infographics is technically and permissibly used to read factual information (for example, a dimension diagram), those images are analysis inputs only and are not saved as product photos.
+
+Distinguish two different meanings of "size":
+
+- **Physical product dimensions** — length, width, height, diameter and similar measurements, normally with units such as cm. These are general product characteristics and should be extracted when present.
+- **Selectable variant sizes** — S/M/L/XL, clothing/shoe sizes and similar option values. These are not part of the parser's required output; the manager adds the shop's actual size options manually in the product editor.
+
+Colours are also selectable shop variants and are added manually by the manager. The parser must not create colour or size selectors, variant values or combinations automatically.
+
+The focused parser fact set remains: materials/composition, physical dimensions, weight, package contents, properties/functions, technical characteristics, use/care instructions and other concrete facts useful for answering customer questions. Do not collect supplier prices, discounts, sales counts, seller ratings/stock, marketing copy or variant/SKU data.
+
+### Open question — variant imagery and source references
+
+Investigate separately whether, and how, a manager may associate a source-provided colour image or colour-specific source link with a manually created colour selector. This is not permission to auto-create colours or variants, and it must not be confused with extracting physical product dimensions. No behaviour is approved yet.
+
