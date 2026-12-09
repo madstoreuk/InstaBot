@@ -82,8 +82,8 @@ export default function Home() {
             {message && <div className="success-message">{message}</div>}
             <div className="stats-grid">
               <article className="stat-card"><span>Усього товарів</span><strong>{visibleProducts.length}</strong><small>У каталозі</small></article>
-              <article className="stat-card"><span>Опубліковано</span><strong>{visibleProducts.filter(p => p.status === "Опубліковано").length}</strong><small>Статус у макеті</small></article>
-              <article className="stat-card"><span>В наявності</span><strong>{visibleProducts.filter(p => Number(p.stock) > 0 || p.variants.some(v => Number(v.stock) > 0)).length}</strong><small>За кількістю в макеті</small></article>
+              <article className="stat-card"><span>Опубліковано</span><strong>{visibleProducts.filter(p => p.status === "Опубліковано").length}</strong><small>Збережені товари</small></article>
+              <article className="stat-card"><span>В наявності</span><strong>{visibleProducts.filter(p => Number(p.stock) > 0 || p.variants.some(v => Number(v.stock) > 0)).length}</strong><small>За фізичним залишком</small></article>
             </div>
             <section className="panel">
               <div className="panel-heading"><div><h2>Каталог товарів</h2><p>Натисніть на товар, щоб відкрити редактор</p></div><span className="count-pill">{visibleProducts.length} товарів</span></div>
@@ -115,9 +115,6 @@ export default function Home() {
             </div>
             <label className="field-label">Опис<textarea value={form.description} onChange={e => setForm({...form, description:e.target.value})} placeholder="Короткий опис, характеристики, важливі деталі" rows={3} /></label>
             <div className="section-divider"><div><strong>Наявність</strong><small>Якщо товар без варіантів — вкажіть загальну кількість</small></div><label className="stock-input">Кількість<input type="number" min="0" value={form.stock} onChange={e => setForm({...form, stock:e.target.value})} /></label></div>
-            <div className="section-divider variant-title"><div><strong>Варіанти товару</strong><small>Додавайте тільки ті варіанти, які реально продає магазин</small></div></div>
-            <div className="add-variant"><input value={variantInput} onChange={e => setVariantInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addVariant(); } }} placeholder="Наприклад: Рожевий / Розмір 110 / Набір 2 шт." /><button type="button" onClick={addVariant}>Додати</button></div>
-            {variants.length > 0 && <div className="variant-list">{variants.map(v => <div className="variant-row" key={v.id}><label className="variant-check"><input type="checkbox" checked={v.active} onChange={e => updateVariant(v.id,{active:e.target.checked})} /><span>{v.label}</span></label><label>К-сть<input type="number" min="0" value={v.stock} onChange={e => updateVariant(v.id,{stock:e.target.value})} /></label><label>Ціна ₴<input type="number" min="0" placeholder={form.price || "—"} value={v.price} onChange={e => updateVariant(v.id,{price:e.target.value})} /></label><button type="button" className="remove-variant" onClick={() => setVariants(old => old.filter(x => x.id !== v.id))}>×</button></div>)}</div>}
             {message && <p className="form-message">{message}</p>}
           </div>
           <div className="editor-footer"><button type="button" className="secondary-button" onClick={() => setEditorOpen(false)}>Скасувати</button><button type="button" className="primary-button" onClick={saveProduct}>Зберегти чернетку</button></div>
