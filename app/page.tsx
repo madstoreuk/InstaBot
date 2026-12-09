@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SignOutButton } from "@/components/sign-out-button";
 
 type Variant = { id: number; label: string; stock: string; price: string; active: boolean };
-type Product = { id: number; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
+type Product = { id: number | string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
 type Section = "products" | "orders" | "customers" | "settings";
 
 const navigation: { id: Section; label: string; icon: string }[] = [
@@ -20,7 +20,10 @@ const emptyForm = { title: "", price: "", source: "Власний товар", s
 export default function Home() {
   const [section, setSection] = useState<Section>("products");
   const [products, setProducts] = useState<Product[]>([]);
-  const [showDemo, setShowDemo] = useState(false);
+  const [parserLoading, setParserLoading] = useState(false);
+  const [parserError, setParserError] = useState("");
+  const [parserWarnings, setParserWarnings] = useState<string[]>([]);
+  const [parsedFacts, setParsedFacts] = useState<any[]>([]);
   const [editing, setEditing] = useState<Product | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -29,13 +32,28 @@ export default function Home() {
   const [message, setMessage] = useState("");
 
   const visibleProducts = useMemo(() => showDemo ? [...demoProducts, ...products] : products, [showDemo, products]);
-  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setMessage(""); setEditorOpen(true); };
-  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: "" }); setVariants(product.variants); setVariantInput(""); setMessage(""); setEditorOpen(true); };
+  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const saveProduct = () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
     const next: Product = { id: editing?.id ?? Date.now(), title: form.title.trim(), price: form.price, source: form.source, status: editing?.status ?? "Чернетка", stock: form.stock, photo: form.photo, variants };
     setProducts(old => editing ? old.map(p => p.id === editing.id ? next : p) : [next, ...old]);
     setEditorOpen(false); setMessage("Товар збережено в демонстраційному перегляді.");
+  };
+  const parseSupplier = async () => {
+    if (!form.supplierUrl.trim()) { setParserError("Додайте посилання на товар."); return; }
+    setParserLoading(true); setParserError(""); setParserWarnings([]);
+    try {
+      const response = await fetch("/api/products/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: form.supplierUrl.trim() }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати сторінку.");
+      if (payload.status === "blocked") throw new Error(payload.warnings?.[0] || "Сторінка недоступна.");
+      setParsedFacts(payload.facts ?? []);
+      setParserWarnings(payload.warnings ?? []);
+      if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
+      if (!payload.facts?.length) setParserError("На сторінці не знайдено потрібних характеристик.");
+    } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу."); }
+    finally { setParserLoading(false); }
   };
   const addVariant = () => {
     if (!variantInput.trim()) return;
@@ -88,6 +106,13 @@ export default function Home() {
             <label className="field-label">Назва товару<input value={form.title} onChange={e => setForm({...form, title:e.target.value})} placeholder="Наприклад, інтерактивна іграшка" /></label>
             <div className="field-grid"><label className="field-label">Ціна продажу, ₴<input type="number" min="0" value={form.price} onChange={e => setForm({...form, price:e.target.value})} placeholder="890" /></label><label className="field-label">Джерело товару<select value={form.source} onChange={e => setForm({...form, source:e.target.value})}><option>Власний товар</option><option>AliExpress</option><option>Temu</option><option>Інше</option></select></label></div>
             <label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label>
+            <div className="supplier-parser-box">
+              <label className="field-label">Посилання на товар постачальника<input value={form.supplierUrl || ""} onChange={e => setForm({...form, supplierUrl:e.target.value, source:e.target.value.includes("temu.com") ? "Temu" : e.target.value.includes("aliexpress") ? "AliExpress" : form.source})} placeholder="https://www.aliexpress.com/item/..." /></label>
+              <button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>
+              {parserError && <p className="form-message">{parserError}</p>}
+              {parserWarnings.map((warning,i) => <p className="parser-warning" key={i}>{warning}</p>)}
+              {parsedFacts.length > 0 && <div className="parsed-facts"><strong>Знайдені характеристики · {parsedFacts.length}</strong>{parsedFacts.map((fact,i) => <div className="parsed-fact" key={i}><span>{fact.category} · {fact.label}</span><strong>{fact.value}</strong><small>{fact.source === "image" ? "Зображення" : "Текст сторінки"} · {fact.confidence === "high" ? "висока впевненість" : fact.confidence === "medium" ? "середня впевненість" : "потребує перевірки"}</small></div>)}</div>}
+            </div>
             <label className="field-label">Опис<textarea value={form.description} onChange={e => setForm({...form, description:e.target.value})} placeholder="Короткий опис, характеристики, важливі деталі" rows={3} /></label>
             <div className="section-divider"><div><strong>Наявність</strong><small>Якщо товар без варіантів — вкажіть загальну кількість</small></div><label className="stock-input">Кількість<input type="number" min="0" value={form.stock} onChange={e => setForm({...form, stock:e.target.value})} /></label></div>
             <div className="section-divider variant-title"><div><strong>Варіанти товару</strong><small>Додавайте тільки ті варіанти, які реально продає магазин</small></div></div>
