@@ -95,3 +95,8 @@ For Temu, no browser automation is enabled until written permission is received 
 Playwright is Apache-2.0 open-source software; its licence is free, but browser execution consumes hosting resources. The linked Vercel team currently uses Hobby. Standard Node.js Functions have a 250 MB uncompressed bundle limit; Large Functions public beta can support browser automation-sized bundles up to 5 GB, but Vercel explicitly says Large Functions are not currently supported with Static IPs.
 
 Vercel Static IPs are a paid Pro feature (currently listed at $100/project/month plus private data transfer, in addition to Pro). The current architecture must not assume fixed outbound IPs on Hobby. If the supplier accepts an agreed scraper identifier without IP allowlisting, a Preview-only Playwright proof of concept on the existing Vercel plan is the preferred low-cost investigation. If fixed IPs are mandatory, assess a separate browser worker that can meet the supplier's approved conditions. No upgrade, paid add-on, proxy or external browser service is approved.
+
+
+### Vercel Hobby commercial-use caveat — 9 December 2026
+
+The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as intended for personal, non-commercial projects; this application is being developed to support a Ukrainian commercial shop. Therefore do not assume Hobby is an appropriate plan for ongoing live business operations. Before launch/operational use, verify the applicable Vercel terms and whether Pro is required. Development-only Preview testing and production business use should be assessed separately. No upgrade or payment is approved.
