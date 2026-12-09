@@ -47,8 +47,8 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
       timezoneId: "Europe/London",
       deviceScaleFactor: 1,
     });
-    await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 45000 });
-    await page.waitForTimeout(5000);
+    await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 20000 });
+    await page.waitForTimeout(2500);
 
     const pageState = await page.evaluate(() => ({
       url: location.href,
@@ -63,11 +63,11 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
     }
 
     const screenshots: string[] = [];
-    const maxShots = 7;
+    const maxShots = 5;
     const step = Math.max(850, Math.floor(pageState.height / maxShots));
     for (let y = 0; y < pageState.height && screenshots.length < maxShots; y += step) {
       await page.evaluate((scrollY) => window.scrollTo(0, scrollY), y);
-      await page.waitForTimeout(700);
+      await page.waitForTimeout(350);
       const shot = await page.screenshot({ type: "jpeg", quality: 68, fullPage: false });
       screenshots.push(shot.toString("base64"));
     }
@@ -92,7 +92,7 @@ ${pageState.text}`;
         contents: [{ role: "user", parts }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.1 },
       }),
-      signal: AbortSignal.timeout(55000),
+      signal: AbortSignal.timeout(25000),
     });
     if (!response.ok) {
       const detail = await response.text();
