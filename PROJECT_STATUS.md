@@ -179,3 +179,18 @@ The expanded product card displays one selected variant at a time, not simultane
 
 
 This is separate from supplier-image OCR/AI analysis: all relevant supplier images may be analysed for product facts, while only representative/colour-identifying photos need to be displayed in the admin. Photo download/sharing or sending photos in Instagram Direct is not decided and remains outside the current scope.
+
+
+## Hierarchical product stock schema implemented — 9 December 2026
+
+Applied Supabase migration `20261209103237_add_hierarchical_product_variants_and_stock` and committed the matching migration file in `feature/admin-foundation`.
+
+- Added product-level `stock_quantity` and `expected_quantity` for products without variants.
+- Added `product_colors` with colour-specific photo and colour-level physical/expected quantities.
+- Added `product_sizes` for standalone sizes or sizes nested under a colour, each with its own physical/expected quantities.
+- Preserved the legacy `product_variants` table and all existing product/order foreign-key relationships.
+- Verified the two new tables exist, their foreign keys and columns are present, and RLS is enabled.
+- No browser-role grants/policies were added. The existing database has no RLS policies on the current public tables; safe shared-manager authorization must be designed before enabling product CRUD. Do not use a service-role key in the browser.
+- No product UI or CRUD connection has been implemented yet. No Production deployment was made.
+
+Open: expected stock is currently stored as an aggregate quantity per product/colour/size. Separate incoming-delivery records are not part of this migration and need a later decision if required.
