@@ -38,6 +38,7 @@ export async function PATCH(request: Request) {
     if (!await requireUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     if (typeof body.id !== "string") return NextResponse.json({ error: "Missing product id." }, { status: 400 });
+    if (body.supplier_source !== "AliExpress" && body.supplier_source !== "Temu") return NextResponse.json({ error: "Оберіть джерело товару: AliExpress або Temu." }, { status: 400 });
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const price = Number(body.price);
     if (!name || !Number.isFinite(price) || price < 0) return NextResponse.json({ error: "Вкажіть назву та коректну ціну." }, { status: 400 });
@@ -68,6 +69,7 @@ export async function POST(request: Request) {
     if (!name || !Number.isFinite(price) || price < 0) {
       return NextResponse.json({ error: "Вкажіть назву товару та коректну ціну." }, { status: 400 });
     }
+    if (body.supplier_source !== "AliExpress" && body.supplier_source !== "Temu") return NextResponse.json({ error: "Оберіть джерело товару: AliExpress або Temu." }, { status: 400 });
     const facts = Array.isArray(body.product_facts) ? body.product_facts : [];
     const record = {
       name,
