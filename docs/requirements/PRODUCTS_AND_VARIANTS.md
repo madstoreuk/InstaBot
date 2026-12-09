@@ -583,3 +583,29 @@ The browser runtime does not have to run on the same provider as the admin appli
 Cloudflare Browser Run supports Playwright through Cloudflare's `@cloudflare/playwright` integration. Its Free allowance is 10 browser minutes/day, up to 3 concurrent sessions and a 60-second timeout; Browser Run traffic is identified as bot traffic. This could support a limited technical test, but may not be enough for routine parsing and must not be used against Temu until Temu approves this identified access method.
 
 Do not assume standard Playwright+Chromium dependencies can be moved unchanged into Workers. If the admin app is hosted on Netlify and browser automation on Cloudflare, the two services can communicate through an authenticated server-to-server request, subject to the approved Temu access terms. No such split has been implemented.
+
+
+## Lightweight supplier import — approved first implementation (9 December 2026)
+
+The user approved a simple first version and asked to begin implementation. Do not block this stage on AliExpress Open Platform registration, a seller/business account, an Affiliate API application, or paid scraping services.
+
+### First-version workflow
+1. The administrator enters an AliExpress product URL in the existing product editor.
+2. The server-side Playwright browser opens the public page.
+3. It collects rendered page text while scrolling so lazy-loaded visible sections have a chance to load; a small number of screenshots provide additional visual context for facts embedded in infographics.
+4. Gemini extracts the approved factual product fields and returns Ukrainian text.
+5. The result fills the editable description/facts fields in the same product editor.
+6. The administrator reviews and edits the result, then saves the product.
+
+The parser must not collect supplier prices, discounts, coupons, sales counts, seller ratings/stock, SKU data or selectable variant combinations. The source URL is already stored by the product editor and is not parser output. The manager enters selling price and variants manually.
+
+### Platform boundary
+- Automatic AliExpress page inspection is the first implemented route.
+- Automatic Temu page inspection remains disabled pending a permitted access route. The existing assisted Temu path accepts seller-provided/manager-owned materials and does not fetch or scrape Temu pages.
+- Do not bypass CAPTCHA, login requirements, anti-bot protections or other access restrictions. If a page is blocked, return a clear message and allow manual completion.
+- No claim of complete page capture is allowed: hidden/non-rendered content, inaccessible frames and some dynamic blocks may not be included. AI Review/Overview availability in the captured text remains unverified.
+
+### Current implementation record
+- `lib/supplier-parser.ts`: added scroll-based rendered-text collection and included AI Review/Overview in the extraction instruction; retained screenshot-based visual context and existing access-block detection.
+- `app/page.tsx`: supplier summary now populates the description field when it is empty; parsed facts remain editable in the product editor.
+- Runtime/Preview verification is pending. No database changes or Production deployment were made.
