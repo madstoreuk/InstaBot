@@ -517,3 +517,26 @@ The user approved starting a simpler first version of supplier information impor
 - Remaining blocker: `SUPABASE_SERVICE_ROLE_KEY` is not available through the connected Supabase tools. It must be added securely by the project owner in Vercel Preview environment variables; never send or paste this key into chat or source control. Do not add it to Production.
 - After the key is configured, trigger a new Preview deployment so the new environment variables are loaded, then retry the admin page. This is required before the parser route can be tested from the UI.
 - No database/schema/RLS changes were made. Production and MadStore remain untouched.
+
+
+## AliExpress CAPTCHA — diagnosis and user-browser capture fallback, 9 December 2026
+
+The user tested the server-side Playwright parser and AliExpress returned a CAPTCHA/access-restriction page. The parser correctly returns a blocked result and does not attempt CAPTCHA solving, fingerprint disguise, proxy rotation or other access-control bypass. Vercel runtime logs for the last 30 minutes were queried but contained no matching `parse` records, so the exact server-side response details are not available beyond the UI's explicit blocked classification.
+
+A second, compliant path has been added:
+- The product editor now offers a user-browser capture fallback when server-side Playwright is blocked.
+- The administrator opens the same AliExpress product in their ordinary browser, scrolls through the page to allow desired sections/images to render, and invokes a one-time bookmarklet.
+- The bookmarklet copies the current page URL, title, visible page text and up to six public AliExpress CDN image URLs. It does not solve or hide CAPTCHA and does not automate account access.
+- The administrator pastes the captured JSON into the product editor; the authenticated `/api/products/parse-capture` route sends the visible text and any safely fetched CDN images to Gemini for Ukrainian factual extraction.
+- Image downloads are restricted to AliExpress CDN hostnames; arbitrary URLs are not accepted. This fallback is subject to the ordinary browser being able to view the product page. If AliExpress also presents a CAPTCHA in the user's browser, stop and use a permitted manual/API route.
+
+New code:
+- `app/api/products/parse-capture/route.ts` — authenticated capture parsing endpoint.
+- `app/page.tsx` — copyable bookmarklet, paste field and capture analysis action.
+Commits: `a3e8a1d` (endpoint), `56c701b` (UI), `374a532` (JSX correction).
+
+The original server-side Playwright parser remains available as the first attempt. The browser-capture path is a fallback, not a claim that AliExpress CAPTCHA has been removed.
+
+## Product source selector correction
+
+The add/edit product selector now exposes only **AliExpress** and **Temu**. The old choices **Власний товар** and **Інше** are removed. The product API validates that new/updated records use one of the two supported sources. “Власний товар” is not a separate stock source/table; it can be a topic in a future customer conversation. A future internal article code is a separate unfinalized idea for correlating webhook events with products.
