@@ -611,8 +611,22 @@ The parser must not collect supplier prices, discounts, coupons, sales counts, s
 - Runtime/Preview verification is pending. No database changes or Production deployment were made.
 
 
-## AliExpress parser fallback after CAPTCHA — 9 December 2026
+## Product information input — screenshots uploaded manually (9 December 2026)
 
-If the server-side Playwright browser receives AliExpress CAPTCHA/access restriction, do not attempt to bypass it. The product editor provides a user-browser capture alternative: open the product in the normal browser, scroll through the relevant sections, run the one-time bookmarklet, paste the captured URL/title/visible text/CDN image URLs into the editor and submit to the authenticated Gemini capture endpoint. The endpoint accepts only AliExpress product URLs and image URLs from AliExpress CDN hostnames. This works only when the normal browser can access the page; a CAPTCHA shown to the user is not bypassed. Manual entry remains the fallback if both routes are unavailable.
+**New confirmed direction; supersedes the AliExpress server-side Playwright and bookmarklet capture approaches for the product editor.**
 
-The parser remains factual-only and does not extract prices, seller ratings, SKU or variant combinations.
+The administrator uses the AliExpress or Temu mobile app normally, takes screenshots of the product description, specifications, dimensions, package contents and relevant infographics, then uploads multiple screenshots directly in the product add/edit form. The admin sends those user-selected images to Gemini Vision for OCR and factual extraction. The result is returned in Ukrainian as editable description/fact fields for administrator review before saving.
+
+Requirements:
+- Provide a multi-image picker that works from a phone/tablet gallery and supports selecting several screenshots in one action.
+- Show selected-image previews and allow removing/reordering images before analysis.
+- Send images directly from the admin to the authenticated server endpoint; do not require browser bookmarks, page capture, product-page scraping, or supplier app integration.
+- Gemini must read both visual content and text/numbers printed inside infographics (measurements, labels, size charts, package contents, feature callouts).
+- Extract only the approved factual product information: materials/composition, physical dimensions, weight, package contents, properties/functions, technical characteristics and use/care instructions.
+- Do not extract supplier prices, discounts, coupons, sales counts, seller ratings/stock, SKU or selectable colour/size variants. Variants remain manually entered.
+- Preserve uncertainty; never infer missing measurements or invent facts. Return a clear warning when a screenshot is unreadable or information is contradictory.
+- The administrator reviews and edits all generated content. AI output must not silently overwrite already approved product information.
+- Screenshots are transient analysis inputs by default, not product gallery assets. Do not persist supplier screenshots unless a separate storage requirement is approved.
+- This is a manual screenshot upload workflow and does not bypass CAPTCHA or any supplier access restriction: the administrator only captures material visible to them in the supplier app.
+
+The prior Playwright/bookmarklet implementation may remain temporarily in the branch while the replacement is planned, but it is no longer the approved product workflow. Remove or disable obsolete parser UI/API code as part of a controlled implementation change after checking dependencies. No Production change is authorised.
