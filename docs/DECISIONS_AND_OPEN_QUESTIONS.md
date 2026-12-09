@@ -112,3 +112,18 @@ The active work remains the internal Products register. The next session should 
 5. Move to another admin section only after Products is working and the next scope is agreed.
 
 **Important:** the visual-parser idea is a proposal to investigate, not approval to build a full scraper or to start coding it immediately. Do not work on authentication/Passkey now; that is deferred to the final Production/account-creation stage. Do not touch Production. No application code, Supabase schema/settings, credentials or deployment were changed in this planning update.
+
+## Confirmed product variant structure — 9 December 2026
+
+The user approved this as a mandatory Products requirement:
+- Variants are hierarchical, not a flat list of every possible combination.
+- Colour is the primary level; each colour has its own block.
+- Sizes, when applicable, are nested inside the relevant colour block.
+- Different colours may have different size sets and different stock quantities.
+- Colour-only products have no size selector; size-only products have a standalone size group and no colour level.
+- Stock/availability is recorded at the lowest actual level: colour when there are no sizes, or size within colour when sizes exist; for size-only products, at the size level.
+- Price is entered manually; it may be overridden at an actual variant level when needed.
+- Never generate or display theoretical/nonexistent colour-size combinations or separate flat rows/cards for every combination.
+- Variant data is entered manually; the lightweight supplier parser does not create variants.
+
+This decision must be reflected consistently in the data model, product create/edit interface and product stock display. It supersedes earlier generic wording about selecting and managing a flat list of sellable combinations.
