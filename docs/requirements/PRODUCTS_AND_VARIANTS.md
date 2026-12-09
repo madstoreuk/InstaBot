@@ -310,3 +310,10 @@ The purpose of supplier-page parsing/assisted import is not merely to make the p
 
 ### Implementation status
 The need to capture and retain product information at intake is confirmed. The exact provider/technical route (Make, cloud browser, third-party parser and AI model), cost and feasibility are not yet selected. Do not treat the absence of an approved provider as a reason to discard the requirement or to force managers back into repeated manual supplier searches.
+
+
+## Product-image text and visual information extraction (9 December 2026)
+
+Supplier-assisted product information capture must analyse product images as information sources, not merely as illustrations. The system should inspect all relevant available product images, including secondary images and infographics, and extract readable text/numbers from them (OCR/vision), such as product dimensions, size charts, measurements, material labels, package contents, feature callouts and usage instructions. Important facts may appear only as text embedded in an image and may be absent from the written product description.
+
+The AI analysis should combine the supplier AI overview, relevant page text and image-derived information; distinguish what each source supports; identify contradictions between sources; and mark unclear/unreadable or unverified claims instead of guessing. Save useful extracted facts in structured Ukrainian fields in the product record for later reference. This image analysis does not authorise automatic creation of product variants: colour and size options continue to be entered manually under the approved hierarchical structure.
