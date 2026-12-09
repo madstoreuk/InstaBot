@@ -193,3 +193,10 @@ A product with no configured variants should show a simple product card and prod
 The editor uses one coherent product-information hierarchy: manager-maintained product name and manual UAH selling price; a product description that may be supplier-captured and manager-edited; and factual characteristics that the parser may extract and the manager may edit, delete or add manually. These are all parts of the same product record. Do not add a redundant separate "buyer information" category. Parsed facts must become editable saved content, not remain only as an opaque result display.
 
 A single product may have multiple supplier sellers and URLs, including several AliExpress sellers and/or Temu. The editor needs a repeatable source list with an **Add source / Додати джерело** action; each entry has its own source/platform and URL and can be opened/parsed independently. All source entries remain attached to the same internal product. Parser findings from another seller must not silently overwrite manager-approved description or facts, especially where sources conflict. No seller scoring or automatic purchase workflow is implied.
+
+
+## Correction: one supplier platform per product — confirmed 9 December 2026
+
+The earlier clarification suggesting mixed AliExpress and Temu links in one product record was incorrect and is superseded. Each product record belongs to **either AliExpress or Temu**, never both. It may contain multiple seller/product URLs, but all links in that record must belong to its one selected platform. **Add source / Додати джерело** adds another seller URL on the same platform. If the same item is separately sourced through the other platform, maintain a separate product record.
+
+Temu needs its own source-specific parser adapter, with the same approved extraction scope and shared editable product-information result structure as AliExpress. Temu feasibility, terms and permitted access must be checked separately; do not bypass restrictions or mark it implemented before real testing.
