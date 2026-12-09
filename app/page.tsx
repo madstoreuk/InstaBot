@@ -4,18 +4,14 @@ import { useEffect, useMemo, useState } from "react";
 import { SignOutButton } from "@/components/sign-out-button";
 
 type Variant = { id: number; label: string; stock: string; price: string; active: boolean };
-type Product = { id: number | string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
+type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[] };
 type Section = "products" | "orders" | "customers" | "settings";
 
 const navigation: { id: Section; label: string; icon: string }[] = [
   { id: "products", label: "Товари", icon: "▦" }, { id: "orders", label: "Замовлення", icon: "▤" },
   { id: "customers", label: "Діалоги", icon: "◌" }, { id: "settings", label: "Налаштування", icon: "⚙" }
 ];
-const demoProducts: Product[] = [
-  { id: 1, title: "Інтерактивна іграшка", price: "890", source: "Temu", status: "Чернетка", stock: "4", photo: "", variants: [{ id: 11, label: "Рожевий", stock: "2", price: "", active: true }, { id: 12, label: "Блакитний", stock: "2", price: "", active: true }] },
-  { id: 2, title: "Дитяча піжама", price: "650", source: "AliExpress", status: "Опубліковано", stock: "0", photo: "", variants: [{ id: 21, label: "Розмір 110", stock: "0", price: "", active: true }, { id: 22, label: "Розмір 120", stock: "0", price: "", active: true }] }
-];
-const emptyForm = { title: "", price: "", source: "Власний товар", stock: "0", photo: "", description: "" };
+const emptyForm = { title: "", price: "", source: "Власний товар", stock: "0", photo: "", description: "", supplierUrl: "" };
 
 export default function Home() {
   const [section, setSection] = useState<Section>("products");
@@ -31,20 +27,24 @@ export default function Home() {
   const [variantInput, setVariantInput] = useState("");
   const [message, setMessage] = useState("");
 
-  const visibleProducts = useMemo(() => showDemo ? [...demoProducts, ...products] : products, [showDemo, products]);
+  const visibleProducts = useMemo(() => products, [products]);
   const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
-  const saveProduct = () => {
+  const saveProduct = async () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
-    const next: Product = { id: editing?.id ?? Date.now(), title: form.title.trim(), price: form.price, source: form.source, status: editing?.status ?? "Чернетка", stock: form.stock, photo: form.photo, variants };
-    setProducts(old => editing ? old.map(p => p.id === editing.id ? next : p) : [next, ...old]);
-    setEditorOpen(false); setMessage("Товар збережено в демонстраційному перегляді.");
+    try {
+      const response = await fetch("/api/products", { method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: editing?.id, name: form.title.trim(), price: form.price, description: form.description, short_description: form.description, stock_quantity: form.stock, supplier_url: form.supplierUrl, supplier_source: form.source, product_facts: parsedFacts }) });
+      const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося зберегти товар.");
+      const list = await fetch("/api/products"); const data = await list.json();
+      setProducts((data.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: "", variants: [] })));
+      setEditorOpen(false); setMessage("Товар збережено.");
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Помилка збереження товару."); }
   };
   const parseSupplier = async () => {
-    if (!form.supplierUrl.trim()) { setParserError("Додайте посилання на товар."); return; }
+    if (!form.supplierUrl?.trim()) { setParserError("Додайте посилання на товар."); return; }
     setParserLoading(true); setParserError(""); setParserWarnings([]);
     try {
-      const response = await fetch("/api/products/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: form.supplierUrl.trim() }) });
+      const response = await fetch("/api/products/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: form.supplierUrl!.trim() }) });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати сторінку.");
       if (payload.status === "blocked") throw new Error(payload.warnings?.[0] || "Сторінка недоступна.");
@@ -71,7 +71,7 @@ export default function Home() {
         <nav className="nav-list" aria-label="Головна навігація">
           {navigation.map(item => <button key={item.id} className={section === item.id ? "nav-item active" : "nav-item"} onClick={() => setSection(item.id)} type="button"><span className="nav-icon">{item.icon}</span>{item.label}</button>)}
         </nav>
-        <div className="sidebar-bottom"><span className="status-dot" /><span>Демонстраційний режим</span></div>
+        <div className="sidebar-bottom"><span className="status-dot" /><span>Preview · робоче середовище</span></div>
       </aside>
       <section className="main-area">
         <header className="topbar"><div className="mobile-brand"><span className="brand-mark">i</span><strong>InstaBot</strong></div><div className="breadcrumb">Магазин <span>/</span> {title}</div><div className="manager"><span className="avatar">М</span><span>Менеджер</span><SignOutButton /></div></header>
