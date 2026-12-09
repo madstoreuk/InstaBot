@@ -153,3 +153,12 @@ Correction to the previous description of the expanded product card: it must not
 
 
 This does not require a customer-facing photo gallery, sending photos through Instagram Direct, or deciding photo download/share behaviour. The user explicitly left photo sharing/download handling for later discussion. The multiple supplier images used for factual/OCR analysis during product intake are separate from the smaller set of photos displayed in the admin product card.
+
+
+## Database implementation — hierarchical variants and stock (9 December 2026)
+
+Applied additive migration `20261209103237_add_hierarchical_product_variants_and_stock` to the InstaBot Supabase project and committed the matching SQL file to `feature/admin-foundation`.
+
+The schema now has product-level physical/expected stock columns for non-variant products, `product_colors` rows with colour images and colour-level quantities, and `product_sizes` rows that can be standalone or nested under a colour. Physical and expected quantities are stored at the actual leaf level used by the product's variant structure. Existing generic `product_variants` and product/order relationships were left intact. Tables are RLS-enabled and no browser CRUD access was granted; safe shared-manager policies remain a prerequisite before the UI connects to the database.
+
+Expected quantities are currently simple aggregate values at each level. Whether to add individual incoming-delivery records remains open.
