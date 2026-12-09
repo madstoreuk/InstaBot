@@ -552,3 +552,9 @@ This replaces the earlier server-side Playwright and bookmarklet/browser-capture
 ### Supplier link handoff — optional UK-side AI Review (9 December 2026)
 
 The administrator may also send the supplier product URL to the developer/user, who can open it through their UK-side AliExpress experience where AI Review may be available, capture relevant information as screenshots, and upload those screenshots to the same Gemini-assisted product form. This is an optional human-assisted route, not an automated integration or a required dependency. The source URL remains attached to the product record as usual. No promise that AI Review is available for every item or account; do not rely on region spoofing or automated access.
+
+### Supplier URL handoff — corrected responsibility (9 December 2026, 18:50 UTC)
+
+The administrator sends **only the AliExpress product URL** to the developer/user. The developer/user—not the administrator—opens the link using UK-side AliExpress access, personally takes the relevant screenshots (including AI Review/specifications/infographics where available), and uploads those screenshots into the Gemini Vision analysis flow in the admin. The administrator does not take, select, or upload screenshots in this handoff path.
+
+This correction supersedes the earlier wording that could be read as asking the administrator to take screenshots. The handoff is URL-only for the administrator. AI Review may not be available for every product/account. No automated fetching, scraping, location spoofing or CAPTCHA bypass is involved.
