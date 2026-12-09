@@ -576,3 +576,10 @@ This creates two possible paths, neither yet proven:
 - If Temu requires a fixed IP, investigate a separate browser worker/hosting arrangement rather than assuming Vercel Large Functions and Static IPs can be combined.
 
 Actual Playwright+Chromium deployment, launch, resource use, Temu page compatibility and total cost remain untested. No paid plan/provider, proxy, Static IP add-on or infrastructure change is approved.
+### Browser runtime hosting options — 9 December 2026
+
+The browser runtime does not have to run on the same provider as the admin application. Current repository dependencies include `playwright-core` and `@sparticuz/chromium`, but they have not been proven to launch in a deployed host.
+
+Cloudflare Browser Run supports Playwright through Cloudflare's `@cloudflare/playwright` integration. Its Free allowance is 10 browser minutes/day, up to 3 concurrent sessions and a 60-second timeout; Browser Run traffic is identified as bot traffic. This could support a limited technical test, but may not be enough for routine parsing and must not be used against Temu until Temu approves this identified access method.
+
+Do not assume standard Playwright+Chromium dependencies can be moved unchanged into Workers. If the admin app is hosted on Netlify and browser automation on Cloudflare, the two services can communicate through an authenticated server-to-server request, subject to the approved Temu access terms. No such split has been implemented.
