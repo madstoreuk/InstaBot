@@ -136,3 +136,8 @@ The user clarified that the core problem is repeated loss of product information
 Capture should consider the visible AliExpress AI overview, relevant page text and product images/visual information, then prepare structured Ukrainian product information for manager review. Text and images may both need to be passed to the AI model. Do not collect supplier prices, discounts or sales counts for this purpose; selling prices are entered manually. Do not generate variants; the approved hierarchical colour/size structure remains manual.
 
 This confirms the business requirement and reason for investigating assistance, but does not select or approve a specific parser provider, Make scenario, paid plan or AI model. The earlier suggestion to remove the parser from the first version is withdrawn: the need to save product characteristics at intake remains important. The technical route must be chosen to minimise manual work and avoid unnecessary complexity/cost.
+
+
+## Confirmed addition — extract information printed on product images (9 December 2026)
+
+Product-image analysis must include reading text and numbers printed directly on product photos and infographics (OCR/vision), not just describing what the images depict. Relevant examples include dimensions, measurement diagrams, size charts, material labels, package contents and feature annotations. The system should examine all relevant available product images, combine image-derived facts with the supplier AI overview and page text, identify conflicts and uncertainty, and save useful facts in the structured product record. This does not change the decision that product variants are entered manually and follow the hierarchical colour/size structure.
