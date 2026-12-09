@@ -157,7 +157,7 @@ export default function Home() {
                 <small className="parser-help">Попросіть продавця надіслати фото, інфографіку або таблицю характеристик. Також можна додати власні фото товару чи упаковки. До 8 зображень, загальний розмір — до 4 МБ.</small>
                 <label className="field-label">Текст або характеристики від продавця (необов’язково)<textarea value={temuPageText} onChange={e => setTemuPageText(e.target.value)} rows={3} placeholder="Вставте текст характеристик, який надіслав продавець" /></label>
                 <button className="secondary-button" type="button" onClick={parseTemuMaterials} disabled={parserLoading || !temuImages.length}>{parserLoading ? "Аналізуємо матеріали…" : `Проаналізувати матеріали товару (${temuImages.length})`}</button>
-              </> : <button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>
+              </> : <><button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>
                 <div className="capture-help">
                   <strong>Якщо AliExpress блокує серверний браузер</strong>
                   <p>Відкрийте товар у звичайному Chrome та прокрутіть сторінку до характеристик і опису. Один раз збережіть скрипт як закладку браузера:</p>
