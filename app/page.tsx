@@ -19,7 +19,9 @@ export default function Home() {
   const [parserLoading, setParserLoading] = useState(false);
   const [parserError, setParserError] = useState("");
   const [parserWarnings, setParserWarnings] = useState<string[]>([]);
-  const [parsedFacts, setParsedFacts] = useState<any[]>([]);\n  const [temuImages, setTemuImages] = useState<File[]>([]);\n  const [temuPageText, setTemuPageText] = useState("");
+  const [parsedFacts, setParsedFacts] = useState<any[]>([]);
+  const [temuImages, setTemuImages] = useState<File[]>([]);
+  const [temuPageText, setTemuPageText] = useState("");
   const [editing, setEditing] = useState<Product | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
