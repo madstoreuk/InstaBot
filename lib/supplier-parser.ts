@@ -18,12 +18,20 @@ export type SupplierParseResult = {
 };
 
 const ALLOWED_HOSTS = ["aliexpress.com", "aliexpress.us"];
+const ALLOWED_RESOURCE_HOSTS = [...ALLOWED_HOSTS, "alicdn.com"];
+
+function matchesHost(hostname: string, allowedHosts: string[]) {
+  return allowedHosts.some((host) => hostname === host || hostname.endsWith("." + host));
+}
 
 function isAllowedSupplierUrl(raw: string) {
   try {
     const url = new URL(raw);
     return url.protocol === "https:" &&
-      ALLOWED_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith("." + host));
+      !url.username &&
+      !url.password &&
+      (!url.port || url.port === "443") &&
+      matchesHost(url.hostname, ALLOWED_HOSTS);
   } catch {
     return false;
   }
@@ -39,7 +47,7 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
   if (parsedUrl.hostname === "temu.com" || parsedUrl.hostname.endsWith(".temu.com") || parsedUrl.hostname === "temu.to") {
     throw new Error("Автоматичне зчитування Temu поки не ввімкнено. Використовуйте матеріали, які продавець надав безпосередньо.");
   }
-  if (!isAllowedSupplierUrl(rawUrl)) throw new Error("Дозволені лише HTTPS-посилання AliExpress.");
+  if (!isAllowedSupplierUrl(rawUrl)) throw new Error("Дозволені лише HTTPS-посилання AliExpress без перенаправлень на сторонні сайти.");
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("У Preview не налаштовано GEMINI_API_KEY.");
 
@@ -48,6 +56,7 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
     executablePath: await chromium.executablePath(),
     headless: true,
   });
+  let browserClosed = false;
 
   try {
     const page = await browser.newPage({
@@ -56,8 +65,33 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
       timezoneId: "Europe/London",
       deviceScaleFactor: 1,
     });
-    await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 20000 });
-    await page.waitForTimeout(1800);
+
+    // Keep the browser inside the supplier/CDN allowlist. This also blocks
+    // redirects and embedded resources from reaching arbitrary/private hosts.
+    await page.route("**/*", async (route) => {
+      try {
+        const requestUrl = new URL(route.request().url());
+        const allowed = requestUrl.protocol === "https:" &&
+          (!requestUrl.port || requestUrl.port === "443") &&
+          matchesHost(requestUrl.hostname, ALLOWED_RESOURCE_HOSTS);
+        if (allowed) await route.continue();
+        else await route.abort();
+      } catch {
+        await route.abort();
+      }
+    });
+
+    await page.goto(rawUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
+    if (!isAllowedSupplierUrl(page.url())) {
+      return {
+        status: "blocked",
+        title: null,
+        facts: [],
+        summary: "",
+        warnings: ["AliExpress перенаправив на сторонню адресу. З міркувань безпеки перехід зупинено."],
+      };
+    }
+    await page.waitForTimeout(1200);
 
     const initialState = await page.evaluate(() => ({
       url: location.href,
@@ -76,12 +110,9 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
       };
     }
 
-    // Read the rendered document text as a person would copy it from the page.
-    // Scroll through the page so lazy-loaded sections (including product reviews/overviews)
-    // have a chance to appear before the final text is sent to Gemini.
     const textLines = new Set<string>();
     const screenshots: string[] = [];
-    const maxScrollSteps = 16;
+    const maxScrollSteps = 12;
     let previousHeight = 0;
 
     for (let step = 0; step < maxScrollSteps; step += 1) {
@@ -97,8 +128,8 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
         if (line) textLines.add(line);
       }
 
-      if (step === 0 || step === 4 || step === 8 || step === 12 || step === maxScrollSteps - 1) {
-        const shot = await page.screenshot({ type: "jpeg", quality: 68, fullPage: false });
+      if (step === 0 || step === 5 || step === 10 || step === maxScrollSteps - 1) {
+        const shot = await page.screenshot({ type: "jpeg", quality: 65, fullPage: false });
         screenshots.push(shot.toString("base64"));
       }
 
@@ -111,16 +142,15 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
 
       previousHeight = snapshot.pageHeight;
       await page.evaluate((y) => window.scrollTo(0, y), nextY);
-      await page.waitForTimeout(450);
+      await page.waitForTimeout(300);
     }
 
-    // Capture the final state after the last lazy-loaded section has had time to render.
     const finalText = await page.locator("body").innerText().catch(() => "");
     for (const rawLine of finalText.split(/\r?\n/)) {
       const line = rawLine.trim();
       if (line) textLines.add(line);
     }
-    const pageText = Array.from(textLines).join("\n").slice(0, 42000);
+    const pageText = Array.from(textLines).join("\n").slice(0, 36000);
 
     if (pageText.length < 120) {
       return {
@@ -131,6 +161,10 @@ export async function inspectSupplierPage(rawUrl: string): Promise<SupplierParse
         warnings: ["Браузер не зміг отримати достатньо видимого тексту зі сторінки."],
       };
     }
+
+    // Release Chromium before the Gemini request to preserve the function time budget.
+    await browser.close();
+    browserClosed = true;
 
     const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const prompt = `Ти — помічник з витягання ФАКТІВ про товар із сторінки постачальника. Проаналізуй повний видимий текст сторінки та скриншоти, зокрема блоки огляду/AI Review, якщо вони присутні. Відповідай українською і поверни лише JSON такого формату:
@@ -154,7 +188,7 @@ ${pageText}`;
         contents: [{ role: "user", parts }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.1 },
       }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(22000),
     });
     if (!response.ok) {
       const detail = await response.text();
@@ -171,6 +205,6 @@ ${pageText}`;
       warnings: Array.isArray(parsed.warnings) ? parsed.warnings : [],
     };
   } finally {
-    await browser.close();
+    if (!browserClosed) await browser.close();
   }
 }
