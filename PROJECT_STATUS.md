@@ -254,3 +254,11 @@ Confirmed multiple-source requirement: one product can have multiple sellers and
 The earlier statement that one product can combine AliExpress and Temu links was incorrect and is superseded. Each product record is associated with **one platform only** (AliExpress or Temu), with multiple seller/product URLs allowed within that same platform. The repeatable Add source action adds another URL for the product's selected platform; it must not mix platforms in one record. The same item sourced independently from the other platform is represented by a separate product record.
 
 Temu parser is a required follow-up implementation, not currently completed. It must collect the same approved product facts and description information as the AliExpress parser, using a separate Temu-specific adapter and the same editable result fields in the product editor. Temu access/terms and permitted automation must be checked separately before implementation/testing; no bypassing restrictions.
+
+## Product source badge and Temu API investigation — 9 December 2026
+
+- **New confirmed UI requirement:** add a small AliExpress/Temu source badge to each product card in the compact Products grid. Badge follows the product's one selected platform; cross-platform links remain prohibited within one product record.
+- **Priority investigation:** Temu officially provides an EU Open Platform endpoint covering the UK. The documented seller Product API is for managing a merchant's own Temu catalogue and does not establish arbitrary consumer product lookup by URL. Temu Research API access requires an approved research project and credentials.
+- Temu consumer terms restrict automated crawling/scraping and commercial use of service content without permission. Do not implement a browser scraper or bypass technical restrictions without confirming an applicable permitted access route.
+- **Next work:** verify whether an official partner/research/affiliate permission path can provide the required supplier product facts; then select a compliant Temu parser adapter. Parser is required, but its technical route is not yet confirmed. Production remains untouched.
+
