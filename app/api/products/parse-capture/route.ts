@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     if (!body || typeof body !== "object" || typeof body.url !== "string" ||
-        !/^https:\/\/(www\.)?aliexpress\.(com|us)\//i.test(body.url) ||
+        !allowedProductUrl(body.url) ||
         typeof body.pageText !== "string" || body.pageText.trim().length < 120) {
       return NextResponse.json({ error: "Не отримано достатньо тексту сторінки AliExpress. Скопіюйте дані ще раз." }, { status: 400 });
     }
@@ -58,7 +58,7 @@ ${body.pageText.slice(0, 42000)}`
 
     for (const imageUrl of imageUrls) {
       try {
-        const response = await fetch(imageUrl, { signal: AbortSignal.timeout(8000), headers: { "User-Agent": "Mozilla/5.0" } });
+        const response = await fetch(imageUrl, { redirect: "error", signal: AbortSignal.timeout(8000), headers: { "User-Agent": "Mozilla/5.0" } });
         if (!response.ok) continue;
         const type = response.headers.get("content-type") || "";
         const buffer = Buffer.from(await response.arrayBuffer());
