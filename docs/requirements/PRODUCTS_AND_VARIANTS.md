@@ -630,3 +630,8 @@ Requirements:
 - This is a manual screenshot upload workflow and does not bypass CAPTCHA or any supplier access restriction: the administrator only captures material visible to them in the supplier app.
 
 The prior Playwright/bookmarklet implementation may remain temporarily in the branch while the replacement is planned, but it is no longer the approved product workflow. Remove or disable obsolete parser UI/API code as part of a controlled implementation change after checking dependencies. No Production change is authorised.
+
+
+### Optional link handoff for UK-side AI Review — 9 December 2026
+
+In addition to direct screenshot upload by the administrator, the administrator may share the product URL with the developer/user for manual review through their UK-side AliExpress experience, where the AliExpress AI Review may be visible. The person reviewing the link can capture relevant AI Review/specification/infographic content as screenshots and upload those images through the same admin screenshot-analysis flow. The URL is a reference/handoff only: do not automatically fetch the page or assume the AI Review exists for every product/account. This is optional and must not block ordinary screenshot upload or manual fact entry. No location spoofing or automated access workaround is required.
