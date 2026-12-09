@@ -12,7 +12,6 @@ const navigation: { id: Section; label: string; icon: string }[] = [
   { id: "customers", label: "Діалоги", icon: "◌" }, { id: "settings", label: "Налаштування", icon: "⚙" }
 ];
 const emptyForm = { title: "", price: "", source: "AliExpress", stock: "0", photo: "", description: "", supplierUrl: "" };
-const captureBookmarklet = "javascript:(()=>{const imgs=[...document.images].map(i=>i.currentSrc||i.src||i.getAttribute(\"data-src\")).filter(Boolean).filter(u=>{try{const h=new URL(u).hostname;return h===\"alicdn.com\"||h.endsWith(\".alicdn.com\")||h===\"aliexpress-media.com\"||h.endsWith(\".aliexpress-media.com\")}catch{return false}});const data={url:location.href,title:document.title,pageText:(document.body?.innerText||\"\").slice(0,42000),images:[...new Set(imgs)].slice(0,6)};const t=document.createElement(\"textarea\");t.value=JSON.stringify(data);document.body.appendChild(t);t.select();const ok=document.execCommand(\"copy\");t.remove();alert(ok?\"Дані сторінки скопійовано. Поверніться в адмінку та вставте їх у поле парсера.\":\"Не вдалося скопіювати. Спробуйте звичайне копіювання тексту сторінки.\");})()";
 
 export default function Home() {
   const [section, setSection] = useState<Section>("products");
@@ -21,9 +20,7 @@ export default function Home() {
   const [parserError, setParserError] = useState("");
   const [parserWarnings, setParserWarnings] = useState<string[]>([]);
   const [parsedFacts, setParsedFacts] = useState<any[]>([]);
-  const [temuImages, setTemuImages] = useState<File[]>([]);
-  const [temuPageText, setTemuPageText] = useState("");
-  const [capturedPageData, setCapturedPageData] = useState("");
+  const [analysisImages, setAnalysisImages] = useState<File[]>([]);
   const [editing, setEditing] = useState<Product | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -34,8 +31,8 @@ export default function Home() {
   const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source === "Temu" ? "Temu" : "AliExpress", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };
   useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
   const visibleProducts = useMemo(() => products, [products]);
-  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setTemuImages([]); setTemuPageText(""); setCapturedPageData(""); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
-  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts(product.facts || []); setTemuImages([]); setTemuPageText(""); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setAnalysisImages([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts(product.facts || []); setAnalysisImages([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const saveProduct = async () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
     try {
@@ -45,59 +42,34 @@ export default function Home() {
       setEditorOpen(false); setMessage("Товар збережено.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Помилка збереження товару."); }
   };
-  const parseSupplier = async () => {
-    if (!form.supplierUrl?.trim()) { setParserError("Додайте посилання на товар."); return; }
-    setParserLoading(true); setParserError(""); setParserWarnings([]);
-    try {
-      const response = await fetch("/api/products/parse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: form.supplierUrl!.trim() }) });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати сторінку.");
-      if (payload.status === "blocked") throw new Error(payload.warnings?.[0] || "Сторінка недоступна.");
-      setParsedFacts(payload.facts ?? []);
-      setParserWarnings(payload.warnings ?? []);
-      if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
-      if (!form.description.trim() && payload.summary) setForm(old => ({ ...old, description: payload.summary }));
-      if (!payload.facts?.length) setParserError("На сторінці не знайдено потрібних характеристик.");
-    } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу."); }
-    finally { setParserLoading(false); }
-  };
-  const parseCapturedPage = async () => {
-    let captured: any;
-    try { captured = JSON.parse(capturedPageData); }
-    catch { setParserError("Спочатку вставте скопійовані дані сторінки з браузера."); return; }
-    if (!captured?.url || !captured?.pageText) { setParserError("У скопійованих даних немає тексту сторінки."); return; }
-    setParserLoading(true); setParserError(""); setParserWarnings([]);
-    try {
-      const response = await fetch("/api/products/parse-capture", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(captured) });
-      const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати дані сторінки.");
-      setParsedFacts(payload.facts ?? []);
-      setParserWarnings(payload.warnings ?? []);
-      if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
-      if (!form.description.trim() && payload.summary) setForm(old => ({ ...old, description: payload.summary }));
-      if (!payload.facts?.length) setParserError("У переданих даних не знайдено потрібних характеристик.");
-    } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу сторінки."); }
-    finally { setParserLoading(false); }
-  };
-  const parseTemuMaterials = async () => {
-    if (!form.supplierUrl?.trim()) { setParserError("Додайте посилання на товар Temu."); return; }
-    if (!temuImages.length) { setParserError("Спочатку додайте скриншоти сторінки Temu."); return; }
+  const analyseScreenshots = async () => {
+    if (!analysisImages.length) { setParserError("Спочатку додайте скриншоти для аналізу."); return; }
     setParserLoading(true); setParserError(""); setParserWarnings([]);
     try {
       const data = new FormData();
+      data.append("source", form.source);
       data.append("url", form.supplierUrl.trim());
-      data.append("pageText", temuPageText);
-      temuImages.forEach(file => data.append("images", file));
-      const response = await fetch("/api/products/parse-temu", { method: "POST", body: data });
+      data.append("title", form.title.trim());
+      analysisImages.forEach(file => data.append("images", file));
+      const response = await fetch("/api/products/analyse-images", { method: "POST", body: data });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати матеріали Temu.");
+      if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати скриншоти.");
       setParsedFacts(payload.facts ?? []);
       setParserWarnings(payload.warnings ?? []);
       if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
       if (!form.description.trim() && payload.summary) setForm(old => ({ ...old, description: payload.summary }));
-      if (!payload.facts?.length) setParserError("На скриншотах не знайдено достатньо характеристик.");
-    } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу Temu."); }
+      if (!payload.facts?.length) setParserError("На зображеннях не знайдено підтверджених характеристик.");
+    } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу скриншотів."); }
     finally { setParserLoading(false); }
+  };
+  const moveAnalysisImage = (index: number, direction: -1 | 1) => {
+    setAnalysisImages(current => {
+      const target = index + direction;
+      if (target < 0 || target >= current.length) return current;
+      const next = [...current];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
   };
   const addVariant = () => {
     if (!variantInput.trim()) return;
@@ -151,24 +123,25 @@ export default function Home() {
             <label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label>
             <div className="supplier-parser-box">
               <label className="field-label">Посилання на товар постачальника<input value={form.supplierUrl || ""} onChange={e => setForm({...form, supplierUrl:e.target.value, source:(e.target.value.includes("temu.com") || e.target.value.includes("temu.to")) ? "Temu" : e.target.value.includes("aliexpress") ? "AliExpress" : form.source})} placeholder="https://www.aliexpress.com/item/..." /></label>
-              {form.source === "Temu" ? <>
-                <a className="secondary-button temu-open-link" href={form.supplierUrl || "https://www.temu.com/"} target="_blank" rel="noreferrer">Відкрити товар на Temu ↗</a>
-                <label className="field-label">Матеріали від продавця / фото товару<input type="file" accept="image/*" multiple onChange={e => setTemuImages(Array.from(e.target.files || []).slice(0,8))} /></label>
-                <small className="parser-help">Попросіть продавця надіслати фото, інфографіку або таблицю характеристик. Також можна додати власні фото товару чи упаковки. До 8 зображень, загальний розмір — до 4 МБ.</small>
-                <label className="field-label">Текст або характеристики від продавця (необов’язково)<textarea value={temuPageText} onChange={e => setTemuPageText(e.target.value)} rows={3} placeholder="Вставте текст характеристик, який надіслав продавець" /></label>
-                <button className="secondary-button" type="button" onClick={parseTemuMaterials} disabled={parserLoading || !temuImages.length}>{parserLoading ? "Аналізуємо матеріали…" : `Проаналізувати матеріали товару (${temuImages.length})`}</button>
-              </> : <><button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>
-                <div className="capture-help">
-                  <strong>Якщо AliExpress блокує серверний браузер</strong>
-                  <p>Відкрийте товар у звичайному Chrome та прокрутіть сторінку до характеристик і опису. Один раз збережіть скрипт як закладку браузера:</p>
-                  <button className="secondary-button" type="button" onClick={() => navigator.clipboard.writeText(captureBookmarklet).then(() => setParserError("Скрипт скопійовано. Створіть закладку в Chrome та вставте скрипт у поле URL закладки."), () => setParserError("Не вдалося скопіювати скрипт."))}>Скопіювати скрипт для закладки</button>
-                  <p>На сторінці товару натисніть закладку — текст та посилання на зображення скопіюються. Поверніться сюди та вставте їх нижче.</p>
-                  <textarea value={capturedPageData} onChange={e => setCapturedPageData(e.target.value)} rows={3} placeholder="Вставте сюди скопійовані дані сторінки AliExpress" />
-                  <button className="secondary-button" type="button" onClick={parseCapturedPage} disabled={parserLoading || !capturedPageData.trim()}>{parserLoading ? "Аналізуємо дані…" : "Проаналізувати дані з браузера"}</button>
-                </div>}
+              <p className="parser-help">Надішліть посилання розробнику. Він сам відкриє товар, зробить потрібні скриншоти й завантажить їх для аналізу. Адміністратору скриншоти робити або завантажувати не потрібно.</p>
+              <label className="field-label">Скриншоти для аналізу (завантажує розробник)<input type="file" accept="image/png,image/jpeg,image/webp" multiple onChange={e => {
+                const selected = Array.from(e.target.files || []);
+                setAnalysisImages(current => [...current, ...selected].slice(0, 8));
+                e.currentTarget.value = "";
+                setParserError("");
+              }} /></label>
+              <small className="parser-help">До 8 зображень, загальний розмір до 12 МБ. Вони використовуються лише для аналізу й не зберігаються як фото товару.</small>
+              {analysisImages.length > 0 && <div className="analysis-image-list">
+                {analysisImages.map((file, index) => <div className="analysis-image" key={file.name + file.size + index}>
+                  <img src={URL.createObjectURL(file)} alt={file.name} />
+                  <span>{index + 1}. {file.name}</span>
+                  <div><button type="button" onClick={() => moveAnalysisImage(index, -1)} disabled={index === 0}>↑</button><button type="button" onClick={() => moveAnalysisImage(index, 1)} disabled={index === analysisImages.length - 1}>↓</button><button type="button" onClick={() => setAnalysisImages(current => current.filter((_, i) => i !== index))}>×</button></div>
+                </div>)}
+              </div>}
+              <button className="secondary-button" type="button" onClick={analyseScreenshots} disabled={parserLoading || !analysisImages.length}>{parserLoading ? "Аналізуємо скриншоти…" : `Проаналізувати скриншоти (${analysisImages.length})`}</button>
               {parserError && <p className="form-message">{parserError}</p>}
               {parserWarnings.map((warning,i) => <p className="parser-warning" key={i}>{warning}</p>)}
-              {parsedFacts.length > 0 && <div className="parsed-facts"><strong>Знайдені характеристики · {parsedFacts.length}</strong>{parsedFacts.map((fact,i) => <div className="parsed-fact" key={i}><span>{fact.category} · {fact.label}</span><strong>{fact.value}</strong><small>{fact.source === "image" ? "Зображення" : "Текст сторінки"} · {fact.confidence === "high" ? "висока впевненість" : fact.confidence === "medium" ? "середня впевненість" : "потребує перевірки"}</small></div>)}</div>}
+              {parsedFacts.length > 0 && <div className="parsed-facts"><strong>Знайдені характеристики · {parsedFacts.length}</strong>{parsedFacts.map((fact,i) => <div className="parsed-fact" key={i}><span>{fact.category} · {fact.label}</span><strong>{fact.value}</strong><small>{fact.source === "image" ? "Зображення" : "Текст"} · {fact.confidence === "high" ? "висока впевненість" : fact.confidence === "medium" ? "середня впевненість" : "потребує перевірки"}</small></div>)}</div>}
             </div>
             <label className="field-label">Опис<textarea value={form.description} onChange={e => setForm({...form, description:e.target.value})} placeholder="Короткий опис, характеристики, важливі деталі" rows={3} /></label>
             <div className="section-divider"><div><strong>Наявність</strong><small>Якщо товар без варіантів — вкажіть загальну кількість</small></div><label className="stock-input">Кількість<input type="number" min="0" value={form.stock} onChange={e => setForm({...form, stock:e.target.value})} /></label></div>
