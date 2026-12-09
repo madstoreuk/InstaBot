@@ -169,3 +169,8 @@ The user clarified that expected supplier stock needs a practical **Получе
 
 This is supplier delivery receipt within Products, not customer order processing or sales stock deduction. Separate incoming-delivery records, shipment dates and tracking are not required for the first implementation; whether they are useful can be decided later. The current aggregate expected quantity model remains suitable for this initial receipt action, including partial receipt.
 
+## Confirmed UI principle — variants only when needed (9 December 2026)
+
+The user clarified that most current products are simple items such as toys, and variants are uncommon. The system must retain support for future colour/size products, but must not make variant management visible by default.
+
+A product with no configured variants should show a simple product card and product-level stock only. Size controls appear only if sizes are added; colour controls appear only if colours are added; sizes nested under a colour appear only for colours that actually have sizes. No empty selectors, placeholder variant sections or variant-specific stock/receipt controls should be shown on simple products. This progressive disclosure keeps the common workflow uncluttered while preserving the full hierarchical variant model for future use.
