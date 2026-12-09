@@ -209,3 +209,17 @@ Temu needs its own source-specific parser adapter, with the same approved extrac
 
 **Next:** investigate eligibility and permissions for an official route that can retrieve facts from supplier product pages. Do not assume seller APIs provide this capability; do not implement scraping or bypasses without a permitted access basis. Temu parser remains a required priority, with implementation method pending this investigation.
 
+## Temu parser route — official API findings and current implementation (9 December 2026)
+
+Official API check:
+- EU Open Platform endpoint covers the UK, but merchant Product APIs manage the authorized seller's own Temu shop, not arbitrary consumer product URLs.
+- `temu.research.mall.goods.query` is an approved-research API query by mall name/country/page, returning basic catalogue metadata. It is not a detailed product-page API and the approved research data cannot be used for commercial product/service development.
+- Affiliate tools provide tracking links and promotional content; no official affiliate API for arbitrary product specifications was identified.
+- Temu consumer terms prohibit automated crawling/scraping and commercial use of Temu service information without prior permission.
+
+Current implementation direction:
+- Keep AliExpress automated browser parser separate.
+- Temu uses an authenticated Gemini analysis route for supplier-provided product images/infographics and seller-provided text, uploaded by the manager. The Temu URL is stored only as source reference.
+- Do not upload Temu page content for commercial reuse unless permission is granted. Use seller-sent spec sheets/media or the manager's own photos and measurements.
+- Automatic Temu URL extraction requires written Temu permission or an officially approved API scope. No undocumented API, reverse-engineered endpoints, bypasses or paid scraper.
+
