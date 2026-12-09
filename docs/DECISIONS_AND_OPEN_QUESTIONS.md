@@ -323,3 +323,25 @@ The previous description incorrectly implied that the administrator might captur
 - Administrator does not take screenshots, choose screenshots from the gallery, or upload screenshots in this handoff workflow.
 
 This is the confirmed UK-side AI Review handoff, not an optional admin screenshot-capture path. Keep the administrator's action limited to sharing the link. AI Review availability is not guaranteed. No automatic page fetching, scraping, location spoofing or access-control bypass is part of this decision.
+
+## Confirmed workflow and code update — developer-only screenshot capture (9 December 2026, 18:53 UTC)
+
+The user clarified that the administrator sends only the supplier product link. The developer/user opens it in their UK-side AliExpress experience, personally makes the screenshots, then uploads those screenshots to the admin for Gemini Vision analysis. The administrator does not capture, select, or upload screenshots. This is the definitive link-handoff workflow; older descriptions of administrator screenshot capture are superseded.
+
+Implementation now exists on feature/admin-foundation:
+- Product editor: supplier URL field plus multi-image upload, preview, reorder/remove and explicit Gemini analysis.
+- Authenticated API: POST /api/products/analyse-images.
+- Images are transient request data; no Storage persistence is implemented.
+- Limits: 8 files, 5 MB each, 12 MB total; JPEG/PNG/WebP only.
+- Obsolete Playwright/bookmarklet parser UI, endpoints and helper were removed.
+- Gemini output is factual Ukrainian structured data, with warnings and review before saving.
+
+Still open / not yet verified:
+- Run a Preview build and test an authenticated upload end-to-end.
+- Confirm Preview has GEMINI_API_KEY and Supabase public URL/publishable key configured.
+- Validate the configured Gemini model name and actual Vision response shape.
+- Confirm the product editor's selected screenshot preview layout on phone/tablet.
+- Decide later whether to remove now-unused Playwright dependencies from package manifests after checking lockfile/build impact.
+- The screenshot-analysis route uses the existing Supabase cookie session and Gemini API key; no schema migration is needed for transient uploads.
+
+No Production deployment, Production environment change, Supabase schema change, hosting migration or paid service was performed.
