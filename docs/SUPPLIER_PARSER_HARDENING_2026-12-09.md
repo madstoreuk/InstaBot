@@ -33,8 +33,10 @@ These limits reduce the risk of exhausting the function budget but do not prove 
 - This documentation is a separate follow-up commit.
 
 ## Verification boundary
-- The previous parser implementation build was verified READY in Vercel Preview.
-- The latest hardening changes require a fresh Preview build check.
+- The latest hardening commit `dbf9badbe4f83c1ecaff71a6fd468c543791ad87` was verified in Vercel Preview and reached **READY**.
+- Preview URL: https://instabot-jcsv6ekr9-mad-project.vercel.app
+- Build completed in 32 seconds; Next.js compilation, lint/type validation and static page generation succeeded, and `/api/products/parse` was included.
+- A non-fatal warning about missing SWC dependencies in the lockfile remains.
 - A successful build does not prove that Playwright launches, AliExpress is readable, Gemini credentials are configured, or AI Review/Overview content is captured.
 - A real product URL and authenticated admin session are still needed for the end-to-end runtime test.
 - No Supabase changes, Production deployment, Production environment changes or MadStore changes were made.
