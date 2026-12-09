@@ -13,7 +13,9 @@
     "react": "19.1.2",
     "react-dom": "19.1.2",
     "@supabase/supabase-js": "2.57.4",
-    "@supabase/ssr": "0.6.1"
+    "@supabase/ssr": "0.6.1",
+    "@sparticuz/chromium": "^143.0.0",
+    "playwright-core": "^1.57.0"
   },
   "devDependencies": {
     "@types/node": "22.18.6",
