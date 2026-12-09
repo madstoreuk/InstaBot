@@ -363,3 +363,18 @@ An additive Supabase migration has been applied and committed as `20261209103237
 - Expected quantity is currently a simple aggregate per product/colour/size level, not a separate incoming-delivery ledger. A detailed delivery-record workflow remains a separate decision.
 
 The database foundation is in place; product UI, manager-safe data access and inventory receipt actions are not yet implemented.
+
+## Supplier delivery receipt action — confirmed clarification (9 December 2026)
+
+Expected stock is not just a read-only number. The manager needs a quick receipt action when supplier goods arrive:
+
+- At the relevant stock level (product, colour, standalone size, or size nested under a colour), provide a clear **Received / Получено** action.
+- Confirming receipt moves the received quantity from expected stock to physical stock automatically: physical stock increases by the received amount and expected stock decreases by the same amount. The total must not be double-counted.
+- Support both receiving the full remaining expected quantity in one action and partial receipt. For partial receipt, the manager enters/confirms the quantity actually received; only that amount is transferred, and the unreceived balance remains expected.
+- Example: physical 3, expected 5. Mark all 5 received → physical 8, expected 0. If only 3 arrive → physical 6, expected 2.
+- The action applies only to the currently selected product/variant leaf shown in the expanded-card selector. It must not accidentally receive stock for another colour or size.
+- Validate that the received quantity is positive and does not exceed the expected quantity. Do not allow negative expected stock.
+- This is supplier-stock receipt inside Products. It is not a customer order, sale, order reservation, or automatic sales stock decrement.
+
+For now, expected quantities may remain aggregated at each product/colour/size level. Separate incoming-delivery records (with individual shipment dates, tracking, or multiple batches) are not required for this first implementation and remain an open future decision. The simple receipt action and partial-receipt support are required regardless.
+
