@@ -94,3 +94,8 @@ If documents conflict, prefer the newest explicit user-confirmed decision and up
 5. Update the appropriate GitHub document when a decision or useful proposal is established.
 6. Update Project Status only when implementation or verification state changes.
 7. Report exactly what changed, what did not change, and the next small step.
+## 9. Project naming and continuity
+
+The user has requested a complete project/product rename because the current name is no longer wanted. The replacement name is not selected yet. Do not invent one or perform partial renames. Until the user approves the new name, use neutral wording such as “the project” or “the admin application” in new user-facing copy. Keep existing repository/service identifiers unchanged until a coordinated rename plan is approved; historical references may retain the former name where needed for traceability.
+
+When the user confirms a new project requirement or clarifies an existing one, record it in the relevant requirements/decision documents and update Project Status in the same work session. For a multi-step investigation, preserve a clear continuation point: what is confirmed, what remains unknown, what has not been sent/changed, and the exact next steps. Never claim that a request was sent, permission granted, code deployed or service tested unless verified.
