@@ -194,3 +194,10 @@ Applied Supabase migration `20261209103237_add_hierarchical_product_variants_and
 - No product UI or CRUD connection has been implemented yet. No Production deployment was made.
 
 Open: expected stock is currently stored as an aggregate quantity per product/colour/size. Separate incoming-delivery records are not part of this migration and need a later decision if required.
+
+## Supplier delivery receipt behaviour — confirmed 9 December 2026
+
+The expected-stock workflow includes a clear **Получено** action at the selected product/colour/size level. Full receipt transfers all remaining expected units to physical stock; partial receipt lets the manager enter the quantity actually received and transfers only that amount. Physical stock increases and expected stock decreases by the same quantity, preventing double counting. The action must affect only the selected stock level and cannot exceed its expected quantity. This is supplier receipt in Products, not order/sales stock handling.
+
+Separate incoming-delivery records, dates and tracking are deferred; the aggregate expected quantity fields already added to the database can support the initial receipt interaction. Product UI/API receipt implementation is still pending. Production remains untouched.
+
