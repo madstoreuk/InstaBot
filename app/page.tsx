@@ -54,6 +54,7 @@ export default function Home() {
       setParsedFacts(payload.facts ?? []);
       setParserWarnings(payload.warnings ?? []);
       if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
+      if (!form.description.trim() && payload.summary) setForm(old => ({ ...old, description: payload.summary }));
       if (!payload.facts?.length) setParserError("На сторінці не знайдено потрібних характеристик.");
     } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу."); }
     finally { setParserLoading(false); }
