@@ -234,3 +234,9 @@ Current implementation direction:
 **Open question**
 - Determine whether/how source colour images or colour-specific links can be associated with manually created colour selectors. Keep this separate from physical dimensions and do not assume automatic variant creation.
 
+## Future possibility — parser-assisted variant selection (9 December 2026)
+
+The user suggested a possible later improvement, not approved for the current version: if a reliable and permitted parser can detect source variant options, the editor could preselect the detected colours and selectable sizes and let the manager deselect those the shop will not sell before saving.
+
+This remains an investigation item only. Current behaviour stays manual variant entry. Do not implement automatic variant creation until AliExpress and Temu access and the accuracy of option/combination extraction have been verified separately. No assumption that either platform will provide the necessary data.
+
