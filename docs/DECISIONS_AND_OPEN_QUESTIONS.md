@@ -239,4 +239,20 @@ Current implementation direction:
 The user suggested a possible later improvement, not approved for the current version: if a reliable and permitted parser can detect source variant options, the editor could preselect the detected colours and selectable sizes and let the manager deselect those the shop will not sell before saving.
 
 This remains an investigation item only. Current behaviour stays manual variant entry. Do not implement automatic variant creation until AliExpress and Temu access and the accuracy of option/combination extraction have been verified separately. No assumption that either platform will provide the necessary data.
+## Temu automated access request — clarified intent and open technical checks (9 December 2026)
 
+**Confirmed intent:** request permission for our own narrowly scoped Playwright browser scraper to access individual public Temu product pages. We are not asking Temu for API credentials, seller tools, an official integration, or data delivery through Temu APIs. The administrator supplies one URL; our server opens that page and extracts only the approved factual product fields for human review in the private admin.
+
+**Confirmed business context:** the shop is operated in Ukraine by a Ukrainian sole proprietor (ФОП). Sourcing for the shop, supply to Ukraine, resale, business operations and taxes are in Ukraine. The developer lives in the UK and helps the family business with software development. Be transparent about both facts; do not describe the shop as UK-based or conceal the developer's location. Ukrainian business documentation may be provided if Temu requests verification and the owner agrees.
+
+**Confirmed hosting facts:** we do not own a physical server or independently assign its IP. GitHub is used for source control, Vercel for app/server-side execution, and Supabase for database services. The Temu-visible source IP is the outbound IP of the actual browser execution environment. Supabase database IPs are not the browser's Temu egress IP.
+
+**Request Temu to clarify:** permission for this limited automated access and commercial use; approved scraper identification method (e.g. User-Agent); whether source-IP registration/allowlisting is required; acceptable hosting arrangements; rate limits and other technical restrictions.
+
+**Open investigation:** whether Playwright can run within the current Vercel runtime and plan, whether a stable/allowlistable Vercel egress IP is supported for this project, and what free-tier limits or paid costs apply. Playwright itself is open source; hosted browser execution, static egress IPs or third-party browser hosting may still cost money. Do not assume any capability, plan entitlement or price without checking current documentation and our project configuration.
+
+**Guardrails:** no API framing, no scraping before written permission, no CAPTCHA/anti-bot bypass, no bulk crawl, no paid provider/plan without approval, and no Production changes. Temu has not been contacted; draft remains unsent.
+
+## Project rename — decision pending (9 December 2026)
+
+The user no longer wants the current project/product name and requested that it be changed throughout the project. The replacement name has not yet been selected. Do not invent a name or rename repository, Vercel project, database project, domains, environment variables or code identifiers until the user approves a replacement. Avoid the old name in new user-facing copy; preserve it in historical references and technical identifiers only where needed until the coordinated rename is approved.
