@@ -34,8 +34,8 @@ export async function POST(request: Request) {
     if (!images.length) {
       return NextResponse.json({ error: "Додайте матеріали від продавця або власні фото товару." }, { status: 400 });
     }
-    if (images.length > 8 || images.some((file) => !file.type.startsWith("image/") || file.size > 7 * 1024 * 1024)) {
-      return NextResponse.json({ error: "Дозволено до 8 зображень, кожне не більше 7 МБ." }, { status: 400 });
+    if (images.length > 8 || images.some((file) => !file.type.startsWith("image/") || file.size > 4 * 1024 * 1024) || images.reduce((total, file) => total + file.size, 0) > 4 * 1024 * 1024) {
+      return NextResponse.json({ error: "Дозволено до 8 зображень загальним розміром не більше 4 МБ." }, { status: 400 });
     }
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) return NextResponse.json({ error: "У Preview не налаштовано Gemini API." }, { status: 503 });
