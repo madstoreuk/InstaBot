@@ -543,4 +543,23 @@ Guardrails for any future implementation:
 - The manager must be able to deselect unwanted options and correct the detected list.
 - Keep the current first-version behaviour: variants are added manually; parser does not create them.
 - Only proceed after separately verifying permitted access, technical feasibility and extraction reliability for each platform (AliExpress and Temu). Access on one platform does not imply access on the other.
+## Temu source adapter — permission-first browser access and hosting investigation (9 December 2026)
 
+The intended Temu route under consideration is our own limited Playwright browser scraper visiting a single public product URL supplied by the administrator. This is **not** a request for Temu API access, seller APIs, an official Temu integration, or Temu to deliver data to us.
+
+The proposed output remains limited to factual product information already in the approved parser scope: product description and concrete facts such as materials, physical dimensions, weight, package contents, features/functions, technical specifications and care/use instructions. The administrator reviews and edits the result before it is saved. Do not collect seller prices, discounts, coupons, sales counts, seller ratings or stock; do not create variants; do not download/store supplier gallery images as product assets.
+
+Permission conditions:
+- Obtain Temu's written approval for this specific, limited automated access and the intended commercial use in the Ukrainian shop before enabling automated Temu page access.
+- Ask Temu how it wants the scraper identified (for example, an agreed User-Agent or other identifier).
+- Ask whether IP registration/allowlisting is required and which hosting arrangements are acceptable.
+- Follow Temu's approved rate limits and technical requirements.
+- Do not bypass CAPTCHA, bot protections, login requirements or other access restrictions. If access is blocked or permission is not granted, stop and use an allowed manual/seller-supplied-information route.
+
+Business context to describe accurately: the shop is a Ukrainian business operated in Ukraine by a Ukrainian sole proprietor (ФОП); sourcing, supply to Ukraine, resale, commercial operations and tax matters are in Ukraine. The developer lives in the UK and helps the family business with software development. Do not describe the shop as a UK business or conceal the developer's location. If verification is requested, Ukrainian business documents may be offered with the owner's agreement.
+
+Hosting context: GitHub stores the code; Vercel runs the application/server-side functions; Supabase provides database services. The team does not own a physical server or independently assigned IP. Temu's observed source IP depends on the actual server-side browser egress path. Supabase database IPs must not be mistaken for the browser's outbound IP. Stable Vercel egress/static IP support, plan eligibility, runtime compatibility and cost must be verified before promising allowlisting.
+
+Playwright is an open-source browser automation library; that does not make hosted browser execution automatically free. Investigate Vercel runtime compatibility, browser binary/deployment constraints, execution duration, memory, concurrency, cold starts, egress and any external browser-hosting costs. No paid browser provider, proxy, static-IP plan or hosting migration is approved. This is a feasibility investigation, not an implementation approval.
+
+No Temu request has been sent and no permission has been received as of this note.
