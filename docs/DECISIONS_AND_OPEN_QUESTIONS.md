@@ -200,3 +200,12 @@ A single product may have multiple supplier sellers and URLs, including several 
 The earlier clarification suggesting mixed AliExpress and Temu links in one product record was incorrect and is superseded. Each product record belongs to **either AliExpress or Temu**, never both. It may contain multiple seller/product URLs, but all links in that record must belong to its one selected platform. **Add source / Додати джерело** adds another seller URL on the same platform. If the same item is separately sourced through the other platform, maintain a separate product record.
 
 Temu needs its own source-specific parser adapter, with the same approved extraction scope and shared editable product-information result structure as AliExpress. Temu feasibility, terms and permitted access must be checked separately; do not bypass restrictions or mark it implemented before real testing.
+
+## Product source badge and Temu API investigation — 9 December 2026
+
+**Confirmed UI requirement:** every compact product card in the Products grid shows a small AliExpress or Temu badge, sourced from the product's single selected platform. One product record still cannot mix platforms.
+
+**Research findings:** Temu has an official EU Open Platform endpoint covering the UK. Its documented Product API is aimed at seller-store product management, not arbitrary consumer product lookup by URL. A separate Research API exists but requires an approved research project and issued credentials. Temu consumer Terms of Use restrict automated crawling/scraping and commercial use without permission.
+
+**Next:** investigate eligibility and permissions for an official route that can retrieve facts from supplier product pages. Do not assume seller APIs provide this capability; do not implement scraping or bypasses without a permitted access basis. Temu parser remains a required priority, with implementation method pending this investigation.
+
