@@ -153,3 +153,12 @@ Production remains untouched. No code, Supabase settings/schema, auth users, or 
 The user confirmed a mandatory hierarchical variant model: colour is the primary block; sizes, when present, are nested within each colour and may differ by colour. Colour-only and size-only products must use only the relevant selector. Stock/availability belongs to the lowest actual level, and the UI/data model must not generate or display a flat list of theoretical colour-size combinations. Variants are entered manually; the lightweight supplier-page parser does not create them. Full acceptance criteria are recorded in [PRODUCTS_AND_VARIANTS.md](docs/requirements/PRODUCTS_AND_VARIANTS.md).
 
 **Working rule:** when the user confirms a project requirement or decision, update the relevant project documentation and status records immediately in the same work session; do not defer documentation updates to a later conversation. Report only changes that have actually been committed and verified.
+
+
+## Product information capture requirement — 9 December 2026
+
+The user clarified why supplier-page assistance is being considered: product characteristics are often not recorded when a product is first added, forcing managers to reopen AliExpress and search again later whenever someone asks about a feature. The system should capture useful product information at intake and save it in the InstaBot product record, so the saved record becomes the team's reference and routine questions do not require another supplier-site search.
+
+The capture approach should consider the visible AliExpress AI overview, relevant page text and product images/visual material, with text and images passed to the selected AI model where supported. Prepare structured Ukrainian product information for manager review. Preserve uncertainty and do not invent characteristics. Do not collect supplier prices, discounts or sold counts for this purpose; selling prices remain manually entered. Variants remain manual and follow the approved hierarchical colour/size model.
+
+The business need is confirmed; the technical provider and route (Make, cloud browser, parser API, AI model), actual cost and feasibility are not yet selected. The earlier suggestion to omit the parser entirely from the first version is withdrawn. Do not make the manager repeatedly search AliExpress as the default substitute for capturing product facts.
