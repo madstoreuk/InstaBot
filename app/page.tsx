@@ -19,7 +19,7 @@ export default function Home() {
   const [parserLoading, setParserLoading] = useState(false);
   const [parserError, setParserError] = useState("");
   const [parserWarnings, setParserWarnings] = useState<string[]>([]);
-  const [parsedFacts, setParsedFacts] = useState<any[]>([]);
+  const [parsedFacts, setParsedFacts] = useState<any[]>([]);\n  const [temuImages, setTemuImages] = useState<File[]>([]);\n  const [temuPageText, setTemuPageText] = useState("");
   const [editing, setEditing] = useState<Product | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -30,8 +30,8 @@ export default function Home() {
   const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };
   useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
   const visibleProducts = useMemo(() => products, [products]);
-  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
-  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts(product.facts || []); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setTemuImages([]); setTemuPageText(""); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts(product.facts || []); setTemuImages([]); setTemuPageText(""); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const saveProduct = async () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
     try {
@@ -54,6 +54,26 @@ export default function Home() {
       if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
       if (!payload.facts?.length) setParserError("На сторінці не знайдено потрібних характеристик.");
     } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу."); }
+    finally { setParserLoading(false); }
+  };
+  const parseTemuMaterials = async () => {
+    if (!form.supplierUrl?.trim()) { setParserError("Додайте посилання на товар Temu."); return; }
+    if (!temuImages.length) { setParserError("Спочатку додайте скриншоти сторінки Temu."); return; }
+    setParserLoading(true); setParserError(""); setParserWarnings([]);
+    try {
+      const data = new FormData();
+      data.append("url", form.supplierUrl.trim());
+      data.append("pageText", temuPageText);
+      temuImages.forEach(file => data.append("images", file));
+      const response = await fetch("/api/products/parse-temu", { method: "POST", body: data });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати матеріали Temu.");
+      setParsedFacts(payload.facts ?? []);
+      setParserWarnings(payload.warnings ?? []);
+      if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
+      if (!form.description.trim() && payload.summary) setForm(old => ({ ...old, description: payload.summary }));
+      if (!payload.facts?.length) setParserError("На скриншотах не знайдено достатньо характеристик.");
+    } catch (error) { setParserError(error instanceof Error ? error.message : "Помилка аналізу Temu."); }
     finally { setParserLoading(false); }
   };
   const addVariant = () => {
@@ -108,7 +128,13 @@ export default function Home() {
             <label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label>
             <div className="supplier-parser-box">
               <label className="field-label">Посилання на товар постачальника<input value={form.supplierUrl || ""} onChange={e => setForm({...form, supplierUrl:e.target.value, source:e.target.value.includes("temu.com") ? "Temu" : e.target.value.includes("aliexpress") ? "AliExpress" : form.source})} placeholder="https://www.aliexpress.com/item/..." /></label>
-              <button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>
+              {form.source === "Temu" ? <>
+                <a className="secondary-button temu-open-link" href={form.supplierUrl || "https://www.temu.com/"} target="_blank" rel="noreferrer">Відкрити товар на Temu ↗</a>
+                <label className="field-label">Скриншоти сторінки Temu<input type="file" accept="image/*" multiple onChange={e => setTemuImages(Array.from(e.target.files || []).slice(0,8))} /></label>
+                <small className="parser-help">На сторінці Temu зробіть скриншоти опису, характеристик і зображень з розмірами/інфографікою. Можна додати до 8 зображень.</small>
+                <label className="field-label">Текст зі сторінки (необов’язково)<textarea value={temuPageText} onChange={e => setTemuPageText(e.target.value)} rows={3} placeholder="За потреби скопіюйте опис або характеристики з Temu" /></label>
+                <button className="secondary-button" type="button" onClick={parseTemuMaterials} disabled={parserLoading || !temuImages.length}>{parserLoading ? "Аналізуємо матеріали…" : `Проаналізувати матеріали Temu (${temuImages.length})`}</button>
+              </> : <button className="secondary-button" type="button" onClick={parseSupplier} disabled={parserLoading}>{parserLoading ? "Аналізуємо сторінку…" : "Зібрати характеристики"}</button>}
               {parserError && <p className="form-message">{parserError}</p>}
               {parserWarnings.map((warning,i) => <p className="parser-warning" key={i}>{warning}</p>)}
               {parsedFacts.length > 0 && <div className="parsed-facts"><strong>Знайдені характеристики · {parsedFacts.length}</strong>{parsedFacts.map((fact,i) => <div className="parsed-fact" key={i}><span>{fact.category} · {fact.label}</span><strong>{fact.value}</strong><small>{fact.source === "image" ? "Зображення" : "Текст сторінки"} · {fact.confidence === "high" ? "висока впевненість" : fact.confidence === "medium" ? "середня впевненість" : "потребує перевірки"}</small></div>)}</div>}
