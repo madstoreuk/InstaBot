@@ -540,3 +540,10 @@ The original server-side Playwright parser remains available as the first attemp
 ## Product source selector correction
 
 The add/edit product selector now exposes only **AliExpress** and **Temu**. The old choices **Власний товар** and **Інше** are removed. The product API validates that new/updated records use one of the two supported sources. “Власний товар” is not a separate stock source/table; it can be a topic in a future customer conversation. A future internal article code is a separate unfinalized idea for correlating webhook events with products.
+
+
+## Product information capture — manual screenshots + Gemini Vision (9 December 2026)
+
+**Latest confirmed direction:** remove the need for an automated AliExpress/Temu page parser. The administrator opens the product in the supplier's mobile app, takes screenshots of relevant product details and infographics, and uploads multiple images directly in the product editor. The authenticated admin backend passes those images to Gemini Vision, which extracts factual product information and OCR text/numbers into editable Ukrainian fields. The administrator reviews and corrects the result before saving.
+
+This replaces the earlier server-side Playwright and bookmarklet/browser-capture workflows as the approved product intake path. No browser bookmark, external browser, PWA share target, supplier API, scraping, or CAPTCHA handling is needed for this workflow. The image upload must work from the phone/tablet gallery, support multiple screenshots, preview/removal, and avoid saving supplier screenshots as product gallery assets by default. Keep the existing factual-only extraction limits and manual variant entry. Do not silently overwrite manager-approved facts. Old parser code/UI should be removed or disabled in a controlled implementation after dependency review. Preview only; Production remains untouched.
