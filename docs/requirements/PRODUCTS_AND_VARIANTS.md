@@ -531,3 +531,16 @@ The focused parser fact set remains: materials/composition, physical dimensions,
 
 Investigate separately whether, and how, a manager may associate a source-provided colour image or colour-specific source link with a manually created colour selector. This is not permission to auto-create colours or variants, and it must not be confused with extracting physical product dimensions. No behaviour is approved yet.
 
+## Future investigation — optional automatic variant discovery (9 December 2026)
+
+**Future idea; not part of the current implementation commitment.**
+
+If supplier-page access is available and reliable for AliExpress and Temu, investigate a later enhancement in which the parser detects the source's available colour and selectable-size options and proposes them in the product editor. The manager could initially see all reliably detected options selected, then quickly deselect colours/sizes the shop does not intend to sell before saving.
+
+Guardrails for any future implementation:
+- Never activate or publish every detected option without manager review.
+- Do not invent values or combinations. Distinguish actual supplier-provided combinations from option lists where the relationship between values is unknown.
+- The manager must be able to deselect unwanted options and correct the detected list.
+- Keep the current first-version behaviour: variants are added manually; parser does not create them.
+- Only proceed after separately verifying permitted access, technical feasibility and extraction reliability for each platform (AliExpress and Temu). Access on one platform does not imply access on the other.
+
