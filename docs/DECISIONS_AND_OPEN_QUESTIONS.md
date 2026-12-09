@@ -299,3 +299,8 @@ The priority is free hosting. Netlify Free ($0, 300 monthly credits) and Cloudfl
 The user's expected workload is an initial entry of the products already on hand, followed by infrequent additions (often one or two products at a time). Exact initial catalogue size is unknown. Netlify's 300 credits are a shared monthly budget, not a number of products or requests. The initial import and parser calls may cause a temporary usage spike; ordinary later usage is expected to be light. Actual consumption must be measured before choosing a live plan. Free-plan hard-limit suspension is the main Netlify operational risk.
 
 No hosting provider has been selected for Production. No account, migration, paid subscription or Production change is approved. See `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md` for the next-step checklist and complete hand-off.
+
+
+## AliExpress CAPTCHA response — 9 December 2026
+
+Decision: do not bypass CAPTCHA or attempt to disguise the automated browser. Retain server-side Playwright as the first attempt and provide a normal-user-browser capture fallback (bookmarklet copies rendered visible text and AliExpress CDN image URLs for Gemini analysis). This is a user-authorized capture of the page they can already view, not a CAPTCHA solver. If the regular browser also receives a challenge, stop and use manual entry or investigate official AliExpress Open Platform access; official API eligibility, fields and approval requirements remain to be researched before choosing it as a replacement.
