@@ -201,3 +201,6 @@ The expected-stock workflow includes a clear **Получено** action at the 
 
 Separate incoming-delivery records, dates and tracking are deferred; the aggregate expected quantity fields already added to the database can support the initial receipt interaction. Product UI/API receipt implementation is still pending. Production remains untouched.
 
+## Product UI simplification — variants are optional and hidden until configured (9 December 2026)
+
+Most current shop items are simple products (e.g. toys); colour/size variants are not the normal case. Keep the database capable of hierarchical colour/size structures, but make the default product experience simple: no variants means no variant selectors or empty variant sections, and stock is managed at product level. Show size-only, colour-only, or nested colour/size selectors only after the manager adds those variant types. Variant-specific stock and receipt actions appear only for configured variants. This progressive-disclosure rule is confirmed and should guide the Products UI implementation.
