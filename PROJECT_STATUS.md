@@ -162,3 +162,8 @@ The user clarified why supplier-page assistance is being considered: product cha
 The capture approach should consider the visible AliExpress AI overview, relevant page text and product images/visual material, with text and images passed to the selected AI model where supported. Prepare structured Ukrainian product information for manager review. Preserve uncertainty and do not invent characteristics. Do not collect supplier prices, discounts or sold counts for this purpose; selling prices remain manually entered. Variants remain manual and follow the approved hierarchical colour/size model.
 
 The business need is confirmed; the technical provider and route (Make, cloud browser, parser API, AI model), actual cost and feasibility are not yet selected. The earlier suggestion to omit the parser entirely from the first version is withdrawn. Do not make the manager repeatedly search AliExpress as the default substitute for capturing product facts.
+
+
+## Product image information extraction — 9 December 2026
+
+The supplier-information capture requirement includes extracting text and numbers printed directly on product images and infographics, not only analysing image appearance. Product photos may contain dimensions, measurement diagrams, size charts, material labels, package contents or feature annotations that are missing from the written description. The intended analysis combines all relevant available images with the supplier AI overview and page text, detects contradictions/uncertainty, and saves useful facts in structured product fields for later reference. Product variants remain manually entered according to the approved hierarchical colour/size model.
