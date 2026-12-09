@@ -256,3 +256,14 @@ This remains an investigation item only. Current behaviour stays manual variant 
 ## Project rename — decision pending (9 December 2026)
 
 The user no longer wants the current project/product name and requested that it be changed throughout the project. The replacement name has not yet been selected. Do not invent a name or rename repository, Vercel project, database project, domains, environment variables or code identifiers until the user approves a replacement. Avoid the old name in new user-facing copy; preserve it in historical references and technical identifiers only where needed until the coordinated rename is approved.
+## Playwright licensing and Vercel hosting findings (9 December 2026)
+
+**Verified:** Microsoft Playwright is open source under Apache 2.0; there is no Playwright per-use licence fee. Hosting a real browser still consumes compute, memory, storage and network resources and may create hosting charges.
+
+**Verified current account:** linked Vercel team `madProject` is on Hobby (free). Vercel's published pricing lists Static IPs on Pro at $100/project/month plus private data transfer from $0.15/GB; Pro is listed at $20/month. Do not upgrade or enable this add-on without explicit approval.
+
+**Verified Vercel constraints:** standard Node.js Functions have a 250 MB uncompressed bundle limit, 2 GB Hobby memory and up to 300 seconds with Fluid Compute. Large Functions public beta supports Node.js/Python bundles up to 5 GB and is intended to support browser automation dependencies. However, Vercel's 29 June 2026 changelog explicitly states Large Functions are not currently supported with Static IPs.
+
+**Implication:** if Temu only requires an agreed scraper identifier and accepts Vercel's normal egress, a Hobby/Preview proof of concept may be the lowest-cost route, subject to browser packaging/runtime tests. If Temu requires fixed IP allowlisting, Vercel's paid Static IP route and Large Functions incompatibility may make a separate browser worker necessary. Do not assume the user's current Hobby project can provide stable egress.
+
+**Still open:** test actual Playwright+Chromium packaging and launch on a Preview-only deployment; check whether Large Functions beta is enabled/available to this existing project; measure memory/duration; establish actual usage cost; wait for Temu to state whether IP allowlisting is required. No deployment, plan change, environment variable, Static IP configuration or purchase was made.
