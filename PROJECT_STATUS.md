@@ -147,3 +147,9 @@ Resume the Products section discussion and implementation first. The confirmed d
 5. Only after Products is working, move to the next separately agreed admin section. Keep Orders, sales, Instagram automation, OLX and authentication out of this Products stage.
 
 Production remains untouched. No code, Supabase settings/schema, auth users, or deployments were changed as part of this priority update.
+
+## Latest Products requirement — 9 December 2026
+
+The user confirmed a mandatory hierarchical variant model: colour is the primary block; sizes, when present, are nested within each colour and may differ by colour. Colour-only and size-only products must use only the relevant selector. Stock/availability belongs to the lowest actual level, and the UI/data model must not generate or display a flat list of theoretical colour-size combinations. Variants are entered manually; the lightweight supplier-page parser does not create them. Full acceptance criteria are recorded in [PRODUCTS_AND_VARIANTS.md](docs/requirements/PRODUCTS_AND_VARIANTS.md).
+
+**Working rule:** when the user confirms a project requirement or decision, update the relevant project documentation and status records immediately in the same work session; do not defer documentation updates to a later conversation. Report only changes that have actually been committed and verified.
