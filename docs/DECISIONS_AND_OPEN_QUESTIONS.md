@@ -301,6 +301,10 @@ The user's expected workload is an initial entry of the products already on hand
 No hosting provider has been selected for Production. No account, migration, paid subscription or Production change is approved. See `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md` for the next-step checklist and complete hand-off.
 
 
-## AliExpress CAPTCHA response — 9 December 2026
+## Product information capture decision — manual screenshots + Gemini Vision (9 December 2026)
 
-Decision: do not bypass CAPTCHA or attempt to disguise the automated browser. Retain server-side Playwright as the first attempt and provide a normal-user-browser capture fallback (bookmarklet copies rendered visible text and AliExpress CDN image URLs for Gemini analysis). This is a user-authorized capture of the page they can already view, not a CAPTCHA solver. If the regular browser also receives a challenge, stop and use manual entry or investigate official AliExpress Open Platform access; official API eligibility, fields and approval requirements remain to be researched before choosing it as a replacement.
+**Supersedes the earlier AliExpress Playwright + bookmarklet fallback decision for product intake.**
+
+Use a simple phone-first workflow: the administrator opens a product in the supplier app, takes screenshots of relevant description/specification/infographic sections, selects multiple screenshots from the phone gallery in the admin product form, and submits them for Gemini Vision analysis. Gemini extracts factual information and text/numbers from the images into editable Ukrainian product fields. The administrator reviews and corrects the output before saving.
+
+No automated supplier-page access is required for this workflow. Do not implement browser bookmarklets, PWA share targets, scraping, supplier API access or CAPTCHA workarounds as prerequisites. Keep screenshots as transient analysis inputs by default; do not store them as product photos. Maintain the existing factual-only extraction scope, manual variant entry, no invented facts, and no silent overwrite of approved information. The existing parser code can be removed/disabled only after a controlled dependency review. Preview development only; Production remains untouched.
