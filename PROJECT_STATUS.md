@@ -304,3 +304,12 @@ Implementation commits for the assisted Temu path:
 - Existing editor Temu capture UI: `29dfe85b4beb06fe059a510f5db6db46bb98abf9`; JSX line-break fix: `38bc3a6e3e67b3bb0e590f688cad9d64984dcf2c`; manager-supplied materials UI correction: `d6bbe0cf4d0bfd5acacc48f955d5c55f93cc998a`; upload guidance: `5e86edb1c1b0f196884424f798a819ec41946d1a`; styles: `111b7f737870e364d7c87411cfab9df8dcf28789`.
 - This code has not yet been deployed or runtime-tested because Vercel's Preview deployment API daily quota is exhausted. No Production deployment was attempted.
 
+### Gemini Preview configuration verified — 9 December 2026
+
+Vercel environment variables were checked without decrypting or exposing secret values:
+- `GEMINI_API_KEY` exists, scoped to Preview and Git branch `feature/admin-foundation`.
+- Supabase URL and publishable key are also scoped to that Preview branch.
+- No Production environment variables were changed.
+- Current parser code defaults to `gemini-3.8-flash` unless `GEMINI_MODEL` is set.
+- The Gemini secret is present for the new Temu seller-material analysis route when the next Preview deployment becomes available.
+
