@@ -24,8 +24,10 @@ export async function POST(request: Request) {
 
     const form = await request.formData();
     const url = String(form.get("url") || "").trim();
-    if (!/^https:\/\/(?:www\.)?temu\.com\//i.test(url)) {
-      return NextResponse.json({ error: "Додайте посилання на товар Temu." }, { status: 400 });
+    let parsedUrl: URL;
+    try { parsedUrl = new URL(url); } catch { return NextResponse.json({ error: "Додайте коректне посилання Temu." }, { status: 400 }); }
+    if (parsedUrl.protocol !== "https:" || !(parsedUrl.hostname === "temu.com" || parsedUrl.hostname.endsWith(".temu.com") || parsedUrl.hostname === "temu.to")) {
+      return NextResponse.json({ error: "Додайте HTTPS-посилання Temu." }, { status: 400 });
     }
     const pageText = String(form.get("pageText") || "").slice(0, 18000);
     const images = form.getAll("images").filter((item): item is File => item instanceof File);
