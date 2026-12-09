@@ -635,3 +635,16 @@ The prior Playwright/bookmarklet implementation may remain temporarily in the br
 ### Optional link handoff for UK-side AI Review — 9 December 2026
 
 In addition to direct screenshot upload by the administrator, the administrator may share the product URL with the developer/user for manual review through their UK-side AliExpress experience, where the AliExpress AI Review may be visible. The person reviewing the link can capture relevant AI Review/specification/infographic content as screenshots and upload those images through the same admin screenshot-analysis flow. The URL is a reference/handoff only: do not automatically fetch the page or assume the AI Review exists for every product/account. This is optional and must not block ordinary screenshot upload or manual fact entry. No location spoofing or automated access workaround is required.
+
+### Correction: supplier URL handoff — screenshots are made by the developer/user (9 December 2026, 18:50 UTC)
+
+**This correction supersedes the mistaken wording in the preceding screenshot and UK-side AI Review sections that assigned screenshot capture to the administrator.**
+
+The confirmed workflow is:
+1. The administrator sends the developer/user **only the AliExpress product URL**. The administrator does not take, select, upload or manage screenshots.
+2. The developer/user opens the link using their own UK-side AliExpress access, where AI Review may be available.
+3. The developer/user personally takes the required screenshots of AI Review, specifications, description and relevant infographics.
+4. The developer/user uploads those screenshots into the product screenshot-analysis flow in the admin.
+5. Gemini Vision extracts factual information and OCR text/numbers into editable Ukrainian fields; the administrator reviews the resulting product information as part of the normal product workflow.
+
+The screenshot-taking responsibility belongs exclusively to the developer/user in this handoff path. Do not design an administrator screenshot-upload task for this path. The administrator's only handoff action is sending the product URL. This does not guarantee AI Review is available for every product/account. The direct screenshot workflow is not a substitute assumption for this link-handoff path; any separate workflow must be explicitly discussed before being added.
