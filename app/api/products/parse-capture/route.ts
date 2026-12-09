@@ -6,6 +6,13 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const IMAGE_HOSTS = ["alicdn.com", "aliexpress-media.com"];
+function allowedProductUrl(raw: string) {
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" && !url.username && !url.password && (!url.port || url.port === "443") &&
+      ["aliexpress.com", "aliexpress.us"].some(host => url.hostname === host || url.hostname.endsWith("." + host));
+  } catch { return false; }
+}
 function allowedImageUrl(raw: string) {
   try {
     const url = new URL(raw);
