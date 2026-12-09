@@ -83,3 +83,10 @@ Therefore:
 - `WORKING_DISCUSSION_LOG_2026-12-08.md` — historical context.
 
 When documents conflict, follow the latest explicit user-confirmed decision and update the affected records. Historical notes do not automatically remain current.
+## Supplier-page browser execution boundary — 9 December 2026
+
+Supplier-page analysis may use a server-side browser runtime such as Playwright only where the relevant source platform permits that access. The browser runtime is part of the application infrastructure; the administrator's device IP and the developer's personal IP are not automatically the outbound IP seen by the supplier site.
+
+Current hosting roles: GitHub is source control, Vercel hosts the application/server-side execution, and Supabase provides database services. The project does not own a physical server or independently assigned IP. Do not conflate Supabase database network addresses with the outbound egress address used by a browser process. Any requirement for a stable allowlistable IP must be checked against the chosen Vercel runtime/plan or a separately approved hosting option.
+
+For Temu, no browser automation is enabled until written permission is received and the permitted identification, IP and rate-limit requirements are understood. Playwright feasibility, Vercel runtime compatibility and total cost remain an investigation, not an architectural commitment. Do not introduce a paid browser service, proxy or hosting migration without explicit approval.
