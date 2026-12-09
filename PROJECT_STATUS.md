@@ -262,3 +262,17 @@ Temu parser is a required follow-up implementation, not currently completed. It 
 - Temu consumer terms restrict automated crawling/scraping and commercial use of service content without permission. Do not implement a browser scraper or bypass technical restrictions without confirming an applicable permitted access route.
 - **Next work:** verify whether an official partner/research/affiliate permission path can provide the required supplier product facts; then select a compliant Temu parser adapter. Parser is required, but its technical route is not yet confirmed. Production remains untouched.
 
+## Product source badge implementation — 9 December 2026
+
+Implemented in `feature/admin-foundation`:
+- Product cards now render a compact text badge for AliExpress or Temu beside the product name.
+- Badge is shown only for those two source platforms; it is derived from the saved `supplier_source` field.
+- Added compact, distinct badge styling. No supplier logo assets or external requests are required.
+- GitHub changes: `app/page.tsx` commit `2a60198e10e74ce2391a719b9ced25c3c6ca050e`; `app/globals.css` commit `a625c130191355c26b53d03f304e819d8758bd22`.
+- Preview deployment verification is pending; Production was not touched.
+
+Temu API investigation:
+- The EU Open Platform endpoint covers the UK, but documented merchant Product APIs are for managing a seller's own Temu catalogue.
+- The Research API includes a mall-goods query, but it is scoped by mall name/country and requires an approved research project and issued credentials; it is not a public arbitrary product-URL lookup.
+- UK consumer terms restrict automated scraping/crawling and commercial reuse of Temu content without permission. Temu parser implementation must wait for a suitable permitted access route or use a compliant assisted workflow.
+
