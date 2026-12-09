@@ -27,18 +27,15 @@ export default function Home() {
   const [variantInput, setVariantInput] = useState("");
   const [message, setMessage] = useState("");
 
-  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [] }))); };
-  useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
   const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };\n  useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);\n  const visibleProducts = useMemo(() => products, [products]);
   const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
-  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts(product.facts || []); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const saveProduct = async () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
     try {
       const response = await fetch("/api/products", { method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: editing?.id, name: form.title.trim(), price: form.price, description: form.description, short_description: form.description, stock_quantity: form.stock, supplier_url: form.supplierUrl, supplier_source: form.source, product_facts: parsedFacts }) });
       const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося зберегти товар.");
-      const list = await fetch("/api/products"); const data = await list.json();
-      setProducts((data.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: "", variants: [] })));
+      await loadProducts();
       setEditorOpen(false); setMessage("Товар збережено.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Помилка збереження товару."); }
   };
