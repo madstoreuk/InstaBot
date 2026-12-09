@@ -327,4 +327,55 @@ Do not conflate physical product dimensions with selectable size variants. No ta
 ## Future investigation: assisted variant discovery — 9 December 2026
 
 Possible later enhancement, not part of current v1 scope: after reliable and permitted supplier-data access is proven separately for AliExpress and Temu, parser may propose detected colour and selectable-size options, initially selected, for the manager to deselect before saving. It must not silently create sellable variants or invent combinations. Current variant entry remains manual. Parser access and data coverage for both platforms remain unverified.
+## Continuation point — Temu browser-access permission and project rename (9 December 2026)
 
+### Confirmed business and development context
+- The shop is a Ukrainian business operated in Ukraine. The business owner is a Ukrainian sole proprietor (ФОП); sourcing for this shop, supply/delivery to customers, resale, commercial operations and tax matters are in Ukraine.
+- The developer currently lives in the United Kingdom and helps the family business with software development without presenting this as a UK shop or UK commercial operation.
+- If Temu asks why the developer or infrastructure appears UK-based, explain this truthfully: the developer is family, lives in the UK and provides technical help; the shop and its commercial activity remain in Ukraine. Do not disguise location or make unsupported legal/tax claims. Supporting Ukrainian business documents may be offered if Temu requests verification and the owner agrees to share them.
+
+### Temu request — exact intent
+The user is **not requesting Temu API access, a Temu integration, seller tools, or data supplied by Temu**. The request is for written permission for our own limited browser-based Playwright scraper to visit individual public Temu product pages and extract a narrow set of factual product information for the Ukrainian shop's internal product records.
+
+Proposed workflow: an administrator pastes one public product URL into the private admin; our server-side browser opens that exact page; it reads only accessible product facts (description and concrete specifications such as material, dimensions, weight, package contents, functions/features and care/use instructions); the extracted information is returned to the admin for human review and editing.
+
+Explicit limits: no bulk catalogue crawling, no personal/customer data, no orders/payments/checkout, no seller-account access, no excessive traffic, no CAPTCHA or anti-bot bypass, and no evasion of technical restrictions. No product-gallery download/storage is required. Do not enable Temu scraping until written permission and any required technical conditions are received.
+
+Ask Temu to:
+- permit this narrowly scoped automated access to individual public product pages;
+- approve an identifier for our scraper (for example, an agreed User-Agent or other identification method);
+- explain whether source-IP registration/allowlisting is required and, if so, what hosting/IP arrangements they accept;
+- specify rate limits and any other technical conditions;
+- confirm the permitted factual fields and their use in the Ukrainian shop's commercial product records.
+
+### Actual hosting model — do not misrepresent it
+- We do not own or operate a physical server and cannot independently assign a server IP.
+- The application uses GitHub for source control, Vercel for application/server-side execution and Supabase for database services.
+- The IP Temu sees for a server-side page request is determined by the actual egress path of the hosting service/function, not by the developer's personal IP or the administrator's Ukrainian home/mobile IP.
+- Supabase database connection addresses are not automatically the egress addresses used by the Playwright browser to visit Temu.
+- Do not promise a fixed Vercel egress IP, IP allowlisting, or free static-IP capability until the exact Vercel product/plan/runtime support and cost have been checked. Prefer asking Temu whether scraper identification alone is sufficient; if IP allowlisting is mandatory, investigate supported hosting options and cost before changing infrastructure.
+
+### Playwright feasibility investigation — not yet approved for implementation
+Investigate whether Playwright can run in the current Vercel environment, what browser/runtime constraints apply, whether a separate browser service is needed, and the actual cost/free-tier limits. Evaluate the options separately:
+1. Playwright/browser execution on Vercel Functions or another Vercel-supported runtime;
+2. a browser hosted elsewhere, only if necessary and only after comparing free allowances and ongoing cost;
+3. local/manual fallback if reliable compliant hosted execution is not feasible.
+
+Check browser binary size, serverless execution duration, memory, concurrency, cold starts, request egress/IP stability, storage, and whether any external browser provider charges. Do not assume that Playwright itself is paid: the library is open source, but hosting and browser execution may incur costs or platform limits. No paid service or plan is approved.
+
+### Project naming
+The user requested that the product/project name be changed everywhere because the current name is no longer wanted. A replacement name has **not** yet been chosen. Until the user chooses one:
+- do not invent a replacement name;
+- do not rename the GitHub repository, Vercel project, domains, database project, environment variables or code identifiers prematurely;
+- avoid using the former product name in newly written user-facing copy; use neutral wording such as “the admin application” or “the project”;
+- retain the former name only where historically necessary to identify existing repository/infrastructure or prior records;
+- once a new name is approved, prepare a complete rename checklist and update documentation and technical resources deliberately.
+
+### Next work sequence
+1. Research Playwright's actual free/open-source status and hosted execution options/costs for our existing Vercel setup; do not deploy or change Production.
+2. Research Vercel outbound IP/static egress support and whether our current project plan/runtime can provide stable allowlistable addresses; do not purchase anything.
+3. Prepare a technically accurate Temu permission request around our own identified scraper, not an API request. Keep the draft unsent until the user approves it.
+4. Recheck the wording and evidence/verification documents Temu may request for the Ukrainian business and UK-based family developer.
+5. Ask the user for the replacement project name before performing any renames.
+
+**Current state:** Temu has not been contacted; no permission has been granted; no email has been sent; no new hosting service or paid plan has been selected; no code, deployment, database, environment variable or Production resource was changed by this documentation update.
