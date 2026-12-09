@@ -27,6 +27,8 @@ export default function Home() {
   const [variantInput, setVariantInput] = useState("");
   const [message, setMessage] = useState("");
 
+  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source || "Власний товар", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [] }))); };
+  useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
   const visibleProducts = useMemo(() => products, [products]);
   const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
@@ -78,7 +80,6 @@ export default function Home() {
         <div className="content">
           <div className="page-heading"><div><p className="eyebrow">РОБОЧИЙ ПРОСТІР</p><h1>{title}</h1><p className="subheading">Товари магазину та їхня наявність для відповідей покупцям у Direct.</p></div>{section === "products" && <button className="primary-button" type="button" onClick={openNew}>＋ Додати товар</button>}</div>
           {section === "products" && <>
-            <div className="notice"><span>ⓘ</span><div><strong>Перший робочий макет</strong><small>Можна додавати й редагувати картки та варіанти. Поки це демонстраційні дані — постійне збереження підключимо наступним кроком.</small></div><button type="button" onClick={() => setShowDemo(!showDemo)}>{showDemo ? "Приховати приклади" : "Показати приклади"}</button></div>
             {message && <div className="success-message">{message}</div>}
             <div className="stats-grid">
               <article className="stat-card"><span>Усього товарів</span><strong>{visibleProducts.length}</strong><small>У каталозі</small></article>
