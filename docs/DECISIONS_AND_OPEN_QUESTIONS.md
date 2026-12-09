@@ -223,3 +223,14 @@ Current implementation direction:
 - Do not upload Temu page content for commercial reuse unless permission is granted. Use seller-sent spec sheets/media or the manager's own photos and measurements.
 - Automatic Temu URL extraction requires written Temu permission or an officially approved API scope. No undocumented API, reverse-engineered endpoints, bypasses or paid scraper.
 
+## Supplier parser: physical dimensions versus selectable variants — 9 December 2026
+
+**Confirmed clarification**
+- The manager enters the original supplier product URL; the parser does not need to extract or repeat that URL.
+- No product-gallery photographs need to be downloaded, stored or returned as product assets. Supplier images/infographics may only be considered as transient visual/OCR inputs when needed to read factual information and when access is permitted.
+- Physical dimensions (length, width, height, diameter, etc.) are ordinary product characteristics and should be extracted when available.
+- Selectable size options (S/M/L/XL, shoe/clothing sizes, etc.) and colours are shop variants. The manager adds these manually; the parser must not generate their values or combinations.
+
+**Open question**
+- Determine whether/how source colour images or colour-specific links can be associated with manually created colour selectors. Keep this separate from physical dimensions and do not assume automatic variant creation.
+
