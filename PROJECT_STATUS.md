@@ -240,3 +240,10 @@ Still to verify/finish:
 - Test with a real AliExpress product URL and validate extracted facts/visual page coverage.
 - Complete the remaining product-editor work, including the approved hierarchical variant controls and stock receipt interaction; do not treat the old flat variant mockup as the final implementation.
 - Temu remains a separate feasibility/access check.
+
+
+### Latest product-editor clarification — 9 December 2026
+
+Confirmed product-information hierarchy: product name and manual UAH selling price are maintained by the manager; description may be captured from a supplier page and edited; factual characteristics are parser-assisted and remain fully editable, with manual add/remove/correction. These are all components of one product record; do not create a duplicate top-level "buyer information" section. Parsed results must be saved as editable product content, not only shown as a raw parser result.
+
+Confirmed multiple-source requirement: one product can have multiple sellers and supplier URLs, including multiple AliExpress sellers and/or Temu. The editor must provide repeatable source entries and an **Add source / Додати джерело** action. Each source has its own platform and URL, can be opened/parsed independently, and remains attached to the same product. New source findings must not silently overwrite manager-approved content when seller pages conflict. No seller scoring or automatic buying workflow is included.
