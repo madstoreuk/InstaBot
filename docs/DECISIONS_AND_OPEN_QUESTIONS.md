@@ -127,3 +127,12 @@ The user approved this as a mandatory Products requirement:
 - Variant data is entered manually; the lightweight supplier parser does not create variants.
 
 This decision must be reflected consistently in the data model, product create/edit interface and product stock display. It supersedes earlier generic wording about selecting and managing a flat list of sellable combinations.
+
+
+## Confirmed clarification — why supplier-page assistance matters (9 December 2026)
+
+The user clarified that the core problem is repeated loss of product information: managers add products without recording their characteristics, then later have to reopen AliExpress and search again whenever someone asks about a specific feature. The goal of supplier-page assistance is to capture useful product facts at the moment a product is added and save them in the InstaBot product record, so managers can answer later questions from the stored record without returning to the supplier page.
+
+Capture should consider the visible AliExpress AI overview, relevant page text and product images/visual information, then prepare structured Ukrainian product information for manager review. Text and images may both need to be passed to the AI model. Do not collect supplier prices, discounts or sales counts for this purpose; selling prices are entered manually. Do not generate variants; the approved hierarchical colour/size structure remains manual.
+
+This confirms the business requirement and reason for investigating assistance, but does not select or approve a specific parser provider, Make scenario, paid plan or AI model. The earlier suggestion to remove the parser from the first version is withdrawn: the need to save product characteristics at intake remains important. The technical route must be chosen to minimise manual work and avoid unnecessary complexity/cost.
