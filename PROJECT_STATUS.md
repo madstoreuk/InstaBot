@@ -280,3 +280,21 @@ Temu API investigation:
 
 The source-badge code and documentation are committed and verified on the feature branch. A new Preview deployment was requested for the latest branch commit, but Vercel rejected deployment creation because the team's API deployment quota is exhausted (`api-deployments-free-per-day`; retry after 24 hours). The latest available READY Preview still points to an earlier commit and does not yet include the badge change. Do not claim the badge is live until a Preview deployment for the new commit reaches READY and is checked. Production was not touched.
 
+## Temu API investigation and provisional input route — 9 December 2026
+
+Research result:
+- Temu EU Open Platform endpoint covers UK storefronts.
+- Seller Product API is for the seller's own authorized Temu catalogue, not arbitrary buyer-side product URLs.
+- Research API `temu.research.mall.goods.query` is limited to approved research projects; it queries mall name/country/page and returns basic listing metadata, not the full fact set needed by InstaBot. The approved research data cannot be used for commercial product/service development.
+- Affiliate program documentation covers referrals, links and promotional assets; no official arbitrary product-specification API was found.
+- Temu consumer terms prohibit automated scraping and commercial use of service information without prior permission.
+
+Implemented on `feature/admin-foundation`:
+- `lib/supplier-parser.ts` now limits automated browser inspection to AliExpress and rejects Temu hosts.
+- Added authenticated `app/api/products/parse-temu/route.ts` for Gemini analysis of seller-provided images/infographics and seller-provided text.
+- Added a Temu-specific input path in the existing product editor: open the saved Temu link, upload up to 8 seller-provided images, optionally paste seller-provided facts, analyse, review and save editable facts/description.
+- The URL is retained as source attribution; the route does not fetch or scrape the Temu page.
+- This is a provisional assisted workflow, not automatic Temu URL parsing. For commercial use, do not copy Temu page content unless permission is granted; prefer materials sent by the seller or manager-owned photos/measurements.
+- Fully automatic Temи URL parser remains blocked pending written permission or official API entitlement for this purpose.
+- Preview deployment not yet verified; Vercel's daily API deployment quota was exhausted. Production untouched.
+
