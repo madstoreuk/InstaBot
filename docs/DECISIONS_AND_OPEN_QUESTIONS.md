@@ -162,3 +162,10 @@ Applied additive migration `20261209103237_add_hierarchical_product_variants_and
 The schema now has product-level physical/expected stock columns for non-variant products, `product_colors` rows with colour images and colour-level quantities, and `product_sizes` rows that can be standalone or nested under a colour. Physical and expected quantities are stored at the actual leaf level used by the product's variant structure. Existing generic `product_variants` and product/order relationships were left intact. Tables are RLS-enabled and no browser CRUD access was granted; safe shared-manager policies remain a prerequisite before the UI connects to the database.
 
 Expected quantities are currently simple aggregate values at each level. Whether to add individual incoming-delivery records remains open.
+
+## Confirmed supplier receipt interaction — 9 December 2026
+
+The user clarified that expected supplier stock needs a practical **Получено** action, not merely a displayed expected-quantity field. At the selected product/colour/size stock level, confirming receipt transfers the quantity from expected to physical stock automatically (increase physical; decrease expected by the same amount). The manager must be able to receive the full remaining amount with one action or enter a partial amount when only part of the delivery has arrived. Example: physical 3 and expected 5 becomes physical 8 / expected 0 when all five arrive; if three arrive, it becomes physical 6 / expected 2. Apply the action only to the currently selected stock level and prevent receiving more than the expected quantity.
+
+This is supplier delivery receipt within Products, not customer order processing or sales stock deduction. Separate incoming-delivery records, shipment dates and tracking are not required for the first implementation; whether they are useful can be decided later. The current aggregate expected quantity model remains suitable for this initial receipt action, including partial receipt.
+
