@@ -183,3 +183,6 @@ A product with no configured variants should show a simple product card and prod
 
 **Technical direction:** investigate a self-managed visual browser (e.g. Playwright) plus Gemini Vision. The target is high coverage of the limited useful fact set, not identical output to Scrape.ly. Do not promise 100% extraction before real-page testing. Do not bypass CAPTCHA or other access restrictions; report blocked access and preserve any already captured facts. AliExpress and Temu must be evaluated separately. Actual model availability, free quota, costs and feasibility remain open; no paid service is approved.
 
+## Parser implementation placement — 9 December 2026
+
+**Confirmed:** integrate supplier URL capture and visual fact extraction directly into the existing Products add/edit form on the current `feature/admin-foundation` Preview branch. Do not create a separate demo or standalone parser application. Saving the product must persist the extracted facts alongside the product record. Preview is where this is developed and tested; Production is not changed during this work.
