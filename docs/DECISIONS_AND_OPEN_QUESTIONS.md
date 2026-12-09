@@ -213,7 +213,7 @@ Temu needs its own source-specific parser adapter, with the same approved extrac
 
 Official API check:
 - EU Open Platform endpoint covers the UK, but merchant Product APIs manage the authorized seller's own Temu shop, not arbitrary consumer product URLs.
-- `temu.research.mall.goods.query` is an approved-research API query by mall name/country/page, returning basic catalogue metadata. It is not a detailed product-page API and the approved research data cannot be used for commercial product/service development.
+- `temu.research.mall.goods.query` is an approved-research API query by mall name/country/page, returning basic catalogue metadata. It is not a detailed product-page API and the separate DSA Data Access Portal route is restricted to its approved research purpose and excludes commercial product/service development. Temu's public docs do not establish whether the Partner Platform Research API has a distinct commercial permission path; written confirmation is required.
 - Affiliate tools provide tracking links and promotional content; no official affiliate API for arbitrary product specifications was identified.
 - Temu consumer terms prohibit automated crawling/scraping and commercial use of Temu service information without prior permission.
 
