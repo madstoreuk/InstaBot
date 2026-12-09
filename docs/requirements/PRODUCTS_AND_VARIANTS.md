@@ -291,3 +291,22 @@ For the current Products workflow, the administrator will add product variants/o
 - A product with sizes only displays a single size group, without colour controls.
 - A colour-size combination that does not exist is never generated or shown as an available option.
 - Database design, product create/edit UI and stock display must all preserve this hierarchy; do not flatten it during storage or rendering.
+
+
+## Product information capture — purpose of supplier-page assistance (9 December 2026)
+
+### Confirmed user intent
+The purpose of supplier-page parsing/assisted import is not merely to make the product card look complete. It is to stop managers from having to reopen AliExpress or another supplier page later whenever someone asks for a product characteristic. Product facts must be captured and saved in the internal product record at the time the product is first added, so the team can answer questions from the saved record rather than searching the supplier site again.
+
+### Required behaviour
+- Treat supplier-page assistance as a way to capture useful product information at intake and retain it in the product record.
+- Prioritise the product's AI-generated supplier/platform overview when it is visibly available, plus relevant visible product text and product images that help establish characteristics.
+- Pass both text and images/visual material to the selected AI model for analysis where supported; do not assume text alone is sufficient.
+- Prepare structured Ukrainian product information (description, characteristics and useful product details) and save it for later reference, subject to manager review.
+- Preserve uncertainty: do not turn unsupported supplier claims into confirmed facts. Mark missing, ambiguous or contradictory characteristics rather than inventing answers.
+- The saved product record must be the team's reference point. Managers should not need to revisit AliExpress just to answer routine questions about a product.
+- Do not collect supplier prices, discounts, coupons, sold counts or tax details as part of this information-capture goal. Shop selling prices remain manually entered in UAH.
+- Product variants remain manually entered using the approved hierarchical colour/size structure; supplier parsing must not generate a flat combination matrix.
+
+### Implementation status
+The need to capture and retain product information at intake is confirmed. The exact provider/technical route (Make, cloud browser, third-party parser and AI model), cost and feasibility are not yet selected. Do not treat the absence of an approved provider as a reason to discard the requirement or to force managers back into repeated manual supplier searches.
