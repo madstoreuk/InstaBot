@@ -204,3 +204,21 @@ Separate incoming-delivery records, dates and tracking are deferred; the aggrega
 ## Product UI simplification — variants are optional and hidden until configured (9 December 2026)
 
 Most current shop items are simple products (e.g. toys); colour/size variants are not the normal case. Keep the database capable of hierarchical colour/size structures, but make the default product experience simple: no variants means no variant selectors or empty variant sections, and stock is managed at product level. Show size-only, colour-only, or nested colour/size selectors only after the manager adds those variant types. Variant-specific stock and receipt actions appear only for configured variants. This progressive-disclosure rule is confirmed and should guide the Products UI implementation.
+
+## Supplier parser — focused visual extraction scope confirmed (9 December 2026)
+
+The user clarified that the parser must **not** clone Scrape.ly or reproduce its extensive output. It should visually inspect the rendered supplier product page and relevant product images/infographics, then extract only useful product facts into structured Ukrainian fields for manager review:
+
+- materials/composition;
+- dimensions and measurements;
+- weight when available;
+- size charts;
+- package contents;
+- properties, functions and technical characteristics;
+- use/care instructions;
+- other concrete facts useful for answering customer questions.
+
+Explicitly out of scope: supplier prices, discounts, coupons, sales counts, seller ratings/stock, marketing copy, automatic SKU/variant extraction, and warehouse/order/inventory workflows. Variants remain manually entered.
+
+Preferred technical direction to investigate: self-managed visual browser (e.g. Playwright) + Gemini Vision, without paid Scrape.ly or another paid scraper subscription. Aim for high coverage of this limited fact set; do not claim guaranteed 100% extraction before testing. Never bypass CAPTCHA or access restrictions. AliExpress and Temu require separate feasibility checks. Free quota, model choice, cost and implementation remain unverified. No Production changes.
+
