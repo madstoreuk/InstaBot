@@ -409,3 +409,45 @@ Sources checked: Playwright GitHub licence and project README; Vercel Functions 
 ### Vercel Hobby commercial-use caveat — 9 December 2026
 
 The linked team is currently on Vercel Hobby (free). Vercel describes Hobby as intended for personal, non-commercial projects; this application is being developed to support a Ukrainian commercial shop. Therefore do not assume Hobby is an appropriate plan for ongoing live business operations. Before launch/operational use, verify the applicable Vercel terms and whether Pro is required. Development-only Preview testing and production business use should be assessed separately. No upgrade or payment is approved.
+## Hosting strategy after development — free commercial deployment research (9 December 2026)
+
+The user wants to avoid Vercel for the live commercial application if a genuinely free, commercially permitted alternative exists. GitHub remains source control; Supabase remains the current database candidate; the domain will be purchased separately. No hosting migration or account creation is approved yet.
+
+### Current code facts
+- The repository is a Next.js 15.5.9 / React 19 application using Supabase JS and SSR packages.
+- `package.json` already declares `playwright-core` and `@sparticuz/chromium`. This proves only that dependencies are declared; it does not prove that Chromium launches successfully in any provider runtime.
+- Current Vercel is development/Preview only. Do not treat it as the required live host.
+
+### Hosting candidates researched
+1. **Netlify Free — first candidate for a practical full-stack test.**
+   - Netlify supports Next.js server-side rendering and serverless functions.
+   - Free plan: $0, 300 credits/month, custom domains with SSL, Git-based deployments and deploy previews; hard limits prevent automatic overage charges on Free.
+   - Netlify support has explicitly confirmed commercial projects are allowed on the Free plan, provided the service itself is not resold. The credit limit may be restrictive; monitor actual consumption.
+   - Official references: Netlify pricing and web-app framework support; Netlify staff confirmation of commercial Free-plan use.
+2. **Cloudflare Workers Free — second candidate / technical alternative.**
+   - Workers Free includes 100,000 requests/day, 10 ms CPU per invocation and 128 MB memory. Static asset requests are free/unlimited.
+   - Cloudflare's current Next.js recommendation is vinext on Workers. vinext is actively developed and documented for migration from existing Next.js apps, but compatibility must be checked against this app before production. Cloudflare also documents OpenNext for existing projects.
+   - Cloudflare Workers Paid starts at $5/month. Free-plan suitability for a business-critical commercial admin should be checked against Cloudflare's current plan terms; do not assume all Cloudflare Free offerings have identical business-use conditions.
+   - Official references: Workers pricing/limits, Next.js/vinext migration docs, OpenNext docs.
+3. **Render Free — not suitable for production.**
+   - Render's own documentation explicitly says not to use free web services for production applications. Keep it for experiments only.
+4. **GitHub Pages — not suitable as the only host for this application.**
+   - It is static hosting and does not run the Next.js server-side routes/functions needed by the current admin and parser. GitHub remains source control/CI, not the permanent application server.
+5. **Supabase Free remains the database candidate, not the web host.**
+   - Current published Free limits include 500 MB database, 5 GB egress, 1 GB file storage and automatic pause after one week of inactivity. Daily admin use may avoid inactivity pause, but free-tier backup/availability limits must be considered before relying on it for live operations.
+
+### Browser automation is a separate hosting decision
+- Cloudflare Browser Run supports Playwright, but Workers Free provides only 10 browser minutes/day, 3 concurrent sessions and a 60-second browser timeout. It also identifies Browser Run traffic as bot traffic; it does not disguise the browser as a normal visitor. Temu must explicitly approve the identified access route before use.
+- Browser Run's 10-minute daily allowance may be enough for a small technical experiment but is not yet proven sufficient for the store's parser workflow.
+- Do not assume the browser worker must share the same provider as the admin website. A split architecture (Netlify app + separate approved browser service) remains possible.
+- Existing `playwright-core` + `@sparticuz/chromium` dependencies do not automatically run in Cloudflare Workers; Cloudflare Browser Run uses its own `@cloudflare/playwright` integration. Compatibility changes would be needed and must be tested in a separate branch/Preview.
+
+### Recommended next sequence
+1. Keep developing on the current setup; no immediate migration.
+2. Make a separate hosting portability review of server routes, auth/session handling, file uploads, environment variables, image handling and any Vercel-specific APIs.
+3. Run a non-production Netlify Free proof of concept from a separate branch or temporary test project; validate build, login, Supabase calls, API routes and custom domain support without moving the live app.
+4. In parallel, assess Cloudflare vinext/OpenNext compatibility, especially authentication and server-side route handlers.
+5. Test browser automation separately: local Chromium, Cloudflare Browser Run free limits, and only other options that do not require unapproved payment. Keep Temu access disabled until written permission.
+6. Compare actual measured monthly use and commercial terms before choosing the live host.
+
+No hosting account was created, no code migrated, no domain purchased, no paid plan selected and no Production resource changed.
