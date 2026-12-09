@@ -495,3 +495,14 @@ The user approved starting a simpler first version of supplier information impor
 - No runtime error/warning logs were present for this deployment at the time checked. This does not prove the authenticated parser route has been exercised.
 - **Still unverified:** actual browser launch in the deployed function, AliExpress text capture, AI Review capture, Gemini response, and end-to-end save into a product record. No live supplier page was opened and no test product was created.
 - Production remains untouched.
+
+
+### Supplier parser hardening — Preview verification (9 December 2026, 18:23 UTC)
+
+- Latest Preview deployment for `feature/admin-foundation`, commit `dbf9badbe4f83c1ecaff71a6fd468c543791ad87`, reached **READY**.
+- Preview URL: https://instabot-jcsv6ekr9-mad-project.vercel.app
+- Build completed successfully in 32 seconds. Next.js compilation, lint/type validation and static page generation succeeded; `/api/products/parse` is present in the deployed build.
+- The non-fatal SWC lockfile warning remains and should be cleaned up in a separate dependency/lockfile task.
+- No runtime logs were recorded for this deployment during the checked 15-minute window. The authenticated parser endpoint has therefore not yet been exercised.
+- **Still unverified:** Chromium launch in Vercel, AliExpress page capture, image/OCR extraction, Gemini response and saving parsed facts into a product record. This requires a real AliExpress URL and an authenticated Preview session.
+- Production, Supabase and MadStore remain untouched.
