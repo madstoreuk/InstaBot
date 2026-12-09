@@ -348,3 +348,18 @@ The selector is for internal admin stock management and is not a customer checko
 
 
 This is an admin information and stock-visibility requirement. It does not introduce customer-facing product galleries, photo sharing/DM delivery, automatic supplier variant extraction, or order reservations. How managers may later download/share selected photos is explicitly left for a separate discussion and is not part of this requirement.
+
+
+## Implemented database foundation — 9 December 2026
+
+An additive Supabase migration has been applied and committed as `20261209103237_add_hierarchical_product_variants_and_stock.sql`.
+
+- `products.stock_quantity` and `products.expected_quantity` hold physical and incoming quantities for products without variants.
+- `product_colors` stores each colour under its product, its optional colour-specific image, and its own physical/expected quantities for colour-only products.
+- `product_sizes` stores sizes either as standalone size-only options (`color_id IS NULL`) or nested under a specific colour (`color_id` set). Each size has its own physical/expected quantities.
+- Quantities are non-negative; colour/size names are non-empty; duplicate names within the same relevant group are prevented by unique indexes.
+- Existing `product_variants`, `product_images`, product IDs and order references were preserved. No data was deleted or migrated because the inspected tables were empty.
+- RLS is enabled on the new tables. No browser-role policies or grants were added; service-role access is granted only for future server-side use. Product CRUD must wait until the shared-manager authorization/RLS design is implemented and tested.
+- Expected quantity is currently a simple aggregate per product/colour/size level, not a separate incoming-delivery ledger. A detailed delivery-record workflow remains a separate decision.
+
+The database foundation is in place; product UI, manager-safe data access and inventory receipt actions are not yet implemented.
