@@ -83,6 +83,9 @@ export async function POST(request: Request) {
     });
     if (!response.ok) {
       const detail = await response.text();
+      if (response.status === 503 || response.status === 429) {
+        return NextResponse.json({ error: "Gemini зараз перевантажений. Це тимчасова помилка сервісу, а не проблема зі скриншотами. Зачекайте трохи й натисніть «Повторити аналіз».", retryable: true, providerStatus: response.status }, { status: 503 });
+      }
       return NextResponse.json({ error: `Gemini API: ${response.status} ${detail.slice(0, 400)}` }, { status: 502 });
     }
     const payload = await response.json();
