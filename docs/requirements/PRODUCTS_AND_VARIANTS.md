@@ -704,3 +704,14 @@ This is the approved interaction direction for the next Products UI revision. It
 - New-product intake remains minimal before analysis: product name, supplier source/link and screenshot handoff/upload area. Price, product photo URL, description/facts, stock and manual variant controls appear only after analysis. Existing products open in full edit mode.
 - A Gemini 503/429 overload is temporary provider unavailability, not evidence of invalid screenshots. The interface should offer a clear retry action.
 - No supplier page parser is being built now; this clarification does not authorize AliExpress/Temu scraping or gallery automation.
+
+
+## AI provider change — 11 Dec 2026
+
+- Product screenshot analysis is moving from Google Gemini to OpenAI Vision.
+- Selected Preview model: `gpt-6.1-terra`, via OpenAI Responses API; selected for visual reasoning and detailed image/text reading. The model supports image input and Structured Outputs.
+- The AI's scope is unchanged: extract only general, confirmed product facts (material, physical dimensions, weight, package contents, functions, technical details, use/care). It must never create or infer shop variants, colours, selectable sizes, variant photos, or stock.
+- Images are sent as transient base64 inputs to the model API; the application does not persist analysis screenshots.
+- OpenAI requests use strict JSON Schema output and original image detail for legible infographic text/OCR. Retry transient rate-limit/server errors once and return a clear retry message if still unavailable.
+- Preview environment variable `OPENAI_VISION_MODEL=gpt-6.1-terra` is configured for branch `feature/admin-foundation`. `OPENAI_API_KEY` is still required and must be added as a secret to Preview only before live testing. No Production environment variables were changed.
+- Gemini is no longer called by the analysis endpoint; its old Preview secret is retained temporarily until OpenAI runtime verification is complete.
