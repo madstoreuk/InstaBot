@@ -715,3 +715,11 @@ This is the approved interaction direction for the next Products UI revision. It
 - OpenAI requests use strict JSON Schema output and original image detail for legible infographic text/OCR. Retry transient rate-limit/server errors once and return a clear retry message if still unavailable.
 - Preview environment variable `OPENAI_VISION_MODEL=gpt-6.1-terra` is configured for branch `feature/admin-foundation`. `OPENAI_API_KEY` is still required and must be added as a secret to Preview only before live testing. No Production environment variables were changed.
 - Gemini is no longer called by the analysis endpoint; its old Preview secret is retained temporarily until OpenAI runtime verification is complete.
+
+
+## OpenAI Vision analysis boundary and current Preview configuration — 11 December 2026
+The screenshot-analysis provider is OpenAI Responses API (not Gemini). The server route reads `OPENAI_API_KEY` and `OPENAI_VISION_MODEL`; Preview is configured with model `gpt-6.1-terra` for `feature/admin-foundation`. Do not expose or record the key value in documentation.
+
+The analysis receives administrator/developer-supplied screenshots only. It extracts general facts common to variants: material/composition, dimensions, weight, package contents, functions, technical properties, usage and care. It must not infer or create colour/size options, combinations, variant images or stock. Those remain manual administrator inputs. Screenshot uploads are transient and are not product-photo storage.
+
+A successful Vercel build is not proof of successful Vision runtime. An authenticated Preview screenshot request and response review are still required. Current deployment and test status: see `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
