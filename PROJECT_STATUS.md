@@ -630,3 +630,14 @@ The detailed requirements are in `docs/requirements/PRODUCTS_AND_VARIANTS.md`. T
 - Gemini 503/429 responses now return a clear temporary-overload message and the UI offers “Повторити аналіз”. This is a handling improvement, not proof of a successful Gemini runtime request.
 - No parser or automated AliExpress/Temu gallery extraction is being implemented.
 - Changes are on `feature/admin-foundation`; Preview build/runtime verification is still required before claiming the UI or persistence works end-to-end.
+
+
+## 11 Dec 2026 — AI provider migration
+
+- Replaced Gemini request in `app/api/products/analyse-images/route.ts` with OpenAI Responses API.
+- Default Preview model: `gpt-6.1-terra`; supports image input and strict Structured Outputs. The endpoint submits all supplied screenshots as base64 image inputs at original detail and expects a strict JSON schema for title, summary, factual characteristics, and warnings.
+- The extraction prompt explicitly forbids colour/size variant detection or creation. Variants remain administrator-entered manually.
+- Added one retry for transient 408/409/429/5xx responses and a friendly retryable error response.
+- Vercel Preview env configured: `OPENAI_VISION_MODEL=gpt-6.1-terra`, scoped to `feature/admin-foundation` only. `OPENAI_API_KEY` is not present yet; it must be added as an encrypted Preview-only secret to run live tests.
+- The endpoint no longer calls Gemini. Existing `GEMINI_API_KEY` Preview secret is temporarily retained pending successful OpenAI runtime test, then can be deleted. Production was not changed.
+- Build and runtime verification are pending after the OpenAI key is configured.
