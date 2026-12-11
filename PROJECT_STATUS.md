@@ -608,3 +608,14 @@ Checked Vercel for the new screenshot-analysis endpoint commit b9da3c1fee0933c02
 Production, Production environment variables, Supabase schema/RLS and MadStore were not changed. No paid services or TinyFish were used.
 
 **Next step:** use an existing authorized account to test one small, non-sensitive screenshot upload in Preview; then verify response fields and confirm screenshots are not persisted.
+
+
+## Product intake UX clarification — 11 December 2026
+
+The user confirmed a simpler add-product flow: before Gemini analysis, show only the supplier source, supplier URL and a large screenshot upload area. Do not show empty product-information fields before analysis. After analysis, reveal the populated, editable factual product fields for review. If facts are missing or uncertain, leave them blank or flag them rather than inventing values.
+
+Colours, selectable sizes and all shop variants are added manually after analysis. Gemini must not generate variant groups, values, combinations or stock. Variant/colour photos are associated manually, preferably by URL.
+
+Image handling decision: prefer external image URLs when reliably accessible and permitted. If an image must be uploaded/downloaded, durable object storage is required. Supabase Storage is the first candidate to inspect, but no bucket, policy, paid storage or migration is approved yet. Never treat PostgreSQL, GitHub or Vercel deployment files as permanent image storage. Gemini analysis screenshots remain transient and are not stored by default.
+
+The detailed requirements are in `docs/requirements/PRODUCTS_AND_VARIANTS.md`. The current Preview Gemini endpoint still needs an authenticated runtime test; this UX clarification is a requirements update, not a claim that the new UI has been implemented.
