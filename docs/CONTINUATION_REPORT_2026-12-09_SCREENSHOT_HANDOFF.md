@@ -115,3 +115,23 @@ Checked Vercel for the new screenshot-analysis endpoint commit b9da3c1fee0933c02
 - No Production deployment, Production environment change, Supabase schema/RLS change, manager account creation, MadStore change, paid service, or TinyFish use occurred.
 
 **Current handoff:** Preview is READY and the Gemini Vision route is compiled/deployed. The next meaningful verification is one authenticated screenshot upload through the Preview UI, followed by a check that no screenshot file was persisted.
+
+
+## 8. Product intake UX decision — 11 December 2026
+
+The user clarified the desired add-product experience:
+
+- Before analysis, do not show blank fields for title, description, materials, dimensions, weight or other product facts.
+- Keep the pre-analysis screen minimal: supplier source (AliExpress/Temu), supplier URL and one large multi-image upload area.
+- After Gemini analysis, show the generated product information as populated editable fields for review/correction.
+- Leave unavailable/uncertain facts blank or flag them; never fabricate details.
+- Colours, selectable sizes and all shop variants are always added manually after analysis. Gemini does not create variant groups, values, combinations or stock.
+- Colour/variant photos are associated manually, preferably through image URLs.
+
+### Image storage boundary
+
+Prefer external image URLs when accessible, stable enough and permitted. If a photo must be downloaded/uploaded, it needs durable object storage. Supabase Storage is the first candidate to inspect because the project already uses Supabase, but bucket configuration, policies, quotas and Free-plan limits must be checked before implementation. No bucket, policy, paid storage or provider migration is approved by this requirement alone.
+
+Do not use PostgreSQL rows, GitHub, Vercel deployment files or browser memory as permanent binary image storage. Gemini analysis screenshots remain transient inputs and are not persisted by default.
+
+This is a requirements decision only. It does not mean the new intake UI has been implemented. The current Preview Gemini endpoint still needs a real authenticated runtime test.
