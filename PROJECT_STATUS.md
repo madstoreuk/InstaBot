@@ -619,3 +619,14 @@ Colours, selectable sizes and all shop variants are added manually after analysi
 Image handling decision: prefer external image URLs when reliably accessible and permitted. If an image must be uploaded/downloaded, durable object storage is required. Supabase Storage is the first candidate to inspect, but no bucket, policy, paid storage or migration is approved yet. Never treat PostgreSQL, GitHub or Vercel deployment files as permanent image storage. Gemini analysis screenshots remain transient and are not stored by default.
 
 The detailed requirements are in `docs/requirements/PRODUCTS_AND_VARIANTS.md`. The current Preview Gemini endpoint still needs an authenticated runtime test; this UX clarification is a requirements update, not a claim that the new UI has been implemented.
+
+
+## 11 Dec 2026 — product editor correction
+
+- Confirmed: Gemini reads only general product characteristics from supplied screenshots. It must not identify or create colour/size variants or stock. Variants are always entered manually.
+- Added hierarchical manual variant controls in the product editor: colours with optional image URL and colour-level stock, sizes nested under each colour with independent stock, and standalone sizes for size-only products.
+- Connected product API save/load to the existing `product_colors` and `product_sizes` tables. Existing product records load their variant groups into the editor.
+- New product form hides price/photo/description/stock/variant fields until screenshot analysis completes; name, source/link and screenshot handoff remain visible before analysis. Existing products open in full edit mode.
+- Gemini 503/429 responses now return a clear temporary-overload message and the UI offers “Повторити аналіз”. This is a handling improvement, not proof of a successful Gemini runtime request.
+- No parser or automated AliExpress/Temu gallery extraction is being implemented.
+- Changes are on `feature/admin-foundation`; Preview build/runtime verification is still required before claiming the UI or persistence works end-to-end.
