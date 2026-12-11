@@ -667,3 +667,30 @@ Implementation on feature/admin-foundation:
 - Removed obsolete app/api/products/parse/route.ts, app/api/products/parse-capture/route.ts, app/api/products/parse-temu/route.ts and lib/supplier-parser.ts.
 
 Important: screenshot analysis is implemented in code but has not yet been build-verified or tested in a live Preview session. The API requires Preview GEMINI_API_KEY and an authenticated Supabase session. No Production deployment or database changes were made.
+
+
+## Product intake UX and image-storage decision — 11 December 2026
+
+**Confirmed by user; this section supersedes earlier requirements that imply a large blank product form must be completed before image analysis.**
+
+### Add-product flow
+
+1. Before analysis, keep the form minimal: supplier source (AliExpress or Temu), supplier product URL, and one large multi-image upload area. Do not show empty fields for title, description, materials, dimensions, weight or other extracted facts before analysis.
+2. The administrator/developer adds the relevant screenshots to the upload area and starts Gemini Vision analysis.
+3. After successful analysis, reveal a populated product-information form with the extracted title and factual characteristics. All generated values remain editable and must be reviewed before saving.
+4. If analysis cannot extract a field, leave it blank or show a clear uncertainty/warning; do not invent a value.
+5. Colour, selectable sizes and other shop variants are always created manually after analysis. Gemini must not auto-create variant groups, values, combinations or stock records.
+6. The administrator manually associates colour/variant photos or image URLs with the relevant manually created variant when needed. If a usable image URL is not available, the image can be added as an uploaded file only after a storage solution is selected.
+
+### Product image references and storage
+
+- Prefer storing an external image URL/reference rather than downloading and duplicating a supplier image.
+- Product-card representative image and colour/variant images must be referenced independently from temporary analysis screenshots.
+- Do not assume a supplier image URL is permanent, public, hotlinkable, or stable; verify URL accessibility and licensing/permission before relying on it.
+- If a photo must be downloaded/uploaded, it needs durable object storage. Supabase Storage is the first existing-project candidate to investigate, subject to current bucket configuration, access policies, quotas and Free-plan limits. Do not store image binaries in PostgreSQL rows, GitHub, Vercel deployment files, or browser memory as a permanent solution.
+- Keep screenshot-analysis inputs transient: send directly to Gemini and do not persist them by default.
+- Do not enable a Storage bucket, change policies, incur paid storage, or migrate providers without checking current project configuration and documenting the actual cost/limits first.
+
+### Scope boundary
+
+This is the approved interaction direction for the next Products UI revision. It does not itself authorise a database migration, Storage setup, or public image hosting. The existing Gemini endpoint/build remains a separate runtime-verification task.
