@@ -142,7 +142,7 @@ export default function Home() {
                   <div><button type="button" onClick={() => moveAnalysisImage(index, -1)} disabled={index === 0}>↑</button><button type="button" onClick={() => moveAnalysisImage(index, 1)} disabled={index === analysisImages.length - 1}>↓</button><button type="button" onClick={() => setAnalysisImages(current => current.filter((_, i) => i !== index))}>×</button></div>
                 </div>)}
               </div>}
-              <button className="secondary-button" type="button" onClick={analyseScreenshots} disabled={parserLoading || !analysisImages.length}>{parserLoading ? "Аналізуємо скриншоти…" : `Проаналізувати скриншоти (${analysisImages.length})`}</button>
+              <button className="secondary-button" type="button" onClick={analyseScreenshots} disabled={parserLoading || !analysisImages.length}>{parserLoading ? "Аналізуємо скриншоти…" : `${parserError ? "Повторити аналіз" : "Проаналізувати скриншоти"} (${analysisImages.length})`}</button>
               {parserError && <p className="form-message">{parserError}</p>}
               {parserWarnings.map((warning,i) => <p className="parser-warning" key={i}>{warning}</p>)}
               {parsedFacts.length > 0 && <div className="parsed-facts"><strong>Знайдені характеристики · {parsedFacts.length}</strong>{parsedFacts.map((fact,i) => <div className="parsed-fact" key={i}><span>{fact.category} · {fact.label}</span><strong>{fact.value}</strong><small>{fact.source === "image" ? "Зображення" : "Текст"} · {fact.confidence === "high" ? "висока впевненість" : fact.confidence === "medium" ? "середня впевненість" : "потребує перевірки"}</small></div>)}</div>}
