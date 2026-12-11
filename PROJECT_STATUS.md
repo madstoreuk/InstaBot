@@ -641,3 +641,80 @@ The detailed requirements are in `docs/requirements/PRODUCTS_AND_VARIANTS.md`. T
 - Vercel Preview env configured: `OPENAI_VISION_MODEL=gpt-6.1-terra`, scoped to `feature/admin-foundation` only. `OPENAI_API_KEY` is not present yet; it must be added as an encrypted Preview-only secret to run live tests.
 - The endpoint no longer calls Gemini. Existing `GEMINI_API_KEY` Preview secret is temporarily retained pending successful OpenAI runtime test, then can be deleted. Production was not changed.
 - Build and runtime verification are pending after the OpenAI key is configured.
+
+
+## 11 December 2026 — authoritative handoff (latest; supersedes stale status above)
+
+**Repository:** `madstoreuk/InstaBot`  
+**Branch:** `feature/admin-foundation`  
+**Verified HEAD:** `f4cd38688ee8b3c4425674539172ce60179ea112`  
+**Current phase:** private, mobile-first product admin; Products first. Orders, returns, customer-facing bot and full Instagram automation are deferred.
+
+### Product direction — current truth
+- The admin is an internal Excel replacement. Instagram Direct remains the customer conversation channel. There is no public storefront, public catalogue, checkout or admin Direct inbox in the current phase.
+- UI role wording is only «адміністратор»; never «менеджер», «мама» or «тётя».
+- Product source options must ultimately include AliExpress, Temu and власний товар. Each product uses one source type; multiple supplier links may be stored where relevant. Current code/API still only accepts AliExpress or Temu — this is an implementation gap.
+- Price is entered manually in UAH. Product image storage is URL-only; do not store product image binaries.
+- Physical stock and expected incoming stock are separate.
+- Variants are manually entered and hierarchical: colour blocks with their own optional image and stock; sizes nested under each colour with their own stock; standalone sizes for size-only products; product-level stock when there are no variants. Never flatten colour/size combinations.
+- New product intake begins with name, source/link and developer-provided screenshots. After successful analysis, show editable facts, price, image URL and manual variant controls. Existing products open in full edit mode.
+- AI reads only general facts common to variants: materials/composition, dimensions, weight, package contents, functions/technical characteristics, use and care. AI must never create or infer colours, sizes, combinations, variant photos or stock. The administrator enters all variants manually.
+- No supplier-page parser, gallery scraper, Temu browser automation, CAPTCHA bypass, proxies or paid scraping service is currently approved or in scope.
+
+### Verified implementation snapshot
+- Next.js 15.5.9 / React 19 app; package scripts include `build` and `lint`.
+- Product UI and API files exist: `app/page.tsx`, `app/api/products/route.ts`, `app/api/products/analyse-images/route.ts`.
+- Hierarchical variant migrations exist in repository:
+  - `supabase/migrations/20261209103237_add_hierarchical_product_variants_and_stock.sql`
+  - `supabase/migrations/20261209110000_add_supplier_product_facts.sql`
+  Repository presence does not prove they are applied to the live database.
+- Product API authenticates a Supabase user, then performs privileged reads/writes using `supabaseAdmin`. The inspected code does not enforce an administrator allowlist/role before using service-role access. Treat authorization review as a critical blocker before real product data is entered.
+- Variant replacement is a sequence of deletes/inserts, not a transaction. Failure partway through may leave product/variant data inconsistent. Add atomicity/rollback handling before relying on it.
+- Current UI and API still contain legacy terminology and workflow copy (e.g. «менеджер»); audit and correct to «адміністратор».
+- Current UI/API source selector exposes only AliExpress and Temu; «власний товар» is not yet implemented.
+- `package.json` still includes `@sparticuz/chromium` and `playwright-core`, although automated supplier parsing is not approved/currently used. Do not remove until imports and deployment dependencies are checked.
+
+### OpenAI Vision configuration — verified 11 Dec 2026
+- `app/api/products/analyse-images/route.ts` uses OpenAI Responses API and `process.env.OPENAI_API_KEY`.
+- Model selection is `OPENAI_VISION_MODEL`, fallback `gpt-6.1-terra`.
+- Vercel environment variable `OPENAI_VISION_MODEL=gpt-6.1-terra` is configured for Preview / `feature/admin-foundation`.
+- `OPENAI_API_KEY` exists as a sensitive/secret variable for Preview / `feature/admin-foundation`. Its value is not exposed in this report. Vercel's environment read returned a non-empty decrypted-presence indicator; never print or copy the secret.
+- Existing `GEMINI_API_KEY` Preview secret is retained for now; remove only after OpenAI runtime test succeeds and after explicit cleanup review.
+- The endpoint accepts 1–8 JPG/PNG/WebP screenshots, max 5 MB each / 12 MB total; screenshots are sent transiently to OpenAI and are not intentionally stored.
+- One retry is implemented for transient 408/409/429/5xx provider responses.
+- Do not state that Vision works end-to-end until an authenticated live screenshot request has been tested.
+
+### Latest Preview deployment — verified
+- Deployment: `dpl_8TfQ87gWMMycXMePADvbkJLT31W8`
+- URL: https://instabot-2fqlg1wh5-mad-project.vercel.app
+- Branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app
+- State: **READY**
+- Commit: `f4cd38688ee8b3c4425674539172ce60179ea112`
+- Build: Next.js compile succeeded; lint/type validation step completed; static generation 8/8; deployment completed.
+- Build warnings: Supabase JS/realtime package imports Node.js APIs unsupported by Edge Runtime in middleware dependency trace; webpack warns about serializing a large string (~108 KiB); npm warns ESLint 9.35.0 is deprecated/unsupported. These are warnings, not build failures.
+- Deployment is Preview only. Production deployment ID remains `dpl_9FUb49Ec4L6NenrG7Ytu58CLBZ1L`; it was not changed or promoted.
+- No authenticated runtime test, product CRUD test, variant round-trip test, or OpenAI screenshot test has been completed in this handoff.
+
+### Full audit — first code-review findings
+1. **Critical — privileged API authorization:** product API accepts any authenticated Supabase user, then uses service-role client. Add an explicit server-side administrator authorization gate before every privileged operation; do not rely on middleware/session presence alone.
+2. **Critical — schema/RLS deployment state unknown:** verify the exact Supabase project linked to this repo and whether the two product migrations are applied. Never apply migrations blindly.
+3. **High — non-transactional variant replacement:** product update/create and variant delete/reinsert can partially succeed. Make the write atomic (e.g. reviewed database RPC/transaction) and test rollback.
+4. **High — own-product source missing:** UI/API validation only permits AliExpress and Temu despite the confirmed own-product source option.
+5. **High — UI terminology/workflow drift:** current screens still contain «менеджер» copy and obsolete handoff/bot messaging; correct against the latest admin-first requirements.
+6. **Medium — unused browser dependencies:** Playwright/Chromium packages remain. Trace imports and bundle impact before removing; do not reintroduce supplier automation.
+7. **Medium — environment template drift:** inspect `.env.example` and align OpenAI variable documentation; never put actual secrets in Git.
+8. **Not verified:** mobile layout, login/session behavior, RLS policies, CRUD, variant persistence/reopen, image URL behavior, screenshot non-persistence, OpenAI API response, error paths, and production separation.
+
+### Exact continuation sequence
+1. Re-read this report and `MASTER_PROJECT_PROMPT.md`, `docs/PROJECT_ARCHITECTURE.md`, `docs/DECISIONS_AND_OPEN_QUESTIONS.md`, `docs/requirements/PRODUCTS_AND_VARIANTS.md`.
+2. Confirm Vercel Preview remains READY and fetch its runtime page/API behavior. Keep tests non-destructive.
+3. Inspect Supabase project linkage and migration history/RLS/policies; do not mutate database until confirmed.
+4. Fix administrator authorization and atomic variant persistence before entering real data.
+5. Align source options and UI copy with confirmed requirements.
+6. Run type/build/lint and then authenticated Preview tests: add product → save → reload → edit → verify colours/nested sizes/standalone sizes/stock/expected stock; test validation and rollback.
+7. Test OpenAI Vision with one small non-sensitive screenshot using an authorized admin session; verify Ukrainian facts, no variants, warnings, provider errors and no screenshot persistence.
+8. Review mobile layout on phone-sized viewport.
+9. Only after the above, clean stale Gemini/browser dependencies and update documentation.
+10. Production, production env, production database and MadStore remain out of scope unless explicitly approved.
+
+**No production release, database migration, RLS change, product record mutation, or MadStore change was performed as part of this handoff.**
