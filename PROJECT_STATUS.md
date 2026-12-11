@@ -1,6 +1,6 @@
 # InstaBot — Project Status
 
-**Last reviewed:** 8 December 2026  
+**Last reviewed:** 11 December 2026  
 **Repository:** `madstoreuk/InstaBot`  
 **Branch:** `feature/admin-foundation`
 
@@ -586,3 +586,25 @@ Production, production environment variables, Supabase schema and MadStore were 
 ### Preview deployment check — 9 December 2026, 18:54 UTC
 
 Checked Vercel for the new screenshot-analysis endpoint commit b9da3c1fee0933c0262a6d4e99561eda879f6868 on feature/admin-foundation. Vercel returned no deployment record yet for that commit. The most recent deployments returned by the branch history query were older documentation commits and had ERROR state; they do not verify this new implementation. Therefore the current screenshot workflow remains unverified and no Preview URL should be given to the user for testing yet. Recheck Vercel after the Git integration has had time to create the Preview deployment.
+
+
+## Screenshot analysis / Gemini Vision Preview verification — 11 December 2026
+
+**Implemented code is now build-verified and deployed to Preview. Runtime upload verification remains pending.**
+
+- Vercel project `instabot`, branch `feature/admin-foundation`.
+- Created Preview deployment from branch HEAD `f270a1a8df9c0587d0fcb1bc042189810e9c9c58`: `dpl_BH6dGNZ5Q11FEXQBT1U1dF6YWKgp`.
+- Preview URL: https://instabot-3pllvbwoc-mad-project.vercel.app
+- Deployment state: **READY**.
+- Next.js 15.5.9 production build compiled successfully, passed lint/type validation, generated all 8 static pages and completed serverless function tracing.
+- Build output explicitly lists `/api/products/analyse-images`.
+- Preview environment contains branch-scoped `GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; values were not decrypted or exposed.
+- `GEMINI_MODEL` is absent, so the route defaults to `gemini-3.8-flash`. Current Google documentation confirms this model and the image-capable `generateContent` request path.
+- Non-fatal build warnings: Supabase JS/realtime Node API references in the Edge middleware bundle, webpack large-string cache serialization, and deprecated ESLint 9.35.0. The build itself passed.
+- Earlier Vercel ERROR deployments were stale commits. The latest one at `60ec2b8` failed on an old JSX parse error in the former parser UI; the current branch HEAD builds successfully.
+- **Not yet verified:** authenticated Gemini API response with a real screenshot; warning/error response handling; screenshot non-persistence at runtime; phone/tablet interaction checks.
+- Vercel Preview SSO protection is enabled. No authorized Supabase user session was available for this work session, and no user/manager account was created.
+
+Production, Production environment variables, Supabase schema/RLS and MadStore were not changed. No paid services or TinyFish were used.
+
+**Next step:** use an existing authorized account to test one small, non-sensitive screenshot upload in Preview; then verify response fields and confirm screenshots are not persisted.
