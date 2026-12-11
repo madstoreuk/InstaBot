@@ -114,3 +114,15 @@ Candidate full-stack hosts:
 Keep browser automation separable from the app host. Cloudflare Browser Run supports Playwright but Free allows 10 browser minutes/day, 3 concurrent sessions and a 60-second timeout; traffic is identified as bot traffic. Temu approval is required before use. The existing `playwright-core` + `@sparticuz/chromium` dependencies do not mean that Chromium is portable to Cloudflare Workers; Browser Run uses a separate Cloudflare Playwright integration.
 
 No migration or paid service is approved. Prefer a separate branch/test project for portability tests; Production remains untouched.
+
+
+## Current MVP implementation snapshot — 11 December 2026
+The active build is a Next.js 15.5.9 / React 19 private admin with Supabase authentication/data access and a screenshot-to-OpenAI Vision product-facts endpoint. This describes code currently present on `feature/admin-foundation`, not a fully verified production architecture.
+
+The Vision endpoint is server-side and reads `OPENAI_API_KEY`; model is configured by `OPENAI_VISION_MODEL` (Preview currently `gpt-6.1-terra`). It accepts transient uploaded screenshots and returns structured Ukrainian general product facts. Variant data remains manually entered. No supplier page is fetched by the endpoint.
+
+Product API currently authenticates a Supabase user and then uses a service-role Supabase client. The code review found no explicit administrator-role/allowlist check before privileged operations. This is a critical security gap to resolve before product CRUD is trusted. Variant replacement currently uses sequential deletes/inserts without a transaction; this is a data-integrity gap. The migrations are present in Git, but live application status must be checked before any migration or RLS change.
+
+Current UI/API also lag confirmed requirements in at least two places: source validation only permits AliExpress/Temu (not «власний товар»), and UI copy still includes obsolete «менеджер»/bot-handoff text. The current admin-first product requirements take precedence over those prototype remnants.
+
+The exact current deployment, environment scope, build warnings, audit findings and continuation sequence are recorded in `CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
