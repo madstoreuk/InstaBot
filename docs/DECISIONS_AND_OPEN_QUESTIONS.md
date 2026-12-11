@@ -345,3 +345,21 @@ Still open / not yet verified:
 - The screenshot-analysis route uses the existing Supabase cookie session and Gemini API key; no schema migration is needed for transient uploads.
 
 No Production deployment, Production environment change, Supabase schema change, hosting migration or paid service was performed.
+
+
+## Product-first MVP correction — 11 December 2026
+This section supersedes earlier broad module descriptions where they conflict with the latest user-confirmed scope.
+
+- Current first priority: private mobile-first internal product database / Excel replacement.
+- Instagram Direct remains the human-operated customer channel. No Direct inbox or automated customer reply is in the current phase.
+- No public storefront, public catalogue or checkout.
+- Products first; orders, returns and accounting workflows later.
+- Product source selector must support AliExpress, Temu and «власний товар». One source type per product; supplier links may be multiple where useful.
+- Product image is a URL, not a stored binary. Price is entered manually in UAH.
+- Physical and expected stock are separate.
+- Variants are manual and hierarchical: colour → sizes for that colour; colour-level stock when no child sizes; standalone sizes when no colours; product-level stock when no variants.
+- OpenAI Vision reads only common product facts from supplied screenshots. It must not generate variants, variant images, stock or selectable sizes/colours.
+- Supplier-page parsers, gallery scraping, Temu browser automation, CAPTCHA bypass, proxies and paid scraping are not approved for this phase.
+- UI role wording: «адміністратор» only.
+
+Implementation gaps identified on 11 December: code currently excludes «власний товар» in source validation; legacy UI copy still says «менеджер» and describes bot handoff; privileged product routes lack an explicit admin-role gate; variant replacement is not transactional. See the dated continuation report for exact file paths and next actions.
