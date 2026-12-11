@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { SignOutButton } from "@/components/sign-out-button";
 
-type Variant = { id: number; label: string; stock: string; price: string; active: boolean };
-type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; variants: Variant[]; supplierUrl?: string; facts?: any[]; description?: string };
+type SizeVariant = { id: string; name: string; stock: string; expected: string };
+type ColorVariant = { id: string; name: string; imageUrl: string; stock: string; expected: string; sizes: SizeVariant[] };
+type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; colors: ColorVariant[]; sizes: SizeVariant[]; supplierUrl?: string; facts?: any[]; description?: string };
 type Section = "products" | "orders" | "customers" | "settings";
 
 const navigation: { id: Section; label: string; icon: string }[] = [
@@ -24,19 +25,22 @@ export default function Home() {
   const [editing, setEditing] = useState<Product | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [form, setForm] = useState(emptyForm);
-  const [variants, setVariants] = useState<Variant[]>([]);
-  const [variantInput, setVariantInput] = useState("");
+  const [colors, setColors] = useState<ColorVariant[]>([]);
+  const [standaloneSizes, setStandaloneSizes] = useState<SizeVariant[]>([]);
+  const [colorInput, setColorInput] = useState("");
+  const [sizeInput, setSizeInput] = useState("");
+  const [analysisComplete, setAnalysisComplete] = useState(false);
   const [message, setMessage] = useState("");
 
-  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source === "Temu" ? "Temu" : "AliExpress", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", variants: [], supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };
+  const loadProducts = async () => { const response = await fetch("/api/products"); const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари."); setProducts((payload.products ?? []).map((p: any) => ({ id: p.id, title: p.name, price: String(p.price ?? ""), source: p.supplier_source === "Temu" ? "Temu" : "AliExpress", status: p.is_published ? "Опубліковано" : "Чернетка", stock: String(p.stock_quantity ?? 0), photo: p.product_images?.find((img: any) => img.is_primary)?.image_url || "", colors: (p.product_colors ?? []).map((c: any) => ({ id:c.id, name:c.name, imageUrl:c.image_url || "", stock:String(c.stock_quantity ?? 0), expected:String(c.expected_quantity ?? 0), sizes:(c.product_sizes ?? []).map((z:any)=>({id:z.id,name:z.name,stock:String(z.stock_quantity ?? 0),expected:String(z.expected_quantity ?? 0)})) })), sizes:(p.product_sizes ?? []).filter((z:any)=>!z.color_id).map((z:any)=>({id:z.id,name:z.name,stock:String(z.stock_quantity ?? 0),expected:String(z.expected_quantity ?? 0)})), supplierUrl: p.supplier_url || "", facts: Array.isArray(p.product_facts) ? p.product_facts : [], description: p.description || "" }))); };
   useEffect(() => { loadProducts().catch(error => setMessage(error.message)); }, []);
   const visibleProducts = useMemo(() => products, [products]);
-  const openNew = () => { setEditing(null); setForm(emptyForm); setVariants([]); setVariantInput(""); setParsedFacts([]); setAnalysisImages([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
-  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setVariants(product.variants); setVariantInput(""); setParsedFacts(product.facts || []); setAnalysisImages([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openNew = () => { setEditing(null); setForm(emptyForm); setColors([]); setStandaloneSizes([]); setColorInput(""); setSizeInput(""); setAnalysisComplete(false); setParsedFacts([]); setAnalysisImages([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
+  const openEdit = (product: Product) => { setEditing(product); setForm({ title: product.title, price: product.price, source: product.source, stock: product.stock, photo: product.photo, description: product.description || "", supplierUrl: product.supplierUrl || "" }); setColors(product.colors || []); setStandaloneSizes(product.sizes || []); setColorInput(""); setSizeInput(""); setAnalysisComplete(true); setParsedFacts(product.facts || []); setAnalysisImages([]); setParserWarnings([]); setParserError(""); setMessage(""); setEditorOpen(true); };
   const saveProduct = async () => {
     if (!form.title.trim() || !form.price.trim()) { setMessage("Вкажіть назву та ціну товару."); return; }
     try {
-      const response = await fetch("/api/products", { method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: editing?.id, name: form.title.trim(), price: form.price, description: form.description, short_description: form.description, stock_quantity: form.stock, supplier_url: form.supplierUrl, supplier_source: form.source, product_facts: parsedFacts }) });
+      const response = await fetch("/api/products", { method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: editing?.id, name: form.title.trim(), price: form.price, description: form.description, short_description: form.description, stock_quantity: form.stock, supplier_url: form.supplierUrl, supplier_source: form.source, product_facts: parsedFacts, colors, sizes: standaloneSizes }) });
       const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Не вдалося зберегти товар.");
       await loadProducts();
       setEditorOpen(false); setMessage("Товар збережено.");
@@ -54,6 +58,7 @@ export default function Home() {
       const response = await fetch("/api/products/analyse-images", { method: "POST", body: data });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || "Не вдалося проаналізувати скриншоти.");
+      setAnalysisComplete(true);
       setParsedFacts(payload.facts ?? []);
       setParserWarnings(payload.warnings ?? []);
       if (!form.title.trim() && payload.title) setForm(old => ({ ...old, title: payload.title }));
@@ -71,12 +76,12 @@ export default function Home() {
       return next;
     });
   };
-  const addVariant = () => {
-    if (!variantInput.trim()) return;
-    setVariants(old => [...old, { id: Date.now(), label: variantInput.trim(), stock: "0", price: "", active: true }]);
-    setVariantInput("");
-  };
-  const updateVariant = (id: number, patch: Partial<Variant>) => setVariants(old => old.map(v => v.id === id ? { ...v, ...patch } : v));
+  const addColor = () => { if (!colorInput.trim()) return; setColors(old => [...old,{id:crypto.randomUUID(),name:colorInput.trim(),imageUrl:"",stock:"0",expected:"0",sizes:[]}]); setColorInput(""); };
+  const addStandaloneSize = () => { if (!sizeInput.trim()) return; setStandaloneSizes(old => [...old,{id:crypto.randomUUID(),name:sizeInput.trim(),stock:"0",expected:"0"}]); setSizeInput(""); };
+  const updateColor = (id:string, patch:Partial<ColorVariant>) => setColors(old=>old.map(c=>c.id===id?{...c,...patch}:c));
+  const addColorSize = (colorId:string, name:string) => { if(!name.trim()) return; setColors(old=>old.map(c=>c.id===colorId?{...c,sizes:[...c.sizes,{id:crypto.randomUUID(),name:name.trim(),stock:"0",expected:"0"}]}:c)); };
+  const updateColorSize = (colorId:string,sizeId:string,patch:Partial<SizeVariant>) => setColors(old=>old.map(c=>c.id===colorId?{...c,sizes:c.sizes.map(z=>z.id===sizeId?{...z,...patch}:z)}:c));
+  const updateStandaloneSize = (id:string,patch:Partial<SizeVariant>) => setStandaloneSizes(old=>old.map(z=>z.id===id?{...z,...patch}:z));
   const title = navigation.find(item => item.id === section)?.label ?? "Товари";
 
   return (
@@ -98,12 +103,12 @@ export default function Home() {
             <div className="stats-grid">
               <article className="stat-card"><span>Усього товарів</span><strong>{visibleProducts.length}</strong><small>У каталозі</small></article>
               <article className="stat-card"><span>Опубліковано</span><strong>{visibleProducts.filter(p => p.status === "Опубліковано").length}</strong><small>Збережені товари</small></article>
-              <article className="stat-card"><span>В наявності</span><strong>{visibleProducts.filter(p => Number(p.stock) > 0 || p.variants.some(v => Number(v.stock) > 0)).length}</strong><small>За фізичним залишком</small></article>
+              <article className="stat-card"><span>В наявності</span><strong>{visibleProducts.filter(p => Number(p.stock) > 0 || p.colors.some(c => Number(c.stock) > 0 || c.sizes.some(z=>Number(z.stock)>0)) || p.sizes.some(z=>Number(z.stock)>0)).length}</strong><small>За фізичним залишком</small></article>
             </div>
             <section className="panel">
               <div className="panel-heading"><div><h2>Каталог товарів</h2><p>Натисніть на товар, щоб відкрити редактор</p></div><span className="count-pill">{visibleProducts.length} товарів</span></div>
               {visibleProducts.length === 0 ? <div className="empty-state"><div className="empty-icon">▦</div><h3>Каталог поки порожній</h3><p>Додайте перший товар вручну. Посилання на AliExpress або Temu можна зберегти як джерело.</p></div> :
-                <div className="product-list">{visibleProducts.map(p => <button type="button" className="product-row" key={p.id} onClick={() => openEdit(p)}><span className="product-thumb">{p.photo ? <img src={p.photo} alt="" /> : "▧"}</span><span className="product-main"><span className="product-title-line"><strong>{p.title}</strong>{(p.source === "AliExpress" || p.source === "Temu") && <span className={`source-badge ${p.source === "Temu" ? "temu" : "aliexpress"}`}>{p.source}</span>}</span><small>{p.variants.length ? p.variants.length + " варіантів" : "Без варіантів"}</small></span><span className="product-price">{Number(p.price).toLocaleString("uk-UA")} ₴</span><span className={p.status === "Опубліковано" ? "status published" : "status draft"}>{p.status}</span><span className="row-arrow">›</span></button>)}</div>}
+                <div className="product-list">{visibleProducts.map(p => <button type="button" className="product-row" key={p.id} onClick={() => openEdit(p)}><span className="product-thumb">{p.photo ? <img src={p.photo} alt="" /> : "▧"}</span><span className="product-main"><span className="product-title-line"><strong>{p.title}</strong>{(p.source === "AliExpress" || p.source === "Temu") && <span className={`source-badge ${p.source === "Temu" ? "temu" : "aliexpress"}`}>{p.source}</span>}</span><small>{(p.colors.length + p.sizes.length) ? (p.colors.length + p.sizes.length) + " груп варіантів" : "Без варіантів"}</small></span><span className="product-price">{Number(p.price).toLocaleString("uk-UA")} ₴</span><span className={p.status === "Опубліковано" ? "status published" : "status draft"}>{p.status}</span><span className="row-arrow">›</span></button>)}</div>}
             </section>
           </>}
           {section === "orders" && <EmptySection title="Замовлення" description="Тут з’являтимуться замовлення та їхній статус. Підключимо після базового каталогу." />}
@@ -119,8 +124,7 @@ export default function Home() {
           <div className="editor-header"><div><p className="eyebrow">КАРТКА ТОВАРУ</p><h2 id="editor-title">{editing ? "Редагувати товар" : "Новий товар"}</h2></div><button className="close-button" type="button" onClick={() => setEditorOpen(false)}>×</button></div>
           <div className="editor-body">
             <label className="field-label">Назва товару<input value={form.title} onChange={e => setForm({...form, title:e.target.value})} placeholder="Наприклад, інтерактивна іграшка" /></label>
-            <div className="field-grid"><label className="field-label">Ціна продажу, ₴<input type="number" min="0" value={form.price} onChange={e => setForm({...form, price:e.target.value})} placeholder="890" /></label><label className="field-label">Джерело товару<select value={form.source} onChange={e => setForm({...form, source:e.target.value})}><option>AliExpress</option><option>Temu</option></select></label></div>
-            <label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label>
+            {!editing && <div className="field-grid"><label className="field-label">Джерело товару<select value={form.source} onChange={e => setForm({...form, source:e.target.value})}><option>AliExpress</option><option>Temu</option></select></label></div>}
             <div className="supplier-parser-box">
               <label className="field-label">Посилання на товар постачальника<input value={form.supplierUrl || ""} onChange={e => setForm({...form, supplierUrl:e.target.value, source:(e.target.value.includes("temu.com") || e.target.value.includes("temu.to")) ? "Temu" : e.target.value.includes("aliexpress") ? "AliExpress" : form.source})} placeholder="https://www.aliexpress.com/item/..." /></label>
               <p className="parser-help">Надішліть посилання розробнику. Він сам відкриє товар, зробить потрібні скриншоти й завантажить їх для аналізу. Адміністратору скриншоти робити або завантажувати не потрібно.</p>
@@ -143,9 +147,26 @@ export default function Home() {
               {parserWarnings.map((warning,i) => <p className="parser-warning" key={i}>{warning}</p>)}
               {parsedFacts.length > 0 && <div className="parsed-facts"><strong>Знайдені характеристики · {parsedFacts.length}</strong>{parsedFacts.map((fact,i) => <div className="parsed-fact" key={i}><span>{fact.category} · {fact.label}</span><strong>{fact.value}</strong><small>{fact.source === "image" ? "Зображення" : "Текст"} · {fact.confidence === "high" ? "висока впевненість" : fact.confidence === "medium" ? "середня впевненість" : "потребує перевірки"}</small></div>)}</div>}
             </div>
+            {analysisComplete && <>
+            <div className="field-grid"><label className="field-label">Ціна продажу, ₴<input type="number" min="0" value={form.price} onChange={e => setForm({...form, price:e.target.value})} placeholder="890" /></label><label className="field-label">Посилання на фото<input value={form.photo} onChange={e => setForm({...form, photo:e.target.value})} placeholder="https://..." /></label></div>
             <label className="field-label">Опис<textarea value={form.description} onChange={e => setForm({...form, description:e.target.value})} placeholder="Короткий опис, характеристики, важливі деталі" rows={3} /></label>
-            <div className="section-divider"><div><strong>Наявність</strong><small>Якщо товар без варіантів — вкажіть загальну кількість</small></div><label className="stock-input">Кількість<input type="number" min="0" value={form.stock} onChange={e => setForm({...form, stock:e.target.value})} /></label></div>
+            <div className="section-divider"><div><strong>Наявність товару без варіантів</strong><small>Використовуйте це поле, лише якщо товар без кольорів і розмірів</small></div><label className="stock-input">Кількість<input type="number" min="0" value={form.stock} onChange={e => setForm({...form, stock:e.target.value})} /></label></div>
+            <div className="section-divider"><div><strong>Кольори</strong><small>Додавайте вручну. Для кожного кольору можна задати власні розміри й залишки.</small></div></div>
+            <div className="add-variant"><input value={colorInput} onChange={e=>setColorInput(e.target.value)} placeholder="Назва кольору, наприклад Рожевий"/><button type="button" onClick={addColor}>＋ Колір</button></div>
+            {colors.map(color=><div className="variant-group" key={color.id}>
+              <div className="variant-group-head"><strong>{color.name}</strong><button type="button" className="remove-variant" onClick={()=>setColors(old=>old.filter(c=>c.id!==color.id))}>×</button></div>
+              <label className="field-label">Фото цього кольору (посилання)<input value={color.imageUrl} onChange={e=>updateColor(color.id,{imageUrl:e.target.value})} placeholder="https://..."/></label>
+              {color.sizes.length===0 && <div className="field-grid"><label className="field-label">Фізичний залишок<input type="number" min="0" value={color.stock} onChange={e=>updateColor(color.id,{stock:e.target.value})}/></label><label className="field-label">Очікується<input type="number" min="0" value={color.expected} onChange={e=>updateColor(color.id,{expected:e.target.value})}/></label></div>}
+              <div className="add-variant"><input placeholder="Розмір цього кольору" id={`size-${color.id}`} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();const el=e.currentTarget;addColorSize(color.id,el.value);el.value="";}}}/><button type="button" onClick={()=>{const el=document.getElementById(`size-${color.id}`) as HTMLInputElement|null;if(el){addColorSize(color.id,el.value);el.value="";}}}>＋ Розмір</button></div>
+              {color.sizes.map(size=><div className="variant-row" key={size.id}><strong>{size.name}</strong><label>Залишок<input type="number" min="0" value={size.stock} onChange={e=>updateColorSize(color.id,size.id,{stock:e.target.value})}/></label><label>Очікується<input type="number" min="0" value={size.expected} onChange={e=>updateColorSize(color.id,size.id,{expected:e.target.value})}/></label><button type="button" className="remove-variant" onClick={()=>updateColor(color.id,{sizes:color.sizes.filter(z=>z.id!==size.id)})}>×</button></div>)}
+            </div>)}
+            <div className="section-divider"><div><strong>Тільки розміри (без кольорів)</strong><small>Для товарів, у яких немає поділу на кольори</small></div></div>
+            <div className="add-variant"><input value={sizeInput} onChange={e=>setSizeInput(e.target.value)} placeholder="Наприклад, S / M / L"/><button type="button" onClick={addStandaloneSize}>＋ Розмір</button></div>
+            {standaloneSizes.map(size=><div className="variant-row" key={size.id}><strong>{size.name}</strong><label>Залишок<input type="number" min="0" value={size.stock} onChange={e=>updateStandaloneSize(size.id,{stock:e.target.value})}/></label><label>Очікується<input type="number" min="0" value={size.expected} onChange={e=>updateStandaloneSize(size.id,{expected:e.target.value})}/></label><button type="button" className="remove-variant" onClick={()=>setStandaloneSizes(old=>old.filter(z=>z.id!==size.id))}>×</button></div>)}
+            </>}
+
             {message && <p className="form-message">{message}</p>}
+            {!analysisComplete && <p className="parser-help">Після аналізу з’являться поля характеристик, ціни, фото та ручного додавання кольорів і розмірів.</p>}
           </div>
           <div className="editor-footer"><button type="button" className="secondary-button" onClick={() => setEditorOpen(false)}>Скасувати</button><button type="button" className="primary-button" onClick={saveProduct}>Зберегти чернетку</button></div>
         </section>
