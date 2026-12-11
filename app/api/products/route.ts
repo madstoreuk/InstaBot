@@ -20,11 +20,47 @@ async function requireUser() {
   return error || !user ? null : user;
 }
 
+async function replaceVariants(productId: string, colors: any[], sizes: any[]) {
+  const safeColors = Array.isArray(colors) ? colors : [];
+  const safeSizes = Array.isArray(sizes) ? sizes : [];
+  const { error: deleteColorsError } = await supabaseAdmin.from("product_colors").delete().eq("product_id", productId);
+  if (deleteColorsError) throw deleteColorsError;
+  const { error: deleteSizesError } = await supabaseAdmin.from("product_sizes").delete().eq("product_id", productId).is("color_id", null);
+  if (deleteSizesError) throw deleteSizesError;
+  for (let index = 0; index < safeColors.length; index++) {
+    const color = safeColors[index];
+    if (typeof color.name !== "string" || !color.name.trim()) continue;
+    const { data: savedColor, error } = await supabaseAdmin.from("product_colors").insert({
+      product_id: productId, name: color.name.trim(),
+      image_url: typeof color.imageUrl === "string" && color.imageUrl.trim() ? color.imageUrl.trim() : null,
+      stock_quantity: Math.max(0, Math.floor(Number(color.stock) || 0)),
+      expected_quantity: Math.max(0, Math.floor(Number(color.expected) || 0)),
+      sort_order: index,
+    }).select("id").single();
+    if (error) throw error;
+    const childSizes = Array.isArray(color.sizes) ? color.sizes : [];
+    if (childSizes.length) {
+      const rows = childSizes.filter((size:any)=>typeof size.name==="string" && size.name.trim()).map((size:any, sizeIndex:number)=>({
+        product_id:productId,color_id:savedColor.id,name:size.name.trim(),
+        stock_quantity:Math.max(0,Math.floor(Number(size.stock)||0)),
+        expected_quantity:Math.max(0,Math.floor(Number(size.expected)||0)),sort_order:sizeIndex,
+      }));
+      if (rows.length) { const {error:sizeError}=await supabaseAdmin.from("product_sizes").insert(rows); if(sizeError) throw sizeError; }
+    }
+  }
+  const standaloneRows = safeSizes.filter((size:any)=>typeof size.name==="string" && size.name.trim()).map((size:any,index:number)=>({
+    product_id:productId,color_id:null,name:size.name.trim(),
+    stock_quantity:Math.max(0,Math.floor(Number(size.stock)||0)),
+    expected_quantity:Math.max(0,Math.floor(Number(size.expected)||0)),sort_order:index,
+  }));
+  if (standaloneRows.length) { const {error}=await supabaseAdmin.from("product_sizes").insert(standaloneRows); if(error) throw error; }
+}
+
 export async function GET() {
   try {
     if (!await requireUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { data, error } = await supabaseAdmin.from("products")
-      .select("id,name,price,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,supplier_source,product_facts,product_images(image_url,is_primary,sort_order)")
+      .select("id,name,price,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,supplier_source,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,product_sizes(id,name,stock_quantity,expected_quantity,sort_order)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order)")
       .order("created_at", { ascending: false });
     if (error) throw error;
     return NextResponse.json({ products: data ?? [] });
@@ -54,6 +90,7 @@ export async function PATCH(request: Request) {
       updated_at: new Date().toISOString(),
     }).eq("id", body.id).select("id").single();
     if (error) throw error;
+    await replaceVariants(body.id, body.colors, body.sizes);
     return NextResponse.json({ product: data });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося оновити товар." }, { status: 500 });
@@ -86,6 +123,7 @@ export async function POST(request: Request) {
     };
     const { data, error } = await supabaseAdmin.from("products").insert(record).select("id").single();
     if (error) throw error;
+    await replaceVariants(data.id, body.colors, body.sizes);
     return NextResponse.json({ product: data }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося зберегти товар." }, { status: 500 });
