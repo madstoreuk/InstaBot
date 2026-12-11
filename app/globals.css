@@ -16,3 +16,10 @@
 /* Temu manager-assisted source capture */
 .temu-open-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:2px 0 10px}
 .parser-help{display:block;color:var(--muted,#777);font-size:12px;line-height:1.45;margin:-4px 0 10px}
+
+.variant-group{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#fcfbff}
+.variant-group-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px}
+.variant-group .field-label{margin-bottom:10px}
+.variant-group .field-label input{margin-top:6px}
+.variant-group .add-variant{margin:10px 0}
+.variant-group .variant-row,.editor-body>.variant-row{background:#fff}
