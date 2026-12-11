@@ -104,3 +104,13 @@ When the user confirms a new project requirement or clarifies an existing one, r
 The user wants to avoid Vercel for live commercial hosting if a genuinely free commercially permitted option is feasible. Keep GitHub as source control and Supabase as the current database candidate; the domain will be purchased separately. Do not assume free tiers permit commercial/business-critical use without checking current provider terms. Investigate Netlify Free and Cloudflare Workers Free first, compare real usage limits, and keep Render Free as non-production only. GitHub Pages is static-only and cannot alone host the current full-stack app.
 
 Treat the website host and browser automation runtime as separate components. Do not choose or purchase a paid plan, create a provider account, migrate code, or touch Production without explicit approval. Preserve portability and verify auth, server routes, environment variables, storage and deployment before any migration.
+
+
+## Current implementation phase correction — 11 December 2026
+The current MVP priority is the private mobile-first product admin / Excel replacement, Products first. Instagram Direct remains manual. No public storefront, public catalogue, checkout, Direct inbox or automatic customer replies are part of the current phase. Orders/returns and customer-facing bot are deferred.
+
+Product intake uses screenshots analysed by OpenAI Vision, not supplier-page scraping. The model may extract only general product facts common to all variants. All colours, sizes, combinations, variant photos and stock are entered manually by the administrator. Never add a supplier parser, Temu browser automation, CAPTCHA bypass, proxies or paid scraping without a new explicit decision.
+
+The confirmed product source choices are AliExpress, Temu and «власний товар». The current code may lag this decision; documentation records requirements, not proof of implementation. Product images are URLs only; selling price is manual in UAH; physical and expected stock remain separate; variants are hierarchical by colour then size, or standalone sizes.
+
+When continuing work, read the latest dated handoff report in `docs/` and treat its verification labels and open blockers as authoritative over older historical status notes. The 11 December 2026 handoff is `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
