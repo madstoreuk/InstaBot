@@ -694,3 +694,13 @@ Important: screenshot analysis is implemented in code but has not yet been build
 ### Scope boundary
 
 This is the approved interaction direction for the next Products UI revision. It does not itself authorise a database migration, Storage setup, or public image hosting. The existing Gemini endpoint/build remains a separate runtime-verification task.
+
+
+## Clarification — manual variants and screenshot-first intake (11 Dec 2026)
+
+- Gemini Vision must extract only general product facts that apply across the product: material/composition, physical dimensions, weight, package contents, functions, technical characteristics, use and care.
+- Gemini must NOT detect, propose, create, or populate colour/size variants, variant combinations, variant photos, or variant stock. All shop variants are entered manually by the administrator after image analysis.
+- Variant editor is hierarchical: add colours; each colour may have its own photo URL, stock and expected stock, and its own sizes with separate stock/expected quantities. For products without colours, sizes can be added directly. Products without variants use product-level stock.
+- New-product intake remains minimal before analysis: product name, supplier source/link and screenshot handoff/upload area. Price, product photo URL, description/facts, stock and manual variant controls appear only after analysis. Existing products open in full edit mode.
+- A Gemini 503/429 overload is temporary provider unavailability, not evidence of invalid screenshots. The interface should offer a clear retry action.
+- No supplier page parser is being built now; this clarification does not authorize AliExpress/Temu scraping or gallery automation.
