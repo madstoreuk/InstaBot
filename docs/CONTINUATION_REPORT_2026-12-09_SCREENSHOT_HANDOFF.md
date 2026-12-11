@@ -40,28 +40,28 @@ Endpoint behavior:
 
 ## 3. Verification status — important
 
-**Not yet build-verified and not yet end-to-end tested.** Do not say it works until verified.
+**Preview build verified on 11 December 2026; authenticated end-to-end Gemini upload is still untested.** The build and route inclusion are verified, but this does not prove a real Gemini request succeeds.
 
 Known project context:
 - Supabase project ref: pycwcdtvuqvtgekponkq (eu-west-1).
 - Vercel project ID: prj_CFvlTmpY3uU1B2Xgv8b87x6uF2Xg.
 - Vercel team ID: team_zCQ3KOCDNRpKwkPqCF4HzsXd.
 - Preview environment previously had a missing SUPABASE_SERVICE_ROLE_KEY blocker for the general products API. That is a separate route requirement; screenshot analysis itself uses the public Supabase URL/publishable key plus cookie auth.
-- Check Preview GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Never expose secrets in chat or source.
-- Configured model defaults to GEMINI_MODEL or gemini-3.8-flash. Verify that model identifier is valid for the Gemini API and supports image input before relying on it.
+- Branch-scoped Preview environment contains GEMINI_API_KEY, NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Variable names/targets were checked without decrypting or exposing values.
+- GEMINI_MODEL is not configured; the code default is gemini-3.8-flash. Google documentation confirms this model and the generateContent image-input path. Runtime/API response still needs a real authenticated test.
 - Previous dependency list included playwright-core and @sparticuz/chromium. They may now be unused, but do not remove from package.json/lockfile until imports and build impact are checked.
 
 ## 4. Next actions (resume in this order)
 
-1. Inspect latest Vercel Preview deployment for branch feature/admin-foundation; wait for READY or ERROR.
-2. If build fails, inspect build events/logs and fix only this Preview branch. Do not touch Production.
-3. If build is READY, check the Preview URL and authenticated admin flow.
-4. Test one small non-sensitive screenshot upload; verify Gemini response, warning/error paths, and that uploaded screenshots are not persisted.
-5. Check phone/tablet preview layout and accessibility of reorder/remove controls.
-6. Verify Gemini model identifier and API response structure; improve error handling if needed.
-7. Search the repository for Playwright/chromium references. Remove unused dependencies from package.json and lockfile only if safe.
-8. Update this report and PROJECT_STATUS.md with actual build/test outcomes.
-9. Continue broader product admin work only after screenshot workflow is verified.
+1. **Done:** inspected the latest Vercel Preview state for feature/admin-foundation and confirmed the old automatic Git deployment was stuck on an earlier commit.
+2. **Done:** created a Preview-only deployment from branch HEAD f270a1a8df9c0587d0fcb1bc042189810e9c9c58. Deployment dpl_BH6dGNZ5Q11FEXQBT1U1dF6YWKgp reached READY.
+3. **Done:** verified the build compiled, passed lint/type validation and generated static pages. The build route table includes /api/products/analyse-images.
+4. **Done:** checked branch-scoped Preview environment variable names without revealing values; Gemini and Supabase public keys are configured.
+5. **Done:** verified gemini-3.8-flash and image-capable generateContent against current Google documentation.
+6. **Pending:** authenticate to the protected Preview with an existing authorized Supabase account and test one small non-sensitive screenshot upload; verify Gemini response, warnings/errors and transient-only image handling. Do not create manager accounts or ask for credentials as part of this check.
+7. **Pending:** review phone/tablet layout and accessibility of screenshot reorder/remove controls in the authenticated Preview.
+8. **Pending:** search the repository for Playwright/chromium references. Remove unused dependencies only after checking all imports and lockfile/build impact.
+9. Continue broader Products work only after the screenshot workflow is runtime-verified.
 
 ## 5. Project decisions to preserve
 
@@ -95,3 +95,23 @@ Latest documentation commits:
 ### Preview deployment check — 9 December 2026, 18:54 UTC
 
 Checked Vercel for the new screenshot-analysis endpoint commit b9da3c1fee0933c0262a6d4e99561eda879f6868 on feature/admin-foundation. Vercel returned no deployment record yet for that commit. The most recent deployments returned by the branch history query were older documentation commits and had ERROR state; they do not verify this new implementation. Therefore the current screenshot workflow remains unverified and no Preview URL should be given to the user for testing yet. Recheck Vercel after the Git integration has had time to create the Preview deployment.
+
+
+## 7. Preview deployment and build verification — 11 December 2026
+
+- Branch HEAD at check time: `f270a1a8df9c0587d0fcb1bc042189810e9c9c58`.
+- Vercel project: `instabot`; branch: `feature/admin-foundation`; environment: Preview.
+- The automatic branch history was still showing the old `60ec2b8` deployment as ERROR. Its build log identified a JSX parse error in the old `app/page.tsx` at line 168; this deployment did not contain the current screenshot handoff implementation.
+- Created a new Preview deployment from the exact current branch HEAD: `dpl_BH6dGNZ5Q11FEXQBT1U1dF6YWKgp`.
+- Preview URL: https://instabot-3pllvbwoc-mad-project.vercel.app
+- Branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app
+- Final deployment state: **READY**.
+- Next.js 15.5.9 build completed. Compilation succeeded in 15.8 seconds; lint/type validation passed; all 8 static pages generated; build traces and serverless functions were collected; deployment completed.
+- Build route table explicitly includes `ƒ /api/products/analyse-images` (134 B route entry, 102 kB first-load shared JS).
+- Non-fatal warnings: Supabase JS/realtime dependencies reference Node process version APIs while included in the Edge middleware bundle; webpack reports a 108 KiB serialized cache string; npm warns that eslint 9.35.0 is deprecated/unsupported. None failed this build.
+- Preview branch environment variable names present (values not decrypted): `GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, plus the existing server-side Supabase variables. No `GEMINI_MODEL` variable is set, so the code uses its default `gemini-3.8-flash`.
+- Google AI documentation checked on 11 December 2026 confirms `gemini-3.8-flash` is a valid model and documents both image input and the `generateContent` endpoint. The configured model identifier does not need changing based on naming concerns.
+- The Vercel project has SSO protection enabled for previews. A real authenticated product-upload test was not performed: no authorized Supabase session was available in this work session. The route is present in the deployed build, but Gemini runtime success, response parsing, warnings, and non-persistence remain unverified.
+- No Production deployment, Production environment change, Supabase schema/RLS change, manager account creation, MadStore change, paid service, or TinyFish use occurred.
+
+**Current handoff:** Preview is READY and the Gemini Vision route is compiled/deployed. The next meaningful verification is one authenticated screenshot upload through the Preview UI, followed by a check that no screenshot file was persisted.
