@@ -5,7 +5,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 
 type SizeVariant = { id: string; name: string; stock: string; expected: string };
 type ColorVariant = { id: string; name: string; imageUrl: string; stock: string; expected: string; sizes: SizeVariant[] };
-type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; photo: string; colors: ColorVariant[]; sizes: SizeVariant[]; supplierUrl?: string; facts?: any[]; description?: string };
+type Product = { id: string; title: string; price: string; source: string; status: "Чернетка" | "Опубліковано"; stock: string; expected: string; photo: string; colors: ColorVariant[]; sizes: SizeVariant[]; supplierUrl?: string; facts?: any[]; description?: string };
 type Section = "products" | "orders" | "customers" | "settings";
 
 const navigation: { id: Section; label: string; icon: string }[] = [
