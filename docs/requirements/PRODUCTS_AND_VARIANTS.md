@@ -723,3 +723,23 @@ The screenshot-analysis provider is OpenAI Responses API (not Gemini). The serve
 The analysis receives administrator/developer-supplied screenshots only. It extracts general facts common to variants: material/composition, dimensions, weight, package contents, functions, technical properties, usage and care. It must not infer or create colour/size options, combinations, variant images or stock. Those remain manual administrator inputs. Screenshot uploads are transient and are not product-photo storage.
 
 A successful Vercel build is not proof of successful Vision runtime. An authenticated Preview screenshot request and response review are still required. Current deployment and test status: see `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
+
+
+## MVP scope reset — 14 December 2026
+
+This document contains historical/future product requirements as well as the current first-stage scope. **For the first usable MVP, the current authoritative scope is a simple manual product database.** The administrator should be able to add, view, edit and maintain products without AI, screenshots or supplier parsing.
+
+### First-stage manual product record
+- Product name (required).
+- Optional description/notes.
+- Selling price entered manually in UAH.
+- Optional product photo URL.
+- Simple physical stock quantity entered manually.
+- Supplier/source reference is optional and should be included only if it does not make the form harder to use.
+
+Keep the form compact and mobile-friendly. Basic product creation must not depend on any external service or AI request. Do not require colours, sizes, expected stock, stock receipt workflow, supplier links, screenshots, OpenAI Vision or variant photos in this first stage.
+
+### Extensibility boundary
+Previously agreed capabilities — AliExpress/Temu supplier references, own-product source, expected stock, hierarchical colour/size variants, stock movement history and OpenAI-assisted common product facts — remain possible future extensions. They are not requirements for the first manual register and must not be implemented pre-emptively. Prefer a simple core product record and add related optional data only when a later stage is approved.
+
+Where older sections below describe screenshot-first intake, mandatory AI analysis or full hierarchical variants as the immediate next implementation, treat them as superseded for the first MVP by this dated scope reset. Preserve them as historical context for later stages.
