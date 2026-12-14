@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail } from "@/lib/admin-identity";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -35,9 +36,18 @@ export async function middleware(request: NextRequest) {
     destination.search = "";
     return NextResponse.redirect(destination);
   }
+
+  if (!isAdminEmail(user.email)) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/login";
+    destination.search = "";
+    destination.searchParams.set("access", "denied");
+    return NextResponse.redirect(destination);
+  }
+
   return response;
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };
