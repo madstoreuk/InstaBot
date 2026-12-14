@@ -133,3 +133,11 @@ The current Preview admin now has an explicit single-owner authorization gate in
 Supabase FayniLedi (`pycwcdtvuqvtgekponkq`) is active and contains 13 public tables, all with RLS enabled. There are currently no RLS policies and no anon/authenticated table grants; service-role access is the intended backend-only pattern for now. All app tables were empty at audit time. Four migrations are applied; note the supplier-facts migration version/file-name mismatch in the 14 December audit report. Do not add broad authenticated policies or apply migrations blindly.
 
 The full findings, code commits, Vercel Preview secret metadata changes and pending verification steps are recorded in `CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md`.
+
+
+## MVP architecture simplification — 14 December 2026
+The initial product module is a small manual CRUD register. Its core record should support the basic product identity, optional notes, manual UAH selling price, optional image URL and simple physical stock. Keep the first UI mobile-first and avoid mandatory supplier integrations, screenshot upload, AI analysis, variants or expected-stock workflows.
+
+Extensibility should come from optional fields and separable future capabilities, not from implementing every future subsystem now. Future additions may include supplier references, expected stock, hierarchical variants, stock history and AI-assisted product facts. Those capabilities must not block basic product creation/editing. Existing database schema and applied migration history must be preserved; inspect compatibility before proposing schema changes.
+
+The 14 December MVP decision supersedes the earlier screenshot-first and complex-variant flow as the immediate implementation target. Server-side admin authorization remains mandatory; details and verification status are in the dated security audit handoff.
