@@ -718,3 +718,13 @@ The detailed requirements are in `docs/requirements/PRODUCTS_AND_VARIANTS.md`. T
 10. Production, production env, production database and MadStore remain out of scope unless explicitly approved.
 
 **No production release, database migration, RLS change, product record mutation, or MadStore change was performed as part of this handoff.**
+
+## 14 December 2026 — API and Supabase security audit
+See `docs/CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md` for the complete evidence and continuation plan.
+
+- Supabase FayniLedi project `pycwcdtvuqvtgekponkq` is ACTIVE_HEALTHY; 13 public tables, all RLS enabled, no RLS policies, no anon/authenticated table grants, service_role only. All app tables currently empty. Four migrations applied; supplier-facts migration filename/version mismatch recorded in the report.
+- Critical authorization gap patched on `feature/admin-foundation`: middleware, product API and OpenAI Vision endpoint now require the one existing owner account, not any authenticated user. Passkey remains deferred.
+- Vercel Preview `SUPABASE_SERVICE_ROLE_KEY` and legacy `GEMINI_API_KEY` metadata changed to sensitive; Preview branch scope preserved.
+- New Preview deployment from commit `cab96d7` was queued; build/runtime verification remains pending.
+- Remaining high-priority work: verify deployment, secure public setup/signup configuration, make variant writes atomic, sanitize API errors, reconcile migration version naming.
+- No Production, Supabase schema/data/Auth settings, or MadStore changes were made.
