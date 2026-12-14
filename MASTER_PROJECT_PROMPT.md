@@ -134,3 +134,10 @@ Current active delivery target: the simple manual product register only (name, o
 Postponed roadmap includes, without limitation: hierarchical colour/size variants; expected stock, stock receipt and stock movement history; AliExpress/Temu/own-product supplier references and product-information capture; OpenAI Vision screenshot analysis/OCR; product image storage; orders/order form; payments, deposits, returns and dispatch/tracking; Instagram comments/Direct webhooks, notifications and admin activity; customer-facing bot, automatic replies and Direct inbox; OLX; mandatory Passkey/final Production authentication; hosting migration and paid infrastructure.
 
 When updating documents, preserve detailed historical decisions and requirements. Add a clear dated status note that identifies what is active, postponed, superseded or cancelled. Use **CANCELLED** only when the user explicitly cancels a capability. A later implementation stage must consult the retained requirements and re-validate current technical facts before building.
+
+
+
+## Active operations scope clarification — 14 December 2026
+The current admin phase includes a simple manual product register **plus stock-in-transit and basic order recording**. For each product, show physical stock and separate in-transit quantities destined for the mother and for the aunt. Recording arrival for one destination transfers that quantity into physical stock and reduces the corresponding in-transit balance; retain an auditable receipt record. Orders should be quick to create and update, but do not invent payment/dispatch/status rules that have not been confirmed.
+
+Instagram is completely excluded from the current admin interface and active workflow. All Instagram requirements, research, code and migration history are **POSTPONED, not cancelled or deleted**. Returns are also not fully specified: preserve the requirement as OPEN pending the mother's explanation of real-world handling. Before implementation, inspect existing code/schema and security; make no blind migrations. Production and MadStore remain out of scope.
