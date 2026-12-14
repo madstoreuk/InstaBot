@@ -805,3 +805,21 @@ Confirmed direction is documented in `docs/requirements/MOBILE_CATALOG_AND_ORDER
 - Order cards should appear as compact mobile list items and expand inline, without navigating to a separate page. Search keys and customer details are not finalised; do not require a buyer name, Instagram handle, contact details or tracking number without further confirmation.
 - Mobile navigation placement is not decided. The previous text examples are explanatory wireframes, not approved visual design; a dedicated mobile visual-design pass is required.
 - Adding items to a draft does not change stock. Stock decrement timing remains unresolved.
+
+
+## Order-card and product-card clarification — 14 December 2026
+
+The latest confirmed interaction and finance rules are detailed in:
+- `docs/requirements/MOBILE_CATALOG_AND_ORDER_CARDS.md`
+- `docs/requirements/INVENTORY_AND_ORDERS.md`
+
+Key corrections to earlier tentative notes:
+- **Product cards**, not order cards, expand inline from the catalogue list. Compact product rows show a useful stock summary and quick colour/size selection; the expanded product card provides full editing, variant, stock receipt/adjustment and add-to-order-card actions.
+- Stock must distinguish physical quantity, quantity currently in active order cards ("in processing"), and in-transit quantities for each configured recipient. Do not merge these. Adding a product to an order-card draft does not immediately decrement physical stock. The exact reservation/decrement point remains open.
+- Receiving a shipment is initiated from the expanded product card and requires recipient, quantity and confirmation. Manual stock corrections also require confirmation.
+- The order card is temporary, manually progressed through Created → Awaiting dispatch → Sent → Delivered or Refused. When resolved, it is deleted; there is no archive or permanent order history.
+- When marked Delivered, post the full order total as income dated to the card creation date (not the delivery date), then delete the card.
+- When marked Refused, post only the unpaid remainder as a return dated on the refusal date, plus the actual return-delivery cost as "Other expenses" on that date; then delete the card. The prepayment is retained in the described example.
+- Financial posting and deletion must be atomic/idempotent to prevent duplicate entries or loss on retries.
+- Product catalogue has no fixed price. Every order-card line receives its own manually entered sale price.
+- Mobile navigation remains undecided between side/top or another compact pattern; the UI needs a dedicated mobile-first design pass. Text examples are not approved visual designs.
