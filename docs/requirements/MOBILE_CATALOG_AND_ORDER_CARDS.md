@@ -26,7 +26,12 @@
 - If the selected colour has sizes, show sizes nested under that colour, with stock/in-transit quantities at the applicable size level. Do not create flat colour-size combinations.
 - Size-only products show sizes; colour-only products show colours; products without variants show product-level stock.
 - From this same product/variant view, the administrator can add the selected product/variant and quantity to the current order-card draft. Do not require a separate cart page or separate workflow.
-- Adding to a draft does not itself decrement physical stock. Stock decrement timing remains unresolved and must not be inferred.
+- Adding to a draft does not itself decrement physical stock.
+- The compact product row/card should surface a concise stock summary, distinguishing physical stock, quantities currently allocated to active order cards ("in processing"), and quantities in transit to each recipient. Do not merge these into one number.
+- The exact stock commitment/decrement point is not finalised. Until it is, show active-order quantities separately and do not silently subtract them from physical stock. Make practically available stock understandable.
+- In the compact product row, allow quick colour selection and, where relevant, size selection while keeping key stock information visible. Opening a product expands its full product card inline on the same screen; it is not a separate route/page.
+- The expanded product card is where full product information/editing, variant management, stock receiving/adjustments and adding the selected variant to an order-card draft are available.
+- Receiving stock should be possible directly from the expanded product card: choose the configured recipient and enter the arrived quantity. Confirm before committing stock changes. Manual stock corrections/adjustments also require a clear confirmation prompt to reduce accidental taps.
 
 ## Product information and optional capabilities
 
@@ -55,8 +60,8 @@ Do not add mandatory customer name, Instagram handle, email, phone, address, cus
 
 - Show compact order-card summaries in a mobile-friendly list.
 - Summary should provide enough operational context at a glance, such as card number, creation date, number of line items, total and current fulfilment state. Do not overload the compact row with every field.
-- Tapping a card expands its details inline/in-place; do not navigate to a separate detail page for the basic interaction.
-- Expanded view shows line items, selected variants, quantities, each line's sale price, total, prepayment, remaining amount and optional notes.
+- The inline expand/collapse interaction described for product cards applies to catalogue product cards. Do not confuse it with the order-card presentation; order-card detail interaction can be designed separately and kept simple.
+- Expanded order-card details show line items, selected variants, quantities, each line's sale price, total, prepayment, remaining amount and optional notes.
 - Search and identifying fields are not finalised. Do not assume Instagram-handle search or customer-based search. Evaluate practical filters such as card number, date, product and (if later added) carrier tracking number after observing the real workflow.
 
 ## Card lifecycle and finance relationship
@@ -78,5 +83,6 @@ Do not add mandatory customer name, Instagram handle, email, phone, address, cus
 - No fixed catalogue prices.
 - No mandatory customer profile fields.
 - Optional facts and advanced variant editing are discoverable but visually unobtrusive.
-- Order cards expand inline.
+- Product cards expand inline on the catalogue screen; compact product rows retain a useful stock summary and quick variant selection.
+- Resolved order cards are deleted, not archived. Daily financial entries remain independently.
 - The final visual design is not approved by the textual examples in discussion; it needs a dedicated mobile UI design pass.
