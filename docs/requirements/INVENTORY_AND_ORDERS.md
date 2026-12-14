@@ -27,10 +27,25 @@ Partial receipt is supported: a shipment of 10 can be received as 6 now and 4 la
 Order recording is in the active phase. The intended UX is quick and uncomplicated:
 - create an order;
 - add one or more products and quantities;
-- see the order and its current status in a shared list;
-- open and update an order without searching through chat history.
+- record the agreed total order amount;
+- record the prepayment actually received, separately from the remaining amount due on collection;
+- show the calculated remaining amount (total minus prepayment);
+- see the order in a shared list and quickly open/update it.
 
-The following are deliberately not specified yet: exact statuses, customer/contact fields, payment/deposit handling, carrier/address fields, dispatch/tracking, when stock is reserved or decremented, cancellation and partial fulfilment. Confirm the actual workflow before implementing those side effects.
+The prepayment is commonly a small amount intended to protect against delivery costs if a parcel is not collected and has to be returned. It must therefore be labelled separately as a delivery guarantee/prepayment, not treated as proof that the whole order is paid. The admin must distinguish the agreed order value from money actually received.
+
+Do not build a complex payment/delivery lifecycle merely to record this information. Instagram is excluded from the current workflow. The minimum order record should remain quick to create and maintain.
+
+Still open and requiring confirmation from the mother:
+- If the parcel is collected, is the prepayment always deducted from the amount due to the carrier?
+- If the parcel is not collected, is the prepayment retained, and how is it applied against outbound/return delivery costs?
+- What happens if the prepayment is less than or greater than the actual delivery loss?
+- Are there cases where prepayment is refunded or transferred to a replacement order?
+- Which customer/contact details are genuinely necessary for the internal record?
+- Whether any minimal parcel progress marker is useful (for example, awaiting dispatch / sent / collected / not collected), without building full payment or carrier tracking.
+- When stock should be reserved or decremented. Do not change stock automatically on order creation or prepayment until this is agreed.
+
+No assumption is made that the order's total amount has been received merely because an order exists or a prepayment was entered. Actual receipts must be recorded as actual cash movements in the money register described in `FINANCIAL_TRACKING.md`.
 
 ## 4. Returns
 
@@ -46,6 +61,7 @@ Instagram is completely outside the current admin UI and operational phase. Inst
 - Preserve existing data and migration history.
 - Use server-side authorized operations for inventory mutations.
 - Receipt transfer must be auditable and all-or-nothing; avoid separate unprotected writes that could update one balance without the other.
+- Do not infer payment or stock effects from order status.
 - No Production or MadStore changes.
 
 
@@ -62,4 +78,5 @@ Read-only inspection of the current branch and live Preview database found:
 - No Supabase schema/data/Auth settings or Production resources were changed during this inspection.
 
 ### Implementation implication
+
 Add a separate destination-aware in-transit ledger and receipt history, with receipt handled as one atomic server-side operation. Do not merely increment `stock_quantity` from the browser. Adapt the existing order schema through a reviewed forward migration, and keep stock reservation/decrement out of order creation until the real business rule is confirmed.
