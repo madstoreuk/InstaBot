@@ -363,3 +363,21 @@ This section supersedes earlier broad module descriptions where they conflict wi
 - UI role wording: «адміністратор» only.
 
 Implementation gaps identified on 11 December: code currently excludes «власний товар» in source validation; legacy UI copy still says «менеджер» and describes bot handoff; privileged product routes lack an explicit admin-role gate; variant replacement is not transactional. See the dated continuation report for exact file paths and next actions.
+
+
+## Confirmed decision — 14 December 2026: manual product database first
+
+The first usable MVP is simplified to a manual product database that gradually replaces Excel. Administrators should learn the basic product register before additional workflows are introduced.
+
+- Product creation and editing are manual; no AI or screenshot step is required.
+- Keep the initial form short: product name, optional notes/description, manual UAH selling price, optional photo URL and simple physical stock quantity.
+- Do not make supplier parsing, OpenAI Vision, complex variants, expected stock or stock-movement workflows part of the first release.
+- The architecture and schema should remain extendable, but future fields and workflows are added only when needed.
+- This postpones, rather than permanently cancels, previously discussed capabilities.
+
+### Open details for the basic register
+- Confirm exact first-screen fields and whether supplier source/link should appear now or be deferred.
+- Confirm whether physical stock should default to zero or remain blank until entered.
+- Confirm whether the basic product list needs search/filter in the first usable version.
+
+The 14 December decision supersedes earlier product-intake requirements wherever they make AI/screenshots or complex variants mandatory for the initial MVP. Security audit work remains separate and active.
