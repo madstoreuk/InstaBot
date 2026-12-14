@@ -141,3 +141,13 @@ The initial product module is a small manual CRUD register. Its core record shou
 Extensibility should come from optional fields and separable future capabilities, not from implementing every future subsystem now. Future additions may include supplier references, expected stock, hierarchical variants, stock history and AI-assisted product facts. Those capabilities must not block basic product creation/editing. Existing database schema and applied migration history must be preserved; inspect compatibility before proposing schema changes.
 
 The 14 December MVP decision supersedes the earlier screenshot-first and complex-variant flow as the immediate implementation target. Server-side admin authorization remains mandatory; details and verification status are in the dated security audit handoff.
+
+
+
+## Roadmap status and deferred architecture — 14 December 2026
+
+The architecture notes below retain design work for future capabilities. Their presence does not mean they are active implementation requirements. For the first release, build only a straightforward manual product register with name, optional notes, manual UAH price, optional photo URL and simple physical stock.
+
+**POSTPONED, not deleted:** hierarchical product variants (colour/size), expected stock and receiving, stock movements/sales history, supplier source/link integrations, OpenAI Vision screenshot/OCR analysis, durable product-image storage, order form and order management, payment/deposit/return workflows, carrier dispatch/tracking, Instagram comments/Direct events and notifications, customer bot/automatic replies/Direct inbox, OLX, mandatory Passkey/final Production auth, hosting migration and paid infrastructure. Existing detailed requirements and dated technical findings remain valid historical inputs; re-check them when a capability is resumed.
+
+Do not implement future subsystems pre-emptively or remove their documented requirements during MVP simplification. Keep the core product record simple and allow later additive extensions. The current API/Supabase security audit and Preview verification remain active support work; Production remains untouched.
