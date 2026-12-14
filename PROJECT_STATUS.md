@@ -728,3 +728,16 @@ See `docs/CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md` for the
 - New Preview deployment from commit `cab96d7` was queued; build/runtime verification remains pending.
 - Remaining high-priority work: verify deployment, secure public setup/signup configuration, make variant writes atomic, sanitize API errors, reconcile migration version naming.
 - No Production, Supabase schema/data/Auth settings, or MadStore changes were made.
+
+
+## Current MVP reset — 14 December 2026
+
+**New confirmed priority:** simplify the first usable release to a manual product database. The purpose is to gradually familiarise administrators with maintaining products in the admin instead of Excel. Do not require AI analysis, supplier screenshots, parsing, or complex variants to create or edit a product.
+
+First-stage product record: manually entered product name, optional description/notes, manually entered UAH selling price, product photo URL (optional), supplier/source information as optional reference, and a simple physical stock quantity. Keep the form short and usable on a phone. Save and edit must be straightforward.
+
+Design the data model so optional fields and later capabilities can be added without rebuilding the product register. Advanced colour/size variants, expected stock, supplier links, OpenAI Vision facts, stock movement history and integrations are future extensions, not blockers for the manual MVP. Do not delete existing schema or migration history; assess compatibility before any schema change.
+
+The previous screenshot-first/OpenAI intake flow is postponed, not required for this first release. The earlier complex hierarchical variant workflow and atomic variant persistence are not current MVP tasks. Security audit findings remain active: preserve the server-side administrator gate, verify Preview deployment, and keep Production untouched.
+
+Current implementation state and evidence: `docs/CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md`.
