@@ -122,3 +122,15 @@ The first usable release is a **manual product database**, replacing the product
 Do not require screenshots, AI, OpenAI Vision, supplier parsing, colour/size variant setup, expected-stock tracking or other advanced operations to add/save a product in this first stage. These are postponed extensions, not cancelled ideas. Preserve a clean extensible design: optional fields and later related tables can be introduced when the administrators are comfortable with the basic register. Do not prematurely implement complex abstractions or migrations.
 
 The previous screenshot-first intake and hierarchical variant requirements are historical/future-stage requirements and are superseded for the first MVP by this 14 December decision. Security requirements remain: privileged API routes must independently authorize the administrator; service-role keys stay server-side; Production and MadStore are out of scope.
+
+
+
+## Project-wide roadmap status rule — 14 December 2026
+
+A scope reduction changes priority/status; it does **not** erase previously agreed requirements or project history. Keep all previously discussed features and their detailed requirements in the documentation. Mark them **POSTPONED** (or **FUTURE**) until explicitly resumed. Never interpret “not in the MVP” as “delete the requirement”, “cancel the idea” or permission to remove related documentation/code/migrations.
+
+Current active delivery target: the simple manual product register only (name, optional notes, manual UAH price, optional photo URL, simple physical stock). The security/API audit and Preview verification are active supporting work.
+
+Postponed roadmap includes, without limitation: hierarchical colour/size variants; expected stock, stock receipt and stock movement history; AliExpress/Temu/own-product supplier references and product-information capture; OpenAI Vision screenshot analysis/OCR; product image storage; orders/order form; payments, deposits, returns and dispatch/tracking; Instagram comments/Direct webhooks, notifications and admin activity; customer-facing bot, automatic replies and Direct inbox; OLX; mandatory Passkey/final Production authentication; hosting migration and paid infrastructure.
+
+When updating documents, preserve detailed historical decisions and requirements. Add a clear dated status note that identifies what is active, postponed, superseded or cancelled. Use **CANCELLED** only when the user explicitly cancels a capability. A later implementation stage must consult the retained requirements and re-validate current technical facts before building.
