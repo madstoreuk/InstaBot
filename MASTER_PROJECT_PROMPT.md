@@ -114,3 +114,11 @@ Product intake uses screenshots analysed by OpenAI Vision, not supplier-page scr
 The confirmed product source choices are AliExpress, Temu and «власний товар». The current code may lag this decision; documentation records requirements, not proof of implementation. Product images are URLs only; selling price is manual in UAH; physical and expected stock remain separate; variants are hierarchical by colour then size, or standalone sizes.
 
 When continuing work, read the latest dated handoff report in `docs/` and treat its verification labels and open blockers as authoritative over older historical status notes. The 11 December 2026 handoff is `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
+
+
+## MVP simplification decision — 14 December 2026
+The first usable release is a **manual product database**, replacing the product part of Excel gradually. Keep the initial product form deliberately simple and phone-friendly: manually enter the product name, optional notes/description, selling price in UAH, optional product photo URL and a basic physical stock quantity. Supplier/source details may be kept as optional reference, but must not complicate the basic workflow.
+
+Do not require screenshots, AI, OpenAI Vision, supplier parsing, colour/size variant setup, expected-stock tracking or other advanced operations to add/save a product in this first stage. These are postponed extensions, not cancelled ideas. Preserve a clean extensible design: optional fields and later related tables can be introduced when the administrators are comfortable with the basic register. Do not prematurely implement complex abstractions or migrations.
+
+The previous screenshot-first intake and hierarchical variant requirements are historical/future-stage requirements and are superseded for the first MVP by this 14 December decision. Security requirements remain: privileged API routes must independently authorize the administrator; service-role keys stay server-side; Production and MadStore are out of scope.
