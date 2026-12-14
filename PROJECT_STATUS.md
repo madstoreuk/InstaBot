@@ -741,3 +741,34 @@ Design the data model so optional fields and later capabilities can be added wit
 The previous screenshot-first/OpenAI intake flow is postponed, not required for this first release. The earlier complex hierarchical variant workflow and atomic variant persistence are not current MVP tasks. Security audit findings remain active: preserve the server-side administrator gate, verify Preview deployment, and keep Production untouched.
 
 Current implementation state and evidence: `docs/CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md`.
+
+
+
+## Project-wide feature status register — 14 December 2026
+
+**Important: postponed does not mean deleted or rejected.** Previously discussed and documented capabilities must remain in the project documentation with their requirements and rationale intact. They are not part of the first simple product-register release and must not be silently removed from the roadmap.
+
+### Active now
+- Complete the security/API and Supabase audit; verify the latest Preview deployment and authorization behaviour.
+- Implement a basic private, mobile-friendly manual product register: required name; optional notes/description; manually entered UAH selling price; optional photo URL; simple physical stock quantity.
+- Keep the design extensible without building future subsystems in advance.
+
+### Postponed — retain requirements and revisit in later stages
+- Product variants: hierarchical colours and per-colour sizes, including standalone sizes and variant-specific photos/stock.
+- Expected incoming stock, receiving stock, sales actions and stock-movement/history records.
+- Supplier references and integrations: AliExpress, Temu and own-product source; supplier links and future product-information capture.
+- OpenAI Vision screenshot analysis/OCR for common product facts. Provider configuration/code may remain in the branch, but it is not required by the simple manual MVP and must not block it.
+- Product image upload/storage beyond an optional external photo URL.
+- Orders and customer order form; order items and shared order records.
+- Payments, manual bank-transfer verification, deposits, payment reports, returns and order lifecycle.
+- Nova Poshta/Ukrposhta dispatch, tracking numbers and copyable customer messages.
+- Instagram comments/Direct webhook activity, notifications/push, customer/order matching and related admin activity.
+- Customer-facing bot, automated replies and Direct inbox/conversation management.
+- OLX feasibility/integration and strict separation of shop vs personal listings.
+- Mandatory Passkey and final Production account/authentication hardening.
+- Hosting migration/portability work and any paid infrastructure choices.
+
+Each item above remains documented in its existing requirements, decisions, architecture notes or historical handoff. Do not delete those documents or requirements because the feature is postponed. When a feature is resumed, re-check current provider/API capabilities and implementation state before acting.
+
+### Scope rule
+Only the basic manual product register is the current product implementation target. Other modules and advanced product capabilities have status **POSTPONED** unless a later dated decision explicitly promotes them. Security fixes required to safely operate Preview remain active; Production stays out of scope.
