@@ -1,6 +1,5 @@
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { requireAdminUser } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -21,19 +20,9 @@ function isValidSupplierUrl(raw: string, source: string) {
 
 export async function POST(request: Request) {
   try {
-    const cookieStore = await cookies();
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    if (!supabaseUrl || !supabaseKey) return NextResponse.json({ error: "Supabase auth is not configured." }, { status: 503 });
-
-    const supabase = createServerClient(supabaseUrl, supabaseKey, {
-      cookies: {
-        getAll: () => cookieStore.getAll(),
-        setAll: values => values.forEach(({ name, value, options }) => cookieStore.set(name, value, options)),
-      },
-    });
-    const { data: { user }, error } = await supabase.auth.getUser();
-    if (error || !user) return NextResponse.json({ error: "Потрібно увійти в адмінку." }, { status: 401 });
+    if (!await requireAdminUser()) {
+      return NextResponse.json({ error: "Потрібен доступ адміністратора." }, { status: 403 });
+    }
 
     const form = await request.formData();
     const source = String(form.get("source") || "");
