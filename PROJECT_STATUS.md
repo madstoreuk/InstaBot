@@ -772,3 +772,22 @@ Each item above remains documented in its existing requirements, decisions, arch
 
 ### Scope rule
 Only the basic manual product register is the current product implementation target. Other modules and advanced product capabilities have status **POSTPONED** unless a later dated decision explicitly promotes them. Security fixes required to safely operate Preview remain active; Production stays out of scope.
+
+
+
+## Active scope update — 14 December 2026, 14:37 UTC
+
+The active admin is now a small internal shop-operations system, not merely a product list. Instagram is excluded from the current admin UI and operational scope; all Instagram integrations, notifications, Direct workflows and customer automation remain POSTPONED and documented for later. This is a phase boundary, not cancellation.
+
+### Active implementation target
+1. **Products:** simple manual product records (name, optional notes, manual UAH price, optional photo URL).
+2. **Inventory:** track physical stock plus quantities in transit to the mother and to the aunt separately. On arrival, the administrator records receipt against the correct destination; the received quantity is automatically added to physical stock and removed from that person's in-transit quantity. Keep a traceable receipt event/history so quantities are auditable. Do not silently allow receiving more than the recorded in-transit quantity without an explicit adjustment path.
+3. **Orders:** provide a quick, simple internal way to create/record orders, select products and quantities, and track a small agreed set of statuses. Exact status transitions, payment and dispatch rules require workflow discovery before automation.
+4. **Returns:** capability is a future requirement, but detailed return/refusal/refund/stock-restock rules are **OPEN / NEEDS DISCUSSION WITH THE MOTHER**. Do not invent the workflow or automate stock/payment effects yet.
+
+### Explicitly out of current scope
+- Instagram in navigation, product/order screens, notifications or workflows. Keep all Instagram requirements and code/history retained as POSTPONED; do not delete integrations or migrations as part of this phase reset.
+- Public storefront, customer checkout/payment gateway, automated customer messaging.
+
+### Next technical step
+Inspect current Preview code, product/order schema, migrations and authorization boundaries read-only; map what can be reused for the new stock-in-transit and basic order workflows. No schema change until compatibility and safe server-side authorization are verified. Production and MadStore remain untouched.
