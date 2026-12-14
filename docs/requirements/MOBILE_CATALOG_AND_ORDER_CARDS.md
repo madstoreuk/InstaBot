@@ -1,0 +1,82 @@
+# Mobile catalogue and internal order-card workflow
+
+**Status:** confirmed direction / design requirements; implementation pending  
+**Date:** 14 December 2026  
+**Scope:** private mobile-first admin, Preview and `feature/admin-foundation` only.
+
+## Core terminology
+
+- The record is an **internal order card** (`карточка заказа`).
+- It is not a customer-facing checkout, shopping cart, customer account, CRM record or Instagram integration.
+- Do not label the workflow "My Cart" or imply that a customer is placing an order.
+- A draft selection of products is only a temporary composition step used by the administrator to create the internal order card.
+
+## Mobile-first navigation and layout
+
+- Design for phone use first, including large phone screens; desktop sidebar navigation is not the assumed default.
+- Navigation placement is not decided. Explore top navigation, bottom navigation or a compact hybrid during visual design.
+- Previous text mockups were explanatory wireframes only, not approved visual design.
+- Keep screens compact and avoid button clutter. Details should be progressively disclosed rather than showing every capability at once.
+
+## Catalogue as stock view and order-card builder
+
+- The product catalogue is also the place where the administrator checks stock and selects items for an internal order card.
+- Opening a product and selecting a colour must immediately show the stock information for that selected colour.
+- Where applicable, show physical stock and separate quantities in transit to each named recipient. The recipient labels must be configurable/displayed using the managers' actual names; do not hardcode "mother" and "aunt" in the user interface.
+- If the selected colour has sizes, show sizes nested under that colour, with stock/in-transit quantities at the applicable size level. Do not create flat colour-size combinations.
+- Size-only products show sizes; colour-only products show colours; products without variants show product-level stock.
+- From this same product/variant view, the administrator can add the selected product/variant and quantity to the current order-card draft. Do not require a separate cart page or separate workflow.
+- Adding to a draft does not itself decrement physical stock. Stock decrement timing remains unresolved and must not be inferred.
+
+## Product information and optional capabilities
+
+- Product catalogue prices are not maintained. There is no fixed catalogue price because selling prices vary by sales channel (e.g. Instagram and OLX) and transaction.
+- Every order-card line has its own manually entered **sale price**. The price is entered while composing the order card, not copied from a catalogue price.
+- The order card may contain multiple different products/variants, each with quantity and its own sale price.
+- Preserve the ability to add hierarchical variants: colour is the parent grouping; sizes, if present, belong under their colour and may differ by colour. Colour-only and size-only products are also supported.
+- Preserve the ability to save optional product facts such as material, contents/package contents, dimensions and other characteristics.
+- Product facts are optional and should be tucked into a quiet secondary/details area. They must not create a crowded form or a wall of buttons.
+- Manual entry of product facts should remain possible now. Future AI extraction from screenshots may be added later; do not make it a prerequisite for creating or editing a product.
+
+## Creating an internal order card
+
+1. Administrator browses the catalogue.
+2. Administrator selects a product and, where applicable, colour and nested size.
+3. The selected variant's physical and in-transit stock is visible in the same view.
+4. Administrator adds the selected item to the current draft, then repeats for other products.
+5. For each order-card line, administrator enters quantity and the sale price for this particular sale.
+6. The system calculates the order-card total from its line items. There is no catalogue price.
+7. Administrator enters the received prepayment, if any; remaining amount is calculated from the card total.
+8. Administrator creates/saves the internal order card.
+
+Do not add mandatory customer name, Instagram handle, email, phone, address, customer record or carrier tracking number without a separately confirmed business need. Any such details remain open and optional, not assumed.
+
+## Order-card list and expansion
+
+- Show compact order-card summaries in a mobile-friendly list.
+- Summary should provide enough operational context at a glance, such as card number, creation date, number of line items, total and current fulfilment state. Do not overload the compact row with every field.
+- Tapping a card expands its details inline/in-place; do not navigate to a separate detail page for the basic interaction.
+- Expanded view shows line items, selected variants, quantities, each line's sale price, total, prepayment, remaining amount and optional notes.
+- Search and identifying fields are not finalised. Do not assume Instagram-handle search or customer-based search. Evaluate practical filters such as card number, date, product and (if later added) carrier tracking number after observing the real workflow.
+
+## Card lifecycle and finance relationship
+
+- A saved card is an internal record, not proof that the customer paid the full amount.
+- The agreed daily finance method records the **full sale amount as income on the card creation date**, even when only a partial prepayment was actually received.
+- If the customer refuses the parcel, record the **unpaid remainder** as a return on the refusal date; the prepayment is retained and is not included in that return under the described example.
+- Actual return-delivery cost is recorded on the refusal date as an "Other expenses" entry, using the amount actually paid.
+- If the customer receives the parcel, the card is marked delivered/closed; no second income entry is created merely because delivery was confirmed.
+- The card should leave the active list when resolved, while its historical record and daily financial entries remain available.
+- Exact status wording and the precise action timing should be refined in the prototype. Do not introduce bank-reconciliation or tax-accounting concepts.
+- Do not automatically infer stock restoration, refund, prepayment forfeiture or other financial effects beyond the rules explicitly described above.
+
+## Visual design acceptance principles
+
+- Phone-first, touch-friendly, compact and calm.
+- Catalogue stock information and add-to-order action coexist in the selected product/variant view.
+- No separate customer-facing cart.
+- No fixed catalogue prices.
+- No mandatory customer profile fields.
+- Optional facts and advanced variant editing are discoverable but visually unobtrusive.
+- Order cards expand inline.
+- The final visual design is not approved by the textual examples in discussion; it needs a dedicated mobile UI design pass.
