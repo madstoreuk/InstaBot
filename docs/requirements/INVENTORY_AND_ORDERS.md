@@ -80,3 +80,34 @@ Read-only inspection of the current branch and live Preview database found:
 ### Implementation implication
 
 Add a separate destination-aware in-transit ledger and receipt history, with receipt handled as one atomic server-side operation. Do not merely increment `stock_quantity` from the browser. Adapt the existing order schema through a reviewed forward migration, and keep stock reservation/decrement out of order creation until the real business rule is confirmed.
+
+
+## 7. Updated order-card and daily-register rules — 14 December 2026
+
+This section supersedes earlier tentative order/payment wording above where it conflicts.
+
+### Internal order card, not customer order history
+- The administrator composes a temporary internal order card by selecting one or more products/variants from the catalogue.
+- Each line has its own quantity and manually entered sale price. There is no catalogue price.
+- The card is temporary and exists only while fulfilment is unresolved.
+- Lifecycle: `Created` → `Awaiting dispatch` → `Sent` → `Delivered` or `Refused`; the administrator changes these states manually.
+- On Delivered or Refused, perform the applicable daily-register operation and then delete the order card. Resolved cards are not archived and no permanent order history is required. The daily financial register remains.
+- Do not require customer identity/contact details or Instagram integration to create a card.
+
+### Daily-register timing and amounts
+- On Delivered: post the **full order-card total** as income, with the financial date set to the card's creation date, even if only a partial prepayment was initially received. The entry is created when delivery is confirmed, not when the card is created or marked Sent.
+- On Refused: post only the **unpaid remainder** (order total minus prepayment) as a return on the refusal date. The prepayment is retained in the described workflow and is not part of this return.
+- Also on Refused: record the actual amount paid for return delivery as an expense under "Other expenses", dated on the refusal date.
+- If Delivered, do not create a second income entry on the delivery date.
+- These operations must be atomic/idempotent: a repeated tap, network retry or response timeout must not duplicate daily-register entries or delete/lose the card before its financial operation is safely committed.
+
+### Stock visibility while orders are active
+- Product catalogue summaries must distinguish physical stock, quantities associated with active order cards ("in processing"), and in-transit quantities for each configured recipient.
+- Do not collapse these into one stock number. Do not silently decrement physical stock at card creation.
+- The exact reservation/decrement point is still open; keep active-order quantities separately visible until the rule is confirmed.
+- Receiving stock is initiated from the expanded product card, for the selected recipient, with a quantity and a confirmation step. Manual stock corrections also require an explicit confirmation.
+
+### Product card interaction
+- Product list rows/cards show a compact stock summary and allow quick colour/size selection where relevant.
+- Tapping a product expands the full product card inline on the same screen (no separate page). The expanded view contains detailed product facts/editing, variants, stock receiving/adjustments and add-to-order-card actions.
+- This inline expansion refers to product cards, not order cards.
