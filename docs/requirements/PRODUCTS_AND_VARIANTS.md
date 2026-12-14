@@ -743,3 +743,18 @@ Keep the form compact and mobile-friendly. Basic product creation must not depen
 Previously agreed capabilities — AliExpress/Temu supplier references, own-product source, expected stock, hierarchical colour/size variants, stock movement history and OpenAI-assisted common product facts — remain possible future extensions. They are not requirements for the first manual register and must not be implemented pre-emptively. Prefer a simple core product record and add related optional data only when a later stage is approved.
 
 Where older sections below describe screenshot-first intake, mandatory AI analysis or full hierarchical variants as the immediate next implementation, treat them as superseded for the first MVP by this dated scope reset. Preserve them as historical context for later stages.
+
+
+
+## Requirement status register — 14 December 2026
+
+This file intentionally preserves the full product roadmap. The simple manual product register is the only active first-stage implementation target. The following requirements are **POSTPONED, NOT CANCELLED** and must remain available for later implementation:
+
+- Supplier/source selection and references for AliExpress, Temu and «власний товар», including one or more supplier links where appropriate.
+- OpenAI Vision analysis of user-provided screenshots, OCR of text/numbers in infographics, Ukrainian factual product summaries and administrator review.
+- Common product facts such as material, dimensions, weight, package contents, functions, technical characteristics and care instructions.
+- Hierarchical variants: colours as primary groups; optional sizes nested under each colour; standalone sizes; colour/variant photos; no flat colour-size combinations.
+- Physical and expected stock at product/colour/size level, receiving expected stock into physical stock, sale/decrement actions and stock-movement history.
+- Separate representative product-card photo and colour-specific photos; durable image storage if external URLs prove insufficient.
+
+For the current MVP, none of these is required to add or save a product. The current basic record remains: required name, optional notes/description, manual UAH selling price, optional photo URL and simple physical stock. Future requirements above must not be removed or treated as rejected. Resume them as additive stages after the basic register is usable and the user reprioritises them.
