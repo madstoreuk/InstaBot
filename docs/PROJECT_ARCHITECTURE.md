@@ -126,3 +126,10 @@ Product API currently authenticates a Supabase user and then uses a service-role
 Current UI/API also lag confirmed requirements in at least two places: source validation only permits AliExpress/Temu (not «власний товар»), and UI copy still includes obsolete «менеджер»/bot-handoff text. The current admin-first product requirements take precedence over those prototype remnants.
 
 The exact current deployment, environment scope, build warnings, audit findings and continuation sequence are recorded in `CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
+
+## Security audit update — 14 December 2026
+The current Preview admin now has an explicit single-owner authorization gate in `lib/admin-auth.ts` and `lib/admin-identity.ts`. The middleware, product API and screenshot-analysis API all verify the signed-in user's email against the owner allowlist before exposing privileged operations. This is a Preview-stage authorization boundary, not the deferred Passkey factor.
+
+Supabase FayniLedi (`pycwcdtvuqvtgekponkq`) is active and contains 13 public tables, all with RLS enabled. There are currently no RLS policies and no anon/authenticated table grants; service-role access is the intended backend-only pattern for now. All app tables were empty at audit time. Four migrations are applied; note the supplier-facts migration version/file-name mismatch in the 14 December audit report. Do not add broad authenticated policies or apply migrations blindly.
+
+The full findings, code commits, Vercel Preview secret metadata changes and pending verification steps are recorded in `CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md`.
