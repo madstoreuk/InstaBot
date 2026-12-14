@@ -151,3 +151,12 @@ The architecture notes below retain design work for future capabilities. Their p
 **POSTPONED, not deleted:** hierarchical product variants (colour/size), expected stock and receiving, stock movements/sales history, supplier source/link integrations, OpenAI Vision screenshot/OCR analysis, durable product-image storage, order form and order management, payment/deposit/return workflows, carrier dispatch/tracking, Instagram comments/Direct events and notifications, customer bot/automatic replies/Direct inbox, OLX, mandatory Passkey/final Production auth, hosting migration and paid infrastructure. Existing detailed requirements and dated technical findings remain valid historical inputs; re-check them when a capability is resumed.
 
 Do not implement future subsystems pre-emptively or remove their documented requirements during MVP simplification. Keep the core product record simple and allow later additive extensions. The current API/Supabase security audit and Preview verification remain active support work; Production remains untouched.
+
+
+
+## Active phase boundary — 14 December 2026, 14:37 UTC
+The current internal admin phase covers Products, Inventory and basic Orders. Product records remain simple and manually maintained. Inventory must distinguish physical stock from goods in transit to the mother and goods in transit to the aunt. A receipt action for a named destination transfers the received quantity from that destination's in-transit balance into physical stock and creates an auditable receipt event.
+
+Basic order recording is active, but detailed order lifecycle, payment confirmation, delivery and stock-decrement timing must be confirmed before automating those effects. Returns/refunds are an open workflow to investigate with the mother; do not assume how returned or refused goods affect stock or money.
+
+Instagram is not part of the current admin architecture/UI or active workflows. Its integrations and all previously documented requirements remain POSTPONED for a later phase. Do not remove historical code, migrations or documentation as a side effect of excluding Instagram from the current phase.
