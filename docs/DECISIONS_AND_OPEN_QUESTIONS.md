@@ -397,3 +397,35 @@ Postponed groups:
 - Other/final-stage work: OLX separation/integration, mandatory Passkey and Production auth hardening, hosting migration and paid infrastructure.
 
 “Postponed” means keep the requirement and revisit when the basic register is stable or the user explicitly reprioritises it. Do not delete code, migrations, docs or historical notes solely because a capability is postponed. Any cleanup must be separately scoped and dependency-checked.
+
+
+
+## Confirmed active scope — stock in transit, orders and Instagram exclusion (14 December 2026, 14:37 UTC)
+
+### Inventory in transit — confirmed requirement
+- Each product must show physical stock.
+- Quantities in transit must be tracked separately for the mother and for the aunt.
+- When goods arrive, the administrator should be able to record the received quantity with one simple action.
+- Receipt automatically decreases the relevant person's in-transit quantity and increases physical stock by the same quantity.
+- Keep receipt history/audit data so the transfer is traceable. Partial receipts should be possible (e.g. receive part now and the rest later).
+- Exact handling of corrections, damaged/missing goods and over-receipt remains open; do not silently create stock.
+
+### Orders — active, workflow details still to be agreed
+- A simple internal order register and quick order entry are part of the current phase.
+- The administrator must be able to select products and quantities and quickly identify/update an order.
+- Exact order statuses, whether stock is reserved/decremented on creation/payment/dispatch, payment recording and delivery fields remain open pending workflow clarification. Do not invent irreversible stock/accounting behaviour.
+
+### Returns — open research
+- The system should eventually support returns/refused parcels/refunds where applicable.
+- The mother must explain the actual current process before return states, refund rules or stock-restock behaviour are specified.
+- Until then, mark returns as **OPEN — NEEDS DISCUSSION**, not cancelled and not implemented as a guessed workflow.
+
+### Instagram phase boundary
+- Instagram is fully excluded from the current admin UI and active operational workflows.
+- Existing Instagram requirements, integrations, webhook research and migration history are POSTPONED, not cancelled. Do not delete them or remove related migrations during this phase.
+
+### Immediate technical sequence
+1. Read-only inspect current Preview application and existing product/order schema/migration history.
+2. Map existing fields/routes to the confirmed inventory and basic-order requirements.
+3. Design the smallest backward-compatible schema/API changes, including server-side admin authorization and receipt auditability.
+4. Implement and verify in Preview only. Never touch Production or MadStore.
