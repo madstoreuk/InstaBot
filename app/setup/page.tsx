@@ -4,12 +4,11 @@ import { type FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-
-const OWNER_EMAIL = "vladislavsobkovic@gmail.com";
+import { ADMIN_EMAIL } from "@/lib/admin-identity";
 
 export default function SetupPage() {
   const router = useRouter();
-  const [email, setEmail] = useState(OWNER_EMAIL);
+  const [email, setEmail] = useState(ADMIN_EMAIL);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -20,7 +19,7 @@ export default function SetupPage() {
     event.preventDefault();
     setError("");
     setMessage("");
-    if (email.trim().toLowerCase() !== OWNER_EMAIL) {
+    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
       setError("Початковий обліковий запис можна створити лише для призначеної адреси власника.");
       return;
     }
@@ -36,7 +35,7 @@ export default function SetupPage() {
     try {
       const supabase = createClient();
       const { data, error: signUpError } = await supabase.auth.signUp({
-        email: OWNER_EMAIL,
+        email: ADMIN_EMAIL,
         password,
         options: { emailRedirectTo: window.location.origin },
       });
