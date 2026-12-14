@@ -758,3 +758,18 @@ This file intentionally preserves the full product roadmap. The simple manual pr
 - Separate representative product-card photo and colour-specific photos; durable image storage if external URLs prove insufficient.
 
 For the current MVP, none of these is required to add or save a product. The current basic record remains: required name, optional notes/description, manual UAH selling price, optional photo URL and simple physical stock. Future requirements above must not be removed or treated as rejected. Resume them as additive stages after the basic register is usable and the user reprioritises them.
+
+
+
+## Current active product and inventory scope — 14 December 2026, 14:37 UTC
+The simple manual product record remains active: required name, optional notes/description, manually entered UAH selling price and optional product photo URL. Inventory is now part of the active phase:
+
+- **Physical stock:** quantity currently available in the shared shop stock.
+- **In transit to mother:** quantity ordered/being transported for the mother's receipt.
+- **In transit to aunt:** quantity ordered/being transported for the aunt's receipt.
+- Provide a simple receipt action for each destination. The administrator enters how many units arrived; that quantity is subtracted from that destination's in-transit balance and added to physical stock automatically.
+- Support partial receipt so a shipment can arrive in more than one batch.
+- Record receipt date, destination and quantity in a simple history/audit trail.
+- Do not conflate in-transit quantities with physical available stock. Do not let order fulfilment consume goods still in transit.
+
+The first release still does not require supplier scraping, AI, screenshots, variants or expected-stock-per-variant. Those remain POSTPONED. Detailed rules for corrections, damaged/lost parcels and over-receipts remain open. The previously documented hierarchical variants and other advanced product requirements remain preserved as postponed roadmap items.
