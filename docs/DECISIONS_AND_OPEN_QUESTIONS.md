@@ -381,3 +381,19 @@ The first usable MVP is simplified to a manual product database that gradually r
 - Confirm whether the basic product list needs search/filter in the first usable version.
 
 The 14 December decision supersedes earlier product-intake requirements wherever they make AI/screenshots or complex variants mandatory for the initial MVP. Security audit work remains separate and active.
+
+
+
+## Roadmap preservation decision — 14 December 2026
+
+The user clarified that simplifying the first release must **not delete or discard anything from the project documents**. Previously discussed capabilities remain on the roadmap with status **POSTPONED**, not cancelled. Preserve the detailed requirements and technical research already recorded; do not rewrite history as though those decisions never happened.
+
+Current active scope: simple manual product register (name, optional notes/description, manual UAH price, optional photo URL, simple physical stock), plus security/API audit and Preview verification.
+
+Postponed groups:
+- Product expansion: supplier sources/links (AliExpress, Temu, own product), OpenAI Vision screenshot/OCR and product-fact extraction, product image storage, hierarchical colour/size variants, expected stock, receiving stock, sales actions and stock-movement history.
+- Orders and operations: customer order form, orders/order items, payment verification, deposits, returns, delivery carrier, dispatch, tracking and message templates.
+- Instagram/customer communication: comments and Direct webhook processing, notifications/push, activity/order matching, customer bot, auto-replies and Direct inbox.
+- Other/final-stage work: OLX separation/integration, mandatory Passkey and Production auth hardening, hosting migration and paid infrastructure.
+
+“Postponed” means keep the requirement and revisit when the basic register is stable or the user explicitly reprioritises it. Do not delete code, migrations, docs or historical notes solely because a capability is postponed. Any cleanup must be separately scoped and dependency-checked.
