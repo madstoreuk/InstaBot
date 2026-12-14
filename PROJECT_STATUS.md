@@ -791,3 +791,17 @@ The active admin is now a small internal shop-operations system, not merely a pr
 
 ### Next technical step
 Inspect current Preview code, product/order schema, migrations and authorization boundaries read-only; map what can be reused for the new stock-in-transit and basic order workflows. No schema change until compatibility and safe server-side authorization are verified. Production and MadStore remain untouched.
+
+
+## Mobile catalogue and internal order cards — 14 December 2026
+
+Confirmed direction is documented in `docs/requirements/MOBILE_CATALOG_AND_ORDER_CARDS.md`.
+
+- The workflow creates an **internal order card**, not a customer-facing cart, checkout, buyer account or CRM record. Do not label it "My Cart".
+- The mobile catalogue is both the stock view and the place to select products/variants for an order-card draft. The selected colour (and its nested size, where applicable) must show physical stock and separate in-transit balances to the two named recipients, using their actual names in the UI rather than hardcoded family labels.
+- Adding an item to the order-card draft happens directly from the selected product/variant view. No separate cart page is required.
+- Catalogue products have no fixed selling price. Each line in an internal order card receives a manually entered sale price for that particular sale; multiple products/variants and quantities are supported.
+- Preserve optional hierarchical variants (colour parent, sizes nested under colour, plus colour-only/size-only/no-variant products) and optional manually entered product facts such as material, contents and dimensions. Keep advanced fields visually unobtrusive; future screenshot/AI extraction must not be required.
+- Order cards should appear as compact mobile list items and expand inline, without navigating to a separate page. Search keys and customer details are not finalised; do not require a buyer name, Instagram handle, contact details or tracking number without further confirmation.
+- Mobile navigation placement is not decided. The previous text examples are explanatory wireframes, not approved visual design; a dedicated mobile visual-design pass is required.
+- Adding items to a draft does not change stock. Stock decrement timing remains unresolved.
