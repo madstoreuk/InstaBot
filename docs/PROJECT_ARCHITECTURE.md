@@ -203,3 +203,19 @@ A feature moves through distinct statuses: **discussing → documented/confirmed
 ### Current-state caution
 
 The architecture map above is the conceptual responsibility split. For the exact currently implemented routes, database tables, API handlers, security checks and deployment state, use the latest dated audit/continuation report and verify the relevant code/configuration before making technical changes. Do not infer implementation from this architecture document.
+
+
+## Storage strategy — Google Sheets must be evaluated, 15 December 2026
+
+**Status: confirmed user preference to investigate; implementation decision open.**
+
+The user explicitly wants Google Sheets considered wherever it can provide a simpler and sufficiently reliable way to store, calculate or review business information. Supabase must not be treated as the automatic destination for every kind of data merely because it is already used by the application.
+
+Evaluate storage by data category rather than choosing one platform for everything:
+- Core operational records (products, variants, stock, active orders and status transitions) require reliable relationships, controlled concurrent edits, authorization, auditability and atomic operations such as stock changes.
+- Money/economic operation records and derived indicators (purchase costs, average purchase price, delivery costs/average delivery cost, daily and monthly totals, ФОП vs Не ФОП totals) should be assessed for whether Google Sheets can serve as the record store, calculation layer, reporting surface or export destination.
+- Any hybrid design must identify one authoritative source for each fact, define sync direction and failure/reconciliation behavior, and avoid two editable copies drifting apart.
+
+Google Sheets is not an unlimited or constraint-free database: evaluate API quotas, spreadsheet limits, concurrent-edit behavior, permissions, service-account/OAuth setup, availability and backup/recovery. Supabase also has operational and plan limits. Compare the actual workload and required guarantees rather than assuming one is always better.
+
+No migration away from Supabase, Google Sheets connection, spreadsheet creation, API setup, schema change or code change is approved by this decision. The current Supabase implementation remains unchanged until a separate, scoped storage review is completed.
