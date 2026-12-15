@@ -86,3 +86,46 @@ Do not add mandatory customer name, Instagram handle, email, phone, address, cus
 - Product cards expand inline on the catalogue screen; compact product rows retain a useful stock summary and quick variant selection.
 - Resolved order cards are deleted, not archived. Daily financial entries remain independently.
 - The final visual design is not approved by the textual examples in discussion; it needs a dedicated mobile UI design pass.
+
+---
+
+## Visual catalogue and explicit product view/edit modes — 15 December 2026
+
+This is the latest confirmed UX direction and takes precedence over earlier wording that described the catalogue as compact rows with inline quick selectors.
+
+### Catalogue browsing
+
+- The catalogue must be a **visual grid of product cards**, not a spreadsheet-like list or table. The grid adapts to available screen width while remaining comfortable to use on a phone.
+- Each compact card should look and behave like a familiar online-shop product tile: product photo (when available), product name and concise product information. It is an internal admin catalogue, not a public storefront.
+- Do not show aggregate dashboard counters such as total published products or total in-stock products. They are misleading because stock/availability can differ by colour and size within one product and do not help the administrator's main task.
+- Do not show publication-state concepts such as "published products" in this internal catalogue. There is no public product publication workflow here.
+- Do not crowd the grid tile with inventory operation buttons, variant editors, technical labels or the full product form.
+
+### Opening a product
+
+- Tapping a product tile opens an easy-to-read **product detail view** (expanded inline on the same catalogue screen, unless a later design decision establishes a better equivalent).
+- The initial detail view is a **read/view mode**, designed for quickly understanding the product as a shopper would: photo, name, description/characteristics, price if the relevant workflow has one, and clearly organised variants.
+- Show availability/stock only at the applicable product, colour or nested size level. Do not replace this with a misleading product-wide "in stock" status.
+- The view mode must not expose the entire editable product form by default.
+
+### Explicit editing
+
+- Editing is a separate, deliberate action, such as an **Edit** button.
+- Only after the administrator chooses Edit should editable fields and save/cancel controls appear.
+- Ordinary viewing and selecting a product must never activate edit mode or display a wall of inputs.
+- Destructive or stock-changing actions must be visually distinct from normal viewing and require confirmation where accidental taps could cause a change.
+- Returning from edit mode should return to the read-only product detail view.
+
+### Remove from the current catalogue UI
+
+- Remove aggregate counts/summary tiles that do not support a concrete task (for example, total published products and total products in stock).
+- Remove development/test-oriented headings and explanatory copy from the normal administrator-facing catalogue once the test phase is complete.
+- Keep stock controls and order-card actions within the relevant product/variant context, revealed when needed rather than displayed on every grid tile.
+
+### Acceptance test
+
+1. Administrator sees a visual product grid, not a spreadsheet/list interface.
+2. Administrator taps a tile and gets a clean, readable product detail view.
+3. No editable form is visible until Edit is deliberately selected.
+4. Administrator can inspect colour/size-specific stock without a misleading aggregate availability label.
+5. Grid tiles and detail view contain no irrelevant publication totals or global in-stock counts.
