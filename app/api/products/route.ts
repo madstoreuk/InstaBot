@@ -4,7 +4,15 @@ import { requireAdminUser } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 
-async function savePrimaryImage(productId: string, imageUrl: unknown) {\n  if (typeof imageUrl !== "string" || !imageUrl.trim()) return;\n  const { error: clearError } = await supabaseAdmin.from("product_images").delete().eq("product_id", productId).eq("is_primary", true);\n  if (clearError) throw clearError;\n  const { error } = await supabaseAdmin.from("product_images").insert({ product_id: productId, image_url: imageUrl.trim(), is_primary: true, sort_order: 0 });\n  if (error) throw error;\n}\n\nasync function replaceVariants(productId: string, colors: any[], sizes: any[]) {
+async function savePrimaryImage(productId: string, imageUrl: unknown) {
+  if (typeof imageUrl !== "string" || !imageUrl.trim()) return;
+  const { error: clearError } = await supabaseAdmin.from("product_images").delete().eq("product_id", productId).eq("is_primary", true);
+  if (clearError) throw clearError;
+  const { error } = await supabaseAdmin.from("product_images").insert({ product_id: productId, image_url: imageUrl.trim(), is_primary: true, sort_order: 0 });
+  if (error) throw error;
+}
+
+async function replaceVariants(productId: string, colors: any[], sizes: any[]) {
   const safeColors = Array.isArray(colors) ? colors : [];
   const safeSizes = Array.isArray(sizes) ? sizes : [];
   const { error: deleteColorsError } = await supabaseAdmin.from("product_colors").delete().eq("product_id", productId);
