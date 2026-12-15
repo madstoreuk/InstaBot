@@ -12,7 +12,7 @@ The current priority is to design and build the admin gradually, one clearly def
 
 The mother and aunt need access to the same shop admin and shared shop records. Customer conversations currently remain manual in the existing Instagram Direct account.
 
-The customer-facing bot is postponed to a later phase, not cancelled. It is not part of the current first-phase implementation.
+There is no customer-facing chatbot in the planned product. The product is a private internal admin with an assistant/helper for the administrators; its exact tasks and UI remain to be defined. Instagram integration is a separate planned second intake stage for the same admin, not a customer-facing bot.
 
 ## 2. Project boundaries
 
@@ -117,7 +117,7 @@ The current MVP priority is the private mobile-first product admin / Excel repla
 
 Product intake uses screenshots analysed by OpenAI Vision, not supplier-page scraping. The model may extract only general product facts common to all variants. All colours, sizes, combinations, variant photos and stock are entered manually by the administrator. Never add a supplier parser, Temu browser automation, CAPTCHA bypass, proxies or paid scraping without a new explicit decision.
 
-The confirmed product source choices are AliExpress, Temu and «власний товар». The current code may lag this decision; documentation records requirements, not proof of implementation. Product images are URLs only; selling price is manual in UAH; physical and expected stock remain separate; variants are hierarchical by colour then size, or standalone sizes.
+The current supplier-source choices are AliExpress or Temu only; «власний товар» and «інший» are not selectable inventory sources. The current code may lag this decision; documentation records requirements, not proof of implementation. Product images are URLs only; selling price is manual in UAH; physical and expected stock remain separate; variants are hierarchical by colour then size, or standalone sizes.
 
 When continuing work, read the latest dated handoff report in `docs/` and treat its verification labels and open blockers as authoritative over older historical status notes. The 11 December 2026 handoff is `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`.
 
@@ -137,7 +137,7 @@ A scope reduction changes priority/status; it does **not** erase previously agre
 
 Current active delivery target: the simple manual product register only (name, optional notes, manual UAH price, optional photo URL, simple physical stock). The security/API audit and Preview verification are active supporting work.
 
-Postponed roadmap includes, without limitation: hierarchical colour/size variants; expected stock, stock receipt and stock movement history; AliExpress/Temu/own-product supplier references and product-information capture; OpenAI Vision screenshot analysis/OCR; product image storage; orders/order form; payments, deposits, returns and dispatch/tracking; Instagram comments/Direct webhooks, notifications and admin activity; customer-facing bot, automatic replies and Direct inbox; OLX; mandatory Passkey/final Production authentication; hosting migration and paid infrastructure.
+Postponed roadmap includes, without limitation: hierarchical colour/size variants; expected stock, stock receipt and stock movement history; AliExpress/Temu/own-product supplier references and product-information capture; OpenAI Vision screenshot analysis/OCR; product image storage; orders/order form; payments, deposits, returns and dispatch/tracking; Instagram comments/Direct webhooks, notifications and admin activity; internal administrator assistant (details not yet specified); OLX; mandatory Passkey/final Production authentication; hosting migration and paid infrastructure.
 
 When updating documents, preserve detailed historical decisions and requirements. Add a clear dated status note that identifies what is active, postponed, superseded or cancelled. Use **CANCELLED** only when the user explicitly cancels a capability. A later implementation stage must consult the retained requirements and re-validate current technical facts before building.
 
@@ -146,7 +146,7 @@ When updating documents, preserve detailed historical decisions and requirements
 ## Active operations scope clarification — 14 December 2026
 The current admin phase includes a simple manual product register **plus stock-in-transit and basic order recording**. For each product, show physical stock and separate in-transit quantities destined for the mother and for the aunt. Recording arrival for one destination transfers that quantity into physical stock and reduces the corresponding in-transit balance; retain an auditable receipt record. Orders should be quick to create and update, but do not invent payment/dispatch/status rules that have not been confirmed.
 
-Instagram is completely excluded from the current admin interface and active workflow. All Instagram requirements, research, code and migration history are **POSTPONED, not cancelled or deleted**. Returns are also not fully specified: preserve the requirement as OPEN pending the mother's explanation of real-world handling. Before implementation, inspect existing code/schema and security; make no blind migrations. Production and MadStore remain out of scope.
+Instagram integration is not exposed in the current manual-first release. It is the planned second intake mode for the same admin/order system. Preserve compatible Instagram requirements, research and history for that stage; do not treat this as a customer-facing chatbot. Returns are also not fully specified: preserve the requirement as OPEN pending the mother's explanation of real-world handling. Before implementation, inspect existing code/schema and security; make no blind migrations. Production and MadStore remain out of scope.
 
 
 ## Confirmed UX and Instagram-phase clarification — 15 December 2026
@@ -169,3 +169,18 @@ Instagram is completely excluded from the current admin interface and active wor
 - Never touch Production or MadStore. Do not use TinyFish.
 - Current order workflow is manual, channel-agnostic and temporary: Created → Awaiting dispatch → Sent → Delivered or Refused. Saving a tracking number moves to Sent. Resolved cards are removed only after idempotent money-register writes succeed.
 - Creating an order card must not decrement physical stock. Active commitments must be tracked separately and prevent overselling.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
