@@ -400,7 +400,7 @@ Postponed groups:
 
 
 
-## Confirmed active scope — stock in transit, orders and Instagram exclusion (14 December 2026, 14:37 UTC)
+## Historical active-scope snapshot — stock in transit and manual-first order work (14 December 2026, 14:37 UTC; Instagram timing superseded 15 December)
 
 ### Inventory in transit — confirmed requirement
 - Each product must show physical stock.
@@ -496,7 +496,7 @@ Use this section as the current decision record where older statements conflict.
 
 ## Correction — order intake roadmap is manual-first, not manual-only (15 December 2026, 17:23 UTC)
 
-A previous dated summary used wording broad enough to imply that Instagram integration and Instagram-linked order requirements were cancelled. That was not the intended decision.
+A previous dated summary used wording broad enough to imply that Instagram integration and Instagram-linked order requirements were cancelled. That was not the intended decision. Instagram is the planned second intake mode in the same admin, not a customer-facing bot.
 
 ### Confirmed product direction
 - Two order-intake modes are intended: manual administrator entry and future integration-driven intake.
@@ -511,3 +511,18 @@ A previous dated summary used wording broad enough to imply that Instagram integ
 - Mark them postponed/future, not cancelled.
 - Remove or correct only claims that they are active in the current manual-first release, or claims that future integration is permanently excluded.
 - The current Active Orders implementation remains manual-first and must not require an Instagram or OLX connection.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
