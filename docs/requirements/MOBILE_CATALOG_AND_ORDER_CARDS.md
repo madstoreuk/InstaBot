@@ -1,58 +1,53 @@
-## Confirmed follow-up — expanded product card and purchase/sales economics (15 December 2026)
+## Confirmed follow-up — product overlay and unified purchase/sales ledger (15 December 2026)
 
-### Product card opens as an overlay
+### Product card overlay and single-open rule
 
-This clarification supersedes the earlier ambiguous phrase “expanded inline on the same screen”.
+- Tapping a compact product tile opens that product's detail card as a large overlay above the catalogue, occupying almost the entire available screen.
+- The catalogue remains behind it. Other product cards may continue below the open overlay in their normal compact size/layout.
+- **Only one product card may be open at a time.** Tapping another product must not open a second overlay on top of the first.
+- Closing the open card returns it to its normal compact tile in the catalogue.
+- The overlay has a distinct surface/boundary and may scroll vertically internally when its content exceeds the available height. The overlay frame stays in place while its content scrolls.
+- Do not use a narrow side panel or small bottom sheet. Read-only detail is the default; editing remains a separate deliberate action.
 
-- Tapping a compact product tile opens that product's detail card **above the catalogue**, as a large overlay/window occupying almost the entire available screen.
-- The catalogue remains behind it and should still be perceptible at the edges/background so the user understands this is an overlay, not navigation to a separate page.
-- The overlay should have a clear boundary/surface distinct from the catalogue.
-- The overlay content may scroll vertically when it contains more information than fits on screen. The overlay frame stays in place while its content scrolls.
-- Keep a clear, easy way to close the overlay and return to the catalogue.
-- Do not turn this into a narrow side panel or a small bottom sheet. Exact animation and dimensions can be decided during UI implementation; the confirmed intent is “almost full screen, layered over the catalogue, internally scrollable”.
-- The read-only product view remains the default. Editing is entered deliberately through a separate action.
+### Product economics: one unified operations table
 
-### Product-level sales and purchase economics
+The user wants to understand approximate product margin from purchase and sale prices, without creating unnecessarily complex per-variant accounting.
 
-The product card must eventually provide useful sales and purchasing statistics, not merely a sold quantity.
+- Store purchase and sale events in **one unified durable operations/transactions table**, with an explicit operation type (at minimum purchase/incoming receipt versus sale). Do not create separate purchase and sales tables.
+- Each row represents an individual operation/event and preserves its date, product, quantity and per-unit price. Store the operation's total amount or derive it consistently from quantity × unit price. Keep the operation type explicit so purchases and sales are never confused.
+- For a purchase/receipt, enter the actual purchase cost per unit when recording that incoming purchase. Save every purchase event separately; a later delivery at a different cost must not overwrite the earlier purchase price.
+- For a sale, use the actual per-unit sale price from the saved order line. Do not introduce a fixed catalogue price.
+- The average sale price shown in the product detail is the **all-time average per one unit**, recalculated and updated whenever another sale is recorded. It is not limited to the current order/receipt.
+- The average purchase price is likewise the all-time average cost per one unit, recalculated from all recorded purchase events.
+- Both averages must be **quantity-weighted**: total amount divided by total quantity. Do not take a simple average of event prices. Example: 10 units purchased at 100 UAH and 2 units at 150 UAH produce an average unit purchase cost of 108.33 UAH.
+- Show sold/purchased quantities and the all-time average unit sale/purchase prices. An indicative unit margin can be calculated as average sale price minus average purchase price when both histories exist.
+- If there is no relevant history, show the statistic as unavailable, not as a fabricated zero.
+- This is a practical indicative gross-margin view, not net profit, tax reporting or formal accounting. Delivery, platform fees, packaging and other expenses are excluded unless separately modelled later.
 
-#### Separate transaction records
+### Product versus variant aggregation
 
-Maintain two distinct, durable transaction histories/tables:
+- **Default:** calculate purchase/sales quantities and all-time average prices at the whole-product level. Do not automatically split records or statistics by every colour and size.
+- Many variants (for example, toy colours) have effectively the same purchase and sale price. In such cases, keep one product-level economic statistic; colour/size remains relevant to physical stock but does not need separate economic accounting.
+- Split economic tracking by a variant only when there is a meaningful, material price difference (for example, a particular size costs noticeably more). Such a variant can be treated as a separate economic item for purchase/sale calculations.
+- The rule for what counts as a “material” difference and how the administrator marks/selects a separately priced variant is **not yet fully specified**. Do not invent an automatic threshold or silently force per-variant tracking. Confirm this interaction with the user before implementing variant-level economics.
+- Preserve product-wide totals where useful, even when a particular variant is tracked separately.
 
-1. **Purchases / incoming stock records** — each receipt/purchase event is stored separately. When the administrator records an incoming delivery/receipt, they enter the actual purchase cost (UAH) for the received goods, as well as quantity and the applicable product/variant. Preserve transaction date and any useful reference/notes.
-2. **Sales records** — each actual sale is stored separately with product/variant, quantity, date and the actual sale price per unit (UAH). The sale price comes from the relevant order-card line, not from a fixed catalogue price.
+### Integrity and implementation safeguards
 
-These are separate business records and must not be collapsed into the physical stock balance or into one generic table that loses the distinction between buying and selling. Inventory movements remain an operational stock ledger; purchase and sale records provide the economic history. The implementation may link them, but must not create duplicate purchase/sale events when a stock movement or order already records the same operation.
-
-#### Averages and indicative margin
-
-- Show total quantity purchased and total purchase spend, plus a **quantity-weighted average purchase price**.
-- Show total quantity sold and total sales revenue, plus a **quantity-weighted average sale price**.
-- Calculate an indicative unit margin as average sale price minus average purchase price, and an indicative margin percentage where the denominator is meaningful.
-- Do not calculate a simple average of transaction prices when quantities differ. Example: buying 10 units at 100 UAH and 2 units at 150 UAH gives a weighted average purchase cost of 108.33 UAH, not 125 UAH.
-- The relevant aggregation level should follow inventory identity: product-level for products without variants, and the applicable colour/size variant where stock and transactions are tracked at that level. Product-wide totals may additionally aggregate its variants.
-- If there is no purchase-cost history or no sales history, show the statistic as unavailable rather than inventing a zero or a margin.
-- These figures are an operational estimate of gross product margin, not full net profit, tax reporting or accounting. They do not automatically include delivery, platform fees, packaging, refunds or other expenses unless those are separately modelled later.
-- The user wants to understand approximate margin; do not present it as a tax/accounting report.
-
-#### Data integrity and implementation safeguards
-
-- Record purchase cost at the time the incoming purchase/receipt is entered. Do not overwrite old purchase costs when a later delivery has a different cost.
-- Record the actual sale price from each saved order line. Do not use a catalogue price; catalogue prices are not maintained.
-- A correction, cancellation, return or reversal must be represented explicitly and linked to the original transaction where possible. Do not silently delete historical economic events or count a cancelled order as a completed sale.
-- Before implementation, inspect the existing `inventory_movements`, order/order-line tables and `create_catalog_order` / stock RPCs. Determine exactly where stock changes are recorded and how order lines are represented.
-- The order creation transaction must remain atomic and oversell-protected. Sale statistics must be generated exactly once from the canonical sale event/order line; do not additionally count an inventory movement as a second sale if that movement is only the stock consequence of the same order.
-- Likewise, receiving stock and recording its purchase cost must not generate duplicate purchase events.
-- Design the data model so existing inventory/order history can be reconciled safely. Do not backfill unknown historical purchase costs or sale prices with guesses.
-- Keep purchase/sales histories as separate tables (or equivalent clearly separated durable records) and expose simple aggregate statistics in the product detail overlay. Detailed transaction history can be progressively disclosed rather than cluttering the first view.
+- Before implementation inspect the existing `inventory_movements`, order/order-line tables and `create_catalog_order` / stock RPCs.
+- Choose one canonical path for creating each purchase or sale operation. An order line and the inventory movement caused by that same order must not become two sale rows.
+- Likewise, receiving stock and recording its purchase cost must create one purchase operation, not duplicate records.
+- Preserve atomic order creation and oversell protection.
+- Cancellations, returns and corrections must be represented explicitly and linked to the original operation where possible. Do not silently erase history or count a cancelled order as a completed sale.
+- Do not invent historical purchase costs or sale prices when backfilling existing records.
+- Keep the economic operations ledger distinct in purpose from the inventory movement ledger, even though purchase/sale events may be linked to stock movements. Inventory movements track quantity changes; the unified operations table tracks quantity plus economic value.
 
 ### Acceptance checks
 
-1. Recording a receipt requires quantity and purchase cost for that receipt; a later receipt can have a different cost without changing the earlier record.
-2. Saving an order records each sold product/variant, quantity and actual per-unit sale price once.
-3. Weighted averages are correct when transactions have different quantities and prices.
-4. Product/variant statistics show purchased, sold, average purchase price, average sale price and indicative margin where data exists.
-5. No double-counting occurs between orders, stock movements, receipts and economic transaction records.
-6. Product detail opens as an almost full-screen overlay above the catalogue and can scroll internally.
+1. Each incoming purchase is saved as its own purchase operation with date, quantity and per-unit cost.
+2. Each completed sale is recorded once with date, quantity and actual per-unit sale price.
+3. All-time average purchase and sale prices are quantity-weighted and update after each new operation.
+4. Product-level economic aggregation is the default; variant-level aggregation is used only when a meaningful price difference is deliberately identified.
+5. The UI does not imply formal net profit or tax accounting.
+6. Only one product overlay can be open; it sits above the catalogue, allows internal scrolling, and closing it restores the compact tile.
 7. No Production resources or data are changed as part of this work.
