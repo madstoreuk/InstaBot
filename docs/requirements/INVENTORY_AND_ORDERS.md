@@ -217,3 +217,15 @@ This section is authoritative where earlier wording in this document conflicts.
 - Saving a tracking number moves the card to Sent.
 - Delivered/Refused are final actions. The temporary card is removed only after idempotent money-register resolution succeeds.
 - Test with ordinary development/Preview records; no separate test mode. Clean known test records after testing without resetting the database.
+
+
+## Final roadmap clarification — manual and integration-driven intake (15 December 2026, 17:23 UTC)
+
+The current manual workflow is the first of two intended order-intake modes, not the only mode the product will ever support.
+
+1. **Manual entry (current):** administrator creates and manages the order card. Only this mode is exposed initially.
+2. **Integration-driven intake (future):** Instagram is the first planned integration; OLX may follow later after API feasibility and separation of shop sales from personal listings/sales.
+
+Both modes must feed the same canonical order records and use identical product/variant references, active commitments, stock rules, statuses and financial resolution. Do not fork the order lifecycle by channel.
+
+Preserve valid older Instagram customer/order form, customer association, webhook/event and notification requirements as future requirements. They are postponed from current use, not cancelled. Do not expose unfinished integration UI; future controls remain hidden/disabled until implemented and enabled.
