@@ -5,9 +5,9 @@ import { requireAdminUser } from "@/lib/admin-auth";
 export const runtime = "nodejs";
 
 async function savePrimaryImage(productId: string, imageUrl: unknown) {
-  if (typeof imageUrl !== "string" || !imageUrl.trim()) return;
   const { error: clearError } = await supabaseAdmin.from("product_images").delete().eq("product_id", productId).eq("is_primary", true);
   if (clearError) throw clearError;
+  if (typeof imageUrl !== "string" || !imageUrl.trim()) return;
   const { error } = await supabaseAdmin.from("product_images").insert({ product_id: productId, image_url: imageUrl.trim(), is_primary: true, sort_order: 0 });
   if (error) throw error;
 }
@@ -82,6 +82,7 @@ export async function PATCH(request: Request) {
       updated_at: new Date().toISOString(),
     }).eq("id", body.id).select("id").single();
     if (error) throw error;
+    await savePrimaryImage(body.id, body.photo);
     await replaceVariants(body.id, body.colors, body.sizes);
     return NextResponse.json({ product: data });
   } catch (error) {
@@ -115,6 +116,7 @@ export async function POST(request: Request) {
     };
     const { data, error } = await supabaseAdmin.from("products").insert(record).select("id").single();
     if (error) throw error;
+    await savePrimaryImage(data.id, body.photo);
     await replaceVariants(data.id, body.colors, body.sizes);
     return NextResponse.json({ product: data }, { status: 201 });
   } catch (error) {
