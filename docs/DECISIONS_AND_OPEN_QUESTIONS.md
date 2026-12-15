@@ -492,3 +492,22 @@ Use this section as the current decision record where older statements conflict.
 - Permanent archive of resolved temporary order cards.
 - Physical stock decrement at order-card creation.
 - Database reset/truncate to clear test data.
+
+
+## Correction — order intake roadmap is manual-first, not manual-only (15 December 2026, 17:23 UTC)
+
+A previous dated summary used wording broad enough to imply that Instagram integration and Instagram-linked order requirements were cancelled. That was not the intended decision.
+
+### Confirmed product direction
+- Two order-intake modes are intended: manual administrator entry and future integration-driven intake.
+- Manual entry is implemented first and is the only mode exposed for initial use.
+- Instagram is the first planned integration after the manual workflow is stable.
+- OLX is later/conditional; review API feasibility and preserve strict separation between shop-product orders and personal-item sales.
+- Both modes must create/associate the same canonical order records and share one order lifecycle, stock commitment logic and money-register rules.
+- Future integration UI must remain hidden/disabled until functional and deliberately enabled.
+
+### Documentation interpretation
+- Preserve valid earlier Instagram requirements (customer/order association, customer-submitted order form where still appropriate, webhook/event intake, notifications and permitted manual handoff actions) as future-stage requirements.
+- Mark them postponed/future, not cancelled.
+- Remove or correct only claims that they are active in the current manual-first release, or claims that future integration is permanently excluded.
+- The current Active Orders implementation remains manual-first and must not require an Instagram or OLX connection.
