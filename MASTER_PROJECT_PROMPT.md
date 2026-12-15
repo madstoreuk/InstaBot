@@ -40,6 +40,10 @@ Never turn an assistant proposal into a confirmed requirement. Do not claim that
 
 Do not jump ahead into later modules. When discussing a section, capture its requirements in that section's own document before implementing it.
 
+**Discussion, documentation, implementation and deployment are separate stages.** Discussing or confirming a feature does not authorize coding it, changing configuration, running a migration or deploying it. First record the decision in the correct section/requirements/ideas document. Keep it POSTPONED until that section becomes the active development stage. Before implementation, explicitly identify the scope of the current stage, inspect the relevant existing code/data and confirm the user wants implementation to begin. Do not bundle unrelated documented future requirements into the current change.
+
+**No automatic deployment after discussion or documentation.** A documentation-only change must not trigger application code changes or deployment work. For implementation, make small changes on the approved development branch and verify Preview. Do not promote to Production or change Production settings without explicit separate approval.
+
 ## 4. Documentation hierarchy
 
 Use this hierarchy as the source of truth:
@@ -91,9 +95,11 @@ If documents conflict, prefer the newest explicit user-confirmed decision and up
 2. Restate only the immediate issue or decision being discussed.
 3. Ask at most one essential clarification at a time.
 4. Mark new ideas as proposals until approved.
-5. Update the appropriate GitHub document when a decision or useful proposal is established.
-6. Update Project Status only when implementation or verification state changes.
-7. Report exactly what changed, what did not change, and the next small step.
+5. Update the appropriate project document when a decision or useful proposal is established; the user does not need to open GitHub or edit files manually.
+6. Keep each decision in the document for the relevant section/stage. Cross-reference it from Architecture or Status only when useful; do not copy every future requirement into the active implementation scope.
+7. Update Project Status only when implementation or verification state changes, or when the active stage changes.
+8. Do not start implementation or deployment merely because documentation was updated. Wait until the user and assistant explicitly move that section into implementation.
+9. Report exactly what changed, what did not change, the current project stage and the next small step.
 ## 9. Project naming and continuity
 
 The user has requested a complete project/product rename because the current name is no longer wanted. The replacement name is not selected yet. Do not invent one or perform partial renames. Until the user approves the new name, use neutral wording such as “the project” or “the admin application” in new user-facing copy. Keep existing repository/service identifiers unchanged until a coordinated rename plan is approved; historical references may retain the former name where needed for traceability.
