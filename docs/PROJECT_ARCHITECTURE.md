@@ -237,3 +237,10 @@ Core operational records (products, variants, stock, active orders and statuses)
 For financial and product-economics records, the administrator-facing presentation is inside the website. Google Sheets remains an option to evaluate for underlying storage/calculation only; no authoritative storage decision or integration is approved yet.
 
 The product-economics comparison is a central website view with product image/name and cumulative quantities/spend/revenue plus weighted-average purchase/sale prices. An optional per-product detail action may be available from a product card, but the cross-product comparison is primary. Gross profit, gross margin and markup may be shown as clearly distinguished candidate measures for administrator review; no single percentage formula is final yet.
+
+## Implementation architecture corrections — 15 December 2026
+
+- Product and order mutations must remain server-mediated and authenticated through the existing admin-session check. Do not add direct browser writes to public Supabase tables; RLS is enabled and the inspected database currently has no public policies.
+- Operations that change multiple related records (product + image + variants; order status + inventory movement + financial-register entry + temporary-card deletion) must execute transactionally in PostgreSQL RPCs or an equivalent atomic server-side transaction. A sequence of independent HTTP/database writes is not sufficient for these workflows.
+- The active order-card workflow is channel-neutral and manual. Instagram/OLX integration is not a dependency of creating, updating or resolving an order card.
+- Preview auto-deployment is disabled for the implementation period. Git commits must not automatically queue Preview. A deliberate Preview verification run is a separate action after the slice is coherent. Production is out of scope.
