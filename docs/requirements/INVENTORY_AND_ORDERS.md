@@ -154,3 +154,10 @@ The product card is a shared catalogue record, independent of the channel that l
 - Do not describe this as tax reporting or infer tax paid/due. It is an internal operational distinction requested by the business.
 
 **Open detail:** if the prepayment and remaining payment for one order are received through different routes, the system may need to classify each actual payment separately rather than applying one label to the entire order. Do not invent a complex split-payment UI now; revisit when the payment workflow is designed with the administrators.
+
+## Product quantities versus money/economics records — clarification (15 December 2026)
+
+- Physical stock, goods in transit, and quantities associated with active order cards are operational product data. Keep these in the application's shared operational database (currently Supabase) so the product cards and colour/size selectors can show current values consistently to both administrators.
+- These live quantities are not a separate daily sales spreadsheet. Show the relevant stock/in-transit/active-order information in the product UI; do not invent a standalone visual table of sold-product quantities.
+- Product purchase/sale economics (purchase and sale events, unit prices, quantities, averages and margin) are separate from the live stock display and separate from the mother's daily money table. Their exact storage/presentation choice remains open as documented in `FINANCIAL_TRACKING.md`.
+- Do not mix product names, variants, quantities or stock balances into the daily money table. Do not mix daily money totals into the product stock selectors.
