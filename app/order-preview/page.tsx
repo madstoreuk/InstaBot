@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Size = { id: string; label: string; stock: number };
 type Color = { id: string; label: string; stock?: number; sizes?: Size[] };
@@ -15,29 +15,14 @@ type Product = {
 type Line = {
   key: string;
   productId: string;
+  colorId: string | null;
+  sizeId: string | null;
   name: string;
   variant: string;
   stockAtAdd: number;
   quantity: number;
   price: string;
 };
-
-const initialProducts: Product[] = [
-  { id: "plain", name: "Плюшевий зайчик", kind: "Без кольорів і розмірів", stock: 5 },
-  { id: "colors", name: "Ведмедик з бантиком", kind: "Кілька кольорів", colors: [
-    { id: "beige", label: "Бежевий", stock: 3 },
-    { id: "milk", label: "Молочний", stock: 2 },
-    { id: "pink", label: "Рожевий", stock: 1 },
-  ] },
-  { id: "color-size", name: "Дитяча піжама", kind: "Кольори з різними розмірами", colors: [
-    { id: "blue", label: "Блакитний", sizes: [{ id: "98", label: "98", stock: 2 }, { id: "104", label: "104", stock: 4 }] },
-    { id: "pink", label: "Рожевий", sizes: [{ id: "98", label: "98", stock: 1 }, { id: "110", label: "110", stock: 3 }] },
-    { id: "yellow", label: "Жовтий", sizes: [{ id: "98", label: "98", stock: 0 }, { id: "104", label: "104", stock: 2 }] },
-  ] },
-  { id: "sizes", name: "Дитячі капці", kind: "Тільки розміри", sizes: [
-    { id: "25", label: "25", stock: 2 }, { id: "26", label: "26", stock: 1 }, { id: "27", label: "27", stock: 3 },
-  ] },
-];
 
 function getAvailable(product: Product, colorId: string, sizeId: string) {
   if (product.colors?.length) {
@@ -50,15 +35,71 @@ function getAvailable(product: Product, colorId: string, sizeId: string) {
 }
 
 export default function OrderPreviewPage() {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [stockBusy, setStockBusy] = useState(false);
+  const [stockQuantity, setStockQuantity] = useState("1");
   const [selectedColors, setSelectedColors] = useState<Record<string, string>>({});
   const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
   const [lines, setLines] = useState<Line[]>([]);
   const [prepayment, setPrepayment] = useState("0");
   const [createdOrder, setCreatedOrder] = useState<number | null>(null);
-  const [nextOrder, setNextOrder] = useState(1048);
   const [copied, setCopied] = useState("");
   const [notice, setNotice] = useState("");
+
+  useEffect(() => { void refreshProducts(); }, []);
+
+  const refreshProducts = async () => {
+    try {
+      const response = await fetch("/api/products", { cache: "no-store" });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити товари.");
+      const mapped: Product[] = (payload.products ?? []).map((item: any) => {
+        const colors = (item.product_colors ?? []).map((color: any) => ({
+          id: color.id, label: color.name, stock: color.stock_quantity,
+          sizes: (color.product_sizes ?? []).map((size: any) => ({ id: size.id, label: size.name, stock: size.stock_quantity })),
+        }));
+        const sizes = (item.product_sizes ?? []).filter((size: any) => !size.color_id)
+          .map((size: any) => ({ id: size.id, label: size.name, stock: size.stock_quantity }));
+        const kind = colors.length ? (colors.some((color: any) => color.sizes?.length) ? "Кольори з власними розмірами" : "Кілька кольорів")
+          : sizes.length ? "Тільки розміри" : "Без кольорів і розмірів";
+        return { id: item.id, name: item.name, kind, stock: item.stock_quantity, colors, sizes };
+      });
+      setProducts(mapped);
+      setLoadError("");
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Помилка завантаження.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const applyStockMovement = async (product: Product, movementType: "receipt" | "adjustment", sign: 1 | -1) => {
+    const selected = selectionFor(product);
+    const quantity = Math.floor(Number(stockQuantity));
+    if (!Number.isSafeInteger(quantity) || quantity < 1) { setNotice("Вкажіть кількість від 1."); return; }
+    setStockBusy(true);
+    setNotice("");
+    try {
+      const response = await fetch("/api/inventory/movements", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          product_id: product.id, color_id: selected.color?.id ?? null, size_id: selected.size?.id ?? null,
+          movement_type: movementType, quantity_delta: quantity * sign,
+          note: movementType === "receipt" ? "Тестове надходження" : "Тестове ручне коригування",
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Не вдалося змінити залишок.");
+      await refreshProducts();
+      setNotice(movementType === "receipt" ? "Надходження записано, залишок оновлено." : "Коригування записано, залишок оновлено.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Помилка складської операції.");
+    } finally {
+      setStockBusy(false);
+    }
+  };
 
   const total = useMemo(() => lines.reduce((sum, line) => sum + Number(line.price || 0) * line.quantity, 0), [lines]);
   const paid = Math.max(0, Number(prepayment || 0));
@@ -83,7 +124,7 @@ export default function OrderPreviewPage() {
         if (existing.quantity >= selected.stock) { setNotice("Не можна додати більше, ніж є на складі."); return current; }
         return current.map((line) => line.key === selected.key ? { ...line, quantity: line.quantity + 1 } : line);
       }
-      return [...current, { key: selected.key, productId: product.id, name: product.name, variant: selected.variant, stockAtAdd: selected.stock, quantity: 1, price: "" }];
+      return [...current, { key: selected.key, productId: product.id, colorId: selected.color?.id ?? null, sizeId: selected.size?.id ?? null, name: product.name, variant: selected.variant, stockAtAdd: selected.stock, quantity: 1, price: "" }];
     });
   };
 
@@ -98,28 +139,31 @@ export default function OrderPreviewPage() {
   };
 
   const canCreate = lines.length > 0 && lines.every((line) => Number(line.price) > 0 && line.quantity <= line.stockAtAdd) && paid <= total;
-  const commitOrder = () => {
-    if (!canCreate) return;
-    setProducts((current) => current.map((product) => {
-      const productLines = lines.filter((line) => line.productId === product.id);
-      if (!productLines.length) return product;
-      let next = { ...product };
-      for (const line of productLines) {
-        const parts = line.key.split(":");
-        const colorId = parts[1];
-        const sizeId = parts[2];
-        if (next.colors?.length) {
-          next.colors = next.colors.map((color) => color.id !== colorId ? color : color.sizes?.length
-            ? { ...color, sizes: color.sizes.map((size) => size.id === sizeId ? { ...size, stock: Math.max(0, size.stock - line.quantity) } : size) }
-            : { ...color, stock: Math.max(0, (color.stock ?? 0) - line.quantity) });
-        } else if (next.sizes?.length) {
-          next.sizes = next.sizes.map((size) => size.id === sizeId ? { ...size, stock: Math.max(0, size.stock - line.quantity) } : size);
-        } else next.stock = Math.max(0, (next.stock ?? 0) - line.quantity);
-      }
-      return next;
-    }));
-    setCreatedOrder(nextOrder);
-    setNextOrder((value) => value + 1);
+  const commitOrder = async () => {
+    if (!canCreate || saving) return;
+    setSaving(true);
+    setNotice("");
+    try {
+      const response = await fetch("/api/orders/catalog", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prepayment: paid,
+          lines: lines.map((line) => ({
+            product_id: line.productId, color_id: line.colorId, size_id: line.sizeId,
+            product_name: line.name, variant_snapshot: line.variant,
+            unit_price: Number(line.price), quantity: line.quantity,
+          })),
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Не вдалося створити замовлення.");
+      setCreatedOrder(Number(payload.order.order_number));
+      await refreshProducts();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Помилка створення замовлення.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const resetForNext = () => { setLines([]); setPrepayment("0"); setCreatedOrder(null); setNotice(""); };
@@ -128,11 +172,11 @@ export default function OrderPreviewPage() {
     <main className="order-preview">
       <header className="preview-top"><a href="/" className="back-link">← До адмінки</a><span className="preview-tag">ТЕСТОВИЙ КАТАЛОГ · PREVIEW</span></header>
       <div className="preview-content">
-        <div className="intro"><p className="eyebrow">ПЕРЕВІРКА КАТАЛОГУ ТА ЗАМОВЛЕННЯ</p><h1>Тестові товари</h1><p>Демонстраційні дані без фотографій і без запису в базу. Перевіряємо вибір варіантів та зміну залишків.</p></div>
+        <div className="intro"><p className="eyebrow">ПЕРЕВІРКА КАТАЛОГУ ТА ЗАМОВЛЕННЯ</p><h1>Тестові товари</h1><p>Тестові записи з бази даних. Замовлення та складські операції зберігаються.</p></div>
         {createdOrder !== null ? (
           <section className="created-card">
-            <div className="created-icon">✓</div><p className="eyebrow">ДЕМО-КАРТКУ СТВОРЕНО</p><h2>Замовлення №{createdOrder}</h2>
-            <p className="created-note">Залишки вибраних товарів зменшено в цьому тестовому каталозі. Після оновлення сторінки тестові зміни скинуться.</p>
+            <div className="created-icon">✓</div><p className="eyebrow">ЗАМОВЛЕННЯ ЗАПИСАНО</p><h2>Замовлення №{createdOrder}</h2>
+            <p className="created-note">Замовлення збережене в базі, залишки списані та записані в історію складу.</p>
             <div className="copy-row"><div><span>Номер замовлення</span><strong>№{createdOrder}</strong></div><button onClick={() => copyText(String(createdOrder), "number")}>{copied === "number" ? "Скопійовано" : "Копіювати номер"}</button></div>
             <div className="copy-message"><span>Текст для покупця</span><p>Ваше замовлення №{createdOrder} прийнято. Дякуємо! 💛</p><button onClick={() => copyText(`Ваше замовлення №${createdOrder} прийнято. Дякуємо! 💛`, "message")}>{copied === "message" ? "Скопійовано" : "Копіювати текст"}</button></div>
             <button className="primary wide" onClick={resetForNext}>Перевірити наступне замовлення</button>
@@ -140,7 +184,8 @@ export default function OrderPreviewPage() {
         ) : (
           <>
             <section className="section-card">
-              <div className="section-heading"><div><h2>Каталог для тестування</h2><p>Чотири різні структури товарів</p></div><span className="step">01</span></div>
+              <div className="section-heading"><div><h2>Каталог для тестування</h2><p>Тестові товари з бази Supabase</p></div><span className="step">01</span></div>
+              {loading ? <p>Завантаження товарів…</p> : loadError ? <p className="notice">{loadError}</p> : null}
               <div className="catalogue-list">
                 {products.map((product) => {
                   const selected = selectionFor(product);
@@ -154,7 +199,7 @@ export default function OrderPreviewPage() {
                       {sizeOptions.length ? <div className="variant-block"><small>Розмір</small><div className="chips">{sizeOptions.map((item) => <button key={item.id} disabled={item.stock < 1} className={(selected.size?.id === item.id ? "chip selected " : "chip ") + (item.stock < 1 ? "unavailable" : "")} onClick={() => setSelectedSizes((old) => ({ ...old, [product.id]: item.id }))}>{item.label} <span>{item.stock}</span></button>)}</div></div> : null}
                       <small className="stock-line">Фізично є: <b>{selected.stock}</b></small>
                     </div>
-                    <button className="add-button" disabled={selected.stock < 1} onClick={() => addProduct(product)}>＋ Додати</button>
+                    <div className="product-actions"><button className="add-button" disabled={selected.stock < 1} onClick={() => addProduct(product)}>＋ Додати</button><div className="stock-actions"><input aria-label="Кількість складської операції" type="number" min="1" value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} /><button disabled={stockBusy} onClick={() => applyStockMovement(product, "receipt", 1)}>＋ Надходження</button><button disabled={stockBusy || selected.stock < Number(stockQuantity)} onClick={() => applyStockMovement(product, "adjustment", -1)}>− Коригувати</button></div></div>
                   </article>;
                 })}
               </div>
@@ -173,8 +218,8 @@ export default function OrderPreviewPage() {
               <div className="totals"><div><span>Разом</span><strong>{total.toLocaleString("uk-UA")} ₴</strong></div><div><span>Передоплата</span><strong>{paid.toLocaleString("uk-UA")} ₴</strong></div><div className="remainder"><span>Залишок до оплати</span><strong>{remainder.toLocaleString("uk-UA")} ₴</strong></div></div>
             </section>
             {notice && <p className="notice">{notice}</p>}
-            <div className="bottom-action"><div><span>Сума замовлення</span><strong>{total.toLocaleString("uk-UA")} ₴</strong></div><button className="primary" disabled={!canCreate} onClick={commitOrder}>Створити тестове замовлення</button></div>
-            <p className="prototype-note">Тестові товари: звичайний товар, кольори, кольори з різними розмірами та тільки розміри. Зміни залишків існують лише до оновлення сторінки; база даних не змінюється.</p>
+            <div className="bottom-action"><div><span>Сума замовлення</span><strong>{total.toLocaleString("uk-UA")} ₴</strong></div><button className="primary" disabled={!canCreate || saving} onClick={commitOrder}>{saving ? "Зберігаємо…" : "Створити замовлення"}</button></div>
+            <p className="prototype-note">Тестові операції записуються в базу даних. Тестові товари мають позначку [ТЕСТ] і можуть бути видалені після перевірки.</p>
           </>
         )}
       </div>
@@ -185,7 +230,7 @@ export default function OrderPreviewPage() {
         .preview-content{width:min(100% - 32px,900px);margin:0 auto;padding:28px 0}.intro{margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:1.2px;font-weight:800;color:#89899a;margin:0 0 8px}
         h1{font-size:28px;letter-spacing:-.8px;margin:0}.intro>p:last-child{font-size:13px;color:#85899b;line-height:1.5;margin:8px 0 0}
         .section-card,.created-card{background:#fff;border:1px solid #eceef4;border-radius:15px;padding:20px;margin-bottom:14px}.section-heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}.section-heading h2{font-size:16px;margin:0}.section-heading p{font-size:12px;color:#85899b;margin:5px 0 0}.step{font-size:10px;font-weight:800;color:#7257e8;background:#f0edff;border-radius:8px;padding:6px 8px}
-        .catalogue-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.catalogue-item{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #eff0f5;border-radius:12px;min-width:0}.product-placeholder{width:42px;height:42px;display:grid;place-items:center;background:#f6f4fb;border-radius:10px;font-size:20px;flex-shrink:0;color:#85899b}.product-info{min-width:0;flex:1}.product-info>strong,.product-info>span,.product-info>small{display:block}.product-info>strong{font-size:13px}.product-info>span{font-size:11px;color:#85899b;margin-top:4px}.variant-block{margin-top:10px}.variant-block>small{font-size:10px;color:#777b8b;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.chip{border:1px solid #e4e5ed;background:#fff;color:#4c5060;border-radius:8px;padding:7px 9px;font-size:11px;min-height:34px}.chip.selected{border-color:#7660df;background:#f2efff;color:#5e4ac7}.chip:disabled,.chip.unavailable{opacity:.4;text-decoration:line-through}.chip span{color:#8b8d9a;margin-left:3px}.stock-line{display:block;margin-top:10px;color:#85899b;font-size:11px}.stock-line b{color:#21966a}.add-button{border:1px solid #e3defb;background:#f7f5ff;color:#6853d3;border-radius:9px;padding:9px 10px;font-size:11px;font-weight:750;white-space:nowrap}.add-button:disabled{opacity:.35}
+        .catalogue-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.catalogue-item{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #eff0f5;border-radius:12px;min-width:0}.product-placeholder{width:42px;height:42px;display:grid;place-items:center;background:#f6f4fb;border-radius:10px;font-size:20px;flex-shrink:0;color:#85899b}.product-info{min-width:0;flex:1}.product-info>strong,.product-info>span,.product-info>small{display:block}.product-info>strong{font-size:13px}.product-info>span{font-size:11px;color:#85899b;margin-top:4px}.variant-block{margin-top:10px}.variant-block>small{font-size:10px;color:#777b8b;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.chip{border:1px solid #e4e5ed;background:#fff;color:#4c5060;border-radius:8px;padding:7px 9px;font-size:11px;min-height:34px}.chip.selected{border-color:#7660df;background:#f2efff;color:#5e4ac7}.chip:disabled,.chip.unavailable{opacity:.4;text-decoration:line-through}.chip span{color:#8b8d9a;margin-left:3px}.stock-line{display:block;margin-top:10px;color:#85899b;font-size:11px}.stock-line b{color:#21966a}.add-button{border:1px solid #e3defb;background:#f7f5ff;color:#6853d3;border-radius:9px;padding:9px 10px;font-size:11px;font-weight:750;white-space:nowrap}.add-button:disabled{opacity:.35}.product-actions{display:flex;flex-direction:column;gap:8px}.stock-actions{display:grid;gap:5px}.stock-actions input{width:58px;padding:7px;border:1px solid #e4e5ed;border-radius:7px}.stock-actions button{border:1px solid #e4e5ed;background:#fff;border-radius:7px;padding:7px;font-size:10px}.stock-actions button:disabled{opacity:.4}
         .empty-lines{padding:22px 8px;text-align:center;color:#999;font-size:12px;background:#fafafd;border-radius:10px}.order-line{padding:14px 0;border-top:1px solid #f0f0f4}.line-heading{display:flex;justify-content:space-between;gap:10px}.line-heading strong,.line-heading span{display:block}.line-heading strong{font-size:13px}.line-heading span{font-size:11px;color:#85899b;margin-top:4px}.remove{border:0;background:none;color:#b56b6b;font-size:11px}.line-fields{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:12px}.line-fields label,.payment-input{font-size:11px;color:#6f7282;font-weight:650}.line-fields input,.payment-input input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #e4e5ec;border-radius:9px;font-size:14px;color:#202438;background:#fff;min-width:0}.line-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;color:#85899b}.line-total strong{font-size:13px;color:#202438}
         .payment-input{display:block;max-width:280px}.totals{border-top:1px solid #f0f0f4;margin-top:16px;padding-top:12px;display:grid;gap:10px}.totals>div{display:flex;justify-content:space-between;font-size:12px;color:#85899b}.totals strong{color:#202438;font-size:13px}.totals .remainder{padding-top:10px;border-top:1px dashed #e6e6ed;color:#202438;font-weight:700}
         .bottom-action{position:sticky;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e8e8ef;box-shadow:0 8px 28px #20243812;border-radius:14px;padding:13px 16px;margin-top:16px}.bottom-action span,.bottom-action strong{display:block}.bottom-action span{font-size:10px;color:#85899b}.bottom-action strong{font-size:17px;margin-top:3px}.primary{border:0;border-radius:10px;background:#7257e8;color:#fff;padding:14px 18px;font-size:12px;font-weight:750}.primary:disabled{opacity:.4;cursor:not-allowed}.wide{width:100%;margin-top:16px}.notice{padding:10px 12px;background:#fff5e9;border-radius:9px;color:#95601d;font-size:12px}
