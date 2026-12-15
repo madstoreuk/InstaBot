@@ -448,3 +448,47 @@ The user wants a later-stage workflow within this same project: when Instagram i
 - It is POSTPONED because the current work is the admin foundation and core product/order workflows. Instagram integration is intentionally outside the current phase; the feature depends on the product catalogue being established and the Instagram conversation workflow being designed.
 - No automatic reply, automatic message sending or autonomous bot behaviour is implied.
 - When the Instagram integration stage begins, revisit this requirement and design the smallest possible conversation-to-product association and copy workflow.
+
+
+
+---
+
+## Authoritative current correction — Active Orders and development testing (15 December 2026)
+
+Use this section as the current decision record where older statements conflict.
+
+### Confirmed
+- The current task is to implement the complete Active Orders section and full manual order-card lifecycle.
+- Administrators create order cards manually. No customer order form is required in this stage.
+- All orders share one workflow regardless of origin. No Instagram/OLX source selector or integration.
+- Cards are temporary and are removed after successful Delivered/Refused resolution; the daily money register retains the financial record.
+- Lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused. Administrator changes statuses manually; saving a tracking number moves the card to Sent.
+- Product sale price is entered manually per order line in UAH.
+- Order card stores prepayment and calculated remaining amount.
+- FOP / Не ФОП is a simple classification, not a bank/card/account destination.
+- Creating an order card must not reduce physical stock. Active commitments are accounted separately and must prevent overselling.
+- The minimum daily money-register operations required to resolve cards are part of this stage; a full finance dashboard remains separate.
+- The app is not in live use. Ordinary development/Preview test records are acceptable; no special isolated test mode is needed. Known test records can be cleaned after testing.
+
+### Confirmed money event behavior
+- At order-card creation, record the full agreed order amount in Приход against the creation date, even if prepayment is partial.
+- Delivered does not create a second income entry.
+- Refused records the unpaid remainder (total minus prepayment) in Возврат on refusal date; the prepayment remains retained under the current described workflow.
+- Return delivery cost is recorded in Доставка возврата.
+- Financial writes must be atomic/idempotent. Remove the card only after success.
+
+### Open implementation details (not permission to invent business rules)
+- Recheck the live schema and existing records before migrations.
+- Determine the safest concurrency-safe representation of active commitments and ensure card edits/cancellations release the previous commitment correctly.
+- Confirm whether the existing order `source` column can be left as a legacy/default value or should be made nullable; do not add a customer-channel selector.
+- Implement the minimum money register schema/RPC needed by order workflow without prematurely building the full finance dashboard.
+- Confirm exact stock movement point so there is no double decrement and no physical stock decrement at card creation.
+- Reconcile the existing order RPC, which currently makes a sale movement at creation, with the new workflow.
+
+### Explicitly rejected for this stage
+- Separate isolated test mode/test database architecture.
+- Customer-facing order form.
+- Instagram/OLX integration, channel selection, Direct inbox or automated messages.
+- Permanent archive of resolved temporary order cards.
+- Physical stock decrement at order-card creation.
+- Database reset/truncate to clear test data.
