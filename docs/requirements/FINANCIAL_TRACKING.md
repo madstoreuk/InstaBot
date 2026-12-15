@@ -86,3 +86,47 @@ Do not assume that every record must live in Supabase. Equally, do not assume Go
 A hybrid arrangement may be appropriate (for example, operational records in the application database with selected reporting/ledger data in Sheets), but this is an option to evaluate, not an approved architecture. Avoid maintaining two independently editable copies of the same facts without a clear source of truth and reconciliation rules.
 
 No Google account connection, spreadsheet creation, API setup, data copy, database migration or code change is authorised by this documentation update.
+
+## Confirmed daily money table — mother's existing spreadsheet structure (15 December 2026)
+
+**Status: confirmed structure and order-event rules. This section supersedes conflicting earlier draft wording above.**
+
+The daily/monthly money view follows the mother's actual spreadsheet. It is a money-only register. Do not put product names, SKU/variant details, units purchased/sold, or stock quantities into this table.
+
+The table's structure is:
+- Day/date.
+- **Приход**.
+- **Возврат**.
+- **Расход** categories: **товар**, **реклама**, **другие расходы**.
+- A daily total for expenses.
+- Monthly view/period totals derived from the same daily money entries.
+
+Do not include a **налог** column/category in the required version of this table. The fact that a tax column appears in the photographed/current spreadsheet does not make it a requirement for this admin register. This is not tax accounting.
+
+### Order-to-money-register behavior
+
+- When an order card is created, the full agreed order amount is entered in **Приход** against the order-card creation date, even when only a partial prepayment has been received. The order card separately stores the full amount, prepayment and remaining amount.
+- If the order is delivered/collected, do not add another income entry on the delivery date. The existing income entry remains.
+- If the order is refused/cancelled, enter the unpaid remainder (full order amount minus prepayment) in **Возврат** on the refusal/cancellation date. The prepayment remains retained in the described workflow and is not included in that return amount.
+- The actual return-delivery amount paid is entered under **другие расходы** on the refusal/cancellation date, according to the agreed workflow.
+- These entries concern money amounts only. Do not add product names or sold quantities to the daily money table.
+- Register changes triggered by order creation/resolution must be safely committed and protected against duplicate entries on retries.
+
+### ФОП / Не ФОП display alongside the common register
+
+- Keep one common money table. Do not split its income, returns or expenses into separate ФОП and Не ФОП tables or replace the common totals with two category totals.
+- Preserve the ФОП / Не ФОП classification on the relevant order/money records.
+- Show the amounts passing through ФОП and Не ФОП as additional figures beside the common money table. These are supplementary indicators; the main daily/monthly money table remains combined.
+- No specific FOP, card, bank account or receiving destination selector is required.
+
+### Separate product-economics records — not the daily money table
+
+A different set of records is required for product-level economics. Keep it separate from the mother's daily money register:
+- Record each purchase operation, retaining its quantity and unit purchase price.
+- Record each sale operation, retaining its quantity and unit sale price/revenue.
+- Calculate per product across its full history: total purchase spend, total purchased quantity, total sold quantity, weighted-average purchase unit price, weighted-average sale unit price, sales revenue and the agreed indicative margin/gross result.
+- These product-level calculations are by product as a whole, not separately by colour or size.
+- Do not create a separate visual “sold products” table merely to repeat stock quantities already visible in the catalogue/product UI.
+- The user is considering whether product-economics information should be presented in a separate Google Sheet or exposed through product-card details. The final presentation and authoritative storage location remain open; do not connect Google Sheets or migrate data without a separate decision.
+
+The meaning and display of a percentage profitability/return metric (for example, margin percentage versus markup) remains open for clarification with the mother. Do not invent or label a percentage formula as confirmed.
