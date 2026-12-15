@@ -244,3 +244,37 @@ The product-economics comparison is a central website view with product image/na
 - Operations that change multiple related records (product + image + variants; order status + inventory movement + financial-register entry + temporary-card deletion) must execute transactionally in PostgreSQL RPCs or an equivalent atomic server-side transaction. A sequence of independent HTTP/database writes is not sufficient for these workflows.
 - The active order-card workflow is channel-neutral and manual. Instagram/OLX integration is not a dependency of creating, updating or resolving an order card.
 - Preview auto-deployment is disabled for the implementation period. Git commits must not automatically queue Preview. A deliberate Preview verification run is a separate action after the slice is coherent. Production is out of scope.
+
+
+
+---
+
+## Current implementation direction and order architecture — 15 December 2026
+
+This dated section supersedes older architecture passages that describe customer-submitted order forms, Instagram-linked order state, permanent order history, or channel-specific order handling as current work.
+
+### Active stage
+The current active stage is the private admin's product catalogue plus a complete manual Active Orders workflow. The app is not a public shop and is not in live operational use.
+
+### Order model
+- Administrators create temporary order cards manually.
+- One workflow applies to every order origin; no channel selector and no Instagram/OLX integration.
+- Cards select catalogue products and hierarchical variants, store quantities and manually entered UAH unit sale prices, prepayment, calculated totals/remaining balance, FOP/non-FOP classification and tracking details.
+- Lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused.
+- Saving tracking number advances to Sent.
+- Resolved cards are removed after the corresponding money-register writes succeed; the daily register is the persistent money record.
+
+### Inventory interaction
+- Card creation must not reduce physical stock.
+- Active order commitments are separate from physical and expected stock.
+- Availability and oversell prevention must be enforced server-side/database-side with concurrency safety.
+- Existing `create_catalog_order` behavior that records a sale movement at creation must be changed.
+- Current schema audit found aggregate expected quantities only; no recipient-specific in-transit ledger was found.
+
+### Minimal financial dependency
+A full finance module is not the current focus, but order completion depends on a durable, idempotent daily money-register write. Keep the register as one combined table with supplementary FOP/non-FOP totals. Follow `docs/requirements/FINANCIAL_TRACKING.md` for the agreed categories and order-event rules.
+
+### Development and Preview
+The project is not in live use. Ordinary development/Preview records are sufficient for end-to-end testing; do not build a special isolated test mode. Clean only known test records after testing. Do not reset the database.
+
+Preview auto-deployment must remain disabled for ordinary commits. Trigger a Preview deployment manually and separately only after the complete implementation stage is ready. Production and MadStore are outside scope.
