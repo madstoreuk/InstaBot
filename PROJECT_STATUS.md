@@ -833,3 +833,18 @@ Key corrections to earlier tentative notes:
 - Instagram conversation/product linking is POSTPONED specifically to the later Instagram integration stage. It is not part of the current admin foundation and is not implemented.
 
 These are confirmed requirements, not implementation claims. Current code/UI still needs inspection and then a small Preview-only implementation/test sequence. Production and MadStore remain untouched.
+
+## Current implementation scope — 15 December 2026
+
+**Active first scope: product catalogue and product management.** Work on the existing application, not a rewrite:
+- inspect and preserve the current product CRUD, database, auth and stock behavior;
+- refine the catalogue/product-card visual presentation;
+- support product create/edit and existing optional variant structure;
+- make physical stock, in-transit and active-order quantities clear in product cards/selectors;
+- keep the workspace mobile/tablet-first and visually calm, not a raw spreadsheet.
+
+**Next connected scope: manual order cards.** Implement the common manual order workflow without Instagram/OLX integrations: order lines from products/variants, per-line sale price, prepayment and remaining amount, statuses and agreed financial/stock effects. Do not expose inactive future integrations as working sections.
+
+Financial dashboard/prototype is not the first implementation task. Its requirements are documented separately.
+
+Before code changes, inspect the current Preview deployment/build and exact existing implementation. Keep all work on `feature/admin-foundation` Preview only. Do not touch Production or MadStore. No schema migration, storage migration or deployment is implied by documentation updates alone.
