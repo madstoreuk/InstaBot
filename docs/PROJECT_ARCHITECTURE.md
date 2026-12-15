@@ -219,3 +219,11 @@ Evaluate storage by data category rather than choosing one platform for everythi
 Google Sheets is not an unlimited or constraint-free database: evaluate API quotas, spreadsheet limits, concurrent-edit behavior, permissions, service-account/OAuth setup, availability and backup/recovery. Supabase also has operational and plan limits. Compare the actual workload and required guarantees rather than assuming one is always better.
 
 No migration away from Supabase, Google Sheets connection, spreadsheet creation, API setup, schema change or code change is approved by this decision. The current Supabase implementation remains unchanged until a separate, scoped storage review is completed.
+
+## On-site financial and product-economics views (15 December 2026)
+
+The administrator-facing experience for the daily money register and product-economics comparison belongs inside the web admin. Google Sheets, if chosen for any of these data groups, is an underlying storage/calculation integration, not a requirement that administrators open Sheets to view reports.
+
+For product economics, prefer evaluating a cross-product comparison/report view over making administrators open every product card separately. Product cards may show a small summary, but they do not replace a comparative view. Keep this reporting data separate from the live operational stock/variant data and from the money-only daily register.
+
+Order-card storage/retention remains an open review because the user is concerned about Supabase quotas. Inspect actual plan/usage and expected growth before deciding. Do not move active orders to Sheets or alter the temporary resolved-card lifecycle without explicit approval.
