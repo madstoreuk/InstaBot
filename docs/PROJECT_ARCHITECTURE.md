@@ -227,3 +227,13 @@ The administrator-facing experience for the daily money register and product-eco
 For product economics, prefer evaluating a cross-product comparison/report view over making administrators open every product card separately. Product cards may show a small summary, but they do not replace a comparative view. Keep this reporting data separate from the live operational stock/variant data and from the money-only daily register.
 
 Order-card storage/retention remains an open review because the user is concerned about Supabase quotas. Inspect actual plan/usage and expected growth before deciding. Do not move active orders to Sheets or alter the temporary resolved-card lifecycle without explicit approval.
+
+## Current build priority and Google Sheets boundary — 15 December 2026
+
+The current implementation priority is **product management first**: catalogue layout and product cards, product creation/editing, variants and live stock/in-transit presentation. The next related scope is manual temporary order-card creation and lifecycle. Financial reporting UI is not the current first implementation task.
+
+Core operational records (products, variants, stock, active orders and statuses) remain in the application's relational database; Google Sheets is not an approved replacement for them. Active orders must not be deleted because of age or assumed quotas. Assess actual Supabase usage and expected active-order volume before any storage change.
+
+For financial and product-economics records, the administrator-facing presentation is inside the website. Google Sheets remains an option to evaluate for underlying storage/calculation only; no authoritative storage decision or integration is approved yet.
+
+The product-economics comparison is a central website view with product image/name and cumulative quantities/spend/revenue plus weighted-average purchase/sale prices. An optional per-product detail action may be available from a product card, but the cross-product comparison is primary. Gross profit, gross margin and markup may be shown as clearly distinguished candidate measures for administrator review; no single percentage formula is final yet.
