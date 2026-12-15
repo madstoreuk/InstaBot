@@ -1,32 +1,34 @@
-# InstaBot documentation map
+# Project documentation map
 
-This folder is organised by purpose. Read the top-level project documents first; open detailed section requirements only when working on that part of the admin.
+Read current state before implementation. Dated superseding sections take precedence over older historical passages.
 
 ## Source-of-truth order
 
-1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — project rules, boundaries and collaboration approach.
-2. [Project Architecture](PROJECT_ARCHITECTURE.md) — high-level system structure.
-3. [Project Status](../PROJECT_STATUS.md) — current implementation and next step.
-4. [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed decisions and unresolved business questions.
-5. [Section requirements](requirements/README.md) — detailed scope, one admin section/stage per document.
-6. [Ideas](ideas/README.md) — proposals and later-phase concepts, not approved requirements.
-7. [Working Discussion Log](WORKING_DISCUSSION_LOG_2026-12-08.md) — historical context.
+1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — collaboration rules and hard boundaries.
+2. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
+3. [Latest continuation handoff](CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md) — current audit findings and implementation checklist.
+4. [Project Architecture](PROJECT_ARCHITECTURE.md) — system structure and boundaries.
+5. [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed decisions and unresolved implementation details.
+6. [Section requirements](requirements/README.md) — detailed acceptance requirements.
+7. [Ideas](ideas/README.md) — unapproved proposals and later-phase concepts.
+8. [Working Discussion Log](WORKING_DISCUSSION_LOG_2026-12-08.md) — historical context only.
 
-## Current requirement documents
+## Active requirement documents
 
-- [Products, source import, variants and stock](requirements/PRODUCTS_AND_VARIANTS.md)
-- [Orders, manual payments and delivery](requirements/ORDERS_PAYMENTS_AND_DELIVERY.md)
+- [Products, supplier links, AI facts, photos and hierarchical variants](requirements/PRODUCTS_AND_VARIANTS.md)
+- [Inventory and Active Orders](requirements/INVENTORY_AND_ORDERS.md)
+- [Orders, temporary cards and lifecycle](requirements/ORDERS_PAYMENTS_AND_DELIVERY.md)
+- [Daily money register and product economics](requirements/FINANCIAL_TRACKING.md)
 
-## Research and account references
+## Other records
 
-- [OLX Ukraine research](OLX_RESEARCH.md)
-- [Instagram account inspection](INSTAGRAM_ACCOUNT_INSPECTION.md)
+- [Administrator authentication](requirements/ADMIN_AUTHENTICATION.md) — Passkey gate deferred until final Production/account-creation stage.
+- [OLX research](OLX_RESEARCH.md) — later feasibility reference; no current integration.
+- [Instagram account inspection](INSTAGRAM_ACCOUNT_INSPECTION.md) — reference only; no current integration.
 
-## Document rules
+## Documentation rules
 
-- Keep high-level architecture concise; do not put every UI detail into it.
-- Give each admin section its own requirements document.
-- Keep unapproved ideas out of confirmed requirements.
-- Update Project Status when implementation state changes.
-- Update the discussion log when a meaningful decision or proposal needs a historical record.
-- When a decision changes, update the current source-of-truth document and mark the old statement as superseded.
+- Keep user-confirmed requirements separate from assistant proposals and open questions.
+- When a decision changes, update its source-of-truth document and mark older conflicting wording as superseded.
+- Update `PROJECT_STATUS.md` and affected requirements/architecture documents alongside every meaningful code change.
+- Report only verified commits, tests and deployments.
