@@ -130,3 +130,41 @@ A different set of records is required for product-level economics. Keep it sepa
 - The user is considering whether product-economics information should be presented in a separate Google Sheet or exposed through product-card details. The final presentation and authoritative storage location remain open; do not connect Google Sheets or migrate data without a separate decision.
 
 The meaning and display of a percentage profitability/return metric (for example, margin percentage versus markup) remains open for clarification with the mother. Do not invent or label a percentage formula as confirmed.
+
+## Confirmed refinement — daily money view and product-economics presentation (15 December 2026)
+
+### Daily money table categories
+
+The required on-site daily/monthly money view follows the mother's actual spreadsheet layout, with these clarified categories:
+- Date/day.
+- **Приход**.
+- **Возврат**.
+- **Расходы:** **товар**, **реклама**, **доставка возврата**, **другие расходы**.
+- Daily total expenses and monthly totals.
+
+The **доставка возврата** column replaces the former **налог** column in the required admin view. Do not include a tax column. **Другие расходы** means small operating/consumable purchases such as tape, screws and similar miscellaneous items; it is not the return-delivery category.
+
+The money table is displayed directly inside the admin website, in a clear at-a-glance view. Administrators should not need to open Google Sheets to visually inspect the register. ФОП / Не ФОП amounts remain supplementary indicators beside the one combined money table, not separate ledgers.
+
+### Product-economics comparison and presentation
+
+The product-economics records remain separate from the daily money register and from live stock balances. Retain each purchase operation's quantity and unit price, and each sale operation's quantity and unit sale price/revenue, so product-level totals and averages can be calculated over time.
+
+The user wants to compare products against one another; opening each product individually or requiring a separate Google Sheet per product would make comparison inconvenient. A central, on-site **product economics comparison view** is therefore the preferred presentation to prototype. It may show one row per product and comparable metrics such as total purchased quantity/spend, weighted-average purchase cost, sold quantity/revenue, weighted-average sale price, and gross result. The exact columns, date range behavior, and formulas still require confirmation. Do not add a standalone stock/sold-quantity table that duplicates the catalogue's live stock UI.
+
+A compact subset may later be shown in an individual product card, but the comparative view should remain available across products. Whether the underlying economics records are stored in Google Sheets or Supabase is not yet finally decided; Google Sheets is being considered as a storage/calculation source while the website remains the administrator-facing interface.
+
+### Margin terminology — not yet confirmed
+
+Distinguish these measures before implementing a percentage:
+- **Gross profit / валовая прибыль**: sales revenue minus the cost assigned to the sold units.
+- **Gross margin / валовая маржа (%)**: gross profit divided by sales revenue, multiplied by 100.
+- **Markup / наценка (%)**: gross profit divided by purchase cost, multiplied by 100.
+
+These percentages answer different questions. Do not label one simply as "доходность" or select a formula as the mother's intended metric until confirmed. The first prototype can show monetary revenue, cost and gross result, with percentage metrics left out or clearly marked as provisional.
+
+The product-level result is an indicative gross result based on recorded product costs. It is not net profit: delivery, packaging, advertising, payment fees and other overhead are not automatically allocated to each product unless separately agreed.
+
+### Website presentation versus storage
+
+The daily money register and product-economics comparison must be visible in the admin website. Google Sheets, if selected, is a possible underlying storage/calculation source only; it is not the required visual interface. No Google Sheet has been connected or created by this requirement.
