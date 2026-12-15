@@ -1,30 +1,16 @@
-# Instagram customer-facing bot — later-phase idea
+# Historical archive — customer-facing Instagram bot concepts
 
-**Status:** Postponed. Not part of the current admin-first phase.  
-**Origin:** Earlier user-approved project discussions, now deferred by the user's newer priority.
+**Status:** Historical only. A customer-facing chatbot is not part of the planned product and is not scheduled as a later phase. Do not implement or present it as a roadmap feature unless the user explicitly reopens the idea.
+**Purpose:** retain the old discussion so it is not confused with the current Instagram integration direction.
 
-Earlier discussions explored:
-- Customer comments such as “ЦІНА” triggering a private product response.
-- Product-aware answers using the central catalogue and current stock.
-- Direct questions about a product.
-- Human takeover and resuming automation.
-- Restock interest and later availability notifications.
+Earlier discussions explored customer comment triggers, automated product answers, human takeover, restock-interest notifications and automatic Direct messaging. These are historical concepts, not approved current requirements.
 
-These concepts are preserved as historical ideas only. They must not be treated as current implementation requirements or used to justify building Instagram messaging integrations now.
+## Current Instagram direction — 15 December 2026
 
-If the user reopens this topic, first verify current official Meta capabilities, account eligibility, permissions, messaging windows, cost and required manager workflow. Then create a fresh section requirements document.
+Instagram is planned as the **second intake mode for the private admin**, after manual order entry. It is an integration into the same admin and canonical order system, not a customer-facing bot. Compatible future requirements may include incoming event intake, associating a customer/conversation with an order or product, notifications to the administrator, and administrator-controlled actions such as opening the relevant Instagram destination or copying product information. Exact capabilities must be checked against official Meta APIs and permissions when this stage begins.
 
+No customer-facing chatbot, autonomous sales conversation or automatic reply behavior is implied. The administrator remains in control of customer communication unless a separate future decision explicitly changes that boundary.
 
-## Later admin workflow: associate a product with an Instagram conversation — 15 December 2026
+## Internal administrator assistant
 
-**Origin:** User idea.  
-**Status:** POSTPONED until the Instagram integration stage of this same admin project.
-
-When Instagram conversations are integrated into the admin, an administrator should be able to associate an existing product card with the customer conversation because the customer is asking about that product. The administrator can then open the associated card, find a fact such as the size, copy it and paste it into the conversation manually.
-
-This is not a separate autonomous chatbot feature:
-- no automatic replies;
-- no automatic message sending;
-- the administrator remains in control of what is sent.
-
-**Why postponed:** the current phase is the admin foundation and core product/order workflows. Instagram is intentionally not integrated yet. The workflow depends on the product catalogue being established and on the later Instagram conversation integration being designed. When that stage begins, revisit this requirement and design the simplest possible association-and-copy interaction for non-technical administrators around 50 years old.
+The product is intended to include an assistant/helper within the private admin to make the mother's and other administrators' work easier. This is distinct from the old customer-facing bot idea. Its exact tasks, interaction model and UI are not yet defined and must not be invented from this historical archive.
