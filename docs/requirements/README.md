@@ -17,13 +17,11 @@ This folder contains detailed requirements for individual admin sections and imp
 - [Administrator authentication and mandatory Passkey gate](ADMIN_AUTHENTICATION.md)
 - [Products, source import, variants and stock](PRODUCTS_AND_VARIANTS.md)
 - [Orders, manual payments and delivery](ORDERS_PAYMENTS_AND_DELIVERY.md)
+- [Inventory and shared internal order cards, including manual OLX-source orders](INVENTORY_AND_ORDERS.md)
+- [Internal money tracking, including the open FOP/receiving-account requirement](FINANCIAL_TRACKING.md)
 
-These are working records. Confirm their current status and open questions with the user before implementation.
+## OLX research
 
-## Future document slots
+- [OLX Partner API research and official documentation links](../olx/OLX_PARTNER_API_RESEARCH.md)
 
-Create these only when each topic is discussed:
-- OLX integration and personal-vs-shop separation.
-- Settings and reports.
-
-The list is an organisational guide, not approval to implement every item.
+The OLX research is preparation for a later integration stage. Manual OLX-source order entry is a requirement for the shared order-card workflow and does not depend on API access.
