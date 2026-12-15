@@ -848,3 +848,10 @@ These are confirmed requirements, not implementation claims. Current code/UI sti
 Financial dashboard/prototype is not the first implementation task. Its requirements are documented separately.
 
 Before code changes, inspect the current Preview deployment/build and exact existing implementation. Keep all work on `feature/admin-foundation` Preview only. Do not touch Production or MadStore. No schema migration, storage migration or deployment is implied by documentation updates alone.
+
+
+## Deployment workflow — 15 December 2026
+
+- Automatic Vercel Preview deployments are disabled for this project while implementation is in progress. GitHub commits must not automatically queue Preview builds.
+- Preview should be enabled and deployed only as a deliberate, separate verification step when requested/ready. Do not treat a documentation or code commit as approval to start a Preview build.
+- Production remains out of scope and must not be changed.
