@@ -188,3 +188,32 @@ Before treating the existing order code as a usable order-card workflow, address
 - Do not build separate Instagram/OLX order types or require a channel selector. This is one manual, channel-neutral card workflow.
 - Product selection and variant selection must preserve the product/colour/size identity and price snapshot on each order line.
 - Do not mark the order lifecycle complete until retry-safe Delivered and Refused transitions, card removal after successful posting, and the daily register are covered by end-to-end tests.
+
+
+
+---
+
+## Superseding stock and order-card clarification — 15 December 2026
+
+This section is authoritative where earlier wording in this document conflicts.
+
+### Inventory quantities
+- The current implemented model/audit shows aggregate expected quantity at product, colour or size level.
+- A recipient-specific ledger for goods in transit to the mother versus the aunt was **not found** in the current schema. Do not claim it exists or build against it without a separate confirmed requirement and forward migration.
+- Keep physical stock, expected incoming quantity and active-order commitments conceptually separate.
+- Physical stock is the quantity actually received. Expected quantity is not physical availability.
+
+### Active order commitments
+- Creating an order card does not decrement physical stock.
+- Active order line quantities must be visible/accounted for separately from physical stock.
+- Available-to-sell quantity must account for active commitments so administrators cannot oversell.
+- Reservation/commitment changes must be server/database validated under concurrent requests; a client-only check is insufficient.
+- Editing or cancelling a card must release/update its previous commitment; final resolution must consume/release it exactly once according to the implemented stock policy.
+- The existing `create_catalog_order` RPC currently records a sale movement during card creation. This conflicts with the confirmed behavior and must be corrected before the order flow is complete.
+
+### Manual temporary order cards
+- One manual workflow for all order origins; no source/channel selector or Instagram/OLX integration.
+- Lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused.
+- Saving a tracking number moves the card to Sent.
+- Delivered/Refused are final actions. The temporary card is removed only after idempotent money-register resolution succeeds.
+- Test with ordinary development/Preview records; no separate test mode. Clean known test records after testing without resetting the database.
