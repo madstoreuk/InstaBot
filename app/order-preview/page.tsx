@@ -139,7 +139,7 @@ export default function OrderPreviewPage() {
     catch { setCopied("error"); }
   };
 
-  const canCreate = lines.length > 0 && lines.every((line) => Number(line.price) > 0 && line.quantity <= line.stockAtAdd) && paid <= total;
+  const canCreate = lines.length > 0 && lines.every((line) => Number(line.price) > 0 && line.quantity <= line.stockAtAdd) && Number(prepayment) >= 0 && paid <= total;
   const commitOrder = async () => {
     if (!canCreate || saving) return;
     setSaving(true);
@@ -200,7 +200,7 @@ export default function OrderPreviewPage() {
                       {sizeOptions.length ? <div className="variant-block"><small>Розмір</small><div className="chips">{sizeOptions.map((item) => <button key={item.id} disabled={item.stock < 1} className={(selected.size?.id === item.id ? "chip selected " : "chip ") + (item.stock < 1 ? "unavailable" : "")} onClick={() => setSelectedSizes((old) => ({ ...old, [product.id]: item.id }))}>{item.label} <span>{item.stock}</span></button>)}</div></div> : null}
                       <small className="stock-line">Фізично є: <b>{selected.stock}</b></small>
                     </div>
-                    <div className="product-actions"><button className="add-button" disabled={selected.stock < 1} onClick={() => addProduct(product)}>＋ Додати</button><div className="stock-actions"><input aria-label="Кількість складської операції" type="number" min="1" value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} /><button disabled={stockBusy} onClick={() => applyStockMovement(product, "receipt", 1)}>＋ Надходження</button><button disabled={stockBusy || selected.stock < Number(stockQuantity)} onClick={() => applyStockMovement(product, "adjustment", -1)}>− Коригувати</button></div></div>
+                    <div className="product-actions"><button className="add-button" disabled={selected.stock < 1} onClick={() => addProduct(product)}>＋ Додати</button><div className="stock-actions"><input aria-label="Кількість складської операції" type="number" min="1" value={stockQuantity} onChange={(event) => setStockQuantity(event.target.value)} /><button disabled={stockBusy} onClick={() => applyStockMovement(product, "receipt", 1)}>＋ Надходження</button><button disabled={stockBusy} onClick={() => applyStockMovement(product, "adjustment", 1)}>＋ Коригувати</button><button disabled={stockBusy || selected.stock < Number(stockQuantity)} onClick={() => applyStockMovement(product, "adjustment", -1)}>− Коригувати</button></div></div>
                   </article>;
                 })}
               </div>
