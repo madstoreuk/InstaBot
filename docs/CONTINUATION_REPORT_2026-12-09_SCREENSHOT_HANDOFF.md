@@ -50,3 +50,27 @@ A later idea for the admin (not the current MVP and not an autonomous chatbot):
 - No automatic replies or automatic message sending are implied.
 - UX priority: extremely simple, minimal and intuitive for non-technical administrators around 50 years old. Avoid clutter, complex controls and unnecessary steps.
 - Conversation integration and exact interaction remain future design work. Do not implement this now.
+
+
+## 13. Confirmed full-screen navigation and future Instagram conversation workflow — 15 December 2026
+
+### Current admin UX
+- Products must use the full available workspace on phone/tablet.
+- No permanent left sidebar beside the product area. It makes the tablet workspace too narrow.
+- Navigation is collapsed/hidden by default and opened through a compact menu control.
+- A drawer/overlay or compact top menu may be chosen during UI design/testing; the fixed sidebar is ruled out.
+- Keep the admin extremely simple and intuitive for non-technical administrators around 50 years old. Show only working/current sections; do not expose future Instagram Chats as a fake active module.
+- These are confirmed requirements only. Existing UI has not yet been changed or accepted against them.
+
+### Future phase: Instagram integration in the admin
+- The user's product-to-conversation idea belongs specifically to the later **Instagram integration stage of this same admin project**.
+- While handling a customer conversation in the integrated admin, the administrator can associate the existing product card being discussed with that conversation.
+- The administrator can reopen the associated product, find information (for example, size), copy it and paste it into the conversation manually.
+- This is not a standalone chatbot and does not imply automatic replies or sending.
+- It is POSTPONED because the current phase is to establish and verify the admin foundation and core product/order workflows first. The feature depends on the product catalogue and the later Instagram conversation integration being ready and designed.
+- When Instagram integration work begins, re-read this requirement and design the smallest intuitive interaction; do not build it in the current phase.
+
+### Economics display clarification
+- Keep all economics product-wide, never per colour/size.
+- Show total historical purchase spend, total sales revenue, purchased/sold quantities, weighted average purchase cost and weighted average sale price.
+- Show an indicative gross result for sold units: sales revenue minus sold quantity multiplied by the product-wide weighted average purchase cost. Clearly distinguish this estimate from total purchase spend; it is not net profit or formal accounting.
