@@ -101,3 +101,15 @@ As of this research:
 - no application code, database schema, environment variables or deployment were changed for OLX.
 
 The next step is not coding. First use the manual OLX order-source path as part of the shared order-card requirements. Return to this research during the dedicated OLX integration stage and re-check OLX's then-current official docs and approval requirements.
+
+
+## 8. Additional official FAQ findings
+
+- There is **no OLX API sandbox**. OLX recommends testing with a separate OLX account connected to the application. This is a major reason to keep manual order entry usable first and not experiment against a live personal/shop account.
+- An application can read/manage only adverts belonging to OLX accounts that explicitly connected the app through `authorization_code`; it cannot read arbitrary users' adverts.
+- Each country/site has separate API credentials. Ukraine credentials are specific to `olx.ua`.
+- The FAQ currently documents a request limit of 4,500 requests per IP address per 5 minutes; exceeding it can result in a 30-minute IP block. Re-check the current limit and polling guidance before implementation.
+- OLX app approval is reviewed and may be active or declined. The app form asks for company details, tax ID, purpose, activity area, website and contacts; the redirect URI must be HTTPS and publicly reachable.
+- The advert schema includes `advertiser_type` values `private` and `business`, and `GET /users/me` exposes `is_business`. These fields are useful for investigation but do not prove that a business account is required to use the API.
+
+Official FAQ: https://developer.olx.ua/docs/faq
