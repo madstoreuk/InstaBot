@@ -20,7 +20,7 @@ The 15 December continuation report is the immediate handoff and implementation 
 
 ## Current project direction
 
-This is a private, shared, mobile/tablet-first admin for the shop. The current priority is to complete the product catalogue and the full manual order-card workflow. The customer-facing bot, Instagram/OLX integrations, public shop, checkout and production launch are not part of this stage.
+This is a private, shared, mobile/tablet-first admin for the shop. The current priority is to complete the product catalogue and the full manual order-card workflow. The current operational mode is manual order entry. Future integration-driven order intake is part of the product roadmap: Instagram is the first planned integration; OLX is a later, conditional integration after separate feasibility/workflow review. Neither integration is exposed to administrators until implemented and enabled.
 
 The administrator UI must be very simple, calm and legible. Avoid a permanently visible sidebar that consumes phone/tablet workspace width. Show only usable sections. Use neutral role wording such as «администратор»; do not put family roles in the UI.
 
@@ -52,7 +52,10 @@ The administrator UI must be very simple, calm and legible. Avoid a permanently 
 
 ## Confirmed current order workflow
 
-- One manual order-card workflow for every customer origin; no Instagram/OLX channel selector or integration is required.
+- The manual order-entry mode is implemented first and uses the same shared order model intended for future integration-created orders.
+- Future Instagram integration is postponed, not cancelled; plan it as the first integration-driven intake path. OLX is later/conditional and requires its own feasibility and shop-vs-personal-sales separation.
+- Do not show unfinished integration screens/actions to administrators. Future integration code/configuration may be developed separately and kept hidden/disabled until ready.
+- Do not require a channel selector in the manual workflow.
 - An order card contains selected catalogue products/variants, quantities, manually entered UAH unit prices, total, prepayment and calculated remaining amount.
 - Temporary active statuses: **Created → Awaiting dispatch → Sent → Delivered or Refused**.
 - The administrator changes statuses manually. Saving a tracking number moves the order to Sent automatically.
@@ -93,3 +96,17 @@ Implementation sequence:
 - Report only verified commits, builds, deployments and runtime behavior.
 - Preserve existing schema/data and use forward migrations/RPCs where needed.
 - Do not change Production, MadStore, or unrelated integrations.
+
+
+## Roadmap clarification — two order-intake modes (15 December 2026, 17:23 UTC)
+
+The current order system has two intended intake modes sharing one order model and one order-processing lifecycle:
+
+1. **Manual mode — implement first and use initially.** The administrator creates the order card manually after a conversation. This is the only mode exposed for current use.
+2. **Integration-driven mode — future.** Instagram is the first planned integration, so eligible incoming Instagram order/customer events can eventually create or associate records in the same admin workflow. OLX is a later, conditional integration after its API feasibility and separation of shop listings from personal sales are addressed.
+
+This is not a decision to delete old Instagram order-form, customer association, webhook, notifications or integration requirements. Preserve valid future requirements in the roadmap and their dedicated documents. Correct only wording that incorrectly presents them as active/current implementation or says they are cancelled.
+
+Future integration screens and controls must not be visible to administrators before they are functional and enabled. They may be developed behind a disabled/hidden feature boundary and released later. Do not build or expose the Instagram/OLX integration in the current manual-order stage.
+
+Both intake modes must ultimately feed the same canonical order records, product/variant references, status lifecycle, stock commitment logic and money-register behavior. Avoid separate order databases or divergent business rules.
