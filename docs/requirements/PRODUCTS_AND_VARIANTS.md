@@ -773,3 +773,11 @@ The simple manual product record remains active: required name, optional notes/d
 - Do not conflate in-transit quantities with physical available stock. Do not let order fulfilment consume goods still in transit.
 
 The first release still does not require supplier scraping, AI, screenshots, variants or expected-stock-per-variant. Those remain POSTPONED. Detailed rules for corrections, damaged/lost parcels and over-receipts remain open. The previously documented hierarchical variants and other advanced product requirements remain preserved as postponed roadmap items.
+
+## Current code/schema reconciliation — 15 December 2026
+
+- The current app/schema already contains product facts, primary product images, AliExpress/Temu source fields, hierarchical colour/size records, and product/variant physical plus aggregate expected quantities. Keep these confirmed capabilities; do not revert to a name-only product record.
+- The database currently has aggregate expected_quantity fields, but the confirmed recipient-specific in-transit workflow (mother/aunt balances, partial receipts and receipt history) is not represented in the inspected live schema. This is a real implementation gap, not a UI-only omission. Design a forward migration that preserves current quantities and records before claiming recipient-specific tracking works.
+- Product create/edit currently persists the product row, image row and variant rows in separate statements. A failure after the product row update can leave a partial save. Product save must become transaction-safe (single RPC/transaction or explicit rollback-safe service) before being called reliable.
+- The product edit form now sends the edited colour/size arrays and product photo URL; API persistence was added for the primary image. These edits are in code but have not yet been runtime-tested in Preview.
+- Keep screenshot analysis and OpenAI Vision out of the basic manual save path; a product must remain creatable/editable without an AI request.
