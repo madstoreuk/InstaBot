@@ -7,7 +7,7 @@
 
 ## 1. Confirmed direction from the user
 
-- **The bot is postponed to a later phase.** Do not build customer-facing automated conversations, automatic Instagram replies, comment-to-DM automation or bot-driven customer support as part of the current scope.
+- There is no customer-facing chatbot in the planned product. The private admin is intended to include an internal assistant/helper for administrators; exact tasks and UI remain to be defined. Manual order entry is first; Instagram integration is the planned second intake mode in the same admin/order system. Do not assume automatic replies or customer-facing bot behavior.
 - **The admin panel remains.** It is the internal working system for the shop and its managers.
 - The mother and aunt will both have access to the same admin panel and shared records.
 - Customer conversations continue manually in the existing Instagram account's Direct messages. The admin panel is not a chat client and does not need to contain customer conversations.
@@ -280,7 +280,7 @@ This is a development project and is not in live use. Use ordinary Preview/devel
 
 ## Final roadmap clarification — two intake modes (15 December 2026, 17:23 UTC)
 
-The earlier 15 December sentence saying this section supersedes all Instagram-linked/order-form requirements was too broad. **Do not treat all older Instagram requirements as deleted or cancelled.** Preserve valid customer/order association, Instagram event intake, webhook, notification and manual handoff requirements as future-stage requirements.
+The earlier 15 December sentence saying this section supersedes all Instagram-linked/order-form requirements was too broad. **Do not treat all older Instagram integration requirements as deleted or cancelled.** Preserve compatible customer/order association, Instagram event intake, webhook, notification and administrator-controlled handoff requirements for the planned second intake stage. Older customer-submitted forms and automatic-reply ideas remain historical/proposals unless separately confirmed.
 
 The intended product has two intake modes over one shared order system:
 
@@ -292,3 +292,18 @@ Both modes must use the same order records, catalogue references, status lifecyc
 Unfinished integration controls/screens must remain hidden/disabled and must not be presented as usable UI. Integration functionality can be developed separately and exposed only after it is functional and deliberately enabled.
 
 The current manual-order implementation must not depend on Instagram or OLX being connected. Conversely, keeping integrations out of the current UI does not cancel their future roadmap requirements.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
