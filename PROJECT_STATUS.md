@@ -20,7 +20,7 @@ The 15 December continuation report is the immediate handoff and implementation 
 
 ## Current project direction
 
-This is a private, shared, mobile/tablet-first admin for the shop. The current priority is to complete the product catalogue and the full manual order-card workflow. The current operational mode is manual order entry. Future integration-driven order intake is part of the product roadmap: Instagram is the first planned integration; OLX is a later, conditional integration after separate feasibility/workflow review. Neither integration is exposed to administrators until implemented and enabled.
+This is a private, shared, mobile/tablet-first admin for the shop, with an internal assistant/helper intended to make the administrators' work easier. There is no customer-facing chatbot. The current operational mode is manual order entry; Instagram is the planned second intake mode through integration into this same admin/order system. OLX is later and conditional. Future integrations remain hidden until functional and enabled.
 
 The administrator UI must be very simple, calm and legible. Avoid a permanently visible sidebar that consumes phone/tablet workspace width. Show only usable sections. Use neutral role wording such as «администратор»; do not put family roles in the UI.
 
@@ -110,3 +110,18 @@ This is not a decision to delete old Instagram order-form, customer association,
 Future integration screens and controls must not be visible to administrators before they are functional and enabled. They may be developed behind a disabled/hidden feature boundary and released later. Do not build or expose the Instagram/OLX integration in the current manual-order stage.
 
 Both intake modes must ultimately feed the same canonical order records, product/variant references, status lifecycle, stock commitment logic and money-register behavior. Avoid separate order databases or divergent business rules.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
