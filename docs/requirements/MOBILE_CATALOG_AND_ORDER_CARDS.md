@@ -24,13 +24,13 @@ The user wants to understand approximate product margin from purchase and sale p
 - If there is no relevant history, show the statistic as unavailable, not as a fabricated zero.
 - This is a practical indicative gross-margin view, not net profit, tax reporting or formal accounting. Delivery, platform fees, packaging and other expenses are excluded unless separately modelled later.
 
-### Product versus variant aggregation
+### Product-level economics only
 
-- **Default:** calculate purchase/sales quantities and all-time average prices at the whole-product level. Do not automatically split records or statistics by every colour and size.
-- Many variants (for example, toy colours) have effectively the same purchase and sale price. In such cases, keep one product-level economic statistic; colour/size remains relevant to physical stock but does not need separate economic accounting.
-- Split economic tracking by a variant only when there is a meaningful, material price difference (for example, a particular size costs noticeably more). Such a variant can be treated as a separate economic item for purchase/sale calculations.
-- The rule for what counts as a “material” difference and how the administrator marks/selects a separately priced variant is **not yet fully specified**. Do not invent an automatic threshold or silently force per-variant tracking. Confirm this interaction with the user before implementing variant-level economics.
-- Preserve product-wide totals where useful, even when a particular variant is tracked separately.
+- All purchase, sales, cost and margin statistics are calculated for the **whole product only**.
+- Do not split economic records, averages, totals or margin by colour, size or any other variant.
+- Variants remain relevant only to physical stock and fulfilment. They do not create separate economic positions.
+- Keep the economic UI simple: show total purchase spend, total sales revenue, quantities purchased/sold, average unit purchase cost, average unit sale price and an indicative gross margin/profit for the product.
+- Do not add variant-level price flags, thresholds or configuration.
 
 ### Integrity and implementation safeguards
 
@@ -47,7 +47,18 @@ The user wants to understand approximate product margin from purchase and sale p
 1. Each incoming purchase is saved as its own purchase operation with date, quantity and per-unit cost.
 2. Each completed sale is recorded once with date, quantity and actual per-unit sale price.
 3. All-time average purchase and sale prices are quantity-weighted and update after each new operation.
-4. Product-level economic aggregation is the default; variant-level aggregation is used only when a meaningful price difference is deliberately identified.
+4. All economic totals, averages and margin are product-wide; no variant-level economic tracking exists.
 5. The UI does not imply formal net profit or tax accounting.
 6. Only one product overlay can be open; it sits above the catalogue, allows internal scrolling, and closing it restores the compact tile.
 7. No Production resources or data are changed as part of this work.
+
+
+## Future idea — attach a product to an active customer conversation (not MVP)
+
+This is a later admin workflow, not an autonomous chatbot and not part of the current product-catalogue MVP.
+
+- While handling a customer's conversation, the administrator can associate/attach a relevant existing product card with that conversation to keep the product context at hand.
+- The administrator can open the attached product card during the conversation, quickly find factual product information (for example, size or material), copy the needed information and paste it into the chat manually.
+- The feature should support a quick, low-friction workflow; it must not send messages automatically.
+- The interface must be exceptionally simple and intuitive for non-technical administrators around 50 years old. Avoid dense controls, jargon, unnecessary steps and visual clutter.
+- Exact conversation integration, available product fields, and interaction details are future design work. Do not implement until the current catalogue foundation is agreed and this workflow is discussed further.
