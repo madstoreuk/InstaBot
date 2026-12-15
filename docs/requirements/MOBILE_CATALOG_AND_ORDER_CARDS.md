@@ -62,3 +62,24 @@ This is a later admin workflow, not an autonomous chatbot and not part of the cu
 - The feature should support a quick, low-friction workflow; it must not send messages automatically.
 - The interface must be exceptionally simple and intuitive for non-technical administrators around 50 years old. Avoid dense controls, jargon, unnecessary steps and visual clutter.
 - Exact conversation integration, available product fields, and interaction details are future design work. Do not implement until the current catalogue foundation is agreed and this workflow is discussed further.
+
+
+## Confirmed navigation and workspace UX — 15 December 2026
+
+- The active workspace (especially Products) should occupy the full available screen on phones and tablets.
+- Do not keep a permanently visible left sidebar beside the product workspace. On a tablet this makes the product area unnecessarily narrow.
+- Hide/collapse navigation by default. The administrator opens it with a compact menu control only when they need to switch sections.
+- The navigation may open as a slide-out drawer/overlay or as a compact top menu. The exact presentation is not yet selected; test the simplest, clearest option. The requirement is that it does not permanently consume workspace width.
+- Keep navigation minimal and intuitive. Show only sections that are currently usable; Instagram Chats/Direct is postponed until the Instagram integration stage.
+- The intended users are non-technical administrators around 50 years old. Avoid jargon, dense navigation, unnecessary buttons and visual clutter.
+
+## Product economics — simple product-wide view
+
+The product economics view should remain product-wide, with no variant breakdown. It should make these figures easy to understand:
+- total amount spent on purchasing this product across recorded purchases;
+- total sales revenue across recorded sales;
+- total quantities purchased and sold;
+- average purchase cost per unit and average sale price per unit;
+- indicative gross result/margin for the sold quantity, estimated using the product-wide weighted average purchase cost.
+
+Keep the distinction clear: total historical purchase spend is not itself profit or cost of goods sold for the units already sold. The indicative gross result for sold units is estimated as sales revenue minus (quantity sold × weighted average purchase cost). It excludes delivery, packaging, fees and other expenses, and is not formal accounting or net profit.
