@@ -1,27 +1,22 @@
 # Section and stage requirements
 
-This folder contains detailed requirements for individual admin sections and implementation stages.
+Detailed requirements for each admin section and implementation stage.
 
 ## Rules
 
-- One document per section or clearly bounded stage.
-- Do not create a full specification for a section before the user is ready to discuss it.
-- Start each document with a status: Draft, Discussing, Confirmed, In progress, Implemented or Verified.
-- Separate confirmed user requirements, assistant proposals, questions, edge cases and acceptance checks.
-- Do not mark a requirement Confirmed unless the user explicitly approves it.
-- Keep high-level architecture in `../PROJECT_ARCHITECTURE.md`; link to it rather than duplicating large passages.
-- Update the root `PROJECT_STATUS.md` when implementation progress changes.
+- One document per section or bounded implementation stage.
+- Separate confirmed requirements, implementation facts, assistant proposals, open questions and acceptance checks.
+- Do not mark a requirement Confirmed unless the user explicitly approved it.
+- Dated superseding sections take precedence over older historical text.
+- Update root `PROJECT_STATUS.md` and affected requirements/architecture documents alongside every meaningful code change.
 
-## Existing requirement records
+## Active requirements
 
-- [Administrator authentication and mandatory Passkey gate](ADMIN_AUTHENTICATION.md)
-- [Products, source import, variants and stock](PRODUCTS_AND_VARIANTS.md)
-- [Orders, manual payments and delivery](ORDERS_PAYMENTS_AND_DELIVERY.md)
-- [Inventory and shared internal order cards, including manual OLX-source orders](INVENTORY_AND_ORDERS.md)
-- [Internal money tracking, including the confirmed FOP / non-FOP classification and Google Sheets evaluation](FINANCIAL_TRACKING.md)
+- [Products, source links, AI facts, photos and hierarchical variants](PRODUCTS_AND_VARIANTS.md)
+- [Inventory and Active Orders](INVENTORY_AND_ORDERS.md)
+- [Orders, temporary cards, status lifecycle and delivery details](ORDERS_PAYMENTS_AND_DELIVERY.md)
+- [Daily money register and product economics](FINANCIAL_TRACKING.md)
 
-## OLX research
+## Deferred requirement
 
-- [OLX Partner API research and official documentation links](../olx/OLX_PARTNER_API_RESEARCH.md)
-
-The OLX research is preparation for a later integration stage. Manual OLX-source order entry is a requirement for the shared order-card workflow and does not depend on API access.
+- [Administrator authentication and mandatory Passkey gate](ADMIN_AUTHENTICATION.md) — revisit during final Production/account-creation stage; do not implement now.
