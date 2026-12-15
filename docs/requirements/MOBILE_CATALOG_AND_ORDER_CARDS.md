@@ -152,3 +152,42 @@ The first visual catalogue pass is now implemented on `feature/admin-foundation`
 - No authenticated visual/browser session has been used to claim that the mobile interface has been visually tested. Vercel Preview build status is being checked separately.
 
 This checkpoint supersedes the previous main-page row-list/editor-first UI, but does not mark the remaining inventory-recipient and order-management requirements as complete.
+
+
+## Continuation checkpoint — 15 December 2026, 12:24 UTC
+
+### User feedback: visual direction is not approved
+
+The user explicitly said the current interface still does not match the visual simplicity they want. The visual grid and product-detail sheet are an implementation attempt, **not an approved design**. Do not treat the current layout, colours, cards, sheet, labels, density or navigation as final. Do not keep adding controls to this design merely to make it feel complete.
+
+When the user returns, resume by discussing/observing the desired simplest possible interaction before making another visual redesign. Do not ask the user to explain everything in technical design language. Use a small concrete comparison or one screen at a time only if needed. Keep the user's requirement central: an extremely simple private admin app, not a feature-rich dashboard or storefront.
+
+### Verified Preview deployment
+
+- Branch: `feature/admin-foundation`
+- Latest commit at this checkpoint: `9fbea7af1e577020fec9c1d508062d3aebca1fbf`
+- Preview deployment: `https://instabot-2lj58kmlr-mad-project.vercel.app`
+- Branch alias: `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`
+- Vercel deployment ID: `dpl_8fhtM7qLYP1fWmPVMtrHJDqNVv3u`
+- Status: **READY**
+- Build log confirms successful Next.js compilation, type/lint validation, static page generation and route output.
+- Build emitted a non-blocking warning that the lockfile is missing SWC dependencies. No build failure was reported.
+- This verifies the build/deployment only. It does not verify authenticated runtime behaviour, real data mutations or mobile visual acceptance.
+
+### Important implementation gaps to preserve
+
+1. Catalogue product price is still present in the underlying product API/form even though the confirmed requirement is no fixed catalogue price. Sale price belongs only to each order-card line. Review and remove the catalogue-price dependency safely without damaging existing data.
+2. Expected stock is currently aggregate only, not separated by the two named recipients.
+3. Active-order quantities are not yet surfaced separately from physical stock.
+4. Saved order-card list/detail and lifecycle are not implemented in the new workspace.
+5. Receiving stock is not yet a recipient-specific transfer from incoming to physical stock.
+6. The current order creation API path must be checked against the atomic stock protection requirement; do not weaken its transaction/oversell safeguards.
+7. The screenshot analysis UI and supplier/source fields are not evidence that the full product import workflow has been tested.
+
+### Safe continuation rules
+
+- Continue only on `feature/admin-foundation` and Preview.
+- Do not touch Production, MadStore, or use TinyFish.
+- Preserve existing database/auth/order/inventory foundations; no rewrite from scratch.
+- Do not ask the user to test until relevant flows have been checked and the visual direction has been agreed.
+- At the next session, first read this checkpoint and the current code/status. The next priority is to understand the desired simple visual interaction, not to add more UI features.
