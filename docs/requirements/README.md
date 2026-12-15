@@ -18,7 +18,7 @@ This folder contains detailed requirements for individual admin sections and imp
 - [Products, source import, variants and stock](PRODUCTS_AND_VARIANTS.md)
 - [Orders, manual payments and delivery](ORDERS_PAYMENTS_AND_DELIVERY.md)
 - [Inventory and shared internal order cards, including manual OLX-source orders](INVENTORY_AND_ORDERS.md)
-- [Internal money tracking, including the open FOP/receiving-account requirement](FINANCIAL_TRACKING.md)
+- [Internal money tracking, including the confirmed FOP / non-FOP classification and Google Sheets evaluation](FINANCIAL_TRACKING.md)
 
 ## OLX research
 
