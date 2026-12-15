@@ -54,3 +54,27 @@ The following rules are **OPEN — NEEDS DISCUSSION WITH THE MOTHER** and must n
 - Do not automatically create financial entries from order status changes until the real workflow is agreed.
 - Preserve an audit trail for edits/deletions of money entries; exact correction permissions and audit UI remain to be designed.
 - No Production or MadStore changes.
+
+
+## Receiving account / FOP marker on order and money records — 15 December 2026
+
+**Status: requested business capability; exact field rules remain OPEN.**
+
+The user relayed a request from the shop administrator to make it clear where a customer's money is expected to arrive / has actually arrived, including whether the receiving destination is an FOP (ФОП) account.
+
+Capture this as a future requirement for the order/payment and money-tracking design:
+- An order/payment record should be able to identify the intended receiving destination (for example, a bank card/account) so the administrator can recognise where the customer should transfer money. A compact visual marker/icon in the order card may help distinguish destinations; visual treatment is not yet designed.
+- The workflow should distinguish **FOP account** from **non-FOP account** when that distinction is relevant.
+- If FOP is selected, the design may need a selector for the specific FOP. Whether there is more than one FOP to choose from, and whether selection is mandatory, are not confirmed.
+- Actual incoming amounts credited to an FOP should be recordable as actual receipts in the money register; do not infer receipt merely from an order's selected destination or an expected payment.
+- Keep intended destination, customer-reported transfer, and verified actual receipt as separate states/facts.
+
+**Open questions — do not decide by assumption:**
+- Is the field about the destination the customer should pay to, the account where money actually arrived, or both?
+- What exact receiving destinations/cards/accounts exist, and what short labels/icons should identify them?
+- Is there one FOP or more than one? If multiple, what names/identifiers should the selector show (avoid exposing full account numbers unnecessarily)?
+- Should FOP/non-FOP be mandatory for every order, or optional until the payment destination is known?
+- Does the mother need a report of total actual receipts credited specifically to FOP accounts, separate from other incoming money?
+- Does the order card show the planned destination, the actual receipt account, or both?
+
+This is an internal operational money-tracking requirement, not tax filing, tax classification or a claim about legal/tax treatment. Discuss with the administrators before implementation.
