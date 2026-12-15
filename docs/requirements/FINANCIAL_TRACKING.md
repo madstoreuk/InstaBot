@@ -168,3 +168,15 @@ The product-level result is an indicative gross result based on recorded product
 ### Website presentation versus storage
 
 The daily money register and product-economics comparison must be visible in the admin website. Google Sheets, if selected, is a possible underlying storage/calculation source only; it is not the required visual interface. No Google Sheet has been connected or created by this requirement.
+
+## Confirmed presentation refinements — 15 December 2026
+
+- The daily money register must look like a designed part of the admin website, not a raw Excel/Google Sheets embed. Preserve the familiar row-and-column structure and the mother's category layout, but use a readable, calm visual design.
+- Expense columns are **Товар**, **Реклама**, **Доставка возврата**, and **Другие расходы**. The return-delivery column replaces the old tax column. **Другие расходы** means small operating supplies such as tape, screws and similar items.
+- The full money register remains one combined table. ФОП / Не ФОП amounts are shown as supplementary figures alongside it.
+- Product economics should be available as a central cross-product comparison, with product image and product name visible so administrators can identify each row. This is a separate view from the daily money register and from live inventory.
+- Product economics are cumulative/all-time by default: total purchased quantity and total purchase spend grow with each recorded purchase; total sold quantity and total sales revenue grow with each recorded sale. Weighted-average purchase cost and weighted-average sale price are shown explicitly; they are not substitutes for cumulative totals.
+- Candidate columns for the comparison view: product image/name, total purchased quantity, total purchase spend, weighted-average purchase price, total sold quantity, total sales revenue, weighted-average sale price, and indicative gross result. Exact final visual arrangement remains for the UI design iteration.
+- An individual product card may provide an optional action to open/view that product's own economics details, but the comparative view across all products is the primary way to compare products. Do not force administrators to open cards one by one.
+- The user wants the information visually available in the admin website. Google Sheets may be evaluated as an underlying store/calculation option, but it is not the visual interface and no Google Sheets integration/storage decision is yet approved.
+- Gross profit, gross margin percentage and markup percentage remain separate candidate measures to explain/show in a separate, understandable analytics area. Do not choose one percentage formula as final until the mother confirms which concept she means. It is acceptable to prototype the alternatives clearly labelled for review.
