@@ -29,7 +29,7 @@ The user explicitly wants the assistant to complete coherent implementation stag
 - Production must not be touched.
 - MadStore must not be touched.
 - Do not use TinyFish.
-- Do not introduce Instagram/OLX integrations or channel-specific order behavior now.
+- Do not implement or expose Instagram/OLX integrations in the current manual-first stage. Instagram remains the planned second intake mode; OLX is later/conditional.
 - Preview auto-deployment is intended to be disabled. Ordinary commits (including docs commits) must not trigger Preview. A manual Preview deployment is a separate, deliberate action only after the whole implementation stage is ready.
 - Do not claim runtime readiness without an actual Preview/runtime test.
 
@@ -199,8 +199,8 @@ Complete the whole coherent stage, not just the first screen:
 ## 11. Do not do
 
 - Do not implement a special isolated test mode.
-- Do not build a public storefront, checkout, customer-facing chatbot or Instagram Direct inbox now.
-- Do not add Instagram/OLX integrations or channel selectors now.
+- Do not build a public storefront, checkout, customer-facing chatbot or customer messaging bot. No customer-facing chatbot is part of the product. The internal admin is intended to have an assistant/helper for administrators; its exact responsibilities remain to be defined.
+- Do not add Instagram/OLX integration UI or channel selectors to the current manual-first release. Instagram is the planned second intake mode in the same system; OLX is later/conditional.
 - Do not implement Passkey now; it remains deferred to final Production/account-creation stage.
 - Do not use Google Sheets as a second editable source of truth without a separate architecture decision.
 - Do not add a recipient-specific in-transit ledger based on stale earlier requirements without revisiting the current aggregate expected-stock model.
@@ -227,3 +227,18 @@ Both modes must eventually create/associate the same canonical order records and
 
 ### Documentation correction
 Older customer-submitted form and Instagram-linked requirements are not all obsolete. They remain future requirements where still valid. Only statements that present them as current/active implementation, or incorrectly say the integration is cancelled, must be corrected. The manual workflow remains useful on its own and must share the future canonical order model.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
