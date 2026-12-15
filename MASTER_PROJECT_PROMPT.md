@@ -156,3 +156,16 @@ Instagram is completely excluded from the current admin interface and active wor
 - Show only navigation destinations that are active/usable. Instagram Chats/Direct is a later integration stage, not a placeholder module in the current phase.
 - The later Instagram integration stage may let an administrator associate an existing product card with a customer's conversation, reopen the card, copy product facts (such as size) and paste them into the conversation manually. This is not an autonomous chatbot and does not imply automatic replies.
 - Keep this conversation-product workflow explicitly POSTPONED until the project reaches the Instagram integration stage. The current priority is to finish and verify the admin foundation and product/order workflows first; the later feature depends on an established product catalogue and a designed Instagram conversation integration.
+
+
+## Current execution rules — 15 December 2026
+
+- Before resuming work, read `PROJECT_STATUS.md` and the latest dated continuation report linked there. Then inspect the live branch/code/schema; do not rely on an old chat summary alone.
+- The immediate task is the complete Active Orders implementation as described in `docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md`.
+- The project is not in live use. Ordinary development/Preview order records may be used for end-to-end testing. Do not build a separate isolated test mode. Clean only known test records after testing; never reset/truncate unknown database data.
+- Complete coherent implementation stages rather than stopping after a small subtask. The user wants execution, not repeated planning or requests to restate known requirements.
+- Update `PROJECT_STATUS.md` and relevant requirements/architecture documents in the same work session as every meaningful code change.
+- Preview auto-deployment must remain disabled for ordinary code and documentation commits. Do not trigger Preview automatically. A Preview deployment is a separate deliberate action only after the whole stage is ready.
+- Never touch Production or MadStore. Do not use TinyFish.
+- Current order workflow is manual, channel-agnostic and temporary: Created → Awaiting dispatch → Sent → Delivered or Refused. Saving a tracking number moves to Sent. Resolved cards are removed only after idempotent money-register writes succeed.
+- Creating an order card must not decrement physical stock. Active commitments must be tracked separately and prevent overselling.
