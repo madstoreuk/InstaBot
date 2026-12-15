@@ -37,6 +37,7 @@ function getAvailable(product: Product, colorId: string, sizeId: string) {
 export default function OrderPreviewPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [saving, setSaving] = useState(false);
   const [stockBusy, setStockBusy] = useState(false);
   const [stockQuantity, setStockQuantity] = useState("1");
