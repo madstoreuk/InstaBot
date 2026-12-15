@@ -141,3 +141,12 @@ When updating documents, preserve detailed historical decisions and requirements
 The current admin phase includes a simple manual product register **plus stock-in-transit and basic order recording**. For each product, show physical stock and separate in-transit quantities destined for the mother and for the aunt. Recording arrival for one destination transfers that quantity into physical stock and reduces the corresponding in-transit balance; retain an auditable receipt record. Orders should be quick to create and update, but do not invent payment/dispatch/status rules that have not been confirmed.
 
 Instagram is completely excluded from the current admin interface and active workflow. All Instagram requirements, research, code and migration history are **POSTPONED, not cancelled or deleted**. Returns are also not fully specified: preserve the requirement as OPEN pending the mother's explanation of real-world handling. Before implementation, inspect existing code/schema and security; make no blind migrations. Production and MadStore remain out of scope.
+
+
+## Confirmed UX and Instagram-phase clarification — 15 December 2026
+
+- The admin must feel minimal and intuitive for non-technical administrators around 50 years old. On phones and tablets, the main work area (especially Products) should use the full available screen.
+- Do not keep a permanent left navigation sidebar beside the product workspace on tablet. Navigation should be hidden/collapsed by default and opened deliberately using a compact menu control. The exact presentation (slide-out drawer/overlay or compact top menu) remains a design choice to validate; it must not permanently consume workspace width.
+- Show only navigation destinations that are active/usable. Instagram Chats/Direct is a later integration stage, not a placeholder module in the current phase.
+- The later Instagram integration stage may let an administrator associate an existing product card with a customer's conversation, reopen the card, copy product facts (such as size) and paste them into the conversation manually. This is not an autonomous chatbot and does not imply automatic replies.
+- Keep this conversation-product workflow explicitly POSTPONED until the project reaches the Instagram integration stage. The current priority is to finish and verify the admin foundation and product/order workflows first; the later feature depends on an established product catalogue and a designed Instagram conversation integration.
