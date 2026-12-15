@@ -160,3 +160,18 @@ The current internal admin phase covers Products, Inventory and basic Orders. Pr
 Basic order recording is active, but detailed order lifecycle, payment confirmation, delivery and stock-decrement timing must be confirmed before automating those effects. Returns/refunds are an open workflow to investigate with the mother; do not assume how returned or refused goods affect stock or money.
 
 Instagram is not part of the current admin architecture/UI or active workflows. Its integrations and all previously documented requirements remain POSTPONED for a later phase. Do not remove historical code, migrations or documentation as a side effect of excluding Instagram from the current phase.
+
+
+## Minimal full-screen admin navigation — confirmed UX direction (15 December 2026)
+
+The admin's main workspace must use the available screen rather than sharing width with a permanently visible left sidebar. This is especially important on tablets, where a fixed sidebar beside Products makes the actual work area feel cramped.
+
+- Navigation is collapsed/hidden by default.
+- A compact, obvious menu control opens navigation when needed.
+- Acceptable design directions to evaluate: a slide-out drawer/overlay, or a compact top menu. The final interaction can be chosen during UI design/testing.
+- Do not keep a permanent left sidebar that consumes workspace width on phone/tablet.
+- When navigation is closed, Products (or whichever section is active) should occupy the full available screen.
+- Keep the navigation short and show only usable/current sections. Instagram Chats/Direct is a future integration stage and must not appear as a non-functional current section.
+- Overall priority: extremely simple, clear and intuitive for non-technical administrators around 50 years old; avoid clutter, decorative controls and unnecessary steps.
+
+This is a confirmed UX requirement. It does not claim the current UI has been changed or verified.
