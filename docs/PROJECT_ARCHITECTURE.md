@@ -175,3 +175,31 @@ The admin's main workspace must use the available screen rather than sharing wid
 - Overall priority: extremely simple, clear and intuitive for non-technical administrators around 50 years old; avoid clutter, decorative controls and unnecessary steps.
 
 This is a confirmed UX requirement. It does not claim the current UI has been changed or verified.
+
+
+## Architecture explained as separate layers — 15 December 2026
+
+This section is a plain-language orientation guide. It describes the intended responsibilities of the main parts; it is not a claim that every planned module is already implemented.
+
+- **Administrator interface (Next.js application):** the screens used from a phone or tablet. It displays the catalogue and operational sections and collects administrator actions.
+- **Server-side application logic (Next.js API/routes):** receives requests from the interface, checks the signed-in administrator's authorization, validates the request and performs privileged operations. Secret database credentials must remain on the server.
+- **Database and authentication (Supabase):** stores shared shop records and provides user authentication. The database is the central source of truth; the interface should not maintain separate competing copies of products, stock or orders.
+- **Source control (GitHub):** stores the application's code and project documentation, with changes tracked in branches and commits. GitHub is not the live database and is not where administrators use the application.
+- **Application hosting and Preview deployment (currently Vercel):** builds and runs the web application. Preview is the test environment for the development branch; Production is the live environment and remains protected from unapproved changes.
+- **External services/channels (future integrations):** Instagram, suppliers, delivery services and possible other sales channels connect through explicitly designed server-side integrations. They are not automatically active just because they appear in the roadmap.
+
+### Typical request flow
+
+1. An administrator opens the web application on a phone/tablet.
+2. The interface sends an action to the server-side application.
+3. The server checks the session and administrator permission, validates the action and accesses Supabase.
+4. Supabase stores or returns the shared data.
+5. The server returns the result and the interface updates what the administrator sees.
+
+### Project stage gates
+
+A feature moves through distinct statuses: **discussing → documented/confirmed → postponed or queued → active implementation → Preview verification → accepted**. A feature may remain documented for a long time without being implemented. Documentation updates do not themselves change application code, database structure, settings or deployments. Only the currently agreed stage is implemented; future-stage requirements stay in their own documents until explicitly resumed.
+
+### Current-state caution
+
+The architecture map above is the conceptual responsibility split. For the exact currently implemented routes, database tables, API handlers, security checks and deployment state, use the latest dated audit/continuation report and verify the relevant code/configuration before making technical changes. Do not infer implementation from this architecture document.
