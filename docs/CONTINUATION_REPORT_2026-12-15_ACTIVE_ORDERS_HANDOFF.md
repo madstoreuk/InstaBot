@@ -206,3 +206,24 @@ Complete the whole coherent stage, not just the first screen:
 - Do not add a recipient-specific in-transit ledger based on stale earlier requirements without revisiting the current aggregate expected-stock model.
 - Do not auto-deploy Preview after commits.
 - Do not touch Production, MadStore or unrelated services.
+
+
+## 12. Clarification: manual-first plus future integration-driven intake (15 December 2026, 17:23 UTC)
+
+A previous handoff phrase saying “do not introduce Instagram/OLX integrations” was too broad and could be misread as cancelling their future requirements. The correct decision is:
+
+### Two intake modes, one order system
+1. **Manual order entry — current implementation and initial use.** An administrator creates an order card manually. This is the only mode exposed in the current release.
+2. **Integration-driven order intake — future roadmap.** Instagram is the first planned integration. OLX is later/conditional, after separate API feasibility and shop-vs-personal-sales separation work.
+
+Both modes must eventually create/associate the same canonical order records and use the same product/variant references, statuses, stock commitments, financial rules and order-processing UI. Do not create separate Instagram and manual order databases or duplicate lifecycle rules.
+
+### UI/release boundary
+- Unfinished Instagram/OLX integration controls and screens must not be visible to administrators.
+- Integration work may be implemented separately behind hidden/disabled feature boundaries and exposed only when functional and deliberately enabled.
+- The current Active Orders stage implements manual entry only. It must not delete or invalidate future integration requirements.
+- Preserve valid future requirements for Instagram customer/order association, webhook/event intake, notifications and permitted handoff actions in their dedicated roadmap/requirements documents.
+- Instagram comes before OLX in the planned integration sequence. OLX remains conditional and requires its own review, especially distinguishing shop-product activity from personal-item sales.
+
+### Documentation correction
+Older customer-submitted form and Instagram-linked requirements are not all obsolete. They remain future requirements where still valid. Only statements that present them as current/active implementation, or incorrectly say the integration is cancelled, must be corrected. The manual workflow remains useful on its own and must share the future canonical order model.
