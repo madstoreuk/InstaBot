@@ -1,36 +1,31 @@
 # InstaBot
 
-The shared internal admin and operations system for the shop. The admin is the foundation; sections and integrations are designed gradually, one at a time.
-
-The mother and aunt currently handle customer conversations manually in Instagram Direct. The customer-facing bot is postponed to a later phase. This is not a public webshop, and no payment gateway is in the current scope.
+Private shared admin and operations workspace for the shop. The current priority is a reliable internal product catalogue and manual Active Orders workflow. This is not a public webshop.
 
 ## Start here
 
-1. [Master Project Prompt](MASTER_PROJECT_PROMPT.md) — project rules, boundaries and collaboration approach.
-2. [Project Architecture](docs/PROJECT_ARCHITECTURE.md) — high-level structure.
-3. [Project Status](PROJECT_STATUS.md) — what currently exists and the next step.
-4. [Documentation map](docs/README.md) — where decisions, requirements, research and ideas belong.
+1. [Master Project Prompt](MASTER_PROJECT_PROMPT.md) — collaboration rules and project boundaries.
+2. [Project Status](PROJECT_STATUS.md) — current state and exact next task.
+3. [Active Orders continuation handoff](docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md) — latest technical audit and implementation checklist.
+4. [Project Architecture](docs/PROJECT_ARCHITECTURE.md) — high-level architecture.
+5. [Documentation map](docs/README.md) — requirements, decisions, research and ideas.
 
-## Current requirements and research
+## Active requirements
 
+- [Products and hierarchical variants](docs/requirements/PRODUCTS_AND_VARIANTS.md)
+- [Inventory and Active Orders](docs/requirements/INVENTORY_AND_ORDERS.md)
+- [Orders, status lifecycle and delivery details](docs/requirements/ORDERS_PAYMENTS_AND_DELIVERY.md)
+- [Daily money register and product economics](docs/requirements/FINANCIAL_TRACKING.md)
 - [Decisions and open questions](docs/DECISIONS_AND_OPEN_QUESTIONS.md)
-- [Products, variants and source import](docs/requirements/PRODUCTS_AND_VARIANTS.md)
-- [Orders, manual payments and delivery](docs/requirements/ORDERS_PAYMENTS_AND_DELIVERY.md)
-- [OLX Ukraine research](docs/OLX_RESEARCH.md)
+
+## Later / deferred
+
+- [Ideas folder](docs/ideas/README.md)
+- [OLX research](docs/OLX_RESEARCH.md)
 - [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md)
+- Customer-facing bot and Instagram/OLX integrations are postponed, not part of the current implementation stage.
+- Passkey hardening remains deferred to the final Production/account-creation stage.
 
-## Ideas and history
+## Development boundaries
 
-- [Ideas folder](docs/ideas/README.md) — later-phase ideas, not approved current work.
-- [Working discussion log](docs/WORKING_DISCUSSION_LOG_2026-12-08.md) — chronological background; current decisions take precedence.
-
-## Development
-
-Work on branch `feature/admin-foundation`. Before changing code or database structure, read the Master Project Prompt, Project Architecture, Project Status and the requirements for the specific section being worked on.
-
-The existing app includes earlier bot-first prototypes. The agreed direction is to rebuild the application cleanly in controlled stages rather than extend obsolete flows. Do not delete code or database history blindly; inspect dependencies and preserve data/migration history.
-## Current continuation note — 9 December 2026
-
-The current product name is being reconsidered; a replacement has not yet been chosen. Do not treat the existing repository/service identifiers as the final product name or rename infrastructure before the user approves a new name. See [Project Status](PROJECT_STATUS.md) for the current Temu permission request, Playwright/Vercel feasibility investigation and next steps.
-
-The Temu investigation concerns permission for our own limited browser-based scraper to visit individual public product pages—not a request for Temu API access. The shop's commercial activity is in Ukraine; the developer lives in the UK and provides family technical support. No Temu request has been sent and no permission has been granted.
+Work only on `feature/admin-foundation`. Do not touch Production or MadStore. Do not use TinyFish. Preview auto-deployment must not run after ordinary commits; deploy Preview manually and separately only when a complete stage is ready for end-to-end testing. Preserve existing database records and migration history.
