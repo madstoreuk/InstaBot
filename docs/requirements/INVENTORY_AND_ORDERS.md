@@ -117,10 +117,40 @@ This section supersedes earlier tentative order/payment wording above where it c
 
 **Status: confirmed requirement; OLX API integration itself is a later stage.**
 
-- The shared internal order-card workflow must support orders originating from OLX as well as other shop channels. An OLX order belongs in the same central order system; it must not require a separate OLX-only order database or a separate order-card workflow.
-- Before any OLX API connection is available, an administrator must be able to create an order card manually and mark its source as OLX. This manual path is required so the order-card workflow can be used and tested independently of the integration.
-- The order card should retain its source/channel (at minimum distinguish OLX from Instagram and a manually entered/other source where applicable). Exact source options and labels can be finalised during order-section design.
-- The later OLX integration may reduce manual entry by importing/synchronising available OLX data. It must map incoming data into the same central order model and preserve the OLX account/ad/thread identifiers needed for traceability, subject to verified API capabilities.
-- Do not begin OLX API connection, account authorization, webhooks/polling or code changes merely because this requirement is recorded. Revisit during the OLX integration stage after the manual order-card workflow is designed and usable.
+- The same internal order-card workflow is used regardless of whether the customer conversation/order originated in Instagram, OLX or another channel.
+- The administrator must be able to create and manage the order manually without connecting Instagram or OLX.
+- A mandatory Instagram/OLX source selector is not required for the current order workflow. The card is an internal operational record, not a representation of a platform-specific order object.
+- If a future integration genuinely needs external identifiers or channel metadata, add those as integration metadata without changing the shared order-card workflow.
+- Do not begin OLX API connection, account authorization, webhooks/polling or code changes merely because this requirement is recorded. Revisit only if the user later explicitly approves an OLX integration.
 
 The detailed official API investigation is recorded in `docs/olx/OLX_PARTNER_API_RESEARCH.md`.
+
+
+## Channel-neutral order cards and payment classification — 15 December 2026
+
+**Status: confirmed direction; detailed handling of split payments remains open.**
+
+### One shared order workflow
+- The administrator uses the same order card and the same lifecycle regardless of whether the customer first contacted the shop through Instagram, OLX or another route.
+- Instagram and OLX are not separate order types and do not need separate card layouts, status systems or databases.
+- Current workflow is manual. No Instagram or OLX integration, inbox, API connection, automatic import or message automation is part of this requirement.
+- Do not require an order-source selector merely to distinguish Instagram from OLX. External channel metadata may be considered later only if an approved integration actually needs it.
+
+### Order lifecycle already agreed
+The current temporary internal order-card lifecycle remains:
+`Created` → `Awaiting dispatch` → `Sent` → `Delivered` or `Refused`.
+
+The administrator changes statuses manually. On Delivered or Refused, the applicable daily-register operation is committed safely and the temporary order card is then removed; the daily register remains. Preserve the atomic/idempotent safeguards already specified above.
+
+### Product-card handling
+The product card is a shared catalogue record, independent of the channel that led to a sale. The administrator can select the product/variant from the catalogue when composing an order. Existing product-card interaction requirements remain in force; do not create channel-specific product cards or duplicate products for Instagram and OLX.
+
+### Payment classification: FOP / non-FOP
+- Add a simple selector/marker on the order card with exactly two conceptual values: **ФОП** and **Не ФОП**.
+- This records the requested internal distinction for money that passes through the FOP route versus separately. It is not a payment destination, bank-card selector, bank-account selector or tax calculator.
+- Do not ask the administrator to choose a specific FOP, card or account. No such selector is required.
+- The daily register/report must be able to show totals separately for ФОП and Не ФОП, alongside the existing daily order and money summaries.
+- The classification should flow into the relevant daily-register entries created from the order, so the totals can be grouped correctly.
+- Do not describe this as tax reporting or infer tax paid/due. It is an internal operational distinction requested by the business.
+
+**Open detail:** if the prepayment and remaining payment for one order are received through different routes, the system may need to classify each actual payment separately rather than applying one label to the entire order. Do not invent a complex split-payment UI now; revisit when the payment workflow is designed with the administrators.
