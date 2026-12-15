@@ -71,8 +71,9 @@ export default function ProductsWorkspace() {
       const r=await fetch("/api/products",{method:old?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         ...(old?{id:old.id}:{}),name:form.name.trim(),price:0,short_description:form.description,description:form.description,
         stock_quantity:old?.stock??0,expected_quantity:old?.expected??0,supplier_url:form.supplierUrl,supplier_source:form.source,
-        product_facts:old?.facts||[],colors:old?.colors.map(c=>({id:c.id,name:c.name,imageUrl:c.imageUrl,stock:c.stock,expected:c.expected,sizes:c.sizes}))||[],
-        sizes:old?.sizes||[]
+        photo:form.photo,product_facts:analysisFacts,
+        colors:editColors.map(c=>({id:c.id,name:c.name,imageUrl:c.imageUrl,stock:c.stock,expected:c.expected,sizes:c.sizes})),
+        sizes:editSizes.map(x=>({...x}))
       })});
       const j=await r.json();if(!r.ok)throw new Error(j.error||"Не вдалося зберегти товар.");
       await load();setEditor(null);if(old){const refreshed=(await fetch("/api/products",{cache:"no-store"})).ok; if(refreshed)setSelected(null);}
