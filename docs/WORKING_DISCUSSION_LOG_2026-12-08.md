@@ -557,3 +557,32 @@ No code or database changes.
 **Согласовано:** в пользовательском интерфейсе админ-панели не использовать семейные роли и личные обращения вроде «мама» или «тётя». Использовать нейтральные рабочие обозначения: «менеджер», «администратор», «участник команды». Это относится ко всем разделам, уведомлениям, подсказкам и описаниям действий. Семейные отношения могут оставаться только во внутреннем контексте обсуждения, не в интерфейсе.
 
 **Статус:** текст раздела «Діалоги» исправлен в `app/page.tsx`; проверка остальных UI-текстов и Preview — отдельно.
+
+
+---
+
+## 18. Active Orders implementation handoff and testing clarification — 15 December 2026, 17:19 UTC
+
+### User-confirmed current direction
+- The immediate next implementation task is to build the complete Active Orders section and full manual order-card processing workflow.
+- The user is leaving and expects the next session to read the saved documentation, inspect current repository state and continue implementation without asking them to repeat the project context.
+- The project is not in live operational use. Preview is a development environment; no special isolated test-order mode or parallel test database architecture is required.
+- Create ordinary order cards/test records, exercise the actual workflow, and clean up known test records after testing. Do not reset/truncate the database or delete unknown existing data.
+- The assistant should complete a coherent stage rather than stopping after a small subtask and asking whether to continue.
+
+### Current order flow reminder
+Manual, channel-agnostic temporary cards:
+Created → Awaiting dispatch → Sent → Delivered or Refused.
+
+Tracking-number save moves the card to Sent. Order-card creation must not decrement physical stock. Active order commitments must be tracked separately and prevent overselling. Delivered/Refused resolution must write the required daily money-register operations idempotently, then remove the temporary card only after success.
+
+### Documentation
+The current source of truth and next implementation checklist are in:
+- `PROJECT_STATUS.md`
+- `docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md`
+- `docs/requirements/INVENTORY_AND_ORDERS.md`
+- `docs/requirements/ORDERS_PAYMENTS_AND_DELIVERY.md`
+- `docs/requirements/FINANCIAL_TRACKING.md`
+- `docs/PROJECT_ARCHITECTURE.md`
+
+Older order-form, Instagram-linked and permanent-history passages in this log are historical and superseded by the dated 15 December requirements above.
