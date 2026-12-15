@@ -83,3 +83,20 @@ The product economics view should remain product-wide, with no variant breakdown
 - indicative gross result/margin for the sold quantity, estimated using the product-wide weighted average purchase cost.
 
 Keep the distinction clear: total historical purchase spend is not itself profit or cost of goods sold for the units already sold. The indicative gross result for sold units is estimated as sales revenue minus (quantity sold × weighted average purchase cost). It excludes delivery, packaging, fees and other expenses, and is not formal accounting or net profit.
+
+## Product economics comparison and optional product-card detail — 15 December 2026
+
+- Provide a central product-economics comparison view in the admin website. It must identify each product using its image and name; this is important for quick visual recognition and comparison across products.
+- The view is cumulative/all-time by default and includes both cumulative quantities/spend/revenue and weighted averages:
+  - total quantity purchased;
+  - total historical purchase spend;
+  - weighted-average purchase unit price;
+  - total quantity sold;
+  - total sales revenue;
+  - weighted-average sale unit price;
+  - indicative gross result based on sold quantity and product-wide weighted-average purchase cost.
+- Keep product economics at product level, not split by colour/size.
+- Do not add a separate stock/sold-quantity operational table. Live stock and in-transit quantities already belong in the product catalogue UI.
+- From an individual product card, an optional action may open that product's economics details. This is secondary; the central comparison view is needed to compare multiple products at once.
+- A separate presentation for gross profit, gross margin percentage and markup percentage may be prototyped for the administrators to review. These are different concepts; do not silently choose one as the final requested "profitability" metric.
+- The website is the visual presentation. Whether product-economics records are stored in Supabase or Google Sheets remains an open technical decision pending a scoped comparison. Do not connect Sheets or migrate records merely because it is mentioned.
