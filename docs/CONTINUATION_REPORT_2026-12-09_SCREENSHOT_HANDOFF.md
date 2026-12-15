@@ -179,7 +179,7 @@ Relevant commits on `feature/admin-foundation`:
 
 - Verified all four test product structures and their colour/size rows.
 - Tested reversible +1/-1 manual stock movements for a plain product and a colour+size variant; stock returned to its original value and two movement-log rows were created in each test.
-- Created a persisted catalogue order №1048: one bunny at £/₴ 750 equivalent in UAH, prepayment 200, remainder 550; stock decreased from 5 to 4.
+- Created a persisted catalogue order №1048: one bunny at 750 UAH, prepayment 200, remainder 550; stock decreased from 5 to 4.
 - Tried an order quantity of 999 against the remaining bunny stock; it was rejected and no order row was created.
 - Created persisted multi-line order №1050 with four lines spanning a colour-only product, two different colours/sizes of the same pyjama product, and a size-only product. Total 2570, prepayment 500, remainder 2070. The corresponding four variant stocks decreased independently.
 - Zero-stock variant remains at 0 and is unavailable to select in the preview.
