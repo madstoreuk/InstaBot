@@ -11,7 +11,7 @@ The current goal is not to design every future feature at once. The admin will b
 
 The mother and aunt need access to the same admin and shared shop records. Customer conversations remain manual in the existing Instagram Direct account for the current phase.
 
-The customer-facing bot is postponed to a later phase, not cancelled.
+There is no customer-facing chatbot in the planned product. The internal admin is intended to include an assistant/helper for administrators; its exact tasks and UI remain to be defined.
 
 ## 2. High-level system
 
@@ -19,7 +19,7 @@ The customer-facing bot is postponed to a later phase, not cancelled.
 - **Central shop data:** products, sellable variants, shop stock, orders, payments, delivery and reports.
 - **External channels:** Instagram remains the customer-facing social channel; OLX may become another sales channel if its official API supports the required workflows.
 - **Integrations:** connect external services to the central admin/data model only when the relevant section is designed and the integration is approved.
-- **Future automation:** customer-facing bot and other automation remain deferred ideas until the admin foundation is useful and stable.
+- **Internal assistant:** a helper within the private admin is part of the product direction; its responsibilities and interaction model are still to be defined. It is not a customer-facing bot or a separate chat-bot project.
 
 This is a conceptual architecture, not a claim that every component is already implemented.
 
@@ -148,7 +148,7 @@ The 14 December MVP decision supersedes the earlier screenshot-first and complex
 
 The architecture notes below retain design work for future capabilities. Their presence does not mean they are active implementation requirements. For the first release, build only a straightforward manual product register with name, optional notes, manual UAH price, optional photo URL and simple physical stock.
 
-**POSTPONED, not deleted:** hierarchical product variants (colour/size), expected stock and receiving, stock movements/sales history, supplier source/link integrations, OpenAI Vision screenshot/OCR analysis, durable product-image storage, order form and order management, payment/deposit/return workflows, carrier dispatch/tracking, Instagram comments/Direct events and notifications, customer bot/automatic replies/Direct inbox, OLX, mandatory Passkey/final Production auth, hosting migration and paid infrastructure. Existing detailed requirements and dated technical findings remain valid historical inputs; re-check them when a capability is resumed.
+**POSTPONED, not deleted:** hierarchical product variants (colour/size), expected stock and receiving, stock movements/sales history, supplier source/link integrations, OpenAI Vision screenshot/OCR analysis, durable product-image storage, order form and order management, payment/deposit/return workflows, carrier dispatch/tracking, Instagram comments/Direct events and notifications, customer-facing chatbot (not part of the product), internal admin assistant (details to define), OLX, mandatory Passkey/final Production auth, hosting migration and paid infrastructure. Existing detailed requirements and dated technical findings remain valid historical inputs; re-check them when a capability is resumed.
 
 Do not implement future subsystems pre-emptively or remove their documented requirements during MVP simplification. Keep the core product record simple and allow later additive extensions. The current API/Supabase security audit and Preview verification remain active support work; Production remains untouched.
 
@@ -159,7 +159,7 @@ The current internal admin phase covers Products, Inventory and basic Orders. Pr
 
 Basic order recording is active, but detailed order lifecycle, payment confirmation, delivery and stock-decrement timing must be confirmed before automating those effects. Returns/refunds are an open workflow to investigate with the mother; do not assume how returned or refused goods affect stock or money.
 
-Instagram is not part of the current admin architecture/UI or active workflows. Its integrations and all previously documented requirements remain POSTPONED for a later phase. Do not remove historical code, migrations or documentation as a side effect of excluding Instagram from the current phase.
+The current release uses manual order entry only. Instagram is the planned second intake mode and will integrate with this same admin/order model; it is not exposed until implemented. Preserve compatible event, customer/conversation association, product association and notification requirements. No customer-facing chatbot is planned. Do not remove historical code, migrations or documentation as a side effect of excluding Instagram from the current phase.
 
 
 ## Minimal full-screen admin navigation — confirmed UX direction (15 December 2026)
@@ -258,7 +258,7 @@ The current active stage is the private admin's product catalogue plus a complet
 
 ### Order model
 - Administrators create temporary order cards manually.
-- One workflow applies to every order origin; no channel selector and no Instagram/OLX integration.
+- The current manual workflow has no channel selector. Instagram is the planned second intake integration; OLX is later/conditional.
 - Cards select catalogue products and hierarchical variants, store quantities and manually entered UAH unit sale prices, prepayment, calculated totals/remaining balance, FOP/non-FOP classification and tracking details.
 - Lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused.
 - Saving tracking number advances to Sent.
@@ -290,3 +290,18 @@ The system is intended to support two ways of creating/associating orders, backe
 The integration path must feed the same order records and shared lifecycle as manual entry. Product/variant references, stock commitments, status transitions and money-register behavior must not diverge by intake channel.
 
 Current admin navigation exposes only working manual functionality. Future Instagram/OLX screens and controls remain hidden/disabled until their respective integration is functional and deliberately released. Existing future Instagram requirements are preserved, not cancelled.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
