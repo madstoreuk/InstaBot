@@ -1,0 +1,144 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { SignOutButton } from "@/components/sign-out-button";
+
+type Size = { id: string; name: string; stock: number; expected: number };
+type Color = { id: string; name: string; imageUrl: string; stock: number; expected: number; sizes: Size[] };
+type Product = { id: string; name: string; photo: string; description: string; source: string; supplierUrl: string; stock: number; expected: number; colors: Color[]; sizes: Size[]; facts: {category?:string;label?:string;value?:string}[] };
+type Line = { key:string; productId:string; colorId:string|null; sizeId:string|null; name:string; variant:string; stock:number; quantity:number; price:string };
+
+const number = (v: unknown) => Math.max(0, Number(v) || 0);
+const money = (v: number) => new Intl.NumberFormat("uk-UA").format(v) + " ₴";
+
+export default function ProductsWorkspace() {
+  const [products,setProducts] = useState<Product[]>([]);
+  const [loading,setLoading] = useState(true);
+  const [error,setError] = useState("");
+  const [selected,setSelected] = useState<Product|null>(null);
+  const [selectedColors,setSelectedColors] = useState<Record<string,string>>({});
+  const [selectedSizes,setSelectedSizes] = useState<Record<string,string>>({});
+  const [editor,setEditor] = useState<"add"|"edit"|null>(null);
+  const [form,setForm] = useState({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:""});
+  const [formError,setFormError] = useState("");
+  const [busy,setBusy] = useState(false);
+  const [lines,setLines] = useState<Line[]>([]);
+  const [orderOpen,setOrderOpen] = useState(false);
+  const [prepayment,setPrepayment] = useState("0");
+  const [orderError,setOrderError] = useState("");
+  const [notice,setNotice] = useState("");
+
+  const load = async () => {
+    const r = await fetch("/api/products",{cache:"no-store"});
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || "Не вдалося завантажити товари.");
+    setProducts((j.products||[]).map((p:any)=>({
+      id:p.id,name:p.name,photo:p.product_images?.find((x:any)=>x.is_primary)?.image_url||"",
+      description:p.description||p.short_description||"",source:p.supplier_source||"AliExpress",
+      supplierUrl:p.supplier_url||"",stock:number(p.stock_quantity),expected:number(p.expected_quantity),
+      colors:(p.product_colors||[]).map((c:any)=>({id:c.id,name:c.name,imageUrl:c.image_url||"",stock:number(c.stock_quantity),expected:number(c.expected_quantity),sizes:(c.product_sizes||[]).map((s:any)=>({id:s.id,name:s.name,stock:number(s.stock_quantity),expected:number(s.expected_quantity)}))})),
+      sizes:(p.product_sizes||[]).filter((s:any)=>!s.color_id).map((s:any)=>({id:s.id,name:s.name,stock:number(s.stock_quantity),expected:number(s.expected_quantity)})),
+      facts:Array.isArray(p.product_facts)?p.product_facts:[]
+    })));
+  };
+  useEffect(()=>{load().catch(e=>setError(e.message)).finally(()=>setLoading(false));},[]);
+
+  const stockTotal = (p:Product) => p.colors.length ? p.colors.reduce((a,c)=>a+(c.sizes.length?c.sizes.reduce((x,s)=>x+s.stock,0):c.stock),0) : p.sizes.length?p.sizes.reduce((a,s)=>a+s.stock,0):p.stock;
+  const chosenColor = (p:Product) => p.colors.find(c=>c.id===selectedColors[p.id]) || p.colors[0];
+  const chosenSize = (p:Product) => {const c=chosenColor(p);const options=c?.sizes.length?c.sizes:p.sizes;return options.find(s=>s.id===selectedSizes[p.id])||options[0];};
+  const chosenStock = (p:Product) => {const c=chosenColor(p);const s=chosenSize(p);return c?.sizes.length?s?.stock??0:c?c.stock:p.sizes.length?s?.stock??0:p.stock;};
+  const variantLabel = (p:Product) => [chosenColor(p)?.name,chosenSize(p)?.name].filter(Boolean).join(" · ") || "Без варіантів";
+  const variantIds = (p:Product) => ({colorId:chosenColor(p)?.id||null,sizeId:chosenSize(p)?.id||null});
+
+  const beginAdd=()=>{setSelected(null);setForm({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:""});setFormError("");setEditor("add");};
+  const beginEdit=()=>{if(!selected)return;setForm({name:selected.name,description:selected.description,photo:selected.photo,source:selected.source,supplierUrl:selected.supplierUrl});setFormError("");setEditor("edit");};
+  const saveProduct=async()=>{
+    if(!form.name.trim()){setFormError("Вкажіть назву товару.");return;}
+    setBusy(true);setFormError("");
+    try{
+      const old=editor==="edit"?selected:null;
+      const r=await fetch("/api/products",{method:old?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        ...(old?{id:old.id}:{}),name:form.name.trim(),price:0,short_description:form.description,description:form.description,
+        stock_quantity:old?.stock??0,expected_quantity:old?.expected??0,supplier_url:form.supplierUrl,supplier_source:form.source,
+        product_facts:old?.facts||[],colors:old?.colors.map(c=>({id:c.id,name:c.name,imageUrl:c.imageUrl,stock:c.stock,expected:c.expected,sizes:c.sizes}))||[],
+        sizes:old?.sizes||[]
+      })});
+      const j=await r.json();if(!r.ok)throw new Error(j.error||"Не вдалося зберегти товар.");
+      await load();setEditor(null);if(old){const refreshed=(await fetch("/api/products",{cache:"no-store"})).ok; if(refreshed)setSelected(null);}
+      setNotice("Товар збережено.");
+    }catch(e){setFormError(e instanceof Error?e.message:"Помилка збереження.");}finally{setBusy(false);}
+  };
+
+  const addLine=(p:Product)=>{
+    const stock=chosenStock(p);if(stock<1){setOrderError("Цього варіанта немає в наявності.");return;}
+    const ids=variantIds(p),key=[p.id,ids.colorId||"",ids.sizeId||""].join(":");
+    setLines(old=>{const found=old.find(x=>x.key===key);if(found){if(found.quantity>=stock)return old;return old.map(x=>x.key===key?{...x,quantity:x.quantity+1}:x);}
+      return [...old,{key,productId:p.id,colorId:ids.colorId,sizeId:ids.sizeId,name:p.name,variant:variantLabel(p),stock,quantity:1,price:""}];});
+    setOrderError("");setOrderOpen(true);
+  };
+  const total=useMemo(()=>lines.reduce((s,l)=>s+number(l.price)*l.quantity,0),[lines]);
+  const paid=number(prepayment);
+  const createOrder=async()=>{
+    if(!lines.length||lines.some(l=>number(l.price)<=0||l.quantity>l.stock)||paid>total){setOrderError("Перевірте кількість, ціну та передоплату.");return;}
+    setBusy(true);setOrderError("");
+    try{
+      const r=await fetch("/api/orders/catalog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prepayment:paid,lines:lines.map(l=>({product_id:l.productId,color_id:l.colorId,size_id:l.sizeId,product_name:l.name,variant_snapshot:l.variant,unit_price:number(l.price),quantity:l.quantity}))})});
+      const j=await r.json();if(!r.ok)throw new Error(j.error||"Не вдалося створити замовлення.");
+      setNotice("Замовлення №"+j.order.order_number+" створено.");setLines([]);setPrepayment("0");setOrderOpen(false);setSelected(null);await load();
+    }catch(e){setOrderError(e instanceof Error?e.message:"Помилка створення замовлення.");}finally{setBusy(false);}
+  };
+  const changeStock=async(p:Product,kind:"receipt"|"adjustment",delta:number)=>{
+    const ids=variantIds(p);const amount=Math.abs(delta);
+    const promptText=kind==="receipt"?"Підтвердити надходження "+amount+" шт.?":"Підтвердити зміну залишку на "+(delta>0?"+":"")+delta+" шт.?";
+    if(!window.confirm(promptText))return;
+    setBusy(true);
+    try{
+      const r=await fetch("/api/inventory/movements",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({product_id:p.id,color_id:ids.colorId,size_id:ids.sizeId,movement_type:kind,quantity_delta:delta,note:kind==="receipt"?"Надходження зі сторінки товару":"Коригування зі сторінки товару"})});
+      const j=await r.json();if(!r.ok)throw new Error(j.error||"Не вдалося змінити залишок.");
+      await load();setSelected(null);setNotice("Залишок оновлено.");
+    }catch(e){setError(e instanceof Error?e.message:"Помилка складу.");}finally{setBusy(false);}
+  };
+
+  return <main className="workspace">
+    <header className="top"><div><div className="brand">Fayniy Svit</div><div className="subtitle">Каталог товарів</div></div><SignOutButton/></header>
+    <div className="page-head"><div><h1>Товари</h1><p>Каталог і залишки магазину</p></div><button className="primary" onClick={beginAdd}>＋ Додати товар</button></div>
+    {notice&&<p className="notice">{notice}</p>}{error&&<p className="error">{error}</p>}
+    {loading?<p className="muted">Завантаження…</p>:products.length===0?<div className="empty"><div className="empty-symbol">✳</div><h2>Поки немає товарів</h2><p>Додайте перший товар до каталогу.</p></div>:
+    <div className="grid">{products.map(p=><button className="tile" key={p.id} onClick={()=>{setSelected(p);setSelectedColors(old=>({...old,[p.id]:old[p.id]||p.colors[0]?.id||""}));setSelectedSizes(old=>({...old,[p.id]:old[p.id]||p.colors[0]?.sizes[0]?.id||p.sizes[0]?.id||""}));}}>
+      <div className="tile-photo">{p.photo?<img src={p.photo} alt=""/>:<span>✳</span>}</div><div className="tile-copy"><strong>{p.name}</strong><div className="stock-pills"><span className="physical"><i/> {stockTotal(p)} шт.</span>{(p.colors.length+p.sizes.length)>0&&<span className="variants">{p.colors.length?p.colors.length+" кольор.":p.sizes.length+" розм."}</span>}</div></div>
+    </button>)}</div>}
+
+    {selected&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}><section className="sheet">
+      <div className="sheet-top"><button className="back" onClick={()=>setSelected(null)}>← Каталог</button><button className="close" onClick={()=>setSelected(null)}>×</button></div>
+      <div className="detail-photo">{selected.photo?<img src={selected.photo} alt=""/>:<span>✳</span>}</div>
+      <div className="detail-body"><div className="detail-title"><div><h2>{selected.name}</h2><span className="source">{selected.source}</span></div><button className="quiet" onClick={beginEdit}>Редагувати</button></div>
+        {selected.description&&<p className="description">{selected.description}</p>}
+        {selected.facts.length>0&&<div className="facts">{selected.facts.map((f,i)=><p key={i}><span>{f.label||f.category}</span><strong>{f.value}</strong></p>)}</div>}
+        {selected.colors.length>0&&<div className="variant-section"><h3>Колір</h3><div className="chips">{selected.colors.map(c=><button key={c.id} className={(chosenColor(selected)?.id===c.id?"chip active":"chip")} onClick={()=>{setSelectedColors(o=>({...o,[selected.id]:c.id}));setSelectedSizes(o=>({...o,[selected.id]:c.sizes[0]?.id||""}));}}>{c.name}</button>)}</div></div>}
+        {((chosenColor(selected)?.sizes.length||0)>0||(!selected.colors.length&&selected.sizes.length>0))&&<div className="variant-section"><h3>Розмір</h3><div className="chips">{(chosenColor(selected)?.sizes.length?chosenColor(selected)!.sizes:selected.sizes).map(s=><button key={s.id} className={(chosenSize(selected)?.id===s.id?"chip active":"chip")} onClick={()=>setSelectedSizes(o=>({...o,[selected.id]:s.id}))}>{s.name}</button>)}</div></div>}
+        <div className="stock-card"><h3>Наявність</h3><div className="stock-number"><span>Фізично є</span><strong>{chosenStock(selected)} шт.</strong></div>
+          <div className="stock-number incoming"><span>Очікується</span><strong>{(chosenColor(selected)?.sizes.length?chosenSize(selected)?.expected:chosenColor(selected)?.expected)??(selected.sizes.length?chosenSize(selected)?.expected:selected.expected)??0} шт.</strong></div>
+          <p className="muted small">Деталізацію поставок за отримувачами підключу окремо: зараз у базі зберігається лише загальна кількість «очікується».</p>
+        </div>
+        <div className="detail-actions"><button className="secondary" disabled={busy} onClick={()=>changeStock(selected,"receipt",1)}>＋ Отримано 1 шт.</button><button className="secondary" disabled={busy} onClick={()=>{const v=window.prompt("На скільки змінити фізичний залишок? Введіть, наприклад, +2 або -1.");if(v&&/^[+-]\d+$/.test(v))changeStock(selected,"adjustment",Number(v));}}>Змінити залишок</button></div>
+        <button className="primary full" disabled={chosenStock(selected)<1} onClick={()=>addLine(selected)}>＋ Додати до замовлення</button>
+      </div>
+    </section></div>}
+
+    {editor&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setEditor(null);}}><section className="sheet form-sheet"><div className="sheet-top"><h2>{editor==="add"?"Новий товар":"Редагувати товар"}</h2><button className="close" onClick={()=>setEditor(null)}>×</button></div>
+      <div className="detail-body"><label>Назва товару<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>Джерело<select value={form.source} onChange={e=>setForm({...form,source:e.target.value})}><option>AliExpress</option><option>Temu</option></select></label><label>Посилання постачальника<input value={form.supplierUrl} onChange={e=>setForm({...form,supplierUrl:e.target.value})}/></label><label>Фото (URL)<input value={form.photo} onChange={e=>setForm({...form,photo:e.target.value})}/></label><label>Опис<textarea rows={3} value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
+      {formError&&<p className="error">{formError}</p>}<button className="primary full" disabled={busy} onClick={saveProduct}>{busy?"Зберігаю…":"Зберегти товар"}</button></div>
+    </section></div>}
+
+    {orderOpen&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setOrderOpen(false);}}><section className="sheet form-sheet"><div className="sheet-top"><h2>Нове замовлення</h2><button className="close" onClick={()=>setOrderOpen(false)}>×</button></div><div className="detail-body">
+      {lines.map(l=><div className="order-line" key={l.key}><div><strong>{l.name}</strong><small>{l.variant} · доступно {l.stock}</small></div><button className="remove" onClick={()=>setLines(old=>old.filter(x=>x.key!==l.key))}>Видалити</button><div className="line-fields"><label>Кількість<input type="number" min="1" max={l.stock} value={l.quantity} onChange={e=>setLines(old=>old.map(x=>x.key===l.key?{...x,quantity:Math.min(l.stock,Math.max(1,Number(e.target.value)||1))}:x))}/></label><label>Ціна за одиницю, ₴<input type="number" min="1" value={l.price} onChange={e=>setLines(old=>old.map(x=>x.key===l.key?{...x,price:e.target.value}:x))}/></label></div></div>)}
+      <label>Передоплата, ₴<input type="number" min="0" max={total} value={prepayment} onChange={e=>setPrepayment(e.target.value)}/></label><div className="totals"><p><span>Разом</span><strong>{money(total)}</strong></p><p><span>Передоплата</span><strong>{money(paid)}</strong></p><p><span>Залишок</span><strong>{money(Math.max(0,total-paid))}</strong></p></div>
+      {orderError&&<p className="error">{orderError}</p>}<button className="primary full" disabled={busy||!lines.length||lines.some(l=>number(l.price)<=0)||paid>total} onClick={createOrder}>{busy?"Зберігаю…":"Створити картку замовлення"}</button>
+    </div></section></div>}
+    <style jsx>{`
+      .workspace{min-height:100vh;background:#f7f7f5;color:#292b28;padding-bottom:40px;font-family:Inter,system-ui,sans-serif}.top{height:64px;background:#fff;border-bottom:1px solid #ecece7;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;font-size:17px;letter-spacing:-.4px}.subtitle{font-size:11px;color:#888;margin-top:2px}.page-head{max-width:1080px;margin:30px auto 20px;padding:0 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.page-head h1{font-size:27px;margin:0}.page-head p{font-size:13px;color:#888;margin:6px 0 0}.primary{border:0;background:#263d32;color:#fff;border-radius:10px;padding:13px 18px;font-weight:700;font-size:13px}.primary:disabled{opacity:.4}.full{width:100%;margin-top:16px}.grid{max-width:1080px;margin:auto;padding:0 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tile{padding:0;border:1px solid #e9e9e3;border-radius:14px;background:#fff;text-align:left;overflow:hidden;color:inherit;cursor:pointer;min-width:0}.tile-photo{aspect-ratio:1.12;background:#f0f0ec;display:grid;place-items:center;color:#b4b6ae;font-size:36px;overflow:hidden}.tile-photo img,.detail-photo img{width:100%;height:100%;object-fit:cover}.tile-copy{padding:12px}.tile-copy strong{display:block;font-size:14px;line-height:1.3;min-height:36px}.stock-pills{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px}.stock-pills span{font-size:11px;padding:5px 8px;border-radius:20px}.physical{background:#e7f4e9;color:#277440}.physical i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#389653;margin-right:4px}.variants{background:#f0f0ec;color:#777}.empty{max-width:1080px;margin:40px auto;text-align:center;color:#777}.empty-symbol{font-size:36px;color:#829384}.empty h2{color:#333}.notice,.error{max-width:1080px;margin:12px auto;padding:10px 22px;font-size:13px}.notice{color:#287443}.error{color:#ad3e37}.muted{color:#888;font-size:12px}.overlay{position:fixed;inset:0;background:#17201966;z-index:30;display:flex;justify-content:flex-end}.sheet{height:100%;width:min(540px,100%);background:#fff;overflow:auto;box-shadow:-12px 0 40px #0002}.sheet-top{position:sticky;top:0;background:#fff;z-index:2;border-bottom:1px solid #eee;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}.sheet-top h2{font-size:18px;margin:0}.back,.close{border:0;background:transparent;color:#425849;font-size:14px}.close{font-size:26px;color:#777}.detail-photo{height:260px;background:#f2f2ee;display:grid;place-items:center;color:#aaa;font-size:42px;overflow:hidden}.detail-body{padding:20px}.detail-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.detail-title h2{font-size:23px;line-height:1.2;margin:0 0 7px}.source{font-size:10px;color:#888}.quiet{border:1px solid #e5e7e1;background:#fff;border-radius:8px;padding:9px 12px;font-size:12px;white-space:nowrap}.description{font-size:14px;line-height:1.55;color:#5e625c}.facts{margin:14px 0}.facts p,.stock-number{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:9px 0;margin:0;font-size:13px}.facts span,.stock-number span{color:#777}.facts strong,.stock-number strong{font-weight:700;text-align:right}.variant-section{margin:22px 0}.variant-section h3,.stock-card h3{font-size:13px;margin:0 0 10px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #e1e4dc;border-radius:9px;padding:10px 13px;background:#fff;color:#42483f;font-size:13px}.chip.active{border-color:#426b4f;background:#edf5ee;color:#285b36}.stock-card{margin:20px 0;padding:14px;border:1px solid #e9ece5;border-radius:12px;background:#fafbf8}.stock-number strong{color:#2b7941}.stock-number.incoming strong{color:#9a7830}.small{font-size:11px;line-height:1.45}.detail-actions{display:flex;gap:8px}.secondary{flex:1;background:#fff;border:1px solid #e2e5dd;border-radius:9px;padding:11px 8px;font-size:11px}.form-sheet .detail-body{display:grid;gap:14px}.detail-body label{display:grid;gap:6px;font-size:12px;font-weight:650;color:#555}.detail-body input,.detail-body select,.detail-body textarea{width:100%;border:1px solid #e0e3dc;border-radius:9px;padding:12px;font-size:14px;background:#fff;color:#292b28}.order-line{padding:14px 0;border-bottom:1px solid #eee;display:grid;grid-template-columns:1fr auto;gap:9px}.order-line small{display:block;color:#888;font-size:11px;margin-top:4px}.remove{border:0;background:none;color:#a44;font-size:11px}.line-fields{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}.totals{border-top:1px solid #eee;padding-top:10px}.totals p{display:flex;justify-content:space-between;font-size:13px}.totals span{color:#777}
+      @media(max-width:760px){.page-head{margin:22px auto 16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px}.page-head{padding:0 12px}.top{padding:0 14px}.tile-copy{padding:10px}.tile-copy strong{font-size:12px;min-height:32px}.tile-photo{aspect-ratio:1}.overlay{align-items:flex-end}.sheet{width:100%;height:94dvh;border-radius:18px 18px 0 0}.detail-photo{height:220px}.detail-body{padding:17px}.page-head h1{font-size:24px}.page-head p{font-size:11px}.primary{padding:12px 13px;font-size:12px}}
+      @media(max-width:360px){.grid{gap:8px}.tile-copy strong{font-size:11px}}
+    `}</style>
+  </main>;
+}
