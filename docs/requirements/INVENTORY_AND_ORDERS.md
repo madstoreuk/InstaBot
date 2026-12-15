@@ -161,3 +161,10 @@ The product card is a shared catalogue record, independent of the channel that l
 - These live quantities are not a separate daily sales spreadsheet. Show the relevant stock/in-transit/active-order information in the product UI; do not invent a standalone visual table of sold-product quantities.
 - Product purchase/sale economics (purchase and sale events, unit prices, quantities, averages and margin) are separate from the live stock display and separate from the mother's daily money table. Their exact storage/presentation choice remains open as documented in `FINANCIAL_TRACKING.md`.
 - Do not mix product names, variants, quantities or stock balances into the daily money table. Do not mix daily money totals into the product stock selectors.
+
+## Product and order data: live UI versus retained financial history (15 December 2026)
+
+- Product records, variants, physical stock, in-transit quantities and quantities associated with active order cards remain operational data in the application's database (currently Supabase). The product card and colour/size selectors must read the shared current values.
+- Order cards are operational working records. The currently documented workflow treats them as temporary and removes a resolved card after its corresponding money-register operation is safely committed. The money/economic register is retained separately.
+- The user raised a concern about Supabase limits and whether order cards should instead be retained or stored elsewhere. This is an **open storage/retention review**, not approval to move order cards to Google Sheets or to change the existing temporary-card lifecycle. Before implementation, inspect the actual Supabase plan, current database usage, expected order volume, row/data growth and retention needs. Do not assume a raw row-count limit; assess actual database/storage and operational quotas.
+- Do not delete order cards before their financial operation is committed. Preserve atomic/idempotent behavior. Any change to retaining resolved order history requires a separate decision.
