@@ -823,3 +823,13 @@ Key corrections to earlier tentative notes:
 - Financial posting and deletion must be atomic/idempotent to prevent duplicate entries or loss on retries.
 - Product catalogue has no fixed price. Every order-card line receives its own manually entered sale price.
 - Mobile navigation remains undecided between side/top or another compact pattern; the UI needs a dedicated mobile-first design pass. Text examples are not approved visual designs.
+
+
+## Confirmed UX requirements — 15 December 2026 (not yet implemented/verified)
+
+- Product workspace should occupy the full available screen on phone/tablet. A permanently visible left sidebar beside Products is not wanted, especially on tablet.
+- Navigation is collapsed/hidden by default and opened through a compact menu control. A slide-out drawer/overlay or compact top menu may be selected during UI design; no permanent sidebar that squeezes the workspace.
+- Keep the admin minimal and intuitive for non-technical administrators around 50 years old. Do not show inactive future sections as if they already work.
+- Instagram conversation/product linking is POSTPONED specifically to the later Instagram integration stage. It is not part of the current admin foundation and is not implemented.
+
+These are confirmed requirements, not implementation claims. Current code/UI still needs inspection and then a small Preview-only implementation/test sequence. Production and MadStore remain untouched.
