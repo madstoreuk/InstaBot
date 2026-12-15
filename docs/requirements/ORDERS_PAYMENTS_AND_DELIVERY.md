@@ -224,3 +224,55 @@ Current direction:
 - Product cards remain shared catalogue records and are selected into order cards; they are not duplicated by customer channel.
 
 Older sections below are retained as project history and background, not as authority where they conflict with this correction.
+
+
+
+---
+
+## Authoritative correction — manual temporary order cards (15 December 2026)
+
+**This section supersedes all earlier conflicting order-form, channel-specific, Instagram-linked, payment-reporting and permanent-history assumptions in this document.** The older material remains historical context only.
+
+### Current scope
+- The administrator creates order cards manually after a customer conversation.
+- All orders use the same workflow regardless of whether the customer came from Instagram, OLX or another source. Do not add a channel selector or source-specific behavior.
+- No public/customer order form is required for this stage.
+- No Instagram or OLX API integration is part of this workflow.
+- The card is temporary operational state, not a permanent order archive.
+
+### Order card fields and actions
+- One or more products selected from the existing catalogue.
+- Variant selection follows the catalogue hierarchy: colour first, then sizes available within that colour; size-only products show sizes; products without variants need no selector.
+- Quantity for each line.
+- Manually entered unit sale price in UAH for each order line. The product catalogue does not define a fixed selling price.
+- Total calculated from order lines.
+- Prepayment amount and calculated remaining amount (total minus prepayment).
+- Simple **ФОП / Не ФОП** classification. This is not a bank account, card or specific-FOP selector.
+- Tracking number and return-delivery cost where applicable.
+
+### Lifecycle
+`Created → Awaiting dispatch → Sent → Delivered | Refused`
+
+- The administrator changes statuses manually.
+- Saving a tracking number moves the order to `Sent`.
+- Delivered and Refused are final resolution actions.
+- The temporary card is removed after the required financial-register writes succeed. Do not retain a permanent resolved-card archive under the current requirement.
+
+### Stock
+- Creating a card does not reduce physical stock.
+- Active order quantities are tracked separately from physical stock and expected incoming stock.
+- Prevent overselling using server/database concurrency-safe logic.
+- Editing/cancelling/resolving an order must update its active commitment correctly.
+- Do not double-decrement stock when the order is resolved.
+
+### Minimum money-register dependency
+The full finance dashboard is a later section, but the minimum daily-register persistence needed to complete order resolution is part of this workflow:
+- On card creation, write the full agreed order amount to **Приход** dated on the card creation date, even if only a partial prepayment was received. The card separately retains prepayment and remaining amount.
+- On Delivered, do not write income again.
+- On Refused, write the unpaid remainder (total minus prepayment) to **Возврат** dated on the refusal date; prepayment remains retained in the currently agreed workflow.
+- Record return delivery cost in **Доставка возврата** on refusal date.
+- These writes must be atomic and idempotent. Remove the temporary order card only after successful completion.
+- Keep one combined daily money register. Show ФОП / Не ФОП summary figures beside it; do not split it into two ledgers.
+
+### Testing
+This is a development project and is not in live use. Use ordinary Preview/development order records to test the actual workflow. No separate isolated test-order mode or parallel test architecture is required. Clean up only known test records after testing; never reset or truncate unknown existing data.
