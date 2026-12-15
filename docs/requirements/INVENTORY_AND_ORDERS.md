@@ -111,3 +111,16 @@ This section supersedes earlier tentative order/payment wording above where it c
 - Product list rows/cards show a compact stock summary and allow quick colour/size selection where relevant.
 - Tapping a product expands the full product card inline on the same screen (no separate page). The expanded view contains detailed product facts/editing, variants, stock receiving/adjustments and add-to-order-card actions.
 - This inline expansion refers to product cards, not order cards.
+
+
+## Order source channels and manual OLX orders — 15 December 2026
+
+**Status: confirmed requirement; OLX API integration itself is a later stage.**
+
+- The shared internal order-card workflow must support orders originating from OLX as well as other shop channels. An OLX order belongs in the same central order system; it must not require a separate OLX-only order database or a separate order-card workflow.
+- Before any OLX API connection is available, an administrator must be able to create an order card manually and mark its source as OLX. This manual path is required so the order-card workflow can be used and tested independently of the integration.
+- The order card should retain its source/channel (at minimum distinguish OLX from Instagram and a manually entered/other source where applicable). Exact source options and labels can be finalised during order-section design.
+- The later OLX integration may reduce manual entry by importing/synchronising available OLX data. It must map incoming data into the same central order model and preserve the OLX account/ad/thread identifiers needed for traceability, subject to verified API capabilities.
+- Do not begin OLX API connection, account authorization, webhooks/polling or code changes merely because this requirement is recorded. Revisit during the OLX integration stage after the manual order-card workflow is designed and usable.
+
+The detailed official API investigation is recorded in `docs/olx/OLX_PARTNER_API_RESEARCH.md`.
