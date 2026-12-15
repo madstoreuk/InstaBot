@@ -56,25 +56,33 @@ The following rules are **OPEN — NEEDS DISCUSSION WITH THE MOTHER** and must n
 - No Production or MadStore changes.
 
 
-## Receiving account / FOP marker on order and money records — 15 December 2026
+## FOP / non-FOP classification — corrected requirement, 15 December 2026
 
-**Status: requested business capability; exact field rules remain OPEN.**
+**Status: confirmed simple distinction; detailed split-payment handling remains open.**
 
-The user relayed a request from the shop administrator to make it clear where a customer's money is expected to arrive / has actually arrived, including whether the receiving destination is an FOP (ФОП) account.
+The earlier proposal to record an intended receiving account, show bank-card/account destinations, or select a specific FOP is withdrawn. That is not what the administrators need.
 
-Capture this as a future requirement for the order/payment and money-tracking design:
-- An order/payment record should be able to identify the intended receiving destination (for example, a bank card/account) so the administrator can recognise where the customer should transfer money. A compact visual marker/icon in the order card may help distinguish destinations; visual treatment is not yet designed.
-- The workflow should distinguish **FOP account** from **non-FOP account** when that distinction is relevant.
-- If FOP is selected, the design may need a selector for the specific FOP. Whether there is more than one FOP to choose from, and whether selection is mandatory, are not confirmed.
-- Actual incoming amounts credited to an FOP should be recordable as actual receipts in the money register; do not infer receipt merely from an order's selected destination or an expected payment.
-- Keep intended destination, customer-reported transfer, and verified actual receipt as separate states/facts.
+- The order card needs a simple selector/marker: **ФОП** or **Не ФОП**.
+- This is only an internal classification of the route through which the money passes. It does not identify a card/account, tell the customer where to transfer, or select a particular FOP.
+- No specific FOP selector, receiving-destination selector, bank-card details or account identifiers are required.
+- The daily/monthly register must show how much money/orders were classified as ФОП and how much as Не ФОП, in addition to the existing daily order and financial summaries.
+- The relevant classification must be carried into the daily-register records so it can be grouped and totalled.
+- This remains an internal operating overview, not tax reporting, a tax calculation or advice about tax treatment.
 
-**Open questions — do not decide by assumption:**
-- Is the field about the destination the customer should pay to, the account where money actually arrived, or both?
-- What exact receiving destinations/cards/accounts exist, and what short labels/icons should identify them?
-- Is there one FOP or more than one? If multiple, what names/identifiers should the selector show (avoid exposing full account numbers unnecessarily)?
-- Should FOP/non-FOP be mandatory for every order, or optional until the payment destination is known?
-- Does the mother need a report of total actual receipts credited specifically to FOP accounts, separate from other incoming money?
-- Does the order card show the planned destination, the actual receipt account, or both?
+**Open detail:** one order may have a prepayment and a remaining payment. If those two amounts can pass through different routes, decide later whether the classification belongs to each actual receipt rather than only to the order. Do not add a specific account selector or a complex split-payment interface without a confirmed need.
 
-This is an internal operational money-tracking requirement, not tax filing, tax classification or a claim about legal/tax treatment. Discuss with the administrators before implementation.
+## Spreadsheet / Google Sheets evaluation — 15 December 2026
+
+**Status: confirmed architectural preference to investigate; no storage migration approved.**
+
+The user wants Google Sheets considered wherever it is a suitable, simpler way to store, enter, calculate or review business information. In particular, investigate whether Sheets can hold or calculate:
+- daily and monthly order/money summaries, including ФОП vs Не ФОП totals;
+- purchase-operation history and average purchase unit cost;
+- delivery-cost records and average delivery cost;
+- other simple operational summaries that administrators currently maintain in spreadsheets.
+
+Do not assume that every record must live in Supabase. Equally, do not assume Google Sheets can safely replace the operational database wholesale. Before choosing a source of truth, compare the needs of each data group: concurrent edits by two administrators, atomic stock changes, relationships between orders/products/variants, access control, audit history, API quotas/limits, reliability and recovery from sync failures.
+
+A hybrid arrangement may be appropriate (for example, operational records in the application database with selected reporting/ledger data in Sheets), but this is an option to evaluate, not an approved architecture. Avoid maintaining two independently editable copies of the same facts without a clear source of truth and reconciliation rules.
+
+No Google account connection, spreadsheet creation, API setup, data copy, database migration or code change is authorised by this documentation update.
