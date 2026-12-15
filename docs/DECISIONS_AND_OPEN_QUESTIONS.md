@@ -429,3 +429,22 @@ Postponed groups:
 2. Map existing fields/routes to the confirmed inventory and basic-order requirements.
 3. Design the smallest backward-compatible schema/API changes, including server-side admin authorization and receipt auditability.
 4. Implement and verify in Preview only. Never touch Production or MadStore.
+
+
+## Confirmed UX decision — full-screen workspace and compact navigation (15 December 2026)
+
+- The Products workspace should occupy the full available screen, especially on a tablet.
+- A permanent left-hand sidebar beside the Products content is not wanted because it takes away too much working space.
+- Navigation should be hidden/collapsed by default and opened only when needed using a compact menu control.
+- A slide-out drawer/overlay or a compact top menu are both acceptable directions. The exact visual implementation remains open for design/testing, but a permanently visible width-consuming sidebar is ruled out.
+- The admin should be exceptionally simple and intuitive for non-technical administrators around 50 years old.
+- Do not show future/non-working destinations as active navigation items. Instagram Chats/Direct belongs to a later integration stage.
+
+## Confirmed roadmap decision — product context inside Instagram conversations (15 December 2026)
+
+The user wants a later-stage workflow within this same project: when Instagram is integrated with the admin, an administrator handling a customer conversation can associate the relevant existing product card with that conversation. The card remains available from the conversation; the administrator can open it, find facts such as size, copy them and paste them into the conversation manually.
+
+- This is a feature of the **later Instagram integration stage of the admin**, not a separate chatbot project and not part of the current MVP.
+- It is POSTPONED because the current work is the admin foundation and core product/order workflows. Instagram integration is intentionally outside the current phase; the feature depends on the product catalogue being established and the Instagram conversation workflow being designed.
+- No automatic reply, automatic message sending or autonomous bot behaviour is implied.
+- When the Instagram integration stage begins, revisit this requirement and design the smallest possible conversation-to-product association and copy workflow.
