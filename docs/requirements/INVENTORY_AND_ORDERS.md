@@ -177,3 +177,14 @@ The product card is a shared catalogue record, independent of the channel that l
 - Resolved cards are still intended to be removed after the relevant financial operation is safely committed; there is no confirmed requirement for a permanent archive of completed order cards.
 - Before changing storage or retention, inspect the actual Supabase project plan, database size/usage, table row counts, indexes, backup/retention settings and expected active-order growth. Do not assume 100 orders/week will exhaust Supabase, and do not claim it cannot; assess actual usage and data size. Do not move active orders to Google Sheets as a quota workaround without a separate architecture decision.
 - Google Sheets is not approved as a replacement for operational product, variant, stock, active-order or order-status data.
+
+## Implementation audit corrections — 15 December 2026
+
+Before treating the existing order code as a usable order-card workflow, address these verified gaps:
+- The current order-composition modal creates an order but there is no active-order list/detail screen and no status transition UI/API.
+- The current create_catalog_order RPC decrements physical stock at card creation by writing a sale inventory movement. This conflicts with the confirmed rule that creating a temporary card must not silently decrement physical stock. Rework the transaction so active-card quantities are separately accounted for and overselling is prevented; record the actual sale stock movement exactly once at the agreed completion point.
+- The existing orders table already supports the core statuses, order number, totals, prepayment, remaining amount, tracking number and return-delivery cost. It lacks the FOP/non-FOP classification needed by the confirmed workflow.
+- The inspected public schema has no daily money-register table. Delivered/Refused cannot be considered implemented until the applicable money entry can be committed atomically/idempotently before the temporary order is removed.
+- Do not build separate Instagram/OLX order types or require a channel selector. This is one manual, channel-neutral card workflow.
+- Product selection and variant selection must preserve the product/colour/size identity and price snapshot on each order line.
+- Do not mark the order lifecycle complete until retry-safe Delivered and Refused transitions, card removal after successful posting, and the daily register are covered by end-to-end tests.
