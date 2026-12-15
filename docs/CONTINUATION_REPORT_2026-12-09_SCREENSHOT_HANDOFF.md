@@ -22,12 +22,12 @@ The user's correction supersedes the previous proposal for two separate purchase
 - Averages are quantity-weighted (sum of event amounts / sum of event quantities), not a simple average of event prices. Example: 10 units at 100 UAH and 2 units at 150 UAH gives 108.33 UAH average unit cost.
 - Show purchased/sold quantities and the corresponding all-time average unit prices. Indicative unit margin may be shown when both averages exist. This is an approximate gross product margin, not net profit, tax reporting or formal accounting.
 
-### Product versus variant economics
-- Default aggregation is at whole-product level. Do not automatically split economics by every colour and size.
-- If variants (such as toy colours) have effectively the same prices, they share the product-level economic statistics.
-- Track a variant separately only when its purchase/sale price differs materially (for example, a size that is noticeably more expensive).
-- The material-difference threshold and exact administrator interaction for designating a separately priced variant remain open. Ask the user before implementing this behaviour; do not invent a threshold or force per-variant tracking.
-- Physical stock can remain variant-specific even when economic statistics are product-level.
+### Product-level economics only — latest correction
+- All purchase, sales, cost, average-price and margin calculations are for the whole product.
+- Do not split economic records or statistics by colour, size or any other variant.
+- Variants remain relevant to physical stock and fulfilment only.
+- Do not add variant-level price flags, thresholds or settings.
+- Keep the economics view simple and practical: total purchase spend, total sales revenue, purchased/sold quantities, average unit purchase cost, average unit sale price and indicative gross margin/profit.
 
 ### Data integrity
 - Inspect `inventory_movements`, orders/order lines, `create_catalog_order` and stock RPCs before implementing.
@@ -39,3 +39,14 @@ The user's correction supersedes the previous proposal for two separate purchase
 
 ### Implementation status
 These are requirements only. No schema/API/UI implementation for the unified economics ledger or the one-open-overlay behaviour is claimed by this checkpoint.
+
+
+## 12. Future conversation workflow: attach product context — 15 December 2026
+
+A later idea for the admin (not the current MVP and not an autonomous chatbot):
+
+- While replying to a customer, the administrator can attach/link an existing product card to that conversation because the customer is asking about that product.
+- The product remains available in the conversation context. The administrator can open it, find the requested fact (such as a size), copy the information and paste it into the customer chat manually.
+- No automatic replies or automatic message sending are implied.
+- UX priority: extremely simple, minimal and intuitive for non-technical administrators around 50 years old. Avoid clutter, complex controls and unnecessary steps.
+- Conversation integration and exact interaction remain future design work. Do not implement this now.
