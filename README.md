@@ -23,9 +23,24 @@ Private shared admin and operations workspace for the shop. The current priority
 - [Ideas folder](docs/ideas/README.md)
 - [OLX research](docs/OLX_RESEARCH.md)
 - [Instagram account inspection](docs/INSTAGRAM_ACCOUNT_INSPECTION.md)
-- Customer-facing bot and Instagram/OLX integrations are postponed, not part of the current implementation stage.
+- No customer-facing chatbot is planned. The private admin is intended to include an internal assistant/helper for administrators (details to be defined). Manual order entry comes first; Instagram integration is the planned second intake mode in the same admin/order system; OLX is later and conditional.
 - Passkey hardening remains deferred to the final Production/account-creation stage.
 
 ## Development boundaries
 
 Work only on `feature/admin-foundation`. Do not touch Production or MadStore. Do not use TinyFish. Preview auto-deployment must not run after ordinary commits; deploy Preview manually and separately only when a complete stage is ready for end-to-end testing. Preserve existing database records and migration history.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
