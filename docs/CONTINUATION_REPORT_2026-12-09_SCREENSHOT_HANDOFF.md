@@ -190,3 +190,37 @@ Preview deployment for commit `ec50c583f50a5b476c99ad8626f8eaacf3d20b6e` reached
 `https://instabot-qlt3itilk-mad-project.vercel.app/order-preview`
 
 The Next.js build completed, including the new API routes and order-preview page. The page and API still require the app's existing admin authentication; no auth bypass was introduced. A real browser/UI session has not been exercised because no authenticated browser session is available in this work session. Next step is to open the Preview page in an already authenticated admin session and test the UI against the seeded database. Do not ask the user to register for any third-party browser tool.
+
+
+## 10. Continuation handoff — 15 December 2026, 12:24 UTC
+
+### Current verified state
+- Latest Preview deployment for the visual catalogue implementation: `dpl_8fhtM7qLYP1fWmPVMtrHJDqNVv3u`.
+- Commit: `9fbea7af1e577020fec9c1d508062d3aebca1fbf` on `feature/admin-foundation`.
+- Deployment URL: https://instabot-2lj58kmlr-mad-project.vercel.app
+- Branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app
+- State: **READY**. Build log confirms compilation, lint/type validation and static page generation succeeded. There is a non-blocking warning about missing SWC dependencies in the lockfile.
+- This is build verification, not authenticated runtime or visual acceptance.
+
+### User's latest feedback — do not overlook
+The user said the assistant still does not fully understand the desired visual design and that they want an **extremely simple application**. The current visual grid/detail-sheet implementation is not accepted as the final design. Do not assume that making the current interface more complete or adding more controls will solve the mismatch.
+
+The user is leaving and asked to continue later. The immediate task is to preserve the project state and resume from this handoff when they return. Do not prompt the user now for design details and do not begin another speculative redesign.
+
+When resuming:
+1. Read this section and `docs/requirements/MOBILE_CATALOG_AND_ORDER_CARDS.md`.
+2. Confirm latest branch/deployment status.
+3. First resolve the visual direction through a very lightweight, concrete conversation. Do not require the user to describe UI in technical terms; avoid a large questionnaire. A simple screen-at-a-time comparison may help if the user is willing.
+4. Only after the user confirms the direction, redesign the UI. Keep it minimal and mobile-first.
+5. Separately audit the existing implementation/API against requirements before extending it.
+
+### Known mismatch/technical debt to retain
+- The catalogue API and add/edit form still require a product-level `price`, while the confirmed business rule says no fixed catalogue price; sale price is manually entered per order line. Existing DB column is NOT NULL and test records use 0 as placeholder. Plan a safe compatibility change; do not silently treat 0 as a real price or alter production data.
+- Incoming stock is still aggregated rather than tracked separately per recipient.
+- Active-order quantities are not displayed separately from physical stock.
+- Saved order-card list/detail/lifecycle is incomplete in the current workspace.
+- Receipt action does not yet transfer a quantity from a selected recipient's incoming balance because recipient-specific incoming stock is not implemented.
+- Order atomicity/oversell protection has been verified at database/API level for the earlier order workflow. Preserve this guarantee during all UI/API changes.
+
+### Documentation
+The requirements file `docs/requirements/MOBILE_CATALOG_AND_ORDER_CARDS.md` was updated in commit `ec176376928eb6bf7ee77737e4532b7b951140d8` with this feedback, verified deployment status, gaps and safe continuation rules.
