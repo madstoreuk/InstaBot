@@ -278,3 +278,15 @@ A full finance module is not the current focus, but order completion depends on 
 The project is not in live use. Ordinary development/Preview records are sufficient for end-to-end testing; do not build a special isolated test mode. Clean only known test records after testing. Do not reset the database.
 
 Preview auto-deployment must remain disabled for ordinary commits. Trigger a Preview deployment manually and separately only after the complete implementation stage is ready. Production and MadStore are outside scope.
+
+
+## Roadmap clarification — two order-intake modes (15 December 2026, 17:23 UTC)
+
+The system is intended to support two ways of creating/associating orders, backed by one canonical order model:
+
+- **Manual intake (current and initial release):** administrator creates the order card directly in the admin.
+- **Integration-driven intake (future):** Instagram first; OLX later/conditional after API and business-separation review.
+
+The integration path must feed the same order records and shared lifecycle as manual entry. Product/variant references, stock commitments, status transitions and money-register behavior must not diverge by intake channel.
+
+Current admin navigation exposes only working manual functionality. Future Instagram/OLX screens and controls remain hidden/disabled until their respective integration is functional and deliberately released. Existing future Instagram requirements are preserved, not cancelled.
