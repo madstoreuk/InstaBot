@@ -585,4 +585,17 @@ The current source of truth and next implementation checklist are in:
 - `docs/requirements/FINANCIAL_TRACKING.md`
 - `docs/PROJECT_ARCHITECTURE.md`
 
-Older order-form, Instagram-linked and permanent-history passages in this log are historical and superseded by the dated 15 December requirements above.
+Older order-form and Instagram-linked passages are not all obsolete: preserve valid customer/order association, order intake, webhook/event, notification and manual handoff requirements as future integration-stage requirements. Only their current-release timing is superseded. The manual-first release and future integration-driven intake share one canonical order model. Permanent resolved-card archive remains superseded by the temporary-card requirement.
+
+
+## 19. Correction — two order-intake modes, manual first and Instagram later — 15 December 2026, 17:23 UTC
+
+The user's clarification: the intended product is not manual-only. It has two modes over the same order system:
+- Manual order entry, implemented and used first.
+- Future integration-driven order intake, with Instagram first; OLX considered later/conditionally.
+
+Instagram integration/customer-order association requirements were deliberately retained for future implementation. They must not be deleted or labelled cancelled. They are simply not exposed or used in the first manual release. Future integration screens/actions can be developed behind a hidden/disabled boundary and shown to administrators only when functional and enabled.
+
+Both intake modes must feed the same canonical orders, catalogue product/variant references, status lifecycle, inventory commitment and financial processing. OLX remains later/conditional, with personal OLX sales excluded from shop accounting.
+
+Correct only any documentation statement that says Instagram is permanently excluded or that all Instagram-linked/order-form requirements are obsolete. Keep current implementation manual-first and independent of any integration.
