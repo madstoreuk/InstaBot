@@ -2,7 +2,7 @@
 
 **Last updated:** 14 December 2026  
 **Status:** active requirements with explicitly open workflow details.  
-**Scope:** private internal admin only. Instagram is excluded from this phase.
+**Scope:** private internal admin only. Manual order entry is implemented first. Instagram integration is the planned second intake mode in the same admin/order system; it is not part of the current release.
 
 ## 1. Inventory quantities
 
@@ -53,7 +53,7 @@ Returns, refused parcels and refunds are a required future capability, but the r
 
 ## 5. Instagram boundary
 
-Instagram is completely outside the current admin UI and operational phase. Instagram integrations, notifications, Direct activity, auto-replies and customer bot remain **POSTPONED**, not cancelled. Do not delete related documentation, historical decisions, code or applied migrations solely because they are not currently shown in the admin.
+Instagram integration is not exposed in the current manual-first release. It is the planned second intake mode in the same admin/order system. Preserve compatible event intake, customer/conversation association, product association and administrator notifications for that stage. No customer-facing chatbot is planned; automatic replies are not assumed. Do not delete related documentation, historical decisions, code or applied migrations solely because they are not currently shown in the admin.
 
 ## 6. Implementation guardrails
 
@@ -133,7 +133,7 @@ The detailed official API investigation is recorded in `docs/olx/OLX_PARTNER_API
 ### One shared order workflow
 - The administrator uses the same order card and the same lifecycle regardless of whether the customer first contacted the shop through Instagram, OLX or another route.
 - Instagram and OLX are not separate order types and do not need separate card layouts, status systems or databases.
-- Current workflow is manual. No Instagram or OLX integration, inbox, API connection, automatic import or message automation is part of this requirement.
+- Current implementation is manual. Instagram is the planned second intake mode, but no Instagram integration, inbox or automation is exposed in this current stage. OLX is later/conditional.
 - Do not require an order-source selector merely to distinguish Instagram from OLX. External channel metadata may be considered later only if an approved integration actually needs it.
 
 ### Order lifecycle already agreed
@@ -212,7 +212,7 @@ This section is authoritative where earlier wording in this document conflicts.
 - The existing `create_catalog_order` RPC currently records a sale movement during card creation. This conflicts with the confirmed behavior and must be corrected before the order flow is complete.
 
 ### Manual temporary order cards
-- One manual workflow for all order origins; no source/channel selector or Instagram/OLX integration.
+- One canonical order workflow for all origins. Manual entry is first; Instagram integration is second; OLX is later/conditional. No channel selector is required for the current manual workflow.
 - Lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused.
 - Saving a tracking number moves the card to Sent.
 - Delivered/Refused are final actions. The temporary card is removed only after idempotent money-register resolution succeeds.
@@ -229,3 +229,18 @@ The current manual workflow is the first of two intended order-intake modes, not
 Both modes must feed the same canonical order records and use identical product/variant references, active commitments, stock rules, statuses and financial resolution. Do not fork the order lifecycle by channel.
 
 Preserve valid older Instagram customer/order form, customer association, webhook/event and notification requirements as future requirements. They are postponed from current use, not cancelled. Do not expose unfinished integration UI; future controls remain hidden/disabled until implemented and enabled.
+
+
+## Authoritative clarification — internal assistant and Instagram integration roadmap (15 December 2026, 17:34 UTC)
+
+This clarification supersedes older wording in this document wherever it conflicts.
+
+- **There is no customer-facing chatbot in the planned product.** Do not describe a customer chat-bot as postponed to a later phase, and do not build a bot chat interface for customers.
+- The product is a **private internal admin with an assistant/helper for the administrators**, especially to make the mother's day-to-day shop work easier. This is not a separate Telegram bot or a customer chat. The exact assistant tasks and UI are not yet fully specified; do not invent or implement them before they are defined.
+- The order system has two planned intake modes sharing one canonical order model and lifecycle: **(1) manual entry first**, which is the current implementation; **(2) Instagram integration second**, which will bring relevant customer/order context into the same admin and help the administrator work with the conversation and catalogue. Instagram is an integration of the internal admin, not a customer-facing bot.
+- Preserve relevant Instagram requirements for event intake, customer/conversation association, product association, notifications and administrator-controlled handoff where they remain compatible with this direction. Do not assume every old customer-submitted form or automatic-reply proposal is approved; retain such material as historical/proposal unless separately confirmed.
+- **OLX is later and conditional**, after API feasibility and separation of shop sales from personal-item sales.
+- No Instagram/OLX integration controls are exposed in the current manual-first release. This release boundary does not cancel the planned Instagram second stage.
+- Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
+
+The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
