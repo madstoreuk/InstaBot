@@ -129,3 +129,26 @@ This is the latest confirmed UX direction and takes precedence over earlier word
 3. No editable form is visible until Edit is deliberately selected.
 4. Administrator can inspect colour/size-specific stock without a misleading aggregate availability label.
 5. Grid tiles and detail view contain no irrelevant publication totals or global in-stock counts.
+
+
+## Preview UI implementation checkpoint — 15 December 2026
+
+The first visual catalogue pass is now implemented on `feature/admin-foundation` (build/runtime verification pending):
+
+- The main route now uses a responsive visual product-card grid rather than the previous row/list layout.
+- Opening a tile shows a read-only product detail sheet. The edit form is reached only through the explicit `Редагувати` action.
+- The detail view shows colour options immediately. Selecting a colour updates its size options in place; there is no dropdown step. Size-only and no-variant products remain supported.
+- Catalogue tiles do not show catalogue prices, publication states or aggregate dashboard counters.
+- The order composition sheet can be opened from the selected product. Each order line has its own sale price and quantity; prepayment and remainder are calculated. The existing atomic order API is retained.
+- The add/edit form retains manual hierarchical variant editing and the supplier screenshot-analysis workflow.
+- Product image URL saving is connected to the primary product image record.
+
+### Explicitly not yet complete
+
+- The current database stores one aggregate `expected_quantity` per product/colour/size. It does not yet store incoming quantities separately for each named recipient. The new detail view therefore labels this aggregate honestly as `Очікується` and does not pretend it is the requested recipient split. A recipient-aware incoming-stock model and UI remain required.
+- Active-order quantities ("в обробці") are not yet calculated and shown separately on the tile. Do not interpret physical stock as fully available for new orders.
+- The saved-order list/detail lifecycle and the Direct-linked order-creation overlay are not implemented in this UI pass. The catalogue order creation path remains available; the Direct flow must use the same order system when implemented.
+- Receipt controls currently need a follow-up to ensure a received quantity is transferred from the selected recipient's incoming balance into physical stock, rather than merely increasing physical stock.
+- No authenticated visual/browser session has been used to claim that the mobile interface has been visually tested. Vercel Preview build status is being checked separately.
+
+This checkpoint supersedes the previous main-page row-list/editor-first UI, but does not mark the remaining inventory-recipient and order-management requirements as complete.
