@@ -208,3 +208,19 @@ The Meta 24-hour messaging window does not require the app to send these prepare
 ## 12. Explicitly not authorised by this requirements update
 
 This update records product requirements and does not itself authorise database migrations, Meta app creation/configuration, permissions, webhook deployment, changes to Supabase RLS, or Production deployment. Inspect current code, database state and Meta capabilities before implementing each slice. Production remains untouched.
+
+
+## Superseding order-card direction — 15 December 2026
+
+Read this section together with the latest dated requirements in `INVENTORY_AND_ORDERS.md` and `FINANCIAL_TRACKING.md`. Where this older document describes a customer-submitted form, Instagram-linked order, verified payment workflow, platform-specific source, or permanent order history, those assumptions are not the current agreed order-card workflow.
+
+Current direction:
+- One simple internal order card and one shared order lifecycle, regardless of whether the customer first contacted the shop through Instagram, OLX or another route.
+- Create and manage cards manually. Do not integrate Instagram or OLX now; do not require a channel selector.
+- Current temporary lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused. The administrator changes statuses manually.
+- On Delivered or Refused, safely create the applicable daily-register operation and then remove the temporary order card. The daily register remains; resolved cards are not retained as permanent order history under the current rule.
+- The order card includes a simple **ФОП / Не ФОП** classification. It is not a bank-card/account destination and does not select a specific FOP.
+- Daily summaries must split the relevant totals into ФОП and Не ФОП.
+- Product cards remain shared catalogue records and are selected into order cards; they are not duplicated by customer channel.
+
+Older sections below are retained as project history and background, not as authority where they conflict with this correction.
