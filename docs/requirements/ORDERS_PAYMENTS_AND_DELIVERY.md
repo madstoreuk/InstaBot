@@ -276,3 +276,19 @@ The full finance dashboard is a later section, but the minimum daily-register pe
 
 ### Testing
 This is a development project and is not in live use. Use ordinary Preview/development order records to test the actual workflow. No separate isolated test-order mode or parallel test architecture is required. Clean up only known test records after testing; never reset or truncate unknown existing data.
+
+
+## Final roadmap clarification — two intake modes (15 December 2026, 17:23 UTC)
+
+The earlier 15 December sentence saying this section supersedes all Instagram-linked/order-form requirements was too broad. **Do not treat all older Instagram requirements as deleted or cancelled.** Preserve valid customer/order association, Instagram event intake, webhook, notification and manual handoff requirements as future-stage requirements.
+
+The intended product has two intake modes over one shared order system:
+
+- **Manual mode — current stage and initial use:** administrator creates the card manually. This is the only mode shown to administrators in the current release.
+- **Integration-driven mode — future:** Instagram is the first planned integration. Later, eligible Instagram events/customer order submissions may create or associate an order in the same canonical order system. OLX is a later, conditional integration after separate feasibility review and shop-vs-personal-sales separation.
+
+Both modes must use the same order records, catalogue references, status lifecycle, stock commitments and money-register rules. Do not build separate platform-specific order systems.
+
+Unfinished integration controls/screens must remain hidden/disabled and must not be presented as usable UI. Integration functionality can be developed separately and exposed only after it is functional and deliberately enabled.
+
+The current manual-order implementation must not depend on Instagram or OLX being connected. Conversely, keeping integrations out of the current UI does not cancel their future roadmap requirements.
