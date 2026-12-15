@@ -855,3 +855,32 @@ Before code changes, inspect the current Preview deployment/build and exact exis
 - Automatic Vercel Preview deployments are disabled for this project while implementation is in progress. GitHub commits must not automatically queue Preview builds.
 - Preview should be enabled and deployed only as a deliberate, separate verification step when requested/ready. Do not treat a documentation or code commit as approval to start a Preview build.
 - Production remains out of scope and must not be changed.
+
+## Active implementation handoff — 15 December 2026, 17:15 UTC
+
+### Collaboration and deployment rules (confirmed)
+- Continue an implementation slice until it is coherent and ready for end-to-end testing; do not stop at an arbitrary subtask and describe the next obvious coding step as if that were completion.
+- After each meaningful code change, update this status file and the relevant requirements/architecture documents in the same work session. Keep implementation state, verification state and deployment state distinct.
+- Vercel Preview deployments are intentionally disabled during implementation. Git commits, including documentation-only commits, must not automatically queue Preview builds. Re-enable/run Preview only as an explicit verification step after the coherent slice is ready. Production and MadStore remain out of scope.
+
+### Current authoritative workflow for this implementation
+- The app is a private internal admin. The current UI must remain simple, mobile/tablet-first, and the active workspace must use the available width; navigation stays collapsed/hidden by default and only usable sections are shown.
+- Product catalogue and product management are the first implementation area; temporary manual order cards and their lifecycle are the directly connected next area. Instagram/OLX integrations, public shop/checkout, AI screenshot analysis and finance/economics dashboards are not to be pulled into the current slice unless a dependency is required to close the order lifecycle.
+- Product record, hierarchical colour/size variants, supplier source (AliExpress or Temu), product facts/photo, physical and expected quantities are already represented in the current code/schema. Do not downgrade confirmed requirements to a minimal name-only product form. Goods-in-transit recipient balances still need reconciliation with the current schema before implementation; the current DB exposes only aggregate expected_quantity on products/colours/sizes.
+- Order cards are channel-neutral and created manually. Required lifecycle: Created → Awaiting dispatch → Sent → Delivered or Refused. Card line prices are entered manually; prepayment and remaining amount are calculated. FOP / non-FOP is an internal classification, not a bank account/card selector.
+- Active cards remain in Supabase. Resolved cards are removed only after the corresponding financial-register operation is committed atomically/idempotently. The daily money register remains; no permanent resolved-card archive is currently required.
+- Do not decrement physical stock at order-card creation. Active order quantities must remain separately visible; the exact reservation/decrement mechanics must prevent overselling and be implemented consistently with the confirmed lifecycle before this slice is considered complete.
+
+### Audit findings before continuing implementation
+- Current product UI is one large ProductsWorkspace; it has product list/detail/editor and an order-composition modal, but no active-order list/detail/status-management workspace.
+- Product PATCH/POST currently writes the product row, primary image and variant rows in separate requests/steps; partial failure can leave a partially saved product. Replace with a transactional server-side operation or equivalent rollback-safe implementation before declaring product editing reliable.
+- The current create_catalog_order database function immediately calls apply_inventory_movement(..., 'sale', -quantity, ...) while creating the card. This conflicts with the confirmed rule not to decrement physical stock at card creation and must be corrected with active-order availability checks and a single sale movement at the agreed completion point.
+- Current orders table has lifecycle/status, totals, prepayment, tracking and return-delivery fields, but does not yet have the required FOP/non-FOP classification. There is no current daily money register table in the inspected public schema.
+- Supabase public tables have RLS enabled and the inspected pg_policies query returned no policies. Current server APIs use requireAdminUser() and the server-side admin client; do not expose direct browser writes or weaken RLS. Verify authorization boundaries for every new endpoint.
+- The current stock schema has product/colour/size quantities and aggregate expected quantities, but no separate recipient-specific in-transit ledger in the inspected table definitions. Do not pretend recipient balances exist.
+- The current project database contains existing product/order test data. Do not reset, truncate or overwrite it during implementation.
+
+### Verification status
+- Recent code edits for product form variant payload and primary photo persistence are present in the branch, but no Preview build or runtime test has been run after them because automatic Preview deployment is disabled by instruction.
+- No new order lifecycle, financial-register schema, or status-management implementation has yet been verified.
+- Do not label the catalogue/order workflow complete until build/type checks and a complete manual Preview test cover product create/edit, variant selection, stock receiving/correction, order creation, status transitions, Delivered/Refused financial posting, retry/idempotency and card removal.
