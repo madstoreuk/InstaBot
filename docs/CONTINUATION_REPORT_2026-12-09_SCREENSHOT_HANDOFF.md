@@ -135,3 +135,58 @@ Prefer external image URLs when accessible, stable enough and permitted. If a ph
 Do not use PostgreSQL rows, GitHub, Vercel deployment files or browser memory as permanent binary image storage. Gemini analysis screenshots remain transient inputs and are not persisted by default.
 
 This is a requirements decision only. It does not mean the new intake UI has been implemented. The current Preview Gemini endpoint still needs a real authenticated runtime test.
+
+
+## 9. Database-backed catalogue and order test — 15 December 2026
+
+The previous in-memory-only order preview has been connected to the Preview Supabase project `pycwcdtvuqvtgekponkq`. Production and MadStore were not changed.
+
+### Test catalogue seeded in Supabase
+
+Four private, unpublished records marked `[ТЕСТ]` were inserted:
+- `[ТЕСТ] Плюшевий зайчик`: no variants, physical stock 5 (now 4 after the test order).
+- `[ТЕСТ] Ведмедик з бантиком`: colour-only variants — Бежевий 3, Молочний 2, Рожевий 1.
+- `[ТЕСТ] Дитяча піжама`: colours with different size sets and independent stock; includes Жовтий / 98 with zero stock.
+- `[ТЕСТ] Дитячі капці`: standalone sizes 25/26/27.
+
+The existing `products.price` column is NOT NULL, so the test rows currently carry a database placeholder price of 0. The order UI does not use catalogue price; each order line requires its own manually entered price.
+
+### Database changes
+
+Applied Supabase migrations:
+- `20261215120331_add_inventory_movements_and_atomic_stock_updates`
+- `20261215120417_add_catalog_order_records_and_atomic_checkout`
+- `20261215120540_allow_color_and_size_inventory_movement_targets`
+
+Added `inventory_movements` and an atomic stock-movement function. Added order number, total, prepayment, remaining amount and tracking/status timestamp fields to `orders`; customer fields are nullable so a catalogue-created order does not require customer details. Added an atomic catalogue-order function which inserts the order and lines and decrements the exact product/colour/size stock in the same transaction. Over-selling or any invalid line rolls back the whole order.
+
+### Preview code
+
+Added protected API routes:
+- `POST/GET /api/inventory/movements`
+- `POST /api/orders/catalog`
+
+Updated `/order-preview` to load products from Supabase, persist receipts and positive/negative manual stock adjustments, and create real catalogue orders with manually entered line prices and prepayment.
+
+Relevant commits on `feature/admin-foundation`:
+- `ab18de8` — inventory movement API
+- `ec83630` — atomic catalogue order API
+- `5c0ef2d` — first page integration attempt (build failed due missing UI error state; superseded)
+- `6a31ab8` — build fix
+- `ec50c58` — positive/negative stock adjustments
+
+### Verification performed directly against Supabase
+
+- Verified all four test product structures and their colour/size rows.
+- Tested reversible +1/-1 manual stock movements for a plain product and a colour+size variant; stock returned to its original value and two movement-log rows were created in each test.
+- Created a persisted catalogue order №1048: one bunny at £/₴ 750 equivalent in UAH, prepayment 200, remainder 550; stock decreased from 5 to 4.
+- Tried an order quantity of 999 against the remaining bunny stock; it was rejected and no order row was created.
+- Created persisted multi-line order №1050 with four lines spanning a colour-only product, two different colours/sizes of the same pyjama product, and a size-only product. Total 2570, prepayment 500, remainder 2070. The corresponding four variant stocks decreased independently.
+- Zero-stock variant remains at 0 and is unavailable to select in the preview.
+
+### Deployment and remaining limitation
+
+Preview deployment for commit `ec50c583f50a5b476c99ad8626f8eaacf3d20b6e` reached Vercel state `READY`:
+`https://instabot-qlt3itilk-mad-project.vercel.app/order-preview`
+
+The Next.js build completed, including the new API routes and order-preview page. The page and API still require the app's existing admin authentication; no auth bypass was introduced. A real browser/UI session has not been exercised because no authenticated browser session is available in this work session. Next step is to open the Preview page in an already authenticated admin session and test the UI against the seeded database. Do not ask the user to register for any third-party browser tool.
