@@ -426,3 +426,7 @@ Migration files:
 - supabase/migrations/20261216171000_refresh_catalog_product_availability.sql
 
 This architecture is the current product increment, not a claim that the full Instagram, finance, order-fulfilment or carrier integrations are complete.
+
+
+- The atomic inventory movement function also checks is_active on colour and size targets and considers only active child variants when deciding whether a colour-level or product-level stock target is valid. This keeps soft-deactivated variant history from blocking current stock operations.
+- Migration: supabase/migrations/20261216172000_respect_inactive_variants_in_stock_movements.sql.
