@@ -31,6 +31,8 @@ export default function ProductsWorkspace() {
   const [prepayment,setPrepayment] = useState("0");
   const [orderError,setOrderError] = useState("");
   const [notice,setNotice] = useState("");
+  const [navOpen,setNavOpen] = useState(false);
+  const [colorSizeDrafts,setColorSizeDrafts] = useState<Record<string,string>>({});
 
   const load = async () => {
     const r = await fetch("/api/products",{cache:"no-store"});
@@ -40,8 +42,8 @@ export default function ProductsWorkspace() {
       id:p.id,name:p.name,photo:p.product_images?.find((x:any)=>x.is_primary)?.image_url||"",
       description:p.description||p.short_description||"",source:p.supplier_source||"AliExpress",
       supplierUrl:p.supplier_url||"",stock:number(p.stock_quantity),expected:number(p.expected_quantity),
-      colors:(p.product_colors||[]).map((c:any)=>({id:c.id,name:c.name,imageUrl:c.image_url||"",stock:number(c.stock_quantity),expected:number(c.expected_quantity),sizes:(c.product_sizes||[]).map((s:any)=>({id:s.id,name:s.name,stock:number(s.stock_quantity),expected:number(s.expected_quantity)}))})),
-      sizes:(p.product_sizes||[]).filter((s:any)=>!s.color_id).map((s:any)=>({id:s.id,name:s.name,stock:number(s.stock_quantity),expected:number(s.expected_quantity)})),
+      colors:(p.product_colors||[]).filter((c:any)=>c.is_active!==false).map((c:any)=>({id:c.id,name:c.name,imageUrl:c.image_url||"",stock:number(c.stock_quantity),expected:number(c.expected_quantity),sizes:(c.product_sizes||[]).filter((s:any)=>s.is_active!==false).map((s:any)=>({id:s.id,name:s.name,stock:number(s.stock_quantity),expected:number(s.expected_quantity)}))})),
+      sizes:(p.product_sizes||[]).filter((s:any)=>!s.color_id&&s.is_active!==false).map((s:any)=>({id:s.id,name:s.name,stock:number(s.stock_quantity),expected:number(s.expected_quantity)})),
       facts:Array.isArray(p.product_facts)?p.product_facts:[]
     })));
   };
@@ -54,10 +56,11 @@ export default function ProductsWorkspace() {
   const variantLabel = (p:Product) => [chosenColor(p)?.name,chosenSize(p)?.name].filter(Boolean).join(" · ") || "Без варіантів";
   const variantIds = (p:Product) => ({colorId:chosenColor(p)?.id||null,sizeId:chosenSize(p)?.id||null});
 
-  const beginAdd=()=>{setSelected(null);setForm({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:""});setEditColors([]);setEditSizes([]);setFormError("");setEditor("add");};
-  const beginEdit=()=>{if(!selected)return;setForm({name:selected.name,description:selected.description,photo:selected.photo,source:selected.source,supplierUrl:selected.supplierUrl});setEditColors(selected.colors.map(x=>({...x,sizes:x.sizes.map(s=>({...s}))})));setEditSizes(selected.sizes.map(x=>({...x})));setFormError("");setEditor("edit");};
-  const addEditColor=()=>{if(!colorDraft.trim())return;setEditColors(x=>[...x,{id:crypto.randomUUID(),name:colorDraft.trim(),imageUrl:"",stock:0,expected:0,sizes:[]}]);setColorDraft("");};
-  const addEditSize=()=>{if(!sizeDraft.trim())return;setEditSizes(x=>[...x,{id:crypto.randomUUID(),name:sizeDraft.trim(),stock:0,expected:0}]);setSizeDraft("");};
+  const beginAdd=()=>{setSelected(null);setForm({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:"",stock:"0",expected:"0"});setEditColors([]);setEditSizes([]);setColorDraft("");setSizeDraft("");setColorSizeDrafts({});setFormError("");setEditor("add");};
+  const beginEdit=()=>{if(!selected)return;setForm({name:selected.name,description:selected.description,photo:selected.photo,source:selected.source,supplierUrl:selected.supplierUrl,stock:String(selected.stock),expected:String(selected.expected)});setEditColors(selected.colors.map(x=>({...x,sizes:x.sizes.map(s=>({...s}))})));setEditSizes(selected.sizes.map(x=>({...x})));setColorDraft("");setSizeDraft("");setColorSizeDrafts({});setFormError("");setEditor("edit");};
+  const addEditColor=()=>{if(!colorDraft.trim()||editSizes.length)return;setEditColors(x=>[...x,{id:crypto.randomUUID(),name:colorDraft.trim(),imageUrl:"",stock:0,expected:0,sizes:[]}]);setColorDraft("");};
+  const addEditSize=()=>{if(!sizeDraft.trim()||editColors.length)return;setEditSizes(x=>[...x,{id:crypto.randomUUID(),name:sizeDraft.trim(),stock:0,expected:0}]);setSizeDraft("");};
+  const addSizeToColor=(colorId:string)=>{const name=(colorSizeDrafts[colorId]||"").trim();if(!name)return;setEditColors(current=>current.map(color=>color.id===colorId?{...color,stock:0,expected:0,sizes:[...color.sizes,{id:crypto.randomUUID(),name,stock:0,expected:0}]}:color));setColorSizeDrafts(current=>({...current,[colorId]:""}));};
   const saveProduct=async()=>{
     if(!form.name.trim()){setFormError("Вкажіть назву товару.");return;}
     setBusy(true);setFormError("");
@@ -65,13 +68,13 @@ export default function ProductsWorkspace() {
       const old=editor==="edit"?selected:null;
       const r=await fetch("/api/products",{method:old?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         ...(old?{id:old.id}:{}),name:form.name.trim(),short_description:form.description,description:form.description,
-        stock_quantity:old?.stock??0,expected_quantity:old?.expected??0,supplier_url:form.supplierUrl,supplier_source:form.source,
+        stock_quantity:editColors.length||editSizes.length?0:number(form.stock),expected_quantity:editColors.length||editSizes.length?0:number(form.expected),supplier_url:form.supplierUrl,supplier_source:form.source,
         photo:form.photo,
         colors:editColors.map(c=>({id:c.id,name:c.name,imageUrl:c.imageUrl,stock:c.stock,expected:c.expected,sizes:c.sizes})),
         sizes:editSizes.map(x=>({...x}))
       })});
       const j=await r.json();if(!r.ok)throw new Error(j.error||"Не вдалося зберегти товар.");
-      await load();setEditor(null);if(old){const refreshed=(await fetch("/api/products",{cache:"no-store"})).ok; if(refreshed)setSelected(null);}
+      await load();setEditor(null);setSelected(null);
       setNotice("Товар збережено.");
     }catch(e){setFormError(e instanceof Error?e.message:"Помилка збереження.");}finally{setBusy(false);}
   };
