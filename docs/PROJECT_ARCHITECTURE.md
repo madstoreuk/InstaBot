@@ -305,3 +305,13 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+## Authoritative clarification — catalogue-first design, stock arrival and Nova Poshta (16 December 2026)
+
+- The next implementation slice is the **product catalogue and simple inventory flow**, including a deliberate visual design pass. The catalogue list and product card establish the visual language for the rest of the admin. Orders and finance should reuse that established design rather than inventing a separate look.
+- Product creation captures opening physical stock: units already on hand.
+- Supplier replenishment is represented as quantity **in transit**. Pressing «Доставлено» transfers arrived units into physical stock; partial arrival should be supported. No mother/aunt split is required. Do not expose a complex stock-history area.
+- Nova Poshta waybill creation is in current scope. The manual order flow should allow an administrator to create an electronic waybill using the order details, while retaining manual TTN entry for parcels created under the aunt's separate Nova Poshta account.
+- API-created and manually entered TTNs converge on the same order tracking field. A failed carrier API call must not discard the saved order; manual entry/retry remains available.
+- Nova Poshta API credentials stay server-side. Use the official API and validate its current request/response contract before implementation.
