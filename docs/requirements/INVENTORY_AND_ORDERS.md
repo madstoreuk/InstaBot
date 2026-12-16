@@ -278,3 +278,46 @@ The current product API deletes and recreates colour and size rows during edits.
 The current product creation screen also sends a physical stock quantity of zero and does not expose the opening-stock or incoming-shipment fields required by the latest workflow. The detail screen currently offers only a one-unit receipt action; replace this with a quantity-based «Доставлено» action for the in-transit amount.
 
 The live database contains existing product and order data (4 products, 6 colours, 9 sizes, 9 inventory movements, 2 orders and 5 order items at the time of inspection). These records must be preserved.
+
+
+## Authoritative clarification — shared catalogue, location-specific stock and whole-order fulfilment (16 December 2026)
+
+This section supersedes any earlier wording that treats stock as one undifferentiated balance or assumes separate product catalogues. There is one jointly operated shop and one shared catalogue/order database, with two physical stock locations and two separate administrator accounts.
+
+### Shared product identity and location balances
+- Create each shop product and each colour/size variant once in the shared catalogue. Do not duplicate a product because some units are held at one location and other units at the second.
+- For every exact product/variant, track:
+  - physical, saleable quantity at each location;
+  - supplier quantity in transit to each destination location;
+  - quantity committed/reserved by active orders;
+  - combined shop physical stock and combined availability after reservations.
+- Use stable internal location identifiers. Do not literally label the two locations «у мами» / «у тёти» in the administrator UI; distinguish them with compact neutral visual markers/colours. Exact visual design remains open.
+
+### Supplier receipt and discrepancies
+- Supplier replenishment is recorded against its intended destination location.
+- On receipt, show the expected quantity and allow the administrator to adjust the actual received quantity before confirmation (e.g. expected 10, received 9).
+- Only the confirmed saleable received quantity moves into physical stock at that destination. The in-transit balance is reconciled against the received quantity.
+- Record the difference as a receipt discrepancy (e.g. missing, damaged/unusable, or other reason). Do not add damaged/unusable units to saleable stock. Support partial receipt across multiple receipt actions and prevent receiving more than the remaining expected quantity unless an explicit correction is made.
+
+### Internal stock transfer
+- Moving goods between the two locations is a separate, auditable inventory movement.
+- The administrator who physically hands over the goods records the transfer: exact product/variant, quantity, source location and destination location.
+- The source balance decreases and the destination balance increases. The combined shop quantity does not change.
+- Transfers must be atomic and concurrency-safe; never allow negative source stock or count a unit at both locations simultaneously.
+- A stock transfer is not a new order, not an order handoff and not a sale.
+
+### Whole-order stock allocation and fulfilment
+- During order composition, evaluate the full set of order lines, exact variants and quantities against both locations' available stock after active-order reservations.
+- If either location can supply the **entire order**, prefer fulfilling the whole parcel from that location. Avoid an unnecessary transfer or asking the other administrator to collect stock just because she has some of the ordered goods.
+- If neither location can fulfil the whole order alone, but combined available stock is sufficient, show the per-variant shortage at each location and allow an explicit transfer to consolidate the order at one dispatch location.
+- If combined available stock is insufficient, show the shortage and do not mark the order as fulfilable.
+- If both locations can fulfil the full order, the administrator chooses the dispatch location; no automatic tie-break rule has been approved.
+- Do not silently split a single order across two locations/parcels unless this is separately confirmed.
+
+### Order ownership and dispatch
+- Order responsibility is separate from stock location and physical dispatch. The order creator remains responsible unless she deliberately hands off the fully prepared order.
+- A handoff is available after the order is fully composed and the Nova Poshta waybill is created (or a manual TTN is entered), at the “Awaiting dispatch” stage. Notify the receiving administrator; she becomes the active handler. The previous handler retains view access but cannot accidentally edit/handle the order.
+- The other administrator may physically dispatch a parcel without taking ownership of the order if no handoff is needed. Carrier tracking, where supported by the official Nova Poshta API, updates the shipment state independently of who physically handed over the parcel.
+- Physical stock is decremented from the actual dispatch location at confirmed dispatch, not from the order creator's location merely because she created the card.
+
+These requirements describe the intended workflow. They do not assert that the current schema or UI already implements location balances, stock allocation, transfer, order handoff or carrier tracking.
