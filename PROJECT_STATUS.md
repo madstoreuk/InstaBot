@@ -565,3 +565,20 @@ The following requirements were clarified today and are **POSTPONED until the In
 
 This clarification does not change the current implementation stage. No Instagram integration, database schema, application code or Preview deployment is authorised by this documentation update.
 
+
+
+---
+
+## Future Instagram Direct layout refinement — 16 December 2026
+
+The active-order presentation was clarified further; this remains POSTPONED until Instagram integration.
+
+- In the future Direct screen, keep the message thread as the main content. Show the currently active associated order in a separate compact area below the conversation, not as a permanent conversation status and not embedded in message history.
+- The compact active-order card shows the order's current status and opens the full order card.
+- The same canonical order is also accessible from the separate Active Orders area/list. The full order view provides a return path to its associated Direct conversation.
+- When the order is fully resolved and its temporary operational card is removed after successful close-out, the lower area in Direct clears. Do not retain completed-order cards/history there.
+- A later order by the same person creates a new card linked to the same conversation and appears there while active.
+- Product waiting remains a separate conversation-linked interest request shown by a filter in the common Direct inbox; it is not an order or reservation.
+
+See docs/requirements/INSTAGRAM_DIRECT_AND_PRODUCT_WAITING.md. This refinement does not authorise current Direct implementation or change the active manual catalogue/order stage.
+
