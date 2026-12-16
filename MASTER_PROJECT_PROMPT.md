@@ -184,3 +184,18 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+## Authoritative project-wide scope correction — 16 December 2026
+
+This dated clarification supersedes earlier sections that describe the simple product register as the only active MVP or place all orders after launch.
+
+The active goal is a complete, working private admin for the shop, delivered in coherent stages:
+
+1. **Catalogue + inventory first**, including the agreed visual design pass. Product creation must capture manual UAH selling price, opening physical quantity, product photo, and the agreed product/colour/size structure. Replenishment is recorded as in transit; «Доставлено» transfers the arrived quantity into physical stock. Do not split incoming stock by mother/aunt. Keep technical stock records internal; do not invent a complex stock-history screen.
+2. **Full order workflow next**, including active order cards and the complete lifecycle. Order creation must not decrement physical stock; commitments are separate. Nova Poshta waybill creation is part of current development, with manual TTN entry retained for shipments created by the aunt under her own account.
+3. **Money register and product economics** after the catalogue/stock and order foundations are dependable, with the previously confirmed financial rules.
+
+The catalogue visual language should be established first and reused throughout the rest of the admin. This does not authorize a Preview deployment after commits: Preview auto-deployment remains disabled and a deliberate verification run is separate. Production and MadStore remain out of scope.
+
+The 16 December full audit is `docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md`. Read it before implementation; it records verified code/schema gaps and migration drift. Do not claim a feature works merely because a table or API exists.
