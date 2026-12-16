@@ -34,9 +34,20 @@ export async function POST(request: Request) {
     if (!Number.isFinite(prepayment) || prepayment < 0) {
       return NextResponse.json({ error: "Некоректна передоплата." }, { status: 400 });
     }
+    const customerName = typeof body.customer_name === "string" ? body.customer_name.trim().slice(0, 200) : "";
+    const phone = typeof body.phone === "string" ? body.phone.trim().slice(0, 40) : "";
+    const city = typeof body.city === "string" ? body.city.trim().slice(0, 160) : "";
+    const deliveryDetails = typeof body.delivery_details === "string" ? body.delivery_details.trim().slice(0, 300) : "";
+    if (!customerName || !phone || !city || !deliveryDetails) {
+      return NextResponse.json({ error: "Заповніть ім’я, телефон, місто та відділення або адресу доставки." }, { status: 400 });
+    }
     const { data, error } = await supabaseAdmin.rpc("create_catalog_order", {
       p_lines: lines,
       p_prepayment: prepayment,
+      p_customer_name: customerName,
+      p_phone: phone,
+      p_city: city,
+      p_delivery_details: deliveryDetails,
     });
     if (error) throw error;
     return NextResponse.json({ order: data?.[0] ?? null }, { status: 201 });
