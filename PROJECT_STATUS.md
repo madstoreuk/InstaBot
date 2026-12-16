@@ -462,3 +462,32 @@ This section further clarifies and extends the preceding two-admin architecture 
 - Cross-admin visibility is limited to shared shop data and operational events needed to coordinate shop work. It does not expose the other administrator's personal OLX activity or grant permission to perform her account-specific actions.
 
 OLX implementation remains a later phase. Research official API/key/chat availability and permissions before coding; do not connect accounts or expose unfinished OLX controls in the current manual-first stage.
+
+
+## Authoritative clarification — shared Instagram work with exclusive order handling; separate OLX inboxes (16 December 2026)
+
+This section supersedes any earlier wording that treats Instagram as two separate shop accounts/workspaces, or that treats the two administrators as sharing one undifferentiated admin. It also refines the OLX scope: **OLX listings are never imported into the shop catalogue.**
+
+### Instagram — one shared shop channel, one active handler per conversation/order
+
+- Instagram is the shop's **single shared account and shared operational channel**. Both administrators work with the same Instagram conversations and shop activity; this is not a separate Instagram account per administrator.
+- When one administrator accepts/takes a buyer conversation and its order into work, that administrator becomes the active handler. The other administrator can still open and view the linked order card and see a clear indication such as «Ведёт другой администратор» / «Заказ принят другим администратором», including who is handling it.
+- While the order is actively handled by the other administrator, the viewer must not enter conflicting edit/handling actions. The active handler can continue the conversation and order. A deliberate handoff/reassignment can be designed; exact release, timeout and exceptional override rules remain open.
+- This ownership rule is about preventing two people from simultaneously handling the same customer/order. It does not split the Instagram shop, catalogue, stock or shop order database.
+
+### OLX — separate inboxes, no listing import, shop-item matching by code
+
+- The mother and aunt retain **separate OLX accounts and separate OLX conversations**. Each connects and operates only her own account from her own admin space. Neither sees the other's OLX chats, account credentials or account-private activity.
+- **Do not import OLX listings or advertisements into the shop catalogue — not automatically and not manually as an import workflow.** The shop catalogue remains the source of truth and is maintained independently.
+- Shop products may also be advertised on either OLX account. Their OLX advertisement/product code or article must identify the corresponding existing shop catalogue product. When a buyer orders that shop product through an OLX conversation, the admin can associate the conversation/order with the existing catalogue item and create a normal shop order. That order uses the shared shop order, stock-reservation, inventory and financial records, regardless of which administrator's OLX account received the conversation.
+- A personal item belonging to the administrator is not a shop product and is not present in the shop catalogue/database. The administrator may use her own OLX inbox inside her admin to discuss that item, but this must not create a shop order card, catalogue item, stock movement or shop financial record. The other administrator must not see that personal OLX conversation/item.
+- Do not infer that every OLX conversation is a shop sale. Only a conversation explicitly matched to an existing shop product by its code/article (or an intentional administrator selection of an existing shop product) enters the shared shop order workflow. No matching/import of the OLX listing itself is required.
+- This code-based matching is a future workflow requirement; the exact code format, where it appears in the OLX conversation/order, and how the administrator confirms the match remain to be designed. Do not invent a final SKU format.
+
+### OLX delivery paths are distinct
+
+- A shop order arriving through OLX may use **OLX Delivery** or may be dispatched separately through **Nova Poshta**. These are different shipment workflows and must not be represented as though OLX Delivery were simply a Nova Poshta TTN.
+- Research the official OLX Delivery order/label/status flow before designing its admin representation. Preserve the existing Nova Poshta path for direct shipments. The exact data fields, status mapping, payment/settlement treatment and whether OLX exposes API access for these actions remain open pending official feasibility research.
+- OLX remains a later integration, not part of the current implementation stage. Do not expose OLX controls or connect accounts now.
+
+No code, database, external account, integration or deployment is changed by recording this clarification.
