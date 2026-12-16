@@ -37,9 +37,11 @@ export default function OrdersWorkspace() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [busyId, setBusyId] = useState("");
+  const [ttnSearch, setTtnSearch] = useState("");
+  const [searching, setSearching] = useState(false);
 
-  const load = useCallback(async () => {
-    const response = await fetch("/api/orders/catalog", { cache: "no-store" });
+  const load = useCallback(async (ttn = "") => {
+    const response = await fetch("/api/orders/catalog" + (ttn ? "?ttn=" + encodeURIComponent(ttn) : ""), { cache: "no-store" });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити замовлення.");
     setOrders(payload.orders || []);
@@ -97,8 +99,13 @@ export default function OrdersWorkspace() {
 
       <div className="page-head">
         <div><h1>Замовлення</h1><p>Активні картки та обробка відправлень</p></div>
-        <button className="refresh" onClick={() => { setLoading(true); load().catch(e => setError(e.message)).finally(() => setLoading(false)); }}>Оновити</button>
+        <button className="refresh" onClick={() => { setTtnSearch(""); setLoading(true); load().catch(e => setError(e.message)).finally(() => setLoading(false)); }}>Оновити</button>
       </div>
+      <form className="ttn-search" onSubmit={e => { e.preventDefault(); setSearching(true); setLoading(true); load(ttnSearch.trim()).catch(e => setError(e.message)).finally(() => { setLoading(false); setSearching(false); }); }}>
+        <input value={ttnSearch} onChange={e => setTtnSearch(e.target.value)} placeholder="Знайти замовлення за номером ТТН" />
+        <button type="submit" disabled={searching || !ttnSearch.trim()}>Знайти</button>
+        {ttnSearch && <button type="button" onClick={() => { setTtnSearch(""); setLoading(true); load().catch(e => setError(e.message)).finally(() => setLoading(false)); }}>Очистити</button>}
+      </form>
 
       {error && <p className="error">{error}</p>}
       {loading ? <p className="muted">Завантаження…</p> :
@@ -155,7 +162,7 @@ export default function OrdersWorkspace() {
         .top{height:64px;background:#202d26;color:#f4f6f1;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
         .brand{font-weight:800;font-size:16px}.subtitle{font-size:11px;color:#c0c9c0;margin-top:2px}
         .top-actions{display:flex;align-items:center;gap:18px}.nav-link{color:#f4f6f1;text-decoration:none;font-size:13px;font-weight:650}
-        .page-head{max-width:900px;margin:28px auto 18px;padding:0 18px;display:flex;justify-content:space-between;align-items:center}
+        .ttn-search{max-width:900px;margin:0 auto 16px;padding:0 18px;display:flex;gap:8px}.ttn-search input{flex:1;min-width:0;border:1px solid #d9dfd8;border-radius:9px;padding:11px 12px;background:white;color:#26342b}.ttn-search button{border:1px solid #d6ded6;background:#294737;color:white;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:650}.ttn-search button:disabled{opacity:.5}.page-head{max-width:900px;margin:28px auto 18px;padding:0 18px;display:flex;justify-content:space-between;align-items:center}
         h1{font-size:25px;margin:0}.page-head p{font-size:12px;color:#68736a;margin:5px 0 0}
         .refresh{background:#fff;border:1px solid #d9dfd8;border-radius:9px;padding:10px 14px;color:#334239}
         .order-list{max-width:900px;margin:auto;padding:0 18px;display:grid;gap:14px}
@@ -170,7 +177,7 @@ export default function OrdersWorkspace() {
         .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions button{border:1px solid #d6ded6;background:#f8faf7;color:#34443a;border-radius:9px;padding:11px 13px;font-size:12px;font-weight:650}.actions button.primary{background:#294737;color:white;border-color:#294737}.actions button.danger{color:#9b3933;background:#fff8f7;border-color:#efd6d3}.actions button:disabled{opacity:.5}
         .empty{max-width:900px;margin:50px auto;text-align:center;color:#7a857c;padding:0 18px}.empty h2{color:#37433a;font-size:18px}.empty p{font-size:12px}
         .empty-symbol{font-size:32px}.muted,.error{max-width:900px;margin:12px auto;padding:0 18px;font-size:13px}.error{color:#a23e37}
-        @media(max-width:600px){.top{padding:0 13px}.top-actions{gap:12px}.page-head{margin:22px auto 14px;padding:0 13px}.order-list{padding:0 10px}.order-card{padding:14px}.item{grid-template-columns:minmax(0,1fr) auto;gap:6px}.item b{grid-column:2}.card-head h2{font-size:15px}.status{font-size:10px;padding:6px 8px}}
+        @media(max-width:600px){.ttn-search{padding:0 10px;flex-wrap:wrap}.ttn-search input{flex-basis:100%}.top{padding:0 13px}.top-actions{gap:12px}.page-head{margin:22px auto 14px;padding:0 13px}.order-list{padding:0 10px}.order-card{padding:14px}.item{grid-template-columns:minmax(0,1fr) auto;gap:6px}.item b{grid-column:2}.card-head h2{font-size:15px}.status{font-size:10px;padding:6px 8px}}
       `}</style>
     </main>
   );
