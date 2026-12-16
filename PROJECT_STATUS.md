@@ -244,3 +244,10 @@ No application build, browser test or Preview deployment has been run. Do not tr
 2. Verify the new order list/card workflow in a deliberate Preview run after the catalogue foundation is coherent.
 3. Complete delivered/refused financial events and daily money register.
 4. Continue Nova Poshta integration only after account credentials and sender reference data are available.
+
+
+### Catalogue price correction completed
+- No selling price is shown or entered in the catalogue.
+- Product API no longer reads or writes `products.price`.
+- The legacy DB column is nullable and unused; order-line price is saved to `order_items.unit_price`.
+- New migration `20261216142522_remove_catalog_price_requirement` is applied and tracked in Git.
