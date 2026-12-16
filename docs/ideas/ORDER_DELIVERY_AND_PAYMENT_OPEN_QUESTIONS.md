@@ -156,3 +156,22 @@ This section supersedes earlier discussion notes wherever they mix the two order
 ### Interface constraint
 
 The underlying system may support manual intake, Instagram conversations and later two OLX account connections, but the everyday interface must stay simple. Do not expose all channels, credentials or technical states on the order card. Add only the channel controls that are functional and needed at the current stage.
+
+
+## Authoritative correction — one unified workflow with manual, Instagram and OLX intake (16 December 2026)
+
+This section supersedes any previous wording that treats the three paths as separate systems, or describes Instagram and OLX as unrelated modes/products.
+
+There is one admin, one shared operational database and one order workflow. Work can enter through three paths:
+
+1. **Manual:** an administrator creates and manages an order directly in the admin, with no Instagram or OLX connection required. This is the first path to complete and must remain fully useful after integrations are added.
+2. **Instagram:** an integrated conversation/intake path inside the same admin. The administrator can communicate with the buyer and create/manage the linked order in that workspace.
+3. **OLX:** another integrated channel inside the same admin, introduced gradually at a later stage after API access and the actual workflow are researched and confirmed.
+
+Instagram and OLX are both part of the integrated-channel direction for the same admin. They are not separate applications, separate order systems or separate databases. Manual entry is the independent path that remains available alongside them.
+
+Every path converges on the same catalogue, customer/order records, inventory, shipment handling and financial records. Avoid duplicate orders and divergent business rules. The administrator should experience one coherent, visually simple workflow, not three separate applications or dense channel-specific dashboards.
+
+The mother and aunt may eventually connect their own separate OLX accounts, each using its own account-scoped authorization/credentials if the official OLX access model permits it. Those connections remain separate from the shared shop data. Do not assume the exact OLX authorization method or availability before official research.
+
+Build in stages: make the manual foundation complete first; add Instagram within the same admin; then introduce OLX incrementally when feasible. Do not build all integrations at once or expose unfinished channel controls.
