@@ -151,3 +151,34 @@ The active implementation is the **whole working admin**, not only Active Orders
 - Live schema inspection confirms products, product_images, product_colors, product_sizes, inventory_movements, orders and order_items. Products and variants have physical and aggregate expected quantities; no separate in-transit shipment table was present in the inspected column list.
 - Existing stock movement records are an internal implementation mechanism; this clarification does not require a new user-facing stock-history screen.
 - No code, schema, migration, deployment or Preview environment was changed by this documentation update.
+
+## Catalogue and inventory audit findings — 16 December 2026
+
+Read-only inspection of the current branch and connected Supabase database found the following implementation gaps. These are audit findings, not fixes yet:
+
+- The current product editor UI does not expose opening physical stock, in-transit quantity, colour editing or size editing, even though the save payload and database model contain some related fields.
+- Product creation currently sends `stock_quantity: 0`; therefore the agreed opening-stock quantity cannot be entered through the current screen.
+- The product detail screen shows «Очікується» and has a one-unit «Отримано» action, but it does not provide the agreed clear shipment-arrival quantity flow and uses an unclear technical explanation about recipient-specific tracking. The latest requirement is simpler: in transit → «Доставлено» → physical stock.
+- The product API's `replaceVariants` deletes all colour rows and standalone size rows before inserting replacements. The live database has foreign keys from `inventory_movements` to colour/size rows with `NO ACTION` deletion behavior, and the database already contains 9 inventory movements. A product edit can therefore fail when it tries to replace a variant referenced by existing stock records; deleting/recreating variants would also lose stable variant identity. This must be replaced with an ID-preserving, transaction-safe save.
+- Product row, primary image and variants are currently saved through separate database requests. A later failure can leave a partially saved product. Product save needs one transaction/RPC before it is considered reliable.
+- The live database currently contains 4 products, 6 colours, 9 sizes, 9 inventory movements, 2 orders and 5 order items. Preserve all of them; no reset or destructive cleanup.
+- The current `create_catalog_order` database function still records a `sale` inventory movement during order creation. This contradicts the agreed rule that creating an order card must not reduce physical stock; it remains an order-flow blocker for the later order stage.
+
+### Nova Poshta API research
+
+- Official integration page: https://novaposhta.ua/for-business/cooperation/integration/
+- Official API JSON endpoint listed by Nova Poshta: https://api.novaposhta.ua/v2.0/json/
+- Official developer documentation identifies the `InternetDocument` model and `save` method for waybill creation. The branch/warehouse-specific method is documented at: https://developers.novaposhta.ua/view/model/a90d323c-8512-11ec-8ced-005056b2dbe1/method/a19ced79-8f32-11ec-8ced-005056b2dbe1
+- API keys are generated in the sender's Nova Poshta business cabinet. The actual sender counterparty, city, branch/address, contact and payment settings must be read from the mother's account before implementing the create-waybill request. Do not hardcode example UUIDs from third-party SDK examples.
+- The API must be called server-side. API success returns a document number and reference; store the returned TTN on the order. If the API fails, preserve the order and allow manual TTN entry or retry.
+- The official integration page advertises waybill creation, shipment tracking and delivery-cost calculation. These are possible API capabilities, not permission to add every feature to the first screen.
+
+### Next implementation sequence
+
+1. Finish catalogue UI and visual design, including opening stock and hierarchical colour/size editing.
+2. Add the simple in-transit → «Доставлено» stock receipt interaction using the existing expected-quantity model where safe; preserve IDs and stock records.
+3. Replace product save with an atomic, ID-preserving implementation and verify it against existing data.
+4. Implement and test Nova Poshta waybill creation plus manual TTN entry in the order form/card.
+5. Continue the shared order lifecycle and financial register only after catalogue/stock foundations are dependable.
+
+No code, schema, migration or deployment was changed during this audit.
