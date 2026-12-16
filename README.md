@@ -44,3 +44,10 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+## Authoritative scope update — 16 December 2026
+
+The active project is the complete private shop admin, not only the product register and not only Active Orders. Delivery sequence: **catalogue + inventory (with the visual foundation) → full order workflow → money register/product economics**. Nova Poshta waybill creation is included in current order development; manual TTN entry remains required for shipments created under the aunt's account.
+
+For the verified current state, blockers and migration drift, read [the full project audit](docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md) and [current project status](PROJECT_STATUS.md). The audit is read-only and does not claim untested functionality is working.
