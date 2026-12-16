@@ -44,3 +44,44 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося створити замовлення." }, { status: 400 });
   }
 }
+
+
+export async function GET() {
+  try {
+    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { data, error } = await supabaseAdmin.from("orders")
+      .select("id,order_number,status,customer_name,phone,city,delivery_details,customer_note,total_amount,prepayment_amount,remaining_amount,tracking_number,created_at,shipped_at,order_items(id,product_id,color_id,size_id,product_name_snapshot,variant_snapshot,unit_price,quantity)")
+      .in("status", ["created", "awaiting_shipment", "shipped"])
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    return NextResponse.json({ orders: data ?? [] });
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося завантажити замовлення." }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const body = await request.json();
+    if (typeof body.id !== "string" || !/^[0-9a-f-]{36}$/i.test(body.id)) {
+      return NextResponse.json({ error: "Некоректний номер замовлення." }, { status: 400 });
+    }
+
+    const trackingNumber = typeof body.tracking_number === "string" ? body.tracking_number.trim() : "";
+    const status = trackingNumber ? "shipped" : body.status;
+    if (!["awaiting_shipment", "shipped", "delivered", "refused"].includes(status)) {
+      return NextResponse.json({ error: "Некоректний статус замовлення." }, { status: 400 });
+    }
+
+    const { data, error } = await supabaseAdmin.rpc("update_catalog_order_status", {
+      p_order_id: body.id,
+      p_status: status,
+      p_tracking_number: trackingNumber || null,
+    });
+    if (error) throw error;
+    return NextResponse.json({ order: data?.[0] ?? null });
+  } catch (error) {
+    return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося оновити замовлення." }, { status: 400 });
+  }
+}
