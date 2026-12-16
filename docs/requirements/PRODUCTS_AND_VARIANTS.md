@@ -798,3 +798,37 @@ This section supersedes the earlier 14 December destination-specific wording whe
 ## Visual direction — catalogue-first (16 December 2026)
 
 The product list and product card are the first screens whose visual language will establish the admin design. Make this stage visually coherent before copying its patterns into orders and finance. The interface must be mobile/tablet-first, visually separated (not a flat all-white surface), calm, compact and easy for a non-technical administrator. Avoid dense spreadsheet-like forms and unnecessary technical labels. No new UI theme should be imposed without reviewing the current implementation and making a coherent catalogue design pass.
+
+
+
+## Active implementation stage — product creation and catalogue UX (16 December 2026)
+
+This dated section is the current implementation direction and supersedes earlier MVP wording that postponed all variants and stock-at-variant-level. The work is now being completed incrementally in the existing catalogue, rather than delaying implementation until every future module is specified.
+
+### Catalogue presentation
+- Use a responsive card grid: two product cards per row on phone, a similar multi-column card grid on tablet, and more columns on wider screens where that improves fit.
+- The **Add product** action is itself a full-size tile in the grid, visually consistent in dimensions with product cards. It is always the last tile; when the catalogue is empty, it is the first/only tile.
+- The tile uses a restrained surface, centered plus symbol and a clear «Додати товар» label. Do not add a separate oversized add button above the grid.
+- Product cards open the product detail view. The add tile opens the same card-based editing surface in create mode; existing product cards open it in edit mode.
+- Keep primary navigation in a compact slide-out drawer rather than a permanently occupying side panel. Do not let navigation consume the catalogue's working area.
+
+### Active product form and data
+- Required product name.
+- Required source selection: AliExpress or Temu. No «власний товар» or generic «інше» source in this inventory workflow.
+- Optional supplier URL, representative photo URL and description.
+- Opening physical quantity and expected/in-transit quantity are entered during creation when the product has no variants.
+- Hierarchical variants are active for this stage: colours are primary groups; each colour can have its own stock and expected quantity, or its own sizes with separate physical/expected quantities. Size-only products are supported. Do not create flat colour-size combinations or mix standalone sizes with colour groups.
+- Product, colour and size quantities are saved at their proper level. A product with variants does not also hold a second duplicate product-level stock balance.
+- The product catalogue does not store a selling price. Sale price remains entered manually on each order line, as already agreed.
+- A «Доставлено» action accepts the actual arrived quantity, supports partial receipts and moves that quantity from expected to physical stock at the selected product/variant level.
+- Product photos remain URL references for this stage. Do not create a Storage bucket or persist screenshot-analysis images as product photos without a separately reviewed storage decision.
+- OpenAI Vision/screenshot analysis, supplier scraping, Instagram, order/finance integrations and Nova Poshta remain outside this current product-creation increment.
+
+### Persistence and data safety
+- Saving the product row, primary image reference and all colour/size records must be one database transaction. A partial failure must roll back the entire save.
+- Existing colour/size IDs must remain stable on edit so order-line and inventory-movement references are not broken.
+- Removing a variant from the editor must deactivate it without deleting historical stock/order references. Do not hard-delete referenced variant rows.
+- The database save function is called only from the authenticated server route using the service-role client; it is not exposed for anonymous or direct browser execution.
+- The save operation must calculate product availability using active variant stock as well as product-level stock.
+
+This is the active product stage. Continue adding and validating functionality against the working catalogue instead of extending the roadmap indefinitely.
