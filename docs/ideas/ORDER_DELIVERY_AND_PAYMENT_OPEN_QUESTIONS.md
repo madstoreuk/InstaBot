@@ -175,3 +175,18 @@ Every path converges on the same catalogue, customer/order records, inventory, s
 The mother and aunt may eventually connect their own separate OLX accounts, each using its own account-scoped authorization/credentials if the official OLX access model permits it. Those connections remain separate from the shared shop data. Do not assume the exact OLX authorization method or availability before official research.
 
 Build in stages: make the manual foundation complete first; add Instagram within the same admin; then introduce OLX incrementally when feasible. Do not build all integrations at once or expose unfinished channel controls.
+
+## Authoritative correction — two separate admin spaces, shared catalogue and controlled cross-visibility (16 December 2026)
+
+This section supersedes the previous “one unified workflow” wording wherever it says there is one shared admin or implies that the mother and aunt can see or operate each other's OLX accounts.
+
+- The mother and aunt have **two separate admin spaces/accounts**. Each registers and signs in with her own credentials/password. This is not one shared admin workspace with two user logins.
+- Each has her own OLX account connected only to her own admin space. Neither administrator may see or act through the other's OLX account, listings or credentials.
+- The shop catalogue and stock are shared: products are entered once, and shared product/stock facts are visible in both admin spaces. Do not create duplicate personal catalogues or separate stock databases.
+- Relevant supplier-order/replenishment events must be visible to both when coordination requires it. For example, if the aunt places a supplier order, the mother can see that it was placed and follow its progress.
+- Visibility is not action permission: the mother can see the aunt's supplier-order event/status but cannot submit, edit or confirm the aunt's account-specific action. The same rule applies in reverse. The administrator who owns an external/account-specific action controls it; the other sees only the coordination information needed.
+- When goods arrive and shared stock is updated, the resulting stock balance is visible in both admin spaces.
+- Instagram, when integrated later, must follow this boundary: separate administrator spaces and account identities, shared catalogue/stock, and only the cross-visibility needed for coordinated work.
+- The exact permission model and jointly editable non-account-specific fields remain open implementation details. Do not collapse the two spaces into one admin to simplify implementation, and do not isolate the catalogue/stock into two copies.
+
+This correction changes the architecture boundary, not the current implementation/deployment scope. No Production change or external account connection is authorized by this note.
