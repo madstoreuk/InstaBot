@@ -369,3 +369,19 @@ This section supersedes the preceding section “Authoritative architecture clar
 A creator may finish the order and generate the shared Nova Poshta waybill, then hand responsibility to the other administrator when the order is at “Awaiting dispatch”. The recipient is notified and becomes the active handler; the previous handler retains view access but cannot accidentally edit/handle it. Physical dispatch may also be performed by the other administrator without changing order ownership if no formal handoff is needed.
 
 These are confirmed requirements, not claims of completed implementation. No schema, account, deployment or live operational setting is changed by this documentation clarification.
+
+
+---
+
+## Future Instagram Direct and product waiting model
+
+
+This dated section is authoritative for the future Instagram integration and supersedes any conflicting older proposal:
+- A Direct conversation is the persistent communication thread; it has no order lifecycle status.
+- Order cards are separate temporary operational records associated with the conversation. A repeat purchase creates a new card in the same conversation.
+- While an order is active, show its current status compactly in the conversation; do not create a large completed-order history in the chat.
+- A resolved card is removed only after full logical resolution and successful required stock/logistics/financial operations. Retained money-register/accounting entries are separate.
+- Product waiting is a conversation-linked interest record associated with the exact product/variant. It is not an order, reservation or stock movement.
+- «Ожидание товара» / «Брони» is a filter in the shared Direct inbox, not a separate module. When the exact variant arrives, surface an attention signal; keep the waiting request open until the administrator follows up or closes it.
+- These requirements are future scope. The current manual catalogue/order stage must not expose unfinished Instagram controls or implement a customer-facing chatbot.
+
