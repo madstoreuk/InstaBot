@@ -196,3 +196,27 @@ Key confirmed blockers:
 - The latest listed READY Preview deployment is from an older commit, not current branch HEAD. No build verification of the current HEAD is claimed.
 
 Do not narrow the project to only Active Orders. The current delivery order is catalogue + inventory and visual foundation first, then the complete order workflow (including Nova Poshta create-waybill and manual TTN paths), then the money register/product economics. Do not auto-deploy Preview after commits.
+
+
+## Authoritative status correction — 16 December 2026
+
+Read these before continuing:
+- `docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md`
+- `docs/architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md`
+- `docs/requirements/NOVA_POSHTA_INTEGRATION_RESEARCH.md`
+
+### Current confirmed scope
+- Catalogue has no sale-price field. Sale price is entered only on an order line during order creation.
+- Product details are manual. OpenAI Vision, screenshot parsing and visual supplier parsing are cancelled. The OpenAI image-analysis API route and unused analysis state/function have been removed from the branch. Preview model variable cleared; OpenAI API key variable had no value. No Preview deployment was triggered.
+- Inventory movement history stays internal; no separate history screen.
+- Nova Poshta: research documented only; no API key or account connection yet. Future flow must support API TTN using the mother's account and manual TTN entry for the aunt's shipments.
+- All rows in the 14 public application tables were cleared with explicit user permission. Schema, functions, RLS and seven migration records remain. Supabase Auth/non-public schemas were not changed.
+
+### Verified current implementation changes
+- Screenshot analysis state and handler removed from `app/products-workspace.tsx`.
+- `app/api/products/analyse-images/route.ts` deleted.
+- `OPENAI_VISION_MODEL` Preview variable value cleared and annotated as disabled; `OPENAI_API_KEY` was already empty.
+- No build or Preview deployment has been run for these commits.
+
+### Immediate engineering priority
+The order flow is not a complicated new concept: finish the agreed card lifecycle. First correct the database function so creating an order does not decrement physical stock. Then implement the active order list/cards and the agreed simple status transitions. Do not expand the scope with speculative modules. Catalogue price must remain order-only.
