@@ -37,3 +37,10 @@ Read current state before implementation. Dated superseding sections take preced
 ## Latest full-project checkpoint — 16 December 2026
 
 Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md). It supersedes the narrower 15 December Active Orders handoff as the latest project-wide technical checkpoint and records live Git/Supabase/Vercel verification, migration drift, current blockers and safe implementation order.
+
+
+## Current technical handoffs
+
+- [Full project audit — 16 December 2026](CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md)
+- [Supabase migration reconciliation](architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md)
+- [Nova Poshta API research](requirements/NOVA_POSHTA_INTEGRATION_RESEARCH.md)
