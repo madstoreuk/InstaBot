@@ -251,3 +251,12 @@ No application build, browser test or Preview deployment has been run. Do not tr
 - Product API no longer reads or writes `products.price`.
 - The legacy DB column is nullable and unused; order-line price is saved to `order_items.unit_price`.
 - New migration `20261216142522_remove_catalog_price_requirement` is applied and tracked in Git.
+
+
+## Recipient data, Instagram context and TTN search — 16 December 2026
+
+- Current order creation must not require manual recipient name, phone, city or branch/address fields. The mother currently creates the Nova Poshta waybill separately in the Nova Poshta app.
+- These recipient fields are future integration data: when Instagram is integrated, the admin should create an order from within the relevant conversation and link the order card to that conversation/customer.
+- Populate customer details from the conversation when possible. If details are missing, allow the administrator to send a prepared request to the customer rather than manually re-entering data already available.
+- Current Nova Poshta use remains external/manual. Store the TTN on the order and add search by TTN.
+- Do not implement direct Nova Poshta API integration yet. Exact Instagram chat UI, customer-data request wording and order-number format remain open decisions.
