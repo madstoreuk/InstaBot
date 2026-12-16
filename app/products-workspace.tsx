@@ -68,7 +68,7 @@ export default function ProductsWorkspace() {
     try{
       const old=editor==="edit"?selected:null;
       const r=await fetch("/api/products",{method:old?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        ...(old?{id:old.id}:{}),name:form.name.trim(),price:0,short_description:form.description,description:form.description,
+        ...(old?{id:old.id}:{}),name:form.name.trim(),short_description:form.description,description:form.description,
         stock_quantity:old?.stock??0,expected_quantity:old?.expected??0,supplier_url:form.supplierUrl,supplier_source:form.source,
         photo:form.photo,
         colors:editColors.map(c=>({id:c.id,name:c.name,imageUrl:c.imageUrl,stock:c.stock,expected:c.expected,sizes:c.sizes})),
