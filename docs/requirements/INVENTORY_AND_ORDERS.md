@@ -271,3 +271,10 @@ This section records the latest confirmed workflow and supersedes conflicting ol
 - Do not silently create a waybill before the administrator has reviewed the recipient and parcel details. Provide a clear explicit action in the order form/card, with the resulting TTN shown and saved.
 - Carrier integration must not change the agreed order money-register or stock rules.
 
+## Implementation audit note — 16 December 2026
+
+The current product API deletes and recreates colour and size rows during edits. The live schema has non-cascading foreign-key references from inventory movements to these variant rows, and there are already 9 movement records. Product editing must preserve existing variant IDs and must not erase or orphan historical references. A transaction-safe, ID-preserving save is required.
+
+The current product creation screen also sends a physical stock quantity of zero and does not expose the opening-stock or incoming-shipment fields required by the latest workflow. The detail screen currently offers only a one-unit receipt action; replace this with a quantity-based «Доставлено» action for the in-transit amount.
+
+The live database contains existing product and order data (4 products, 6 colours, 9 sizes, 9 inventory movements, 2 orders and 5 order items at the time of inspection). These records must be preserved.
