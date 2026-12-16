@@ -68,3 +68,15 @@ This section supersedes the earlier vague wording above about checking for missi
 - Keep the order linked to the exact Instagram conversation/customer.
 - The exact state names and whether the in-progress order is represented as a draft, waiting-for-reply order, or another state remain undecided. Do not invent these mechanics.
 - This is a future Instagram-integrated workflow, not a requirement to add recipient fields to the current manual order form. Nova Poshta API is not approved for immediate connection; the current manual TTN storage/search requirement remains separate.
+
+
+## Further clarification — one order card, delayed waybill creation and batch processing (16 December 2026)
+
+- The administrator can add the already-known product(s), variants, quantities and prices to the order card immediately, while the system is waiting for the buyer to send delivery details. The order card is not held up until recipient details arrive.
+- When the buyer's reply arrives, the administrator sees the notification/reply and can continue working on that order. The message parser fills the recipient details into the same order when the administrator explicitly starts that step.
+- «Создать накладную» is a later, separate action. The administrator does not have to create a waybill during the conversation or immediately when the buyer sends their details.
+- In the intended workflow, the order is considered fully formed after the waybill has been created and attached to it. The earlier product-filled card is a prepared/in-progress order, not yet a fully formed shipment order.
+- The same order card must remain available to resume later. The workflow should support collecting several orders during the day and creating their waybills together when the administrator is ready, for example while packing parcels for next-day dispatch.
+- Do not create a duplicate order when resuming a prepared card to add recipient details or create its waybill.
+- Exact state labels and queue/list organization are open design decisions. Do not force immediate waybill creation or invent a final state machine yet.
+- This is a future Instagram-integrated flow; it does not add recipient fields to the current manual MVP form and does not approve connecting the Nova Poshta API now.
