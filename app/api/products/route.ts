@@ -52,7 +52,7 @@ export async function GET() {
   try {
     if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { data, error } = await supabaseAdmin.from("products")
-      .select("id,name,price,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,supplier_source,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,product_sizes(id,name,stock_quantity,expected_quantity,sort_order)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order)")
+      .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,supplier_source,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,product_sizes(id,name,stock_quantity,expected_quantity,sort_order)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order)")
       .order("created_at", { ascending: false });
     if (error) throw error;
     return NextResponse.json({ products: data ?? [] });
@@ -68,10 +68,9 @@ export async function PATCH(request: Request) {
     if (typeof body.id !== "string") return NextResponse.json({ error: "Missing product id." }, { status: 400 });
     if (body.supplier_source !== "AliExpress" && body.supplier_source !== "Temu") return NextResponse.json({ error: "Оберіть джерело товару: AliExpress або Temu." }, { status: 400 });
     const name = typeof body.name === "string" ? body.name.trim() : "";
-    const price = Number(body.price);
-    if (!name || !Number.isFinite(price) || price < 0) return NextResponse.json({ error: "Вкажіть назву та коректну ціну." }, { status: 400 });
+    if (!name) return NextResponse.json({ error: "Вкажіть назву товару." }, { status: 400 });
     const { data, error } = await supabaseAdmin.from("products").update({
-      name, price,
+      name,
       short_description: typeof body.short_description === "string" ? body.short_description : null,
       description: typeof body.description === "string" ? body.description : null,
       stock_quantity: Math.max(0, Math.floor(Number(body.stock_quantity) || 0)),
@@ -95,15 +94,11 @@ export async function POST(request: Request) {
     if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     const name = typeof body.name === "string" ? body.name.trim() : "";
-    const price = Number(body.price);
-    if (!name || !Number.isFinite(price) || price < 0) {
-      return NextResponse.json({ error: "Вкажіть назву товару та коректну ціну." }, { status: 400 });
-    }
+    if (!name) return NextResponse.json({ error: "Вкажіть назву товару." }, { status: 400 });
     if (body.supplier_source !== "AliExpress" && body.supplier_source !== "Temu") return NextResponse.json({ error: "Оберіть джерело товару: AliExpress або Temu." }, { status: 400 });
     const facts = Array.isArray(body.product_facts) ? body.product_facts : [];
     const record = {
       name,
-      price,
       short_description: typeof body.short_description === "string" ? body.short_description : null,
       description: typeof body.description === "string" ? body.description : null,
       availability_status: Number(body.stock_quantity) > 0 ? "in_stock" : "check",
