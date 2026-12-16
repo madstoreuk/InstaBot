@@ -284,3 +284,16 @@ The intended future flow is explicitly step-driven by the administrator:
 The order remains associated with the exact Instagram conversation/customer. The administrator should not normally have to retype the recipient details. Exact intermediate order states and UI labels are undecided; do not invent a draft/pending/final state model yet.
 
 This is a future Instagram-integrated workflow. It does not add manual recipient-data requirements to the current manual order form, and it does not approve connecting the Nova Poshta API now. Current manual TTN storage and TTN search remain as already specified.
+
+
+## Follow-up clarification — order preparation can be deferred from waybill creation (16 December 2026)
+
+The order is one continuous record/card, but it has a preparation stage before it becomes a fully formed shipment order:
+
+- While the first delivery-details request is being sent and the buyer is replying, the administrator can already add the known products/variants, quantities and line prices to that same order card.
+- When the buyer's details arrive, the administrator sees the incoming reply/notification and can return to the order later. The administrator explicitly starts the next step (for example, «Создать накладную»); parsing the reply fills recipient details into the same order.
+- A fully formed order, in the intended workflow, is reached after the Nova Poshta waybill has been created and attached to that order. Do not treat the initial product selection or the first «Продолжить» as a completed order.
+- The administrator must be able to leave a prepared order without creating its waybill immediately, then resume it later. This supports the shop's batch routine: collect/write down orders during the day, then prepare parcels and create waybills together later (often for next-day dispatch).
+- Keep all stages in one order card/record; do not create a second order when returning to create the waybill.
+- Exact state names, queue/list presentation, and handling of failed or delayed waybill creation remain to be designed. Do not force immediate waybill creation during the Instagram conversation.
+- This describes the future Instagram-integrated workflow. It does not approve connecting the Nova Poshta API now or change the current manual order workflow.
