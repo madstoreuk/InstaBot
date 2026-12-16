@@ -139,6 +139,7 @@ export default function OrdersWorkspace() {
                   {order.status === "created" && <button disabled={busyId === order.id} onClick={() => update(order, { status: "awaiting_shipment" })}>Очікує відправлення</button>}
                   {order.status !== "shipped" && <button className="primary" disabled={busyId === order.id} onClick={() => enterTracking(order)}>Внести ТТН · Відправити</button>}
                   {order.status === "shipped" && <>
+                    <button disabled={busyId === order.id} onClick={() => enterTracking(order)}>Змінити ТТН</button>
                     <button disabled={busyId === order.id} onClick={() => resolve(order, "delivered")}>Доставлено</button>
                     <button className="danger" disabled={busyId === order.id} onClick={() => resolve(order, "refused")}>Відмова</button>
                   </>}
