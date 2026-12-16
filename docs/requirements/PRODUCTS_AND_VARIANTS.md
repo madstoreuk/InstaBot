@@ -781,3 +781,20 @@ The first release still does not require supplier scraping, AI, screenshots, var
 - Product create/edit currently persists the product row, image row and variant rows in separate statements. A failure after the product row update can leave a partial save. Product save must become transaction-safe (single RPC/transaction or explicit rollback-safe service) before being called reliable.
 - The product edit form now sends the edited colour/size arrays and product photo URL; API persistence was added for the primary image. These edits are in code but have not yet been runtime-tested in Preview.
 - Keep screenshot analysis and OpenAI Vision out of the basic manual save path; a product must remain creatable/editable without an AI request.
+
+
+## Authoritative clarification — initial stock and incoming goods (16 December 2026)
+
+This section supersedes the earlier 14 December destination-specific wording where it conflicts.
+
+- When an administrator creates a product, they enter the quantity already physically available. This is the product's opening physical stock.
+- When more units are ordered from a supplier, the administrator records the quantity as **in transit**. It is not included in available physical stock.
+- When the shipment arrives, the administrator presses **«Доставлено»** for the arrived quantity. That quantity moves from in-transit to physical stock. The flow should support partial arrival when only part of a shipment arrives.
+- Do not split incoming quantities into separate balances for mother and aunt unless the user later explicitly asks for that distinction.
+- Keep the interface focused on these understandable actions. Do not introduce a separate complex stock-history screen or make administrators interpret technical movement records. Any technical audit records remain an implementation detail.
+- Existing product/color/size hierarchy remains: initial and incoming quantities must be stored at the appropriate product or variant level. Do not flatten colour/size combinations.
+- Preserve existing stock values and records during any schema changes.
+
+## Visual direction — catalogue-first (16 December 2026)
+
+The product list and product card are the first screens whose visual language will establish the admin design. Make this stage visually coherent before copying its patterns into orders and finance. The interface must be mobile/tablet-first, visually separated (not a flat all-white surface), calm, compact and easy for a non-technical administrator. Avoid dense spreadsheet-like forms and unnecessary technical labels. No new UI theme should be imposed without reviewing the current implementation and making a coherent catalogue design pass.
