@@ -107,7 +107,7 @@ export default function ProductsWorkspace() {
   };
 
   return <main className="workspace">
-    <header className="top"><div><div className="brand">Fayniy Svit</div><div className="subtitle">Каталог товарів</div></div><SignOutButton/></header>
+    <header className="top"><div><div className="brand">Fayniy Svit</div><div className="subtitle">Каталог товарів</div></div><div style={{display:"flex",alignItems:"center",gap:16}}><a href="/orders" style={{color:"#425849",fontSize:13,fontWeight:700,textDecoration:"none"}}>Замовлення</a><SignOutButton/></div></header>
     <div className="page-head"><div><h1>Товари</h1><p>Каталог і залишки магазину</p></div><button className="primary" onClick={beginAdd}>＋ Додати товар</button></div>
     {notice&&<p className="notice">{notice}</p>}{error&&<p className="error">{error}</p>}
     {loading?<p className="muted">Завантаження…</p>:products.length===0?<div className="empty"><div className="empty-symbol">✳</div><h2>Поки немає товарів</h2><p>Додайте перший товар до каталогу.</p></div>:
