@@ -80,3 +80,46 @@ This section supersedes the earlier vague wording above about checking for missi
 - Do not create a duplicate order when resuming a prepared card to add recipient details or create its waybill.
 - Exact state labels and queue/list organization are open design decisions. Do not force immediate waybill creation or invent a final state machine yet.
 - This is a future Instagram-integrated flow; it does not add recipient fields to the current manual MVP form and does not approve connecting the Nova Poshta API now.
+
+
+## Authoritative correction — persistent order workspace, optional waybill and shared responsibility (16 December 2026)
+
+This section supersedes any earlier wording that implies every order must have a Nova Poshta waybill to exist or be considered a valid order.
+
+### Persistent order card
+
+- As soon as an administrator starts forming an order, the system creates and saves its persistent order card. It is not a temporary unsaved form.
+- The card remains saved if the administrator closes the order, leaves the admin, signs out, or the buyer has not yet supplied delivery details. A later buyer reply/notification must let the administrator return to that same card.
+- The administrator can finish the order as soon as the buyer's details arrive, or leave it for later and return in the evening/another work session. There is no requirement to finish it immediately.
+- Adding products, variants, quantities and sale prices can happen before recipient details arrive. Later message parsing and/or waybill creation updates the same order; it must never create a duplicate.
+- A Nova Poshta waybill is a separate shipment action, not a prerequisite for creating or retaining an order. Most orders may use the mother's Nova Poshta workflow, while in a small minority the aunt may dispatch using her own Nova Poshta account/process. The system must therefore allow a valid order to exist and be marked as sent without a waybill created by this admin.
+- Keep manual TTN entry and the ability to mark an order as sent for a shipment arranged outside the mother's account. The exact UI and final statuses remain to be designed.
+
+### Chat as the order workspace
+
+- In the future integrated admin, the Instagram conversation is the primary work context for creating and managing the related order card. Chat is not merely a notification inbox.
+- Keep the order card accessible from its conversation and keep a simple separate order list/search so the administrator can return to an order even after leaving the conversation.
+- The intended interaction is a small number of clear, sequential actions. Do not turn the chat/order screen into a dense CRM or expose every technical state at once.
+- OLX may be added later as another manually/integration-supported conversation or intake source, but it is not part of the current Instagram-first implementation. Keep the architecture capable of more than one channel without adding visible OLX complexity now.
+
+### Two administrators — ownership and safe handoff
+
+- Both administrators may have access to the same Instagram account and the same admin.
+- When one administrator takes responsibility for working on a conversation/order, the other must clearly see who is handling it.
+- The other administrator must not accidentally enter edit actions and interfere with the active handler. A simple read-only indication is preferred over a complicated permission UI.
+- Responsibility must be visible across both the conversation and its order card, and there must be a deliberate way to hand the work to the other administrator.
+- Do not assume that merely creating an order permanently assigns it to its creator. The user is describing who is currently handling the work; the exact assignment/release rules and exceptional override behavior remain open.
+
+### Before Instagram integration exists — temporary manual bridge
+
+- The current manual admin must still let the administrators move between Instagram Direct and the admin without losing an in-progress order.
+- Use a persistent internal order number/reference and a searchable order list. Keep the customer identity in the order using the Instagram username/handle when known, so the administrator can find the correct card again without copying the entire conversation into the admin.
+- The order reference is for internal navigation and identification, not a code the buyer must type or send.
+- Prefer a simple workflow: start/save the order in the admin, record/select the buyer's exact Instagram handle, then return to Direct; later find the card by that handle or internal reference and continue it. Avoid asking the administrator to transfer all customer messages or details manually.
+- The exact order-number format and the simplest way to open the matching Direct conversation before integration remain open design decisions. Do not invent an Instagram deep link or assume account/API access that is not yet connected.
+
+### Visual simplicity
+
+- The system can support persistent drafts, multiple channels, notifications and shared responsibility behind the scenes, but the interface must remain visually quiet.
+- Prefer one clear next action at a time, compact ownership cues and a simple list of work needing attention. Avoid adding many status columns, nested queues, dashboards or separate screens unless they prove necessary in actual use.
+- Preserve unfinished work without requiring the administrator to remember to save or keep the admin open.
