@@ -342,3 +342,39 @@ This section supersedes conflicting wording in earlier order-flow notes, especia
 ### Visual design constraint
 
 Support the workflow without exposing its complexity. Prefer a compact ownership cue, a simple list of work needing attention and one clear next action. Do not invent a large CRM, multiple dense queues or a complex status dashboard.
+
+
+## Authoritative correction — independent manual mode, future Instagram mode and account-scoped OLX (16 December 2026)
+
+This section supersedes any wording above that blends the manual and Instagram-driven order workflows, or implies that the manual admin depends on Instagram being connected.
+
+### Two independent order-intake modes
+
+1. **Manual mode — a complete, useful admin on its own.** Administrators can create and manage orders manually without Instagram being connected. This mode remains useful even after Instagram is added, because other channels/integrations (including OLX) may still be unavailable. Do not make manual order creation dependent on a connected chat or Instagram identity.
+2. **Instagram mode — a later integrated workflow.** Instagram will be developed inside the admin as a conversation workspace linked to the same canonical orders and shared operational data. Instagram users will not see the private admin. The Instagram conversation is the work context for that mode, not a prerequisite for the manual mode.
+
+Both modes must write to the same shared order database and use the same catalogue, stock, order records and agreed order lifecycle. Do not create separate databases or duplicate business records for each channel.
+
+### Nova Poshta in manual mode — API feasibility is open for immediate research
+
+- The manual mode must remain fully usable without a Nova Poshta API connection; manual shipment/TTN entry and marking an order as sent must remain possible.
+- The user is open to implementing Nova Poshta API integration directly in the manual admin now, if official onboarding, authorization and operational requirements are genuinely straightforward and do not introduce disproportionate verification or approval hurdles.
+- This is permission to investigate feasibility, not confirmation that the API is easy, already authorized, or approved for implementation without checking. Verify official account/key requirements, sender-account ownership, required sender/contact/branch references, supported create-waybill operations, and any restrictions before deciding.
+- If feasible, each administrator's shipment actions must use the correct sender account/key. Do not assume the aunt's shipments can be created using the mother's credentials. Keep credentials server-side and never expose keys in browser code or logs.
+- Regardless of API integration, preserve the manual TTN/external-shipment path so an order can be sent using the aunt's own Nova Poshta process.
+
+### OLX — later, separate personal account connections with shared shop data
+
+- OLX is a separate future channel/integration and is not part of the current manual/Instagram implementation stage.
+- The mother and aunt have two different OLX accounts. If OLX later permits API access for the relevant accounts, each administrator should be able to connect their own OLX account from the OLX area of the admin using that account's own authorization/key/credentials, subject to OLX's actual official authorization model.
+- Each connected account's OLX actions and data access must remain scoped to that account's credentials; one person's key must not silently operate the other person's OLX account.
+- The shop's operational catalogue/orders/customer records remain shared in the admin database. Account-specific OLX connections are separate credentials/integration identities layered over the shared business data, not separate shop databases.
+- Do not assume OLX uses static API keys, that keys are available to every account, or that account-level API access is automatically granted. Research current official OLX API availability, application/partner approval, OAuth/API-key flow, scopes and account eligibility before implementation.
+- Keep OLX hidden until its access method and intended workflows are confirmed. Exact connection UI, permissions and listing/order synchronization remain future decisions.
+
+### Visual and operational simplicity
+
+- Supporting multiple intake channels and separate external-account credentials must not make the everyday admin visually dense.
+- Keep manual order handling immediately usable; add channel-specific connection controls only when each integration is ready. Prefer a small, clear connection area and simple per-account status over exposing technical keys or integration internals throughout the order UI.
+
+No code, database, credentials, API connection or deployment is changed by recording this requirement.
