@@ -20,3 +20,6 @@ Detailed requirements for each admin section and implementation stage.
 ## Deferred requirement
 
 - [Administrator authentication and mandatory Passkey gate](ADMIN_AUTHENTICATION.md) — revisit during final Production/account-creation stage; do not implement now.
+
+
+- [Nova Poshta API research and future integration plan](NOVA_POSHTA_INTEGRATION_RESEARCH.md)
