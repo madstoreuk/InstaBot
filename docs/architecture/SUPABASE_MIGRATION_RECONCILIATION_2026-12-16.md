@@ -54,3 +54,27 @@ The user explicitly authorised clearing test data. All rows were truncated from 
 `customer_conversations`, `instagram_content_links`, `instagram_marketing_tokens`, `inventory_movements`, `order_items`, `orders`, `product_colors`, `product_images`, `product_sizes`, `product_variants`, `products`, `restock_notification_jobs`, `restock_subscriptions`, `webhook_events`.
 
 This is the current application schema, not an instruction to use every table in the active UI. Several Instagram/restock tables are legacy/future integration storage.
+
+
+## Follow-up: order workflow migrations applied 16 December 2026
+
+Three additional migrations have since been applied and their exact-version SQL files are now present in Git:
+
+| Version | Migration | Purpose |
+|---|---|---|
+| `20261216142206` | `fix_order_reservations_and_shipment_stock` | Adds stable colour/size references to order lines; active orders reserve stock without changing physical quantity; physical stock is reduced when the order is marked sent with a TTN. |
+| `20261216142237` | `fix_order_status_function_qualification` | Corrects the status-transition function's qualified order-item query and makes re-saving a TTN on an already-sent order idempotent. |
+| `20261216142333` | `add_customer_details_to_catalog_order_creation` | Extends order creation to save recipient name, phone, city and delivery branch/address in the same transaction. |
+
+The live database now has ten migration records. The working branch has seven migration files: the four historical files plus these three new files. The original three migrations from 15 December remain the only missing historical SQL files; the supplier-facts version-prefix mismatch remains.
+
+## Order stock behaviour test
+
+A rollback-only SQL test was run against the live Preview database using temporary rows inside a transaction:
+- Creating a 2-unit order with 3 units physically available left physical stock at 3.
+- A second 2-unit order for the same stock was rejected because 2 units were already reserved.
+- Marking the first order as shipped with a TTN reduced physical stock from 3 to 1.
+- Updating the TTN on the already-shipped order did not reduce stock a second time.
+- Recipient details were saved through the extended order-creation function.
+
+The test transaction was rolled back; no test rows were left in the database. This verifies the database functions only, not the full browser UI or deployment.
