@@ -204,3 +204,21 @@ The user clarified that product catalogue price is not required. This is now ref
 - Sale price remains captured per order line in `order_items.unit_price`.
 
 No price is displayed or entered in the product catalogue.
+
+## User clarification — recipient data and Instagram-linked orders (16 December 2026)
+
+The user clarified that recipient name, phone, city and delivery details must **not** be mandatory manual fields in the current order-creation form. The mother currently creates Nova Poshta waybills separately in the Nova Poshta app; the admin must not force a duplicate manual recipient-data workflow.
+
+Future intended flow, to be designed as part of Instagram integration:
+- The administrator works in an Instagram conversation inside the admin.
+- From that conversation, the administrator chooses **Create order** and creates an order card in the same working context.
+- The order is linked to the exact Instagram conversation/customer, so the administrator can move between the chat and its order.
+- Customer name, phone and city are populated from information already present in the conversation or from a structured message/request sent to the customer. The admin can ask for missing information with a prepared message; avoid retyping known data.
+- Recipient data fields may exist in the future order/customer data model, but they are not required manual inputs in the current MVP.
+- Exact request-message wording, order-number scheme and detailed chat UI are not decided. Do not treat them as settled requirements.
+
+Nova Poshta scope:
+- For now, waybills continue to be created manually in the official Nova Poshta app/account.
+- No direct Nova Poshta API integration is being implemented at this stage.
+- The admin order card must support saving a manually created TTN and searching for an order by TTN.
+- Later API integration can be evaluated, but it must fit into the order-card workflow rather than becoming a duplicate shipping process.
