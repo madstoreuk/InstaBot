@@ -6,9 +6,11 @@ Private shared admin and operations workspace for the shop. The current priority
 
 1. [Master Project Prompt](MASTER_PROJECT_PROMPT.md) — collaboration rules and project boundaries.
 2. [Project Status](PROJECT_STATUS.md) — current state and exact next task.
-3. [Active Orders continuation handoff](docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md) — latest technical audit and implementation checklist.
-4. [Project Architecture](docs/PROJECT_ARCHITECTURE.md) — high-level architecture.
-5. [Documentation map](docs/README.md) — requirements, decisions, research and ideas.
+3. [Full project audit](docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md) — verified code, database and infrastructure state.
+4. [Migration reconciliation](docs/architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md) — why seven DB migrations exist and how Git differs.
+5. [Nova Poshta API research](docs/requirements/NOVA_POSHTA_INTEGRATION_RESEARCH.md) — confirmed capabilities and future integration plan.
+6. [Project Architecture](docs/PROJECT_ARCHITECTURE.md) — high-level architecture.
+7. [Documentation map](docs/README.md) — requirements, decisions, research and ideas.
 
 ## Active requirements
 
@@ -51,3 +53,12 @@ The historical discussion log may retain older chatbot wording as history, but i
 The active project is the complete private shop admin, not only the product register and not only Active Orders. Delivery sequence: **catalogue + inventory (with the visual foundation) → full order workflow → money register/product economics**. Nova Poshta waybill creation is included in current order development; manual TTN entry remains required for shipments created under the aunt's account.
 
 For the verified current state, blockers and migration drift, read [the full project audit](docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md) and [current project status](PROJECT_STATUS.md). The audit is read-only and does not claim untested functionality is working.
+
+
+## Latest scope corrections — 16 December 2026
+
+- The catalogue does **not** have a selling-price field. Selling price is entered per line only when creating an order card. Do not add a price to product cards or the catalogue list.
+- Screenshot parsing and OpenAI Vision are cancelled for the current workflow. Product data is entered manually. The screenshot-analysis endpoint and its unused UI state have been removed.
+- Stock history remains an internal database ledger only; no dedicated history screen is planned.
+- Test rows in all 14 public application tables were cleared with the user's permission. Schema, functions and migration history were retained.
+- Nova Poshta integration is researched/documented but not connected; there is no API key yet.
