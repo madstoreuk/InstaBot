@@ -190,3 +190,29 @@ This section supersedes the previous “one unified workflow” wording wherever
 - The exact permission model and jointly editable non-account-specific fields remain open implementation details. Do not collapse the two spaces into one admin to simplify implementation, and do not isolate the catalogue/stock into two copies.
 
 This correction changes the architecture boundary, not the current implementation/deployment scope. No Production change or external account connection is authorized by this note.
+
+
+## Authoritative clarification — Instagram handling and OLX shop-vs-personal conversations (16 December 2026)
+
+This section refines the earlier channel notes. It does not authorize implementation or external account connection now.
+
+### Instagram is one shared shop channel
+
+- Both administrators work with one shared Instagram shop account and its conversations.
+- When one administrator accepts/takes a conversation and its order, that administrator is the active handler. The other can view the same order card and see «Ведёт другой администратор» / «Заказ принят другим администратором», but cannot enter conflicting edit/handling actions while it is being handled.
+- The exact handoff, release and exceptional override behavior remains open. The purpose is simple: one active handler for a conversation/order at a time, with visibility for the other administrator.
+- Instagram activity, shop catalogue, stock and shop orders are shared; do not create separate Instagram shop accounts or separate order databases for the two administrators.
+
+### OLX has separate inboxes; listings are never imported
+
+- Each administrator connects only her own OLX account and sees only her own OLX chats/account-private activity. The two OLX inboxes remain isolated.
+- **No OLX advertisements/listings are imported into the shop catalogue, by any import mechanism.** The shop catalogue is maintained independently and is the source of truth.
+- An OLX advertisement for an existing shop product is associated with that existing catalogue product by its article/code. An OLX conversation/order matched to a shop product can create a normal shared shop order, with the usual shared stock and financial accounting. The receiving OLX account does not change ownership of the shop data.
+- An administrator's personal OLX item is not in the shop catalogue/database. She may discuss it in her own OLX inbox through the admin, but it creates no shop order card, stock movement or shop financial record, and remains invisible to the other administrator.
+- Do not treat every OLX conversation as a shop order. Only an intentional match to an existing shop catalogue product enters the shared shop workflow. The article/code format and confirmation UX remain open.
+
+### OLX Delivery versus Nova Poshta
+
+- A shop order from OLX may be fulfilled using OLX Delivery or sent separately through Nova Poshta. These must be represented as distinct shipment paths, not collapsed into one TTN flow.
+- Research the official OLX Delivery lifecycle, labels/documents, statuses, payment/settlement and API capabilities before designing or implementing it. Keep the existing Nova Poshta path conceptually separate.
+- OLX remains a later stage; no OLX controls, account connections or integration are to be exposed in the current release.
