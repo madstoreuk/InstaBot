@@ -199,3 +199,14 @@ The active goal is a complete, working private admin for the shop, delivered in 
 The catalogue visual language should be established first and reused throughout the rest of the admin. This does not authorize a Preview deployment after commits: Preview auto-deployment remains disabled and a deliberate verification run is separate. Production and MadStore remain out of scope.
 
 The 16 December full audit is `docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md`. Read it before implementation; it records verified code/schema gaps and migration drift. Do not claim a feature works merely because a table or API exists.
+
+
+## Authoritative scope correction — 16 December 2026 (catalogue, AI and stock history)
+
+This section supersedes any earlier conflicting requirement in this document or linked historical notes.
+
+- **No selling price in the product catalogue.** Product records contain product identity, photo/description, supplier reference and stock/variants. The administrator enters the actual sale price per line when creating an order card. Never add product price to the catalogue list or product editor.
+- **No screenshot parser or OpenAI Vision in the current workflow.** Supplier/product information is entered manually. The screenshot-analysis endpoint and its unused UI state have been removed. Do not restore AI parsing unless the user explicitly reopens that decision.
+- **No dedicated stock-history screen.** Keep the inventory movement ledger as an internal technical/audit record used to maintain stock integrity and help development/testing; do not add another administrator workflow by assumption.
+- Nova Poshta: research and document API capability now; do not connect an account or add an API key yet. The future order integration must support both API-created TTN under the mother's account and manual TTN supplied by the aunt.
+- Database test data may be cleared when explicitly authorised. Preserve schema and migration history; do not reset the database or replay migrations as a substitute for clearing test rows.
