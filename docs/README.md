@@ -32,3 +32,8 @@ Read current state before implementation. Dated superseding sections take preced
 - When a decision changes, update its source-of-truth document and mark older conflicting wording as superseded.
 - Update `PROJECT_STATUS.md` and affected requirements/architecture documents alongside every meaningful code change.
 - Report only verified commits, tests and deployments.
+
+
+## Latest full-project checkpoint — 16 December 2026
+
+Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md). It supersedes the narrower 15 December Active Orders handoff as the latest project-wide technical checkpoint and records live Git/Supabase/Vercel verification, migration drift, current blockers and safe implementation order.
