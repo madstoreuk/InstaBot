@@ -41,3 +41,14 @@ The data model should not assume that product revenue, delivery amount paid by c
 ## Scope boundary
 
 These are open business/accounting questions, not implementation instructions. Do not change database schema, payment logic, stock logic, carrier integrations or order statuses based only on this note.
+
+
+## User clarification — current and future workflow (16 December 2026)
+
+- Do not require manual recipient name, phone, city or branch/address in the current order form. The mother creates the Nova Poshta waybill separately in the Nova Poshta app.
+- Preserve recipient/customer fields as future integration data, not mandatory manual MVP inputs.
+- Planned Instagram workflow: open a conversation in the admin → choose Create order → build an order card from catalogue products → link that order to the exact conversation/customer.
+- Populate customer details from the conversation where possible. If details are missing, allow the administrator to send a prepared request to the customer rather than manually re-entering data already available. Exact message wording and chat UI are open.
+- Current Nova Poshta workflow remains manual in the official app. Store the manually created TTN on the order and provide search by TTN.
+- No direct Nova Poshta API integration is approved for the current stage. It can be considered later if it improves this same order workflow.
+- Do not decide the final order-number scheme without further user confirmation.
