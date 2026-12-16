@@ -244,3 +244,30 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+## Authoritative clarification — simple stock flow and Nova Poshta waybills (16 December 2026)
+
+This section records the latest confirmed workflow and supersedes conflicting older descriptions.
+
+### Stock
+- On product creation, enter the quantity already physically on hand as the opening stock.
+- When a supplier replenishment is ordered, enter its quantity as **in transit**. It must not increase physical availability before arrival.
+- When the goods arrive, the administrator uses **«Доставлено»** to transfer the arrived quantity from in transit into physical stock. Partial receipts should be supported.
+- Do not split in-transit balances by mother/aunt. That distinction is not part of the current requirement.
+- Keep the administrator-facing workflow simple: opening stock, in-transit quantity, and the «Доставлено» action. Do not add a separate complex stock-history screen. Technical audit rows may exist internally, but are not a new user-facing workflow.
+- Preserve product/colour/size hierarchy and keep quantities at the correct level.
+- Keep active customer-order commitments distinct from physical stock and supplier goods in transit.
+
+### Nova Poshta — current implementation scope
+- Nova Poshta integration is part of the current admin development, not a post-launch enhancement.
+- In the manual order creation flow, the administrator should be able to create a Nova Poshta electronic waybill (ЕН/ТТН) using the order's recipient and parcel details.
+- The order must also allow a tracking/TTN number to be entered manually. This is required when the aunt creates the shipment under her own Nova Poshta account and passes the number to the mother, or when the administrator otherwise creates it outside this admin.
+- Manual entry and API-created waybills converge on the same order tracking field and the same dispatch workflow. Saving a tracking number advances the order to «Відправлено» under the agreed lifecycle.
+- If API creation fails or is unavailable, the order itself must remain saved and usable; the administrator can retry waybill creation or enter the TTN manually. Do not lose or duplicate an order because the carrier API failed.
+- The API key is a server-side secret only. Never expose it to browser code, client bundles, logs, or database-readable public fields.
+- The integration should use the official Nova Poshta API and should support the required sender, recipient, city/branch or address, service type, cargo description, weight/places, declared value and payer/payment fields after these are verified against official API documentation and the actual sender account.
+- Do not assume the mother's and aunt's API credentials are interchangeable. Current confirmed use is API creation through the mother's account and manual TTN entry for shipments created by the aunt. Multi-account credential management is not required unless later requested.
+- Do not silently create a waybill before the administrator has reviewed the recipient and parcel details. Provide a clear explicit action in the order form/card, with the resulting TTN shown and saved.
+- Carrier integration must not change the agreed order money-register or stock rules.
+
