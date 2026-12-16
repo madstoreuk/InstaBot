@@ -73,3 +73,14 @@ Use the current Preview with an authenticated administrator session to verify:
 9. Check the two-column phone layout and tablet layout.
 
 OpenAI Vision screenshot analysis, supplier scraping, Instagram Direct, finance and Nova Poshta remain outside this current product increment. Do not divert to those modules until the catalogue creation flow is validated.
+
+
+## Preview result
+
+Preview deployment is READY at https://instabot-f5rgs2xk5-mad-project.vercel.app
+- Deployment ID: dpl_GZ2Xh2mYUdHErFKesiMBnY145UcU
+- Built commit: 0cfb72a03bc3329356dfc00c4d4253236b200700
+- Build passed: compile, lint/type checks, static page generation and serverless function packaging.
+- Vercel project SSO protection is enabled; use an authorized Vercel session.
+- Authenticated interactive browser testing of create/edit/receipt and phone/tablet appearance remains pending.
+- Production was not changed.
