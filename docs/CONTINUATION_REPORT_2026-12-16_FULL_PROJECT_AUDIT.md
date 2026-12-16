@@ -174,3 +174,21 @@ This section supersedes any conflicting recommendations/findings above.
 - See `docs/architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md` for the meaning of the seven applied database migrations and the Git drift.
 
 The remaining major implementation defect is confirmed: the live `create_catalog_order` function decreases physical stock at order creation. This must be corrected as part of the actual order lifecycle implementation, not left as a discussion item.
+
+
+## Order implementation progress — 16 December 2026
+
+After the user clarified that the order flow should stay straightforward, the following changes were made on `feature/admin-foundation`:
+
+- Order lines now store stable `color_id` and `size_id` references as well as their display snapshot.
+- Creating an order reserves the selected stock quantity against active orders but does **not** change physical stock.
+- The database rejects a new order if physical stock minus existing active reservations is insufficient.
+- When a TTN is saved and the order becomes `shipped`, physical stock is reduced in the same transaction. Re-saving/correcting the TTN does not reduce stock twice.
+- The order status RPC supports the agreed simple sequence: created → awaiting shipment → shipped → delivered or refused.
+- The order API now exposes an active-order list and status updates.
+- A basic mobile-friendly active-orders page has been added, with manual TTN entry, delivered/refused actions and links back to the catalogue.
+- Order creation now captures recipient name, phone, city and delivery branch/address.
+
+A rollback-only database test passed for: no stock decrement on order creation, reservation-based oversell prevention, stock decrement on shipment, idempotent TTN correction, and recipient details persistence. The test left no rows behind.
+
+This is not yet a complete end-to-end release: the current branch has not been built or deployed; no Preview deployment was triggered. Financial settlement for delivered/refused orders and Nova Poshta API waybill creation remain future implementation tasks in the agreed sequence.
