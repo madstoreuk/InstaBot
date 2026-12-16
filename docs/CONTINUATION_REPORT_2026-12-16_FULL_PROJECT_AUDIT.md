@@ -192,3 +192,15 @@ After the user clarified that the order flow should stay straightforward, the fo
 A rollback-only database test passed for: no stock decrement on order creation, reservation-based oversell prevention, stock decrement on shipment, idempotent TTN correction, and recipient details persistence. The test left no rows behind.
 
 This is not yet a complete end-to-end release: the current branch has not been built or deployed; no Preview deployment was triggered. Financial settlement for delivered/refused orders and Nova Poshta API waybill creation remain future implementation tasks in the agreed sequence.
+
+
+## Catalogue price clarification implemented — 16 December 2026
+
+The user clarified that product catalogue price is not required. This is now reflected in code and schema:
+- Removed `price` from product API reads.
+- Removed product price validation and writes from create/update.
+- Removed the hardcoded zero price from the product editor payload.
+- Made the legacy `products.price` database column nullable and documented it as unused.
+- Sale price remains captured per order line in `order_items.unit_price`.
+
+No price is displayed or entered in the product catalogue.
