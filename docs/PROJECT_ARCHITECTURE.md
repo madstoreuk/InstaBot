@@ -315,3 +315,18 @@ The historical discussion log may retain older chatbot wording as history, but i
 - Nova Poshta waybill creation is in current scope. The manual order flow should allow an administrator to create an electronic waybill using the order details, while retaining manual TTN entry for parcels created under the aunt's separate Nova Poshta account.
 - API-created and manually entered TTNs converge on the same order tracking field. A failed carrier API call must not discard the saved order; manual entry/retry remains available.
 - Nova Poshta API credentials stay server-side. Use the official API and validate its current request/response contract before implementation.
+
+
+## Authoritative architecture clarification — two shops and two Instagram accounts (16 December 2026)
+
+This section supersedes any assumption elsewhere that the product is permanently single-shop or has only one Instagram account.
+
+- The business operates **two distinct shops**, each represented by its own Instagram account. They may be administered under the same email/Meta login, but they are not one Instagram account. Confirm the actual Meta account/business ownership and integration access model when researching the Instagram connection; do not infer it from the shared email.
+- The first shop is the only active implementation/integration target now. Finish its manual catalogue, inventory and order workflows, then integrate that shop's Instagram account. Do not connect or expose the second shop's Instagram account in this stage.
+- The second shop is planned for a later phase. The system architecture must be multi-shop-capable rather than hard-coding all records to one shop.
+- Products are entered manually in the admin, independently of Instagram. This is a deliberate capability, not a temporary workaround: it supports the current shop and allows the second shop's products to be recorded before its Instagram integration is added.
+- Shop identity must be represented explicitly so products, orders, stock movements and financial records cannot be accidentally mixed between the two shops. Do not assume cross-shop catalogue/stock sharing. Whether any products or operational records are intentionally shared between shops is an open business rule and must be confirmed before implementing cross-shop behavior.
+- The existing two-administrator arrangement and shared operational data apply within the currently active first shop. They do not imply that the two distinct shops share one catalogue, inventory or financial ledger.
+- Future Instagram integration must route each conversation and resulting order to the correct shop/account scope. The second account is not part of the current release.
+
+This is a future-proofing requirement only. It does not authorize schema changes, account connections, UI controls or deployment now.
