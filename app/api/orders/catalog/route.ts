@@ -46,13 +46,16 @@ export async function POST(request: Request) {
 }
 
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    const { data, error } = await supabaseAdmin.from("orders")
+    const ttn = new URL(request.url).searchParams.get("ttn")?.trim() ?? "";
+    let query = supabaseAdmin.from("orders")
       .select("id,order_number,status,customer_name,phone,city,delivery_details,customer_note,total_amount,prepayment_amount,remaining_amount,tracking_number,created_at,shipped_at,order_items(id,product_id,color_id,size_id,product_name_snapshot,variant_snapshot,unit_price,quantity)")
-      .in("status", ["created", "awaiting_shipment", "shipped"])
       .order("created_at", { ascending: false });
+    if (ttn) query = query.eq("tracking_number", ttn);
+    else query = query.in("status", ["created", "awaiting_shipment", "shipped"]);
+    const { data, error } = await query;
     if (error) throw error;
     return NextResponse.json({ orders: data ?? [] });
   } catch (error) {
