@@ -160,3 +160,17 @@ The documentation tree contains extensive history and requirements, but not all 
 - No Meta/Instagram/Telegram account setting changes.
 - No Nova Poshta API calls or credentials added.
 - No TinyFish or supplier scraping.
+
+
+## Authoritative correction from user — 16 December 2026, 14:16 UTC
+
+This section supersedes any conflicting recommendations/findings above.
+
+- **Catalogue price is not a missing feature.** There must be no selling-price input or price display in the product catalogue. The sale price is entered only on each order line while creating the order card. The earlier audit's statement that a catalogue price input was missing was not a valid defect; do not implement it.
+- OpenAI Vision, screenshot upload parsing and visual supplier parsers are cancelled for the current workflow. Product information is entered manually. The OpenAI screenshot-analysis route has since been deleted, the unused analysis state/function removed from the product workspace, and the Preview-only `OPENAI_VISION_MODEL` value cleared. The Preview `OPENAI_API_KEY` variable was already empty. The env variable records remain but are inactive; the current code no longer calls OpenAI for product analysis.
+- Stock movement history remains an internal ledger only. Do not build a separate history screen or administrator workflow unless requested.
+- The user authorised clearing all test data. On 16 December, all rows in all 14 public application tables were truncated; schema, functions, constraints, RLS and migration history were preserved. Supabase Auth and non-public schemas were not touched.
+- Nova Poshta is research/documentation only at this stage. No API key is configured and no account has been connected. See `docs/requirements/NOVA_POSHTA_INTEGRATION_RESEARCH.md`.
+- See `docs/architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md` for the meaning of the seven applied database migrations and the Git drift.
+
+The remaining major implementation defect is confirmed: the live `create_catalog_order` function decreases physical stock at order creation. This must be corrected as part of the actual order lifecycle implementation, not left as a discussion item.
