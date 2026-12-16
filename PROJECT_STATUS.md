@@ -378,3 +378,24 @@ Both modes must write to the same shared order database and use the same catalog
 - Keep manual order handling immediately usable; add channel-specific connection controls only when each integration is ready. Prefer a small, clear connection area and simple per-account status over exposing technical keys or integration internals throughout the order UI.
 
 No code, database, credentials, API connection or deployment is changed by recording this requirement.
+
+
+## Authoritative correction — one admin, three order-intake paths (16 December 2026)
+
+This section supersedes the previous wording that described manual, Instagram and OLX as separate modes/products or as two unrelated systems.
+
+There is **one shared admin and one unified order workflow**, with three ways for work to enter it:
+
+1. **Manual entry** — administrators can create and manage orders directly in the admin without any channel integration. This is the first usable path and must remain fully functional permanently.
+2. **Instagram** — a future integrated intake/workspace inside the same admin. Administrators communicate in the Instagram conversation and form/manage its linked order there.
+3. **OLX** — another future integrated intake/workspace in the same admin, introduced gradually after its feasibility and account-access requirements are understood. It is not a separate admin or separate order system.
+
+Instagram and OLX are the integrated-channel part of the same product direction, not two separate products and not separate databases. Manual entry is the independent fallback/parallel path, not a temporary mode that disappears when integrations arrive.
+
+All three paths must converge on the same catalogue, customer/order records, inventory reservations and movements, shipment handling, statuses and financial records. The interface should feel like one simple workspace; channel-specific capabilities appear only when ready and should not create duplicate order cards or visually fragmented workflows.
+
+For OLX, the two administrators' separate OLX accounts may require separate account-scoped connections/credentials, while the admin's operational data remains shared. This is a future implementation detail subject to official OLX API research, not a separate OLX application.
+
+Implementation remains phased: finish and validate the manual foundation first; develop Instagram integration within that admin; introduce OLX progressively when its access and workflow are confirmed. Do not attempt to build all channel integrations at once.
+
+No code, database, credentials, API connection or deployment is changed by recording this correction.
