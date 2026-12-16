@@ -526,3 +526,30 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+---
+
+## New confirmed direction — Instagram Direct and product waiting
+
+
+### 16 December 2026 — Direct conversation, temporary order cards and product waiting
+
+**Confirmed direction**
+- No permanent order status belongs to the Direct conversation. Order statuses belong to individual order cards.
+- The same person can place multiple orders over time in the same conversation. Each new order has its own lifecycle.
+- Show the status/context of an active order compactly in the conversation, but do not build a large linked-order history. The user does not require completed order cards to remain visible in Direct.
+- A card is removed from the operational database after full logical completion (delivery/collection, or refusal/return and required close-out). Required accounting/register records remain separate. Never delete the card before required operations succeed.
+- Product waiting is attached to the conversation and exact product/variant. It is a lightweight interest request, not an order, stock reservation or sale.
+- «Ожидание товара» / «Брони» should be a filter inside the common Direct inbox, not a separate tab/module. Order-stage filters are based on the status of active order cards, not a permanent conversation status.
+- When the requested exact variant arrives, surface an administrator attention signal. Do not close/change the waiting state automatically; the administrator follows up and then closes the waiting request or creates a normal order.
+- For «ціна» / product-information comments where the product is unavailable, the future flow should explain unavailability and offer to register interest. Verify Meta API eligibility, messaging permissions and the 24-hour messaging-window constraints before deciding which part can be automated.
+
+**Not decided / keep open**
+- Exact filter labels and compact visual treatment.
+- Exact customer-facing message copy and whether a specific Meta API flow permits the proposed automatic response for this account.
+- Whether multiple concurrent waiting requests per conversation need special UI beyond a simple list/filter.
+- Exact event/notification presentation when stock arrives.
+
+**Scope:** Future Instagram integration only. Do not implement now; do not add a customer-facing chatbot or a separate booking module.
+
