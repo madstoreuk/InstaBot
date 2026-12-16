@@ -182,3 +182,17 @@ Read-only inspection of the current branch and connected Supabase database found
 5. Continue the shared order lifecycle and financial register only after catalogue/stock foundations are dependable.
 
 No code, schema, migration or deployment was changed during this audit.
+
+
+## Full project audit — 16 December 2026
+
+The current authoritative audit is [`docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md`](docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md).
+
+Key confirmed blockers:
+- The working repository is public and its feature branch is unprotected; resolve visibility/protection with the owner, not automatically.
+- Live Supabase has seven applied migrations, while the branch contains four migration files and a supplier-facts version mismatch. Reconcile before the next schema migration; never reset or replay blindly.
+- Product UI currently hardcodes price 0, does not expose opening stock or variant editing, and has no quantity-based receipt action. Variant replacement can conflict with existing inventory references.
+- Order creation currently decrements physical stock immediately, and there is no complete active-order lifecycle, Nova Poshta API integration or daily money register.
+- The latest listed READY Preview deployment is from an older commit, not current branch HEAD. No build verification of the current HEAD is claimed.
+
+Do not narrow the project to only Active Orders. The current delivery order is catalogue + inventory and visual foundation first, then the complete order workflow (including Nova Poshta create-waybill and manual TTN paths), then the money register/product economics. Do not auto-deploy Preview after commits.
