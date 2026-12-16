@@ -491,3 +491,18 @@ This section supersedes any earlier wording that treats Instagram as two separat
 - OLX remains a later integration, not part of the current implementation stage. Do not expose OLX controls or connect accounts now.
 
 No code, database, external account, integration or deployment is changed by recording this clarification.
+
+
+## Authoritative clarification — two separate shops / two Instagram accounts (16 December 2026)
+
+This section supersedes any earlier wording that assumes the project serves only one shop or that there is only one Instagram account to integrate.
+
+- The business has **two distinct shops**, represented by **two separate Instagram accounts**. The accounts may be managed through the same email/Meta login, but they are still two different shop identities/accounts; do not treat them as one Instagram account.
+- **Current scope is the first shop only.** Complete and validate its manual admin workflows first, then integrate its Instagram account. Do not connect, import from, or expose the second shop's Instagram account in the current stage.
+- **The second shop is a planned later stage.** The architecture must allow it to be added without rebuilding the product around a single hard-coded shop/account.
+- Manual product entry is intentional and required: products can be entered into the admin independently of Instagram integration. This supports the current first shop and the later onboarding of the second shop, whose products are already being sold even though its Instagram account is not yet integrated.
+- Keep each shop's identity explicit in the data model and workflows. Do not silently mix products, orders, stock or financial records belonging to different shops. The exact cross-shop sharing rules and whether any catalogue data is intentionally common must be confirmed before implementation; do not assume that two shops automatically share one catalogue or stock.
+- Within the currently active first shop, the previously confirmed two administrator spaces and their shared shop operations remain as specified. This two-shop clarification does not undo the first shop's shared Instagram handling rule or its one-active-handler-per-order behavior.
+- Future Instagram integration must support selecting/identifying the correct shop account and routing its conversations/orders to that shop's own catalogue and operational records. The second account remains out of scope until the first shop is working.
+
+No code, database, Instagram connection, deployment or account setting is changed by recording this clarification.
