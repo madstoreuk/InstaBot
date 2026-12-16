@@ -43,3 +43,21 @@ This section records the latest user-confirmed direction for the future Instagra
 - This is a future Instagram integration requirement, not part of the current manual catalogue/order implementation.
 - Do not build a customer-facing chatbot. The admin is an internal tool for administrators; the customer conversation remains in Instagram Direct.
 - Do not add completed order history to the chat, a separate booking module, stock reservations for waiting customers, or automatic order creation unless the user explicitly approves a later change.
+
+
+---
+
+### Active order presentation inside Direct — refined UI decision (16 December 2026)
+
+This clarification supersedes the earlier generic wording that the active order should merely be shown compactly “in the conversation”.
+
+- Keep the normal Direct message thread as the main area: administrators can read the conversation history and send messages there.
+- Place the currently active order card in a separate compact area below the message thread, rather than inserting a large order block into the message history or relying only on a status label in the conversation header.
+- The compact card should show enough information to identify the active order and its current order status, and provide a clear action to open the full order card.
+- The full active order should also remain accessible from the admin's separate active-orders area/list. From the order, provide a way to return to its associated Direct conversation; from the conversation, provide a way to open the order. These are two entry points to the same order, not duplicate order records.
+- When the order is fully resolved and its temporary operational card is removed under the agreed retention/close-out rules, the compact area below the conversation becomes empty automatically. Do not leave a stale completed-order panel there.
+- If the same person later makes another purchase, a new active order card appears in that lower area and in the active-orders area, linked to the same conversation.
+- Do not show a permanent history/list of completed order cards under the conversation. Exact dimensions, fields, responsive behavior and visual styling remain design decisions for the future Instagram integration stage.
+
+This is future Instagram integration scope only. It does not change the current manual order-card workflow or authorise building Direct now.
+
