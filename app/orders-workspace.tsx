@@ -1,0 +1,176 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { SignOutButton } from "@/components/sign-out-button";
+
+type OrderItem = {
+  id: string;
+  product_name_snapshot: string;
+  variant_snapshot: string | null;
+  unit_price: number | string;
+  quantity: number;
+};
+type Order = {
+  id: string;
+  order_number: number;
+  status: "created" | "awaiting_shipment" | "shipped";
+  customer_name: string | null;
+  phone: string | null;
+  city: string | null;
+  delivery_details: string | null;
+  total_amount: number | string;
+  prepayment_amount: number | string;
+  remaining_amount: number | string;
+  tracking_number: string | null;
+  created_at: string;
+  order_items: OrderItem[];
+};
+
+const money = (value: number | string) =>
+  new Intl.NumberFormat("uk-UA").format(Number(value) || 0) + " ₴";
+const statusLabel = (status: Order["status"]) =>
+  status === "created" ? "Створено" :
+  status === "awaiting_shipment" ? "Очікує відправлення" : "Відправлено";
+
+export default function OrdersWorkspace() {
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [busyId, setBusyId] = useState("");
+
+  const load = useCallback(async () => {
+    const response = await fetch("/api/orders/catalog", { cache: "no-store" });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || "Не вдалося завантажити замовлення.");
+    setOrders(payload.orders || []);
+  }, []);
+
+  useEffect(() => {
+    load().catch((e) => setError(e instanceof Error ? e.message : "Помилка завантаження."))
+      .finally(() => setLoading(false));
+  }, [load]);
+
+  const update = async (order: Order, patch: { status?: string; tracking_number?: string }) => {
+    setBusyId(order.id);
+    setError("");
+    try {
+      const response = await fetch("/api/orders/catalog", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: order.id, ...patch }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Не вдалося оновити замовлення.");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Помилка оновлення замовлення.");
+    } finally {
+      setBusyId("");
+    }
+  };
+
+  const enterTracking = (order: Order) => {
+    const value = window.prompt("Введіть номер ТТН Нової пошти:", order.tracking_number || "");
+    if (value === null || !value.trim()) return;
+    update(order, { tracking_number: value.trim() });
+  };
+
+  const resolve = (order: Order, status: "delivered" | "refused") => {
+    const label = status === "delivered" ? "доставленим" : "відмовленим";
+    if (window.confirm(`Підтвердити, що замовлення №${order.order_number} стало ${label}?`)) {
+      update(order, { status });
+    }
+  };
+
+  return (
+    <main className="orders-page">
+      <header className="top">
+        <div>
+          <div className="brand">Fayniy Svit</div>
+          <div className="subtitle">Активні замовлення</div>
+        </div>
+        <div className="top-actions">
+          <a href="/" className="nav-link">Каталог</a>
+          <SignOutButton />
+        </div>
+      </header>
+
+      <div className="page-head">
+        <div><h1>Замовлення</h1><p>Активні картки та обробка відправлень</p></div>
+        <button className="refresh" onClick={() => { setLoading(true); load().catch(e => setError(e.message)).finally(() => setLoading(false)); }}>Оновити</button>
+      </div>
+
+      {error && <p className="error">{error}</p>}
+      {loading ? <p className="muted">Завантаження…</p> :
+        orders.length === 0 ? (
+          <div className="empty"><div className="empty-symbol">□</div><h2>Активних замовлень немає</h2><p>Створені картки з каталогу з'являтимуться тут.</p></div>
+        ) : (
+          <section className="order-list">
+            {orders.map(order => (
+              <article className="order-card" key={order.id}>
+                <div className="card-head">
+                  <div><h2>Замовлення №{order.order_number}</h2><p>{new Date(order.created_at).toLocaleString("uk-UA", { dateStyle: "medium", timeStyle: "short" })}</p></div>
+                  <span className={`status status-${order.status}`}>{statusLabel(order.status)}</span>
+                </div>
+                {(order.customer_name || order.phone || order.city || order.delivery_details) && (
+                  <div className="customer">
+                    {order.customer_name && <strong>{order.customer_name}</strong>}
+                    {order.phone && <span>{order.phone}</span>}
+                    {order.city && <span>{order.city}</span>}
+                    {order.delivery_details && <span>{order.delivery_details}</span>}
+                  </div>
+                )}
+                <div className="items">
+                  {order.order_items?.map(item => (
+                    <div className="item" key={item.id}>
+                      <div><strong>{item.product_name_snapshot}</strong>{item.variant_snapshot && <small>{item.variant_snapshot}</small>}</div>
+                      <span>{item.quantity} × {money(item.unit_price)}</span>
+                      <b>{money(Number(item.unit_price) * item.quantity)}</b>
+                    </div>
+                  ))}
+                </div>
+                <div className="totals">
+                  <p><span>Сума</span><strong>{money(order.total_amount)}</strong></p>
+                  <p><span>Передоплата</span><strong>{money(order.prepayment_amount)}</strong></p>
+                  <p><span>Залишок</span><strong>{money(order.remaining_amount)}</strong></p>
+                </div>
+                {order.tracking_number && <div className="tracking"><span>ТТН</span><strong>{order.tracking_number}</strong></div>}
+                <div className="actions">
+                  {order.status === "created" && <button disabled={busyId === order.id} onClick={() => update(order, { status: "awaiting_shipment" })}>Очікує відправлення</button>}
+                  {order.status !== "shipped" && <button className="primary" disabled={busyId === order.id} onClick={() => enterTracking(order)}>Внести ТТН · Відправити</button>}
+                  {order.status === "shipped" && <>
+                    <button disabled={busyId === order.id} onClick={() => resolve(order, "delivered")}>Доставлено</button>
+                    <button className="danger" disabled={busyId === order.id} onClick={() => resolve(order, "refused")}>Відмова</button>
+                  </>}
+                </div>
+              </article>
+            ))}
+          </section>
+        )
+      }
+
+      <style jsx>{`
+        .orders-page{min-height:100vh;background:#f2f3f0;color:#252c27;padding-bottom:44px;font-family:Inter,system-ui,sans-serif}
+        .top{height:64px;background:#202d26;color:#f4f6f1;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+        .brand{font-weight:800;font-size:16px}.subtitle{font-size:11px;color:#c0c9c0;margin-top:2px}
+        .top-actions{display:flex;align-items:center;gap:18px}.nav-link{color:#f4f6f1;text-decoration:none;font-size:13px;font-weight:650}
+        .page-head{max-width:900px;margin:28px auto 18px;padding:0 18px;display:flex;justify-content:space-between;align-items:center}
+        h1{font-size:25px;margin:0}.page-head p{font-size:12px;color:#68736a;margin:5px 0 0}
+        .refresh{background:#fff;border:1px solid #d9dfd8;border-radius:9px;padding:10px 14px;color:#334239}
+        .order-list{max-width:900px;margin:auto;padding:0 18px;display:grid;gap:14px}
+        .order-card{background:#fff;border:1px solid #dce2db;border-radius:14px;padding:17px;box-shadow:0 3px 12px #1d35240a}
+        .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.card-head h2{font-size:17px;margin:0}.card-head p{font-size:11px;color:#7c877e;margin:5px 0 0}
+        .status{font-size:11px;font-weight:700;border-radius:20px;padding:7px 10px;white-space:nowrap;background:#edf0ec;color:#4b5a4f}
+        .status-shipped{background:#e6edf6;color:#365c80}.status-awaiting_shipment{background:#f5efe0;color:#80652f}
+        .customer{display:grid;gap:4px;margin-top:13px;padding:10px;background:#f5f7f3;border-radius:9px;font-size:12px;color:#556158}
+        .items{margin-top:12px;border-top:1px solid #edf0ec}.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0ec;font-size:12px}.item small{display:block;color:#7c877e;margin-top:3px}.item span{color:#647067;white-space:nowrap}.item b{white-space:nowrap}
+        .totals{margin:10px 0 0 auto;max-width:280px}.totals p{display:flex;justify-content:space-between;margin:5px 0;font-size:12px}.totals span{color:#718076}
+        .tracking{display:flex;justify-content:space-between;margin-top:12px;padding:10px;background:#f1f5f1;border-radius:8px;font-size:12px}
+        .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions button{border:1px solid #d6ded6;background:#f8faf7;color:#34443a;border-radius:9px;padding:11px 13px;font-size:12px;font-weight:650}.actions button.primary{background:#294737;color:white;border-color:#294737}.actions button.danger{color:#9b3933;background:#fff8f7;border-color:#efd6d3}.actions button:disabled{opacity:.5}
+        .empty{max-width:900px;margin:50px auto;text-align:center;color:#7a857c;padding:0 18px}.empty h2{color:#37433a;font-size:18px}.empty p{font-size:12px}
+        .empty-symbol{font-size:32px}.muted,.error{max-width:900px;margin:12px auto;padding:0 18px;font-size:13px}.error{color:#a23e37}
+        @media(max-width:600px){.top{padding:0 13px}.top-actions{gap:12px}.page-head{margin:22px auto 14px;padding:0 13px}.order-list{padding:0 10px}.order-card{padding:14px}.item{grid-template-columns:minmax(0,1fr) auto;gap:6px}.item b{grid-column:2}.card-head h2{font-size:15px}.status{font-size:10px;padding:6px 8px}}
+      `}</style>
+    </main>
+  );
+}
