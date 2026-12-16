@@ -582,3 +582,43 @@ The active-order presentation was clarified further; this remains POSTPONED unti
 
 See docs/requirements/INSTAGRAM_DIRECT_AND_PRODUCT_WAITING.md. This refinement does not authorise current Direct implementation or change the active manual catalogue/order stage.
 
+
+
+
+---
+
+## Active work — product creation and catalogue UX (16 December 2026)
+
+The user explicitly reset the working approach: stop expanding the future roadmap indefinitely and implement the current development stage. The immediate focus is a genuinely usable product catalogue and product creation flow. New requirements should be added when their implementation stage is reached.
+
+### Implemented in code on feature/admin-foundation
+- Replaced the separate page-level «Додати товар» button/empty state with a full-size add-product tile inside the catalogue grid. It remains the last tile; with no products it is the first/only tile.
+- Mobile catalogue uses two columns. Tablet uses three; wide screens use four. Product tiles and the add tile share the same grid/card footprint.
+- Added compact slide-out navigation so the menu does not occupy permanent catalogue space.
+- Product creation and editing use the same card/sheet editing surface.
+- Product form now includes required name and AliExpress/Temu source, optional supplier URL/photo URL/description, and initial physical plus expected quantities when the product has no variants.
+- Added hierarchical manual variant editing: colour groups with optional per-colour sizes and stock; standalone sizes for size-only products. Product-level stock is not duplicated when variants exist.
+- Added an actual-quantity prompt to the «Доставлено» receipt action so partial arrivals can be recorded.
+- Product cards display supplier source, total physical stock and expected stock.
+- Selling price remains absent from the product catalogue; it is entered per order line.
+
+### Database and API safety
+- Added a transactional product-save RPC. Product, primary image, colour and size writes now commit or roll back together.
+- Existing colour/size IDs are updated in place. Removed variants are deactivated rather than deleted, preserving order-item and inventory-movement references.
+- Product availability is recalculated from active variant stock as well as product-level stock.
+- The authenticated product API now calls the RPC instead of issuing multiple independent writes.
+- Applied Supabase migrations:
+  - 20261216170000_save_catalog_product_transactionally
+  - 20261216171000_refresh_catalog_product_availability
+- Verified the RPC using a temporary product/colour/size payload inside a transaction, then rolled it back. A follow-up count confirmed no test product remained in the database.
+- No Storage bucket was created. Product images remain URL references.
+- No existing products or inventory records were deleted or reset.
+
+### Verification still required
+- Run a Preview build for the latest branch commit and inspect build logs.
+- Test authenticated product listing, create, edit, primary photo, product-level stock, colour-only stock, colour-with-sizes stock, size-only stock, partial receipt and variant removal/deactivation in Preview.
+- Confirm mobile/tablet layout in a live Preview session.
+- Do not touch Production. Preview build/testing is now explicitly authorised by the user for this implementation stage.
+- OpenAI Vision screenshot analysis remains outside the current basic product-save path and is not required for product creation.
+
+The current active task remains product creation/catalogue usability. Do not divert to Instagram Direct, Nova Poshta, finance, or other future modules until this product stage is usable and checked.
