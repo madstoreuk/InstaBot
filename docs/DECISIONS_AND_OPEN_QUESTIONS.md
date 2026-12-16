@@ -553,3 +553,24 @@ The historical discussion log may retain older chatbot wording as history, but i
 
 **Scope:** Future Instagram integration only. Do not implement now; do not add a customer-facing chatbot or a separate booking module.
 
+
+
+---
+
+### 16 December 2026 — exact placement and navigation for an active order in Direct
+
+**Confirmed refinement**
+- The active order is not merely a badge/status in the conversation header and is not inserted into the message history.
+- In the future Direct screen, the ordinary message thread stays central. A compact card for the currently active associated order sits in a separate area below the conversation/messages.
+- That card shows the current order status and provides navigation to the full order card.
+- The order is also available from the separate Active Orders area/list. The full order view provides a way back to the associated Direct conversation. Both are entry points to one canonical order record.
+- When the order is fully resolved and its temporary operational card is removed after all required close-out operations succeed, the lower area in Direct becomes empty. No completed-order history remains there.
+- A later order from the same person creates a new card linked to the same conversation and appears in the lower area while active.
+- Keep product waiting separate from the active order card; it remains a conversation-linked waiting request shown through the inbox filter and is not a stock reservation/order.
+
+**Still open**
+- Exact compact card fields, height, visual treatment and responsive layout.
+- Exact placement/interaction of saved messages or pinned snippets; the user mentioned this as a possible separate concern but explicitly deferred it as not important now.
+
+**Scope:** Future Instagram integration only. Do not build Direct or change the current manual order workflow now.
+
