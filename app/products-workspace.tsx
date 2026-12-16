@@ -19,7 +19,7 @@ export default function ProductsWorkspace() {
   const [selectedColors,setSelectedColors] = useState<Record<string,string>>({});
   const [selectedSizes,setSelectedSizes] = useState<Record<string,string>>({});
   const [editor,setEditor] = useState<"add"|"edit"|null>(null);
-  const [form,setForm] = useState({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:""});
+  const [form,setForm] = useState({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:"",stock:"0",expected:"0"});
   const [formError,setFormError] = useState("");
   const [editColors,setEditColors] = useState<Color[]>([]);
   const [editSizes,setEditSizes] = useState<Size[]>([]);
