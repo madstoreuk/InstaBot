@@ -29,6 +29,10 @@ export default function ProductsWorkspace() {
   const [lines,setLines] = useState<Line[]>([]);
   const [orderOpen,setOrderOpen] = useState(false);
   const [prepayment,setPrepayment] = useState("0");
+  const [customerName,setCustomerName] = useState("");
+  const [customerPhone,setCustomerPhone] = useState("");
+  const [customerCity,setCustomerCity] = useState("");
+  const [deliveryDetails,setDeliveryDetails] = useState("");
   const [orderError,setOrderError] = useState("");
   const [notice,setNotice] = useState("");
 
@@ -86,12 +90,12 @@ export default function ProductsWorkspace() {
   const total=useMemo(()=>lines.reduce((s,l)=>s+number(l.price)*l.quantity,0),[lines]);
   const paid=number(prepayment);
   const createOrder=async()=>{
-    if(!lines.length||lines.some(l=>number(l.price)<=0||l.quantity>l.stock)||paid>total){setOrderError("Перевірте кількість, ціну та передоплату.");return;}
+    if(!customerName.trim()||!customerPhone.trim()||!customerCity.trim()||!deliveryDetails.trim()||!lines.length||lines.some(l=>number(l.price)<=0||l.quantity>l.stock)||paid>total){setOrderError("Заповніть дані отримувача та перевірте кількість, ціну й передоплату.");return;}
     setBusy(true);setOrderError("");
     try{
-      const r=await fetch("/api/orders/catalog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prepayment:paid,lines:lines.map(l=>({product_id:l.productId,color_id:l.colorId,size_id:l.sizeId,product_name:l.name,variant_snapshot:l.variant,unit_price:number(l.price),quantity:l.quantity}))})});
+      const r=await fetch("/api/orders/catalog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prepayment:paid,customer_name:customerName,phone:customerPhone,city:customerCity,delivery_details:deliveryDetails,lines:lines.map(l=>({product_id:l.productId,color_id:l.colorId,size_id:l.sizeId,product_name:l.name,variant_snapshot:l.variant,unit_price:number(l.price),quantity:l.quantity}))})});
       const j=await r.json();if(!r.ok)throw new Error(j.error||"Не вдалося створити замовлення.");
-      setNotice("Замовлення №"+j.order.order_number+" створено.");setLines([]);setPrepayment("0");setOrderOpen(false);setSelected(null);await load();
+      setNotice("Замовлення №"+j.order.order_number+" створено.");setLines([]);setPrepayment("0");setCustomerName("");setCustomerPhone("");setCustomerCity("");setDeliveryDetails("");setOrderOpen(false);setSelected(null);await load();
     }catch(e){setOrderError(e instanceof Error?e.message:"Помилка створення замовлення.");}finally{setBusy(false);}
   };
   const changeStock=async(p:Product,kind:"receipt"|"adjustment",delta:number)=>{
@@ -138,7 +142,7 @@ export default function ProductsWorkspace() {
     </section></div>}
 
     {orderOpen&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setOrderOpen(false);}}><section className="sheet form-sheet"><div className="sheet-top"><h2>Нове замовлення</h2><button className="close" onClick={()=>setOrderOpen(false)}>×</button></div><div className="detail-body">
-      {lines.map(l=><div className="order-line" key={l.key}><div><strong>{l.name}</strong><small>{l.variant} · доступно {l.stock}</small></div><button className="remove" onClick={()=>setLines(old=>old.filter(x=>x.key!==l.key))}>Видалити</button><div className="line-fields"><label>Кількість<input type="number" min="1" max={l.stock} value={l.quantity} onChange={e=>setLines(old=>old.map(x=>x.key===l.key?{...x,quantity:Math.min(l.stock,Math.max(1,Number(e.target.value)||1))}:x))}/></label><label>Ціна за одиницю, ₴<input type="number" min="1" value={l.price} onChange={e=>setLines(old=>old.map(x=>x.key===l.key?{...x,price:e.target.value}:x))}/></label></div></div>)}
+      <label>Ім’я отримувача<input value={customerName} onChange={e=>setCustomerName(e.target.value)} autoComplete="name"/></label><label>Телефон<input type="tel" value={customerPhone} onChange={e=>setCustomerPhone(e.target.value)} autoComplete="tel"/></label><label>Місто<input value={customerCity} onChange={e=>setCustomerCity(e.target.value)}/></label><label>Відділення або адреса доставки<input value={deliveryDetails} onChange={e=>setDeliveryDetails(e.target.value)}/></label>\n      {lines.map(l=><div className="order-line" key={l.key}><div><strong>{l.name}</strong><small>{l.variant} · доступно {l.stock}</small></div><button className="remove" onClick={()=>setLines(old=>old.filter(x=>x.key!==l.key))}>Видалити</button><div className="line-fields"><label>Кількість<input type="number" min="1" max={l.stock} value={l.quantity} onChange={e=>setLines(old=>old.map(x=>x.key===l.key?{...x,quantity:Math.min(l.stock,Math.max(1,Number(e.target.value)||1))}:x))}/></label><label>Ціна за одиницю, ₴<input type="number" min="1" value={l.price} onChange={e=>setLines(old=>old.map(x=>x.key===l.key?{...x,price:e.target.value}:x))}/></label></div></div>)}
       <label>Передоплата, ₴<input type="number" min="0" max={total} value={prepayment} onChange={e=>setPrepayment(e.target.value)}/></label><div className="totals"><p><span>Разом</span><strong>{money(total)}</strong></p><p><span>Передоплата</span><strong>{money(paid)}</strong></p><p><span>Залишок</span><strong>{money(Math.max(0,total-paid))}</strong></p></div>
       {orderError&&<p className="error">{orderError}</p>}<button className="primary full" disabled={busy||!lines.length||lines.some(l=>number(l.price)<=0)||paid>total} onClick={createOrder}>{busy?"Зберігаю…":"Створити картку замовлення"}</button>
     </div></section></div>}
