@@ -433,3 +433,32 @@ This section **supersedes the previous section titled “Authoritative correctio
 - Instagram integration, when added, must respect this same two-admin boundary while using the shared catalogue and shared operational data. Do not infer that both administrators should see each other's private external account activity.
 
 The current implementation stage remains the manual foundation. This correction records the required architecture; it does not authorize changing Production, connecting external accounts, or deploying Preview.
+
+## Authoritative clarification — separate OLX accounts, private personal listings, shared shop catalogue (16 December 2026)
+
+This section further clarifies and extends the preceding two-admin architecture correction.
+
+### Individual admin login and self-service OLX connection
+
+- The mother and aunt each enter their own separate admin space using their own registration/login and password.
+- When the OLX integration is implemented, each administrator should be able to connect her own OLX account from her own admin space by entering/providing that account's own OLX API key/authorization.
+- The intended experience is simple: connect the account once, then the integration discovers/enables the functions and relevant conversations available to that account under OLX's actual API permissions. Do not make either administrator configure the other person's account.
+- Each connection is isolated to its owner. The aunt cannot see the mother's OLX chats, personal listings or account activity; the mother cannot see the aunt's.
+- The exact OLX authentication mechanism, API scopes, chat access, and account eligibility must be verified against current official OLX documentation before implementation. The user's desired key-entry flow is a product requirement, not proof that OLX currently grants every account API/chat access by a simple key.
+
+### Shop goods versus personal OLX goods
+
+- Each administrator may also sell her own personal items through her own OLX account.
+- Personal listings/items must remain private to that administrator's OLX workspace and **must not enter the shared Fayniy Svit catalogue, shared inventory, stock reservations, shop sales or shop financial records**.
+- Goods belonging to the Fayniy Svit shop and intended to be tracked by the shop are represented once in the shared catalogue and shared stock, regardless of which administrator handles the relevant OLX conversation or sale.
+- When an OLX conversation/order concerns a shop-tracked item, it must link to the canonical shared product and use the shared stock/order accounting rules. It must not create a duplicate personal copy of the product.
+- When an OLX conversation/order concerns an administrator's personal item, it remains an account-private personal sale and is excluded from the shop database/accounting. Do not accidentally decrement or reserve Fayniy Svit stock for it.
+- The integration must preserve this distinction when importing or handling listings/chats. Do not automatically import every OLX listing into the shop catalogue. A clear, deliberate classification/link to a shop product is required before an OLX item is treated as shop inventory.
+
+### Visibility and permissions summary
+
+- Separate: admin login/workspace, OLX authorization, OLX chats, personal listings/items and personal-sale activity.
+- Shared: Fayniy Svit catalogue, shop product identities, shop stock and shop orders/stock movements for items explicitly belonging to the shop.
+- Cross-admin visibility is limited to shared shop data and operational events needed to coordinate shop work. It does not expose the other administrator's personal OLX activity or grant permission to perform her account-specific actions.
+
+OLX implementation remains a later phase. Research official API/key/chat availability and permissions before coding; do not connect accounts or expose unfinished OLX controls in the current manual-first stage.
