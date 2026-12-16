@@ -125,3 +125,29 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+## Latest user-confirmed scope correction — catalogue, stock arrival and Nova Poshta (16 December 2026)
+
+The active implementation is the **whole working admin**, not only Active Orders. The immediate first slice is catalogue + inventory, with visual design established there before applying it to orders and finance.
+
+### Confirmed stock workflow
+- Product creation records the quantity already physically on hand (opening stock).
+- Supplier replenishment is entered as quantity in transit.
+- On arrival, the administrator presses «Доставлено»; the arrived quantity moves into physical stock. Support partial arrival.
+- Do not split stock-in-transit by mother/aunt. Do not create a separate complex stock-history screen.
+
+### Confirmed Nova Poshta scope
+- Nova Poshta electronic waybill creation belongs in the current development and should be integrated into manual order creation.
+- Manual TTN entry remains available for shipments created by the aunt under her own Nova Poshta account.
+- Both paths save the same tracking number on the order and use the same order dispatch status flow.
+- Carrier API failure must not lose the order; manual TTN entry and retry must remain possible.
+- Official Nova Poshta API research is required before coding; credentials remain server-side.
+
+### Current verified branch state at the time of this update
+- Branch: `feature/admin-foundation`
+- HEAD: `314e6b8df2e33f29e65e2f89ce4ec3055f994973` (read directly from GitHub branch endpoint; commit dated 15 December 2026 17:30 UTC).
+- Supabase project: `pycwcdtvuqvtgekponkq`.
+- Live schema inspection confirms products, product_images, product_colors, product_sizes, inventory_movements, orders and order_items. Products and variants have physical and aggregate expected quantities; no separate in-transit shipment table was present in the inspected column list.
+- Existing stock movement records are an internal implementation mechanism; this clarification does not require a new user-facing stock-history screen.
+- No code, schema, migration, deployment or Preview environment was changed by this documentation update.
