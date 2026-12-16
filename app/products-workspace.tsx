@@ -25,10 +25,6 @@ export default function ProductsWorkspace() {
   const [editSizes,setEditSizes] = useState<Size[]>([]);
   const [colorDraft,setColorDraft] = useState("");
   const [sizeDraft,setSizeDraft] = useState("");
-  const [analysisImages,setAnalysisImages] = useState<File[]>([]);
-  const [analysisFacts,setAnalysisFacts] = useState<any[]>([]);
-  const [analysisWarnings,setAnalysisWarnings] = useState<string[]>([]);
-  const [analysisLoading,setAnalysisLoading] = useState(false);
   const [busy,setBusy] = useState(false);
   const [lines,setLines] = useState<Line[]>([]);
   const [orderOpen,setOrderOpen] = useState(false);
@@ -58,9 +54,8 @@ export default function ProductsWorkspace() {
   const variantLabel = (p:Product) => [chosenColor(p)?.name,chosenSize(p)?.name].filter(Boolean).join(" · ") || "Без варіантів";
   const variantIds = (p:Product) => ({colorId:chosenColor(p)?.id||null,sizeId:chosenSize(p)?.id||null});
 
-  const beginAdd=()=>{setSelected(null);setForm({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:""});setEditColors([]);setEditSizes([]);setAnalysisImages([]);setAnalysisFacts([]);setAnalysisWarnings([]);setFormError("");setEditor("add");};
-  const beginEdit=()=>{if(!selected)return;setForm({name:selected.name,description:selected.description,photo:selected.photo,source:selected.source,supplierUrl:selected.supplierUrl});setEditColors(selected.colors.map(x=>({...x,sizes:x.sizes.map(s=>({...s}))})));setEditSizes(selected.sizes.map(x=>({...x})));setAnalysisFacts(selected.facts);setAnalysisImages([]);setAnalysisWarnings([]);setFormError("");setEditor("edit");};
-  const analyseScreenshots=async()=>{if(!analysisImages.length){setFormError("Додайте скриншоти для аналізу.");return;}setAnalysisLoading(true);setFormError("");try{const data=new FormData();data.append("source",form.source);data.append("url",form.supplierUrl);data.append("title",form.name);analysisImages.forEach(x=>data.append("images",x));const r=await fetch("/api/products/analyse-images",{method:"POST",body:data});const j=await r.json();if(!r.ok)throw new Error(j.error||"Помилка аналізу.");if(!form.name.trim()&&j.title)setForm(x=>({...x,name:j.title}));if(!form.description.trim()&&j.summary)setForm(x=>({...x,description:j.summary}));setAnalysisFacts(j.facts||[]);setAnalysisWarnings(j.warnings||[]);}catch(e){setFormError(e instanceof Error?e.message:"Помилка аналізу.");}finally{setAnalysisLoading(false);}};
+  const beginAdd=()=>{setSelected(null);setForm({name:"",description:"",photo:"",source:"AliExpress",supplierUrl:""});setEditColors([]);setEditSizes([]);setFormError("");setEditor("add");};
+  const beginEdit=()=>{if(!selected)return;setForm({name:selected.name,description:selected.description,photo:selected.photo,source:selected.source,supplierUrl:selected.supplierUrl});setEditColors(selected.colors.map(x=>({...x,sizes:x.sizes.map(s=>({...s}))})));setEditSizes(selected.sizes.map(x=>({...x})));setFormError("");setEditor("edit");};
   const addEditColor=()=>{if(!colorDraft.trim())return;setEditColors(x=>[...x,{id:crypto.randomUUID(),name:colorDraft.trim(),imageUrl:"",stock:0,expected:0,sizes:[]}]);setColorDraft("");};
   const addEditSize=()=>{if(!sizeDraft.trim())return;setEditSizes(x=>[...x,{id:crypto.randomUUID(),name:sizeDraft.trim(),stock:0,expected:0}]);setSizeDraft("");};
   const saveProduct=async()=>{
@@ -71,7 +66,7 @@ export default function ProductsWorkspace() {
       const r=await fetch("/api/products",{method:old?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
         ...(old?{id:old.id}:{}),name:form.name.trim(),price:0,short_description:form.description,description:form.description,
         stock_quantity:old?.stock??0,expected_quantity:old?.expected??0,supplier_url:form.supplierUrl,supplier_source:form.source,
-        photo:form.photo,product_facts:analysisFacts,
+        photo:form.photo,
         colors:editColors.map(c=>({id:c.id,name:c.name,imageUrl:c.imageUrl,stock:c.stock,expected:c.expected,sizes:c.sizes})),
         sizes:editSizes.map(x=>({...x}))
       })});
