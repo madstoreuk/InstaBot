@@ -123,3 +123,36 @@ This section supersedes any earlier wording that implies every order must have a
 - The system can support persistent drafts, multiple channels, notifications and shared responsibility behind the scenes, but the interface must remain visually quiet.
 - Prefer one clear next action at a time, compact ownership cues and a simple list of work needing attention. Avoid adding many status columns, nested queues, dashboards or separate screens unless they prove necessary in actual use.
 - Preserve unfinished work without requiring the administrator to remember to save or keep the admin open.
+
+
+## Authoritative clarification — manual and Instagram order modes are separate (16 December 2026)
+
+This section supersedes earlier discussion notes wherever they mix the two order-intake modes.
+
+### Manual mode is complete and independent
+
+- The first order-intake mode is fully manual. Administrators create and manage orders directly in the admin; Instagram is not involved and is not required for this mode to work.
+- This manual mode must remain a complete, useful way to run the shop even after Instagram integration is added. It is not a temporary placeholder and must continue to support work from channels that are not integrated.
+- The second mode is the future Instagram-integrated workflow: the administrator works from the relevant Instagram conversation and its linked order card. Instagram is private admin functionality; customers do not see or access the admin.
+- Both modes use the same shared catalogue, order records, inventory and operational database. Do not create separate order stores or duplicate order lifecycles by channel.
+
+### Nova Poshta API — investigate whether it can be included in manual mode
+
+- The manual order workflow must work without Nova Poshta API access, retaining manual TTN entry and the ability to mark an externally arranged shipment as sent.
+- The user is open to adding Nova Poshta API waybill creation to the manual admin now if the official connection process is genuinely simple and does not require disproportionate verification/approval.
+- First verify the current official API onboarding, key/account requirements, sender identity and reference data, waybill creation method, and any access restrictions. Do not assume that connection is effortless or already approved.
+- The mother's and aunt's Nova Poshta accounts/processes must not be conflated. If the aunt uses her own account to dispatch, the order must still be markable as sent without pretending the mother's API created that waybill. Any future multi-account API design must keep each credential scoped to its own sender account.
+- Keep credentials server-side. API failure must never prevent saving or retaining the order; manual TTN entry and retry remain available.
+
+### OLX — two separate account connections, one shared admin database
+
+- OLX is a later, separate integration; it is not required for the current manual mode or the first Instagram integration stage.
+- The mother and aunt use two different OLX accounts. If OLX's official API/access model permits it, each administrator should connect their own OLX account in the admin's OLX area using that account's own authorization/key/credentials.
+- Actions made through one connection must use only that connection's account credentials and permissions. Do not use the mother's key to act on the aunt's account or vice versa.
+- The admin's catalogue, customers and orders remain shared. Separate OLX account connections are channel credentials/identities, not separate business databases.
+- The exact OLX authorization model is unknown. Research whether personal/seller accounts can obtain API access, whether partner/application approval is required, and whether authorization is via OAuth, API key or another method. Do not promise that every account can simply generate a key.
+- Keep OLX controls hidden until access and scope are confirmed. Do not add technical integration complexity to the current UI prematurely.
+
+### Interface constraint
+
+The underlying system may support manual intake, Instagram conversations and later two OLX account connections, but the everyday interface must stay simple. Do not expose all channels, credentials or technical states on the order card. Add only the channel controls that are functional and needed at the current stage.
