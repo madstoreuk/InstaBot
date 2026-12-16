@@ -220,3 +220,27 @@ Read these before continuing:
 
 ### Immediate engineering priority
 The order flow is not a complicated new concept: finish the agreed card lifecycle. First correct the database function so creating an order does not decrement physical stock. Then implement the active order list/cards and the agreed simple status transitions. Do not expand the scope with speculative modules. Catalogue price must remain order-only.
+
+
+## Order workflow implementation progress — 16 December 2026
+
+### Implemented in code/database
+- Added stable colour/size references to order lines.
+- Active order quantities are reserved against physical stock. Creating an order does not decrement physical stock.
+- Creating an order is rejected when active reservations would exceed the selected variant's physical quantity.
+- Saving a TTN transitions the order to Sent and decrements physical stock once. Correcting the TTN on an already-sent order does not repeat the stock movement.
+- Added order status RPC transitions: Created → Awaiting shipment → Sent → Delivered or Refused.
+- Added active orders GET and status PATCH endpoints.
+- Added a mobile-friendly `/orders` page with order cards, recipient/delivery details, manual TTN entry and Delivered/Refused actions.
+- Order creation form now requires recipient name, phone, city and branch/address.
+- Nova Poshta API creation is not yet connected; manual TTN entry is available.
+
+### Verification
+A rollback-only SQL test passed against the live database for reservation, no stock decrement at order creation, stock decrement on Sent, idempotent TTN correction and recipient detail persistence. The transaction was rolled back and left no data.
+No application build, browser test or Preview deployment has been run. Do not treat the new UI as fully verified until a deliberate Preview test is approved.
+
+### Next work
+1. Finish catalogue editor: opening physical stock, in-transit quantity, amount-based «Доставлено», visible hierarchical colour/size editor and stable variant ID preservation.
+2. Verify the new order list/card workflow in a deliberate Preview run after the catalogue foundation is coherent.
+3. Complete delivered/refused financial events and daily money register.
+4. Continue Nova Poshta integration only after account credentials and sender reference data are available.
