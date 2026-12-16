@@ -403,3 +403,26 @@ This clarification supersedes the earlier generic phrase that an active order sh
 
 This is postponed Instagram integration architecture, not current implementation scope.
 
+
+
+
+## Product catalogue implementation architecture — 16 December 2026
+
+The current implementation increment is the private product catalogue and product-card creation/editing flow.
+
+- The catalogue is a responsive card grid: two columns on phones, three on tablet-width screens, and four on wider desktop screens. A full-size «Додати товар» tile is appended after the product cards and therefore moves to the end as products are added. It is the only tile when the catalogue is empty.
+- Main navigation is a slide-out drawer; it does not reserve permanent width or reduce the catalogue's working area.
+- Product detail and product create/edit use the same card/sheet visual pattern. The add tile opens create mode; a product tile opens its detail card, from which edit mode is available.
+- Product-level stock and expected quantities apply only when there are no variants. Colour groups are primary; optional sizes are children of a colour. Standalone sizes are supported for size-only products. A product with variants must not duplicate their quantities in the product row.
+- The product record stores descriptive facts and supplier/photo references, not a catalogue selling price. The sale price is entered on an order line.
+- POST /api/products and PATCH /api/products validate the administrator request and call public.save_catalog_product(jsonb) through the server-side Supabase service client.
+- save_catalog_product and its internal base function perform product, primary image, colour and size writes inside one Postgres transaction. Existing variant IDs are updated in place; omitted variants are marked inactive rather than deleted, preserving order and inventory references.
+- The availability status is recalculated from active product-level and variant stock. Inventory receipts continue to use the existing atomic apply_inventory_movement function; the product detail action accepts an actual received quantity, including partial receipts.
+- The RPC is not granted to anonymous or authenticated browser roles; it is executable by the server's service role only. The route still requires an authenticated administrator.
+- Product image handling remains URL-based. No Storage bucket or image-binary persistence was introduced.
+
+Migration files:
+- supabase/migrations/20261216170000_save_catalog_product_transactionally.sql
+- supabase/migrations/20261216171000_refresh_catalog_product_availability.sql
+
+This architecture is the current product increment, not a claim that the full Instagram, finance, order-fulfilment or carrier integrations are complete.
