@@ -78,3 +78,10 @@ A rollback-only SQL test was run against the live Preview database using tempora
 - Recipient details were saved through the extended order-creation function.
 
 The test transaction was rolled back; no test rows were left in the database. This verifies the database functions only, not the full browser UI or deployment.
+
+
+## Follow-up: catalogue price removed from product model — 16 December 2026
+
+Migration `20261216142522_remove_catalog_price_requirement` is applied and committed. The legacy `products.price` column is now nullable and explicitly documented as unused; the product API no longer reads, validates or writes it, and the product editor no longer sends it. Actual selling price remains required per order line and is stored in `order_items.unit_price`.
+
+The live database now has eleven migration records. The branch has eight migration files (four historical files plus four new 16 December files). The same three 15 December SQL files are still absent, and the supplier-facts version-prefix mismatch remains.
