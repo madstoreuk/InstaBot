@@ -543,3 +543,25 @@ This section supersedes the earlier 16 December wording that described two disti
 - The single Nova Poshta integration should expose waybill creation inside the order card and, if the official API supports it, automatic tracking/status updates. A carrier status change must not be simulated before confirmed carrier data is received.
 
 This is a confirmed business/workflow requirement, not a statement that these capabilities are already implemented. It does not authorize a database reset, destructive migration, Production change, external-account connection or Preview deployment.
+
+
+---
+
+## Future Instagram integration clarification
+
+
+## Future Instagram integration clarification — Direct, active order context and product waiting (16 December 2026)
+
+The following requirements were clarified today and are **POSTPONED until the Instagram integration stage**; they do not change the current catalogue/inventory/order implementation scope.
+
+- A Direct conversation itself has no order status. Order lifecycle statuses belong to individual order cards.
+- A repeat customer uses the same conversation; each new purchase creates a new order card with its own status lifecycle. One completed order must not prevent a later order.
+- While an order is active, show its current status/context compactly in the conversation. Do not create a large completed-order history in Direct.
+- Order cards are temporary operational records and are removed only after full logical resolution and successful required stock, logistics and financial operations. Accounting/register records remain separate. Do not delete prematurely.
+- «Ожидание товара» / «Брони» is a filter in the common Direct inbox, not a separate module. A waiting request is attached to the conversation and exact product/variant; it is not an order, sale or stock reservation.
+- When the exact requested variant arrives, surface an administrator attention signal but leave the waiting request open until the administrator follows up or closes it. Do not auto-create an order.
+- For unavailable products requested through «ціна» / information comments, the intended future response explains unavailability and offers to register interest. Verify Meta API permissions, account eligibility and messaging-window rules before implementing automatic messaging.
+- See `docs/requirements/INSTAGRAM_DIRECT_AND_PRODUCT_WAITING.md` for the detailed requirement.
+
+This clarification does not change the current implementation stage. No Instagram integration, database schema, application code or Preview deployment is authorised by this documentation update.
+
