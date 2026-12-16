@@ -52,3 +52,19 @@ These are open business/accounting questions, not implementation instructions. D
 - Current Nova Poshta workflow remains manual in the official app. Store the manually created TTN on the order and provide search by TTN.
 - No direct Nova Poshta API integration is approved for the current stage. It can be considered later if it improves this same order workflow.
 - Do not decide the final order-number scheme without further user confirmation.
+
+
+## Authoritative correction — Instagram order continuation flow (16 December 2026)
+
+This section supersedes the earlier vague wording above about checking for missing recipient data and conditionally requesting it.
+
+- Instagram will be embedded inside the admin. The administrator will work in the relevant buyer conversation there; this is not a separate customer-facing chatbot.
+- After discussing the purchase, the administrator creates the order from that conversation, selects products/variants and quantities, and enters the sale price on each order line.
+- On the **first** press of «Продолжить», the system sends the buyer a prepared message requesting the delivery details needed for Nova Poshta. This request is part of the intended first-time order flow; it is not conditional on a prior completeness check.
+- The buyer replies in the Instagram conversation.
+- After the reply arrives, the administrator presses «Продолжить» again. That explicit action starts message parsing: the system extracts the delivery details from the buyer's message and fills the corresponding order/customer fields.
+- The next stage may be Nova Poshta waybill preparation/creation. The exact steps, validation and API integration are still to be designed; do not assume that parsing itself automatically creates a waybill.
+- Do not make the administrator manually retype the recipient details as the intended normal flow.
+- Keep the order linked to the exact Instagram conversation/customer.
+- The exact state names and whether the in-progress order is represented as a draft, waiting-for-reply order, or another state remain undecided. Do not invent these mechanics.
+- This is a future Instagram-integrated workflow, not a requirement to add recipient fields to the current manual order form. Nova Poshta API is not approved for immediate connection; the current manual TTN storage/search requirement remains separate.
