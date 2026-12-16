@@ -260,3 +260,10 @@ No application build, browser test or Preview deployment has been run. Do not tr
 - Populate customer details from the conversation when possible. If details are missing, allow the administrator to send a prepared request to the customer rather than manually re-entering data already available.
 - Current Nova Poshta use remains external/manual. Store the TTN on the order and add search by TTN.
 - Do not implement direct Nova Poshta API integration yet. Exact Instagram chat UI, customer-data request wording and order-number format remain open decisions.
+
+
+## Follow-up correction — manual recipient form removed; TTN lookup added (16 December 2026)
+
+The earlier temporary implementation that required recipient name, phone, city and delivery branch/address during order creation has been removed from the current form and POST API. Those fields remain future Instagram/customer-context data only; they are not required to create an order now.
+
+The active orders page now has a TTN search. Searching by an exact TTN looks across all order statuses, including delivered/refused orders; the ordinary list remains limited to active orders. The current Nova Poshta process remains external/manual.
