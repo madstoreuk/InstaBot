@@ -385,3 +385,21 @@ This dated section is authoritative for the future Instagram integration and sup
 - «Ожидание товара» / «Брони» is a filter in the shared Direct inbox, not a separate module. When the exact variant arrives, surface an attention signal; keep the waiting request open until the administrator follows up or closes it.
 - These requirements are future scope. The current manual catalogue/order stage must not expose unfinished Instagram controls or implement a customer-facing chatbot.
 
+
+
+---
+
+## Refined future Direct layout — active order below the message thread (16 December 2026)
+
+This clarification supersedes the earlier generic phrase that an active order should simply be shown compactly “in the conversation”.
+
+- The Direct conversation screen keeps the message history/composer as its main content.
+- A separate compact active-order area is placed below the message thread. It displays the currently active order associated with that conversation and its current order status, with an action to open the full order card.
+- The same order remains accessible from the admin's separate active-orders list/section. The order view must provide navigation back to its associated Direct conversation. Both views reference the same canonical order record; they must not create duplicate cards.
+- Once the order is fully resolved and the temporary operational card is removed after successful required close-out, the lower active-order area is cleared. It must not retain a completed-order panel or stale status.
+- A later order from the same person creates a new card linked to the same conversation and appears in both relevant places while active.
+- Do not add a completed-order history to the Direct screen. Exact layout, compact card contents and responsive behavior remain future UI design decisions.
+- Product-waiting requests remain separate conversation-linked records surfaced by a filter in the shared Direct inbox; they are not placed in the active-order card area unless they become a real order.
+
+This is postponed Instagram integration architecture, not current implementation scope.
+
