@@ -267,3 +267,20 @@ No application build, browser test or Preview deployment has been run. Do not tr
 The earlier temporary implementation that required recipient name, phone, city and delivery branch/address during order creation has been removed from the current form and POST API. Those fields remain future Instagram/customer-context data only; they are not required to create an order now.
 
 The active orders page now has a TTN search. Searching by an exact TTN looks across all order statuses, including delivered/refused orders; the ordinary list remains limited to active orders. The current Nova Poshta process remains external/manual.
+
+
+## Authoritative Instagram order flow correction — 16 December 2026
+
+This section supersedes the earlier generic description above that suggested checking whether recipient details are missing before deciding whether to request them.
+
+The intended future flow is explicitly step-driven by the administrator:
+
+1. Instagram is embedded inside the admin. The administrator opens the relevant buyer conversation and creates an order in that context, selecting products/variants, quantities and per-line sale prices.
+2. On the **first** press of «Продолжить», the system sends the buyer a prepared message requesting the delivery details required for Nova Poshta. Sending this request is the first step of the flow, not a conditional response to a completeness check.
+3. The buyer replies in that Instagram conversation.
+4. Once the reply is available, the administrator presses «Продолжить» again. This explicit action triggers parsing of the buyer's message; extracted delivery details are placed into the appropriate order/customer fields.
+5. The next stage may be Nova Poshta waybill preparation/creation. Its exact mechanics and whether it uses API automation remain open. Parsing must not be described as automatically creating a waybill.
+
+The order remains associated with the exact Instagram conversation/customer. The administrator should not normally have to retype the recipient details. Exact intermediate order states and UI labels are undecided; do not invent a draft/pending/final state model yet.
+
+This is a future Instagram-integrated workflow. It does not add manual recipient-data requirements to the current manual order form, and it does not approve connecting the Nova Poshta API now. Current manual TTN storage and TTN search remain as already specified.
