@@ -399,3 +399,37 @@ For OLX, the two administrators' separate OLX accounts may require separate acco
 Implementation remains phased: finish and validate the manual foundation first; develop Instagram integration within that admin; introduce OLX progressively when its access and workflow are confirmed. Do not attempt to build all channel integrations at once.
 
 No code, database, credentials, API connection or deployment is changed by recording this correction.
+
+## Authoritative architecture correction — two separate administrator spaces, shared shop data (16 December 2026)
+
+This section **supersedes the previous section titled “Authoritative correction — one admin, three order-intake paths” and every earlier statement that the mother and aunt use one shared admin**. The previous wording was wrong.
+
+### Two separate admin accounts/workspaces
+
+- There are **two separate admin spaces**: one for the mother and one for the aunt. Each administrator registers/signs in with her own credentials and has her own password/account.
+- They must not be treated as two users sharing one undifferentiated admin workspace.
+- Each administrator connects and operates **her own OLX account**. The mother must not see or operate the aunt's OLX account; the aunt must not see or operate the mother's OLX account. Credentials, listings/account data and account actions remain isolated to the corresponding administrator.
+- The same separation applies to any future account-specific marketplace connection. Do not silently use one administrator's external account or credentials for the other.
+
+### Shared catalogue and operational facts
+
+- Despite separate admin spaces, both administrators work with **one shared shop catalogue and shared stock data**. A product is created once, not duplicated into separate personal catalogues.
+- Changes to shared product facts and stock that are intended for the shop are visible in both admin spaces.
+- Relevant operational events must be visible across the two spaces when the other administrator needs to coordinate work. Visibility does **not** grant permission to perform the other administrator's account-specific action.
+
+### Supplier orders and receipt coordination
+
+- When the aunt places a supplier/replenishment order, she records/marks that action from her own admin space. The mother can see the relevant order/event and its progress so she can understand what is coming and coordinate stock.
+- The mother must not be able to press the aunt's action controls or submit/confirm an action on the aunt's behalf. The reverse applies to actions owned by the mother.
+- The administrator who initiated an account-specific external action owns its controls. The other administrator gets the agreed visibility needed for coordination, with read-only access to that action.
+- On actual arrival, the receiving/stock update must become visible in the shared stock. Do not let the shared visibility accidentally turn into permission to operate another person's external account.
+- Exact role/permission implementation and which non-account-specific fields can be jointly edited remain implementation details to define from this boundary; do not weaken the separation for convenience.
+
+### Keep the concepts distinct
+
+- **Separate:** admin accounts/workspaces, passwords, OLX accounts, external credentials, and authority to perform account-specific supplier/marketplace actions.
+- **Shared:** shop catalogue, product identities, shared stock balances, and the operational events/statuses that both administrators need to see.
+- This is not one shared admin with two logins, and it is not two isolated shops with duplicate catalogues or inventory.
+- Instagram integration, when added, must respect this same two-admin boundary while using the shared catalogue and shared operational data. Do not infer that both administrators should see each other's private external account activity.
+
+The current implementation stage remains the manual foundation. This correction records the required architecture; it does not authorize changing Production, connecting external accounts, or deploying Preview.
