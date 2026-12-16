@@ -622,3 +622,7 @@ The user explicitly reset the working approach: stop expanding the future roadma
 - OpenAI Vision screenshot analysis remains outside the current basic product-save path and is not required for product creation.
 
 The current active task remains product creation/catalogue usability. Do not divert to Instagram Direct, Nova Poshta, finance, or other future modules until this product stage is usable and checked.
+
+
+- Additional stock-safety migration applied: 20261216172000_respect_inactive_variants_in_stock_movements. The existing atomic inventory movement function now ignores deactivated colour/size rows when deciding whether a stock target is valid. This is necessary because variant rows are preserved as inactive rather than deleted.
+- Tested a colour that previously had a size: deactivated the old size, restored colour-level stock, and successfully recorded a partial receipt against the colour. The test transaction was rolled back; a follow-up query confirmed no test product remains.
