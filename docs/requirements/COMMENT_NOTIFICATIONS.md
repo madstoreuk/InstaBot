@@ -139,3 +139,17 @@ The Instagram Login guide's sample message payload includes sender-scoped ID, ti
 The older section 13's statements that the documented comment webhook necessarily requires a Facebook Page and that Reels are unsupported apply to the other/legacy route only. The selected architecture for InstaBot remains **Instagram API with Instagram Login**, not Facebook Login. No Facebook Page should be required for this integration.
 
 Implementation implication: once the user creates the Meta app, configure Instagram Login, request `instagram_business_basic`, `instagram_business_manage_comments`, and `instagram_business_manage_messages`, subscribe to `comments` and `messages`, and subscribe the Instagram professional account via its `/{ig-user-id}/subscribed_apps` endpoint. Then test ordinary post and Reel comments plus incoming Direct messages before considering this integration complete.
+
+
+---
+
+## Future Instagram Direct product waiting
+
+
+This is a future Instagram integration requirement, not current implementation scope:
+- Keep product-waiting requests attached to the relevant Direct conversation and exact catalogue product/variant; expose them through a filter in the shared conversations inbox, not a separate top-level booking module.
+- A waiting request is not an order, sale or stock reservation. When the exact variant becomes available, surface an administrator notification/attention signal while leaving the waiting request open until the administrator follows up or closes it.
+- For comments asking «ціна» / information, the intended unavailable-item response should explain that the product is currently unavailable and offer the person a way to register interest/waiting. Verify current Meta permissions, account eligibility and messaging-window rules before implementing automatic replies; retain a manual fallback.
+- Do not attach an order status to the conversation. Inbox order filters are views over active associated order cards; waiting is a separate conversation-linked interest state.
+- Exact response copy, API trigger feasibility and UI labels remain to be researched/decided during the Instagram integration stage.
+
