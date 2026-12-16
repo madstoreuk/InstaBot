@@ -615,9 +615,9 @@ The user explicitly reset the working approach: stop expanding the future roadma
 - No existing products or inventory records were deleted or reset.
 
 ### Verification still required
-- Run a Preview build for the latest branch commit and inspect build logs.
+- Preview build completed and is READY: https://instabot-f5rgs2xk5-mad-project.vercel.app (deployment dpl_GZ2Xh2mYUdHErFKesiMBnY145UcU, commit 0cfb72a03bc3329356dfc00c4d4253236b200700). Build logs confirm successful compilation, lint/type checks, static page generation and serverless function packaging.
 - Test authenticated product listing, create, edit, primary photo, product-level stock, colour-only stock, colour-with-sizes stock, size-only stock, partial receipt and variant removal/deactivation in Preview.
-- Confirm mobile/tablet layout in a live Preview session.
+- Confirm mobile/tablet layout and authenticated product workflows in a live Preview session; this interactive check remains pending.
 - Do not touch Production. Preview build/testing is now explicitly authorised by the user for this implementation stage.
 - OpenAI Vision screenshot analysis remains outside the current basic product-save path and is not required for product creation.
 
