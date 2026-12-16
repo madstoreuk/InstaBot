@@ -506,3 +506,40 @@ This section supersedes any earlier wording that assumes the project serves only
 - Future Instagram integration must support selecting/identifying the correct shop account and routing its conversations/orders to that shop's own catalogue and operational records. The second account remains out of scope until the first shop is working.
 
 No code, database, Instagram connection, deployment or account setting is changed by recording this clarification.
+
+
+## Authoritative correction — one shared shop, two admin accounts, location-aware stock and whole-order fulfilment (16 December 2026, 15:45 UTC)
+
+This section supersedes the earlier 16 December wording that described two distinct shops, separate shop catalogues, or a single undivided stock balance. Those descriptions were incorrect for the current business.
+
+### Business and data model
+- There is **one jointly operated shop**. The mother and aunt work together, sell overlapping/the same products, and use **one shared catalogue, one shared stock ledger and one shared order database**.
+- There are **two separate administrator accounts/admin spaces**, one for each person. Each has her own login and account-specific permissions/connections.
+- The two admin spaces are not two shops and do not have separate product catalogues or independent shop databases.
+- Each administrator's OLX account and private OLX conversations remain isolated to that administrator. The shared shop catalogue and shop orders remain visible in both admin spaces according to the shared-work rules.
+- Instagram is one shared shop channel. A conversation/order has one active responsible administrator at a time; the other can see the shared order but cannot accidentally interfere with its active handling.
+- Nova Poshta waybills are created from the order inside the admin through the one shared integration/account. Either administrator may use that integration. Manual TTN entry remains available.
+
+### Location-aware stock inside the one shop
+- Catalogue identity is shared: a product/variant is created once. Physical stock is tracked by **holding location**, corresponding to the two administrators' actual stock locations.
+- For each exact product/colour/size, show physical quantity at each location, quantity in transit to each location, active-order commitments/reservations, and the combined shop total. Do not duplicate products to represent where units are stored.
+- In administrator-facing UI, do not literally label locations or stock balances «у мами» / «у тёти». Use compact neutral visual identifiers (for example, distinct location markers/colours); the exact visual treatment is a design detail. The underlying records must still distinguish the two locations unambiguously.
+- Supplier replenishment is assigned to a destination location. On receipt, the administrator enters the quantity actually received; support partial receipt and record the difference (e.g. damaged/unusable or missing) without adding unusable units to saleable stock.
+- Internal transfer between locations is a distinct stock movement. The administrator physically handing over the goods records the transfer. It decreases the source location and increases the destination location while leaving the total shop stock unchanged. Preserve the transfer event and its quantity/variant.
+- Order reservation is separate from physical stock. Creating an order does not itself decrement physical stock. At actual dispatch, decrement the physical stock at the location from which the parcel is sent.
+
+### Choose one fulfilment location for the complete order where possible
+- When composing an order, evaluate availability for every exact line item/variant and quantity at both locations, taking existing active-order reservations into account.
+- If either location can fulfil **the entire order** (all lines and quantities), prefer fulfilling the whole parcel from that location. Do not ask the other administrator to collect or transfer units merely because she has some stock too.
+- Example: if the order contains two different products and one location has enough of both, route/assign the order for fulfilment there even if the other location holds some units of one product.
+- If neither location can fulfil the complete order alone, but the combined stock across both locations is sufficient, identify the shortage at each location and use an explicit internal stock transfer to consolidate the required goods at one dispatch location. Do not silently split or double-count stock.
+- If combined available stock is insufficient, show the shortage; do not promise availability.
+- If both locations can fulfil the complete order, the tie-break/selection can remain a simple administrator choice; do not invent a hidden preference rule.
+
+### Order responsibility versus physical fulfilment
+- The administrator who creates and fully prepares the order remains its responsible handler unless she explicitly transfers responsibility.
+- Once the order is fully prepared and a Nova Poshta waybill exists (or a manual TTN has been entered), it may be handed off to the other administrator. The receiving administrator gets an in-admin/mobile notification and becomes the responsible handler; the previous handler can view the order but cannot accidentally continue editing/handling it.
+- The responsible handler and the physical sender may differ. A handoff of order responsibility is distinct from an inventory transfer and from the fact that another person physically hands the parcel to Nova Poshta.
+- The single Nova Poshta integration should expose waybill creation inside the order card and, if the official API supports it, automatic tracking/status updates. A carrier status change must not be simulated before confirmed carrier data is received.
+
+This is a confirmed business/workflow requirement, not a statement that these capabilities are already implemented. It does not authorize a database reset, destructive migration, Production change, external-account connection or Preview deployment.
