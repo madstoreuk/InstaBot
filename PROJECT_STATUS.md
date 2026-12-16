@@ -608,8 +608,8 @@ The user explicitly reset the working approach: stop expanding the future roadma
 - Product availability is recalculated from active variant stock as well as product-level stock.
 - The authenticated product API now calls the RPC instead of issuing multiple independent writes.
 - Applied Supabase migrations:
-  - 20261216170000_save_catalog_product_transactionally
-  - 20261216171000_refresh_catalog_product_availability
+  - 20261216205920_save_catalog_product_transactionally and 20261216210019_save_catalog_product_transactionally
+  - 20261216210429_refresh_catalog_product_availability
 - Verified the RPC using a temporary product/colour/size payload inside a transaction, then rolled it back. A follow-up count confirmed no test product remained in the database.
 - No Storage bucket was created. Product images remain URL references.
 - No existing products or inventory records were deleted or reset.
@@ -624,5 +624,5 @@ The user explicitly reset the working approach: stop expanding the future roadma
 The current active task remains product creation/catalogue usability. Do not divert to Instagram Direct, Nova Poshta, finance, or other future modules until this product stage is usable and checked.
 
 
-- Additional stock-safety migration applied: 20261216172000_respect_inactive_variants_in_stock_movements. The existing atomic inventory movement function now ignores deactivated colour/size rows when deciding whether a stock target is valid. This is necessary because variant rows are preserved as inactive rather than deleted.
+- Additional stock-safety migration applied: 20261216210703_respect_inactive_variants_in_stock_movements. The existing atomic inventory movement function now ignores deactivated colour/size rows when deciding whether a stock target is valid. This is necessary because variant rows are preserved as inactive rather than deleted.
 - Tested a colour that previously had a size: deactivated the old size, restored colour-level stock, and successfully recorded a partial receipt against the colour. The test transaction was rolled back; a follow-up query confirmed no test product remains.
