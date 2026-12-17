@@ -137,3 +137,13 @@ This list is deliberately provisional and is only a concrete example to help rev
 - Filling/stuffing should not automatically be a separate top-level field for every product. Where relevant, it can be represented as part of the material information, for example **Зовнішній матеріал** and **Внутрішній матеріал / наповнювач**.
 - Keep the field set flexible and optional, suitable for both toys and household goods. The final structure still requires the planned review of actual AliExpress and Temu listing attributes before it is finalised.
 - The immediate UI example should prioritise easy one-tap copying of a complete individual fact, without requiring text selection. Avoid an oversized generic “Характеристики” text area.
+
+
+## User clarification — actual shop assortment and current catalogue UI increment
+
+- The assortment is primarily toys, especially larger soft toys. It is not a broad general household-goods store.
+- There may occasionally be practical household items such as a kitchen grater/plate and rarely clothing such as pyjamas. These are exceptions, not the organising principle for the catalogue.
+- Do not overbuild a generic product-attribute system around many unrelated retail categories. Keep the product form centred on toys while allowing a few optional facts that also work for an occasional household item or garment.
+- Do not require care instructions or package contents as standard fields. Do not force a separate filling field; where useful, filling can be included within the material information.
+- The current UI increment uses a short description plus optional individually named facts (initial examples: **Матеріал** and **Розмір / габарити**). Administrators can add or remove fact rows. Each populated fact and the description has its own one-tap copy action in product details; no text selection is required.
+- The current UI increment also changes colour handling: a single-colour product does not display a lone colour selector in its product detail. If multiple colours exist, show circular swatches. In the editor, colours are selected from a visible palette; adding another colour exposes every colour group, including the first, and saving is blocked until each group has a palette colour.
