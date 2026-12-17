@@ -263,3 +263,7 @@ The following code changes have been committed to the existing Preview branch:
 - A complete shared component/token layer across every existing route.
 
 The active Preview Supabase project is pycwcdtvuqvtgekponkq (the branch-scoped Preview NEXT_PUBLIC_SUPABASE_URL points to this project). Its current schema has only aggregate stock columns on products, colours and sizes, plus aggregate in-transit quantities; no per-administrator inventory table exists. The project currently has zero product and movement rows. Before adding the per-location model, reconcile how order shipment stock deductions are assigned to one of the two administrator locations so that the location balances cannot drift from aggregate stock. Do not display four fields as if they are saved until the backend model and receiving/order movements support them.
+
+### Follow-up implementation details
+- The supplier-link action is exactly **“Додати посилання”**; saved URLs are also visible in the expanded product card as simple links.
+- The Fayniy Admin header remains centred on desktop and mobile in both Products and Orders.
