@@ -165,3 +165,24 @@ The detailed source of truth is docs/requirements/CATALOGUE_UX_AND_STOCK_CLARIFI
 6. Run build and focused checks, inspect the resulting Preview deployment and verify the branch alias target. Deploy one coherent Preview batch only after it is ready. Do not delete older deployments as routine cleanup.
 
 **Status:** Investigation findings recorded. No application code, database schema, Vercel protection setting or deployment was changed during this investigation pass.
+
+
+## New requirements — shared visual language, login screen and account settings (17 December 2026)
+
+### Shared visual language across the entire application
+- The agreed Fayniy Admin colour direction is global, not limited to the catalogue or the main admin workspace.
+- The login screen (email/password), account-related screens, navigation and every admin tab must use the same shared palette and visual language as the rest of Fayniy Admin.
+- The current blue/navy login form is inconsistent with the agreed direction and must be redesigned as part of the shared theme work. Do not leave authentication screens using an unrelated default blue palette.
+- Define and reuse central theme tokens/shared styles for page backgrounds, surfaces, text, borders, controls, focus states, buttons and status colours. Do not independently invent a palette per page.
+- Preserve the already agreed page hierarchy: calm beige/cream working surfaces and the separate full-width soft pastel-pink Fayniy Admin header with rounded corners and subtle shadow. Do not turn every surface pink or introduce a new unrelated accent colour.
+- Consolidate existing conflicting styles rather than adding another layer of CSS overrides.
+- This is a requirement, not a claim that the shared theme or login redesign has already been implemented.
+
+### Account settings — future design task
+- Add a planned work item to design and simplify the account/settings area for the two administrators who will use the system.
+- The experience must be understandable and low-effort for non-technical administrators. Avoid technical terminology, unnecessary options, complex role editors and multi-step setup.
+- The two administrators need distinct accounts while working with one shared shop catalogue. Account identity and the location-specific permissions/stock responsibilities must be considered together; do not treat account settings as a cosmetic profile page only.
+- The exact contents, labels, actions and permission matrix are not decided. Do not assume or implement specific account-management controls until the flow has been discussed.
+- Keep this work separate from the current login/session bug investigation. Do not reset credentials, create accounts or change authentication settings as part of documenting this requirement.
+
+**Implementation status:** Requirements recorded only. No application code, authentication configuration, database schema or deployment was changed by this documentation update.
