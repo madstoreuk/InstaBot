@@ -78,3 +78,13 @@ These are documentation/design tasks, not new requirements:
 - Facts and platform capabilities that need checking stay marked for investigation.
 - Open business rules are not guessed or silently automated.
 - Production, MadStore, account settings and external integrations remain protected by the project boundaries in MASTER_PROJECT_PROMPT.md.
+
+
+## Authoritative scope correction — scalable accounts and inventory (17 December 2026)
+
+The project-wide account model is no longer limited to the mother and aunt as exactly two administrator accounts. The shop/workspace remains shared, but the application must support an arbitrary number of independent user accounts. Shared catalogue and explicitly shared business functions remain common; inventory balances are scoped to their owner/account and visible to authorised users, while each user may modify only their own assigned balance.
+
+This supersedes the opening description of “the two administrators” as a permanent system limit, the two-location assumption in the inventory module summary, and the two-identities wording in the shared-access reconciliation list. Those phrases may remain as historical examples of current participants, not as architecture constraints. User identity, workspace membership, stock owner and physical location are separate concepts until explicitly resolved.
+
+Nova Poshta waybill creation belongs in the same order-creation workflow, with manual TTN entry retained. See the 17 December latest-decision continuation report and the authoritative order/integration requirements. The 16 December external/manual-only description is superseded.
+
