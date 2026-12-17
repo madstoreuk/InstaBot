@@ -5,6 +5,7 @@ Read current state before implementation. Dated superseding sections take preced
 ## Source-of-truth order
 
 0. [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) — agreed development sequence and visual-first feature cycle.
+0. [Project Scope and Module Map](PROJECT_SCOPE_AND_MODULE_MAP.md) — overall product scope, modules, dependencies and development order.
 
 1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — collaboration rules and hard boundaries.
 2. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
