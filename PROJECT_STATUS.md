@@ -1,5 +1,16 @@
 # InstaBot — Current Project Status
 
+**Latest implementation update:** 17 December 2026, 14:55 UTC
+
+- Updated the existing catalogue UI styling in `app/products-workspace.tsx` to create clearer contrast between the dark green header, muted page background, product cards, image areas, stock indicators and detail/editor panels.
+- This is a presentation-only change. Existing product loading/saving, inventory actions, order composition, authentication, APIs and Supabase connections were left intact.
+- Commit: `0500349914d645f5984ebfd1eba95f8f35e141de`.
+- The updated file was fetched again from `feature/admin-foundation` and its new blob confirmed.
+- No Preview deployment was triggered. The most recent READY Preview deployment found still points to older commit `0cfb72a03bc3329356dfc00c4d4253236b200700`; the new styling has not yet been build-verified or visually checked in Preview.
+- No database, environment variables, API routes, business logic or Production resources were changed.
+
+**Current visual-work rule (supersedes any conflicting prototype wording below):** work directly inside the existing application on `feature/admin-foundation`, using its current authentication, data, APIs, database and settings. Do not create a second app, isolated test mode, parallel database or mock-data version. Start with presentation changes in the existing screens; preserve working behavior. If the agreed visual design later requires server/API changes, make those changes in the same project and verify them. Preview deployment remains a deliberate step, not an automatic side effect of every commit.
+
 **Authoritative process update:** 17 December 2026
 
 **Last reviewed:** 17 December 2026  
@@ -27,9 +38,9 @@ The detailed process is in `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`. The project
 
 - The project-wide module map and its main cross-section relationships are now recorded in `docs/PROJECT_SCOPE_AND_MODULE_MAP.md`.
 - The current catalogue UI source has now been inspected and recorded in `docs/VISUAL_FOUNDATION_AUDIT_2026-12-17.md`.
-- The next step is to agree the catalogue's visual direction and screen hierarchy with the user, then make a backend-independent visual revision. Do not add backend dependencies during the visual design stage.
+- The next step is to agree the catalogue's visual direction and screen hierarchy with the user, then revise the existing catalogue screen in place. Keep its current authentication, live data and backend connections; do not create a separate prototype or replace real data with mock data.
 - The user will provide visual preferences and corrections gradually. Do not invent a final colour palette or impose a full UI design without that input.
-- Keep visual prototypes independent from new APIs, database writes and server-side business logic until the relevant screen is accepted.
+- For presentation-only passes, leave APIs, database writes and server-side business logic untouched. If an accepted screen requires backend changes, implement them in this same application rather than creating a parallel version.
 
 ### Existing implementation and safety
 
