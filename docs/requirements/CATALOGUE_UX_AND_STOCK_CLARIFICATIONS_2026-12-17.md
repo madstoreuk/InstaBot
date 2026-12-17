@@ -188,3 +188,55 @@ The following corrections are confirmed requirements. They must be reconciled wi
 ### Review and release gate
 - The user has not created product records in Preview yet; do not ask them to create test products until the interaction corrections and agreed design are implemented.
 - Do not deploy after each clarification. First reconcile these points with the existing catalogue, inventory and app-wide requirements; present one coherent plan for review. Implement only after approval, then deploy to Preview for a focused check. Production and MadStore remain out of scope.
+
+
+## Further user clarification — stock layout, compact palette, supplier links and light checks
+
+This section is the latest clarification and takes precedence over any earlier conflicting wording in this document.
+
+### Colour choosing versus colour display
+
+- The **colour chooser** is a compact in-app palette made of reasonably sized **square colour tiles**. It is not a text select, a native full-screen menu, or a huge professional colour picker.
+- Provide a sensible, limited set of commonly useful colours. Tiles must be large enough for comfortable finger tapping on a phone/tablet.
+- After a colour is chosen, represent the selected colour in the product's colour group and product card using a neat **circular swatch**. The square tile is for choosing; the circular swatch is for displaying the selected colour.
+- Keep the product → colour group → sizes hierarchy and the existing validation that every colour group in a multi-colour product must have a selected palette colour.
+
+### Required initial stock entry and exact layout
+
+- All four initial quantities are required when creating a product. Do not offer an unknown/not-counted or blank state for these four initial values.
+- The administrator entering the product must enter:
+  1. physical quantity held by administrator/location 1;
+  2. physical quantity held by administrator/location 2;
+  3. quantity in transit to administrator/location 1;
+  4. quantity in transit to administrator/location 2.
+- If there is no quantity for a category, enter **0**. Do not leave it unknown or blank.
+- Do not ask for a separate combined/overall stock value. Calculate any combined totals from the four location-specific values; the combined figure must never replace the breakdown.
+- Visual layout in the product form: two columns. Top row: physical stock for administrator 1 on the left and administrator 2 on the right, each with its input directly underneath. Bottom row: in-transit quantity for administrator 1 on the left and administrator 2 on the right, each with its input directly underneath.
+- Labels may use neutral administrator/location names rather than personal names. Do not hard-code family-role labels.
+- Preserve the distinction between physical stock and in-transit stock. In-transit goods are not available-to-sell physical stock. Later receiving moves the actually received quantity from in-transit to physical stock at the same destination, including partial receipts.
+- Before implementation, inspect the existing schema, APIs and inventory movement history. Preserve existing IDs and movement history; no destructive delete-and-recreate save strategy.
+
+### Supplier product links
+
+- Rename the supplier-link section/field label to **“Посилання на товар”**.
+- Do not show an empty URL input by default with an “optional” label.
+- Initially show only an action/button **“Додати посилання на товар”**.
+- When the administrator adds a link, show its input. Keep an **“Додати ще одне посилання”** action below it so any number of links can be added.
+- Retain the existing supported supplier/source distinction (AliExpress and Temu) and backward compatibility with legacy supplier URL data. Do not add unrelated source types.
+
+### Product facts
+
+- The facts editor starts with no rows. Do not pre-create “Матеріал”, “Розмір / габарити” or any other fact label.
+- The administrator adds a fact explicitly using **“Додати характеристику”**.
+- Preserve the separate description field and the one-tap Copy action for each populated description/fact.
+
+### Lightweight contextual checks
+
+- Add only occasional, relevant validation or confirmation prompts where they prevent a likely mistake (for example, a missing colour assignment or inconsistent stock/in-transit entry).
+- Keep checks short, contextual and non-blocking where possible. Do not turn routine product entry into a multi-step wizard or a barrage of confirmations.
+
+### Whole-app visual consistency and release
+
+- The centred, refined “Admin” header and shared visual foundation apply to the entire app, not only the product editor. Existing Orders and other sections must be brought into the same shared design system.
+- The user has asked to deploy the coherent set of changes for Preview review. This does **not** authorise a docs-only deployment presented as a completed UI update.
+- Before a Preview deployment, implement the agreed UI and workflow changes in the existing application, verify the relevant APIs/data model and preserve existing data/history, then build and deploy to Preview only. Production and MadStore must remain untouched.
