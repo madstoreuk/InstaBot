@@ -318,3 +318,19 @@ The project now follows the visual-first, incremental process in `docs/DEVELOPME
 - Before implementing order-card screens or changing order APIs/database behaviour, first reconcile the existing confirmed order-card requirements and design the visual order list/card with the user.
 - The order card must eventually accommodate delivery/waybill information within the order workflow. Nova Poshta API creation and manual TTN entry are both intended; neither is authorised for implementation during the current catalogue visual stage.
 - Existing order, inventory, finance and delivery requirements remain recorded. This sequencing update does not resolve open business rules or authorise new server-side implementation.
+
+
+## Authoritative user clarification — Nova Poshta within order creation (17 December 2026)
+
+This section is the latest confirmed direction and supersedes the 16 December audit note that described Nova Poshta as external/manual only, as well as any older wording that postpones API waybill creation beyond the order workflow.
+
+- The administrator creates the order card in the admin and should be able to create the Nova Poshta electronic waybill (ЕН/ТТН) as part of that same order-creation workflow. Do not make this a separate shipping application or an unrelated later task.
+- The workflow must also retain manual TTN entry. This is required when a parcel is created outside the admin, including under another person's Nova Poshta account.
+- The order must be saved in the admin database independently of carrier API success. A failed/unavailable Nova Poshta request must not lose, roll back or duplicate the order; allow retry or manual TTN entry.
+- Waybill creation must be an explicit action after the administrator has reviewed the recipient and parcel details. Do not silently create a shipment merely because an order form was opened or saved.
+- Recipient/parcel fields needed for API creation should be collected or reused in the same order workflow. They are required to create the carrier waybill, but incomplete delivery details must not prevent saving an otherwise valid order when the administrator intends to enter a TTN manually later.
+- API-created and manually entered TTNs converge on the same order tracking field and dispatch lifecycle. Preserve the source (API-created/manual) and Nova Poshta document Ref where available.
+- Saving a TTN follows the agreed status rule, but the order must not be treated as physically handed over merely because a waybill was generated. Keep waybill creation and actual dispatch/handover semantically distinct; confirm exact status transition in the order workflow design.
+- Use the mother's configured Nova Poshta business account for API creation unless the user later changes this. Do not add or assume API access to another person's account. Never assume sender refs or credentials are interchangeable.
+- This is a confirmed requirement for the order module, not permission to implement it during the current visual-foundation stage. Follow the visual-first development process before changing code, database, credentials or deploying.
+
