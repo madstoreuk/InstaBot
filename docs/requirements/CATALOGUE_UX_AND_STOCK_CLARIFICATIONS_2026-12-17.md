@@ -90,3 +90,32 @@ This section refines the requirements above and takes precedence wherever an ear
 - When goods arrive, the actual received quantity is transferred from that destination's in-transit quantity into that same destination's physical stock. Partial receipt remains supported.
 - Goods in transit are never included in physical stock or current available-to-sell stock.
 - Keep this presentation compact: summary totals in the product list/card, with the clear two-location breakdown in the expanded product card. Do not create a cumbersome stock wizard or require both administrators to complete separate onboarding steps.
+
+
+## User clarification — compact single-colour display and copy-friendly information draft
+
+### Single-colour product display
+
+- The data hierarchy remains product → colour group → sizes belonging to that colour. This remains true even when the product currently has only one colour.
+- In the compact product card, when there is exactly one colour group, do not show a redundant colour selector or a lone decorative swatch. Present it visually as one ordinary product.
+- If a second colour is added later, show the colour swatches/selector for the available colours, including the original colour. The original colour does not need a permanently visible swatch while it is the only colour.
+- This is a presentation rule only; it does not detach sizes from their colour group or change the underlying variant structure.
+
+### Copy-friendly product information — provisional example, not final field schema
+
+The user wants information to be easy to copy when answering customer questions. Do not make the administrator select/highlight part of a long text field.
+
+For an initial example layout, use separate compact information blocks such as:
+
+- **Опис** — a short general product description.
+- **Матеріал** — what the product is made of.
+- **Розмір / габарити** — dimensions or measurements.
+- **Наповнювач** — filling/stuffing, when applicable (for example, a soft toy).
+- **Комплектація** — what is included in the package.
+- **Догляд** — washing/care instructions, when supplied.
+
+Each block should contain a clear field label, the complete saved value, and its own one-tap **Копіювати** action. Tapping Copy copies the entire value of that one field; no text selection, manual highlighting, or copying the whole product description is required.
+
+The word “характеристики” should not become one large unstructured text box. It is only a general label for the product facts; the actual facts should be split into individually named fields as in the examples above.
+
+This list is deliberately provisional and is only a concrete example to help review the interaction. It is not the final mandatory field set and does not replace the planned research of real AliExpress and Temu product-detail/specification sections. Keep fields optional and show only relevant/populated fields in the customer-facing copy area. Never invent a value when the supplier has not provided it.
