@@ -119,3 +119,21 @@ Each block should contain a clear field label, the complete saved value, and its
 The word “характеристики” should not become one large unstructured text box. It is only a general label for the product facts; the actual facts should be split into individually named fields as in the examples above.
 
 This list is deliberately provisional and is only a concrete example to help review the interaction. It is not the final mandatory field set and does not replace the planned research of real AliExpress and Temu product-detail/specification sections. Keep fields optional and show only relevant/populated fields in the customer-facing copy area. Never invent a value when the supplier has not provided it.
+
+
+## User clarification — colour assignment when adding a second colour
+
+- Keep the underlying structure as product → colour group → sizes.
+- If the product has only one colour group, the compact product card should not show a redundant single-colour selector or lone swatch.
+- When an administrator adds a second colour group, switch the product into multi-colour presentation and show a swatch for every colour group, including the original one.
+- If the original colour group has no palette colour assigned yet, make that omission explicit in the editor (for example, a visible **“Выберите цвет”** prompt on that first group). Do not silently leave the first swatch blank or assume the administrator will remember it.
+- Do not allow saving a multi-colour product while any colour group lacks its required palette colour. Guide the administrator directly to the incomplete group.
+- Once all colours are assigned, show the swatches/selector for all colour groups. This is a usability safeguard to prevent an incomplete multi-colour setup.
+
+## User clarification — product information should suit the actual merchandise
+
+- The shop's assortment includes large soft toys and practical household items/accessories (for example, kitchen graters), with occasional clothing such as pyjamas. Do not design the information form as if every product were a plush toy or garment.
+- Avoid making fields such as care instructions or package contents mandatory or universally prominent. Include them only when useful and when the supplier provides the information.
+- Filling/stuffing should not automatically be a separate top-level field for every product. Where relevant, it can be represented as part of the material information, for example **Зовнішній матеріал** and **Внутрішній матеріал / наповнювач**.
+- Keep the field set flexible and optional, suitable for both toys and household goods. The final structure still requires the planned review of actual AliExpress and Temu listing attributes before it is finalised.
+- The immediate UI example should prioritise easy one-tap copying of a complete individual fact, without requiring text selection. Avoid an oversized generic “Характеристики” text area.
