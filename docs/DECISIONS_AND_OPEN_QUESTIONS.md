@@ -623,3 +623,32 @@ See [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) 
 - Continue in the existing application and existing Preview environment, same branch, auth, APIs and database. No second prototype app, isolated database, new credentials or duplicated infrastructure.
 - Visual changes are made directly in the existing UI while preserving live data and working server behaviour. When an accepted screen requires backend/schema/API changes, implement them in the same project after reviewing the existing data model and migration history.
 - The current cream/header pass is presentation-only. Multi-supplier links, direct photo upload, structured fact blocks, user-selectable background and location-aware opening stock need a separate compatibility review before backend implementation.
+
+
+---
+
+## Authoritative correction — scalable user accounts and stock ownership (17 December 2026)
+
+This section supersedes the earlier “Opening inventory with two administrators” and other fixed-two-account/two-location assumptions wherever they conflict.
+
+- One shared shop/workspace and common catalogue; arbitrary number of independent user accounts.
+- All authorised users can see relevant per-user inventory balances; each user can modify only their own assigned stock scope.
+- New users receive their own independent scope dynamically. They do not inherit or overwrite existing balances.
+- Do not hard-code two users, two columns or a third-user slot.
+- User identity, workspace membership, stock owner and physical location are distinct concepts. Their exact relationship remains open.
+- Opening-stock defaults and the process for unknown/unrecorded quantities remain open; do not invent zero balances or initial values.
+- Enforce ownership in the backend/database and preserve historical inventory movement records and IDs.
+
+## Authoritative correction — Nova Poshta within order creation (17 December 2026)
+
+This supersedes the later 16 December technical-audit note that described Nova Poshta as external/manual only.
+
+- Nova Poshta API waybill creation must be available in the same order-creation workflow/card.
+- Manual TTN entry remains available for shipments created outside the admin or under another sender account.
+- Save the order independently of API success; a failed API call must not lose or duplicate the order.
+- Waybill creation is an explicit reviewed action after recipient/parcel details are available. An order intended for manual TTN entry remains saveable without all carrier details.
+- A generated waybill does not prove physical dispatch. Keep the actual handover/dispatch event distinct.
+- This is a confirmed requirement, not permission to skip the agreed visual-first design/review stage or to assume an API key is already configured.
+
+See docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md for the complete resume point.
+
