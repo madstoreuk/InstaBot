@@ -48,3 +48,45 @@
 - Update the written requirements and present the consolidated interaction/field proposal for user review.
 - Do not change application code, database schema, Storage, API behaviour or start a Preview deployment for these clarifications until the user has reviewed and approved the consolidated plan.
 - When implementation is later approved, make a coherent batch of changes and deploy Preview only after that batch is ready for review. Never touch Production as part of this work.
+
+## User correction and clarification — 17 December 2026
+
+This section refines the requirements above and takes precedence wherever an earlier summary is ambiguous.
+
+### Colour and size relationship
+
+- A product with one colour and multiple sizes is still modelled as **one colour group containing its sizes**. “Sizes without colours” must not be interpreted as a product whose sizes float independently while the product's actual colour is ignored.
+- A product can have one colour group or several colour groups. Each colour group contains its own applicable sizes and stock quantities.
+- The product editor must support adding more than one colour group, while also making a single-colour product straightforward to enter.
+- Every colour group uses the visual colour-palette/swatches described above.
+- Whether a single-colour product should display a visible colour selector in the compact product card, or simply show its one colour swatch without an interactive selector, is **not decided yet**. Do not hard-code either behaviour before the visual interaction is reviewed.
+- A genuinely size-only product (where colour is not a meaningful product option) may still be supported, but this is distinct from a product that has one known colour.
+
+### Seller information fields — exact intent
+
+- The requirement is explicitly to create **separate structured fields**, not one combined description field.
+- The reason for researching AliExpress and Temu is practical: administrators will copy product information from those seller listings into Fayniy Admin. Our fields should therefore correspond as closely as reasonably possible to the information categories and labels those platforms/sellers commonly provide.
+- Investigate the actual product-detail/specification sections on both AliExpress and Temu. Identify the recurring fields/categories and how they are labelled or grouped; do not rely only on generic e-commerce assumptions.
+- Then map those source fields into our own separate structured fields. Examples already raised by the user include material, product size/dimensions, package contents, filling/stuffing (when relevant), description and other seller-provided characteristics. These examples are not a substitute for the platform research.
+- The same field should be independently copyable with one tap, so an administrator can quickly answer a customer asking specifically about material, filling, dimensions, etc.
+- Fields should be optional where the supplier does not provide the information or it is irrelevant to that product. Preserve the supplier's actual information; do not fabricate missing values.
+- Present the researched field list and proposed mapping for approval before coding.
+
+### Location-specific physical stock and incoming goods
+
+- There is one shared product/variant catalogue and one combined shop view, but two separate administrator accounts / physical stock locations.
+- The product card must show, at a glance:
+  - combined physical stock for the shop;
+  - physical stock at each administrator's location separately;
+  - combined supplier quantity in transit;
+  - supplier quantity in transit to each administrator/location separately.
+- On opening the full product card, the per-location breakdown must remain visible: how many units are physically with each administrator and how many units are on the way to each one.
+- When entering initial quantities or a new supplier replenishment, the administrator must be able to record both types of quantity against the correct destination:
+  - already physically on hand at that location → physical stock;
+  - ordered / travelling to that location → in-transit quantity for that destination.
+- For example, if 12 units are on the way to one administrator and 7 to the other, record these as two destination-specific incoming quantities, not as one generic expected quantity.
+- Each administrator can enter/update the quantities for the location she manages through her own administrator account. If one administrator has been given the other administrator's figures, she may enter those figures too; do not force a separate login/confirmation just to create the product.
+- The shared product card must reflect updates from either administrator and calculate the combined shop totals from the two location balances. The per-location values must never be hidden by the combined total.
+- When goods arrive, the actual received quantity is transferred from that destination's in-transit quantity into that same destination's physical stock. Partial receipt remains supported.
+- Goods in transit are never included in physical stock or current available-to-sell stock.
+- Keep this presentation compact: summary totals in the product list/card, with the clear two-location breakdown in the expanded product card. Do not create a cumbersome stock wizard or require both administrators to complete separate onboarding steps.
