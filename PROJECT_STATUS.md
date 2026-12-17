@@ -2,10 +2,10 @@
 
 **Authoritative process update:** 17 December 2026
 
-**Last reviewed:** 15 December 2026, 17:20 UTC  
+**Last reviewed:** 17 December 2026  
 **Repository:** `madstoreuk/InstaBot`  
 **Active branch:** `feature/admin-foundation`  
-**Current branch HEAD before this documentation update:** `82b1dea749e1697e79832d328a0ad19ac1e8a495`
+**Last recorded branch HEAD in the 15 December status snapshot:** `82b1dea749e1697e79832d328a0ad19ac1e8a495`
 
 
 ## Current project stage — 17 December 2026 (authoritative)
@@ -46,7 +46,7 @@ No application code, database schema/data, environment variables, external integ
 6. `docs/DECISIONS_AND_OPEN_QUESTIONS.md`
 7. Relevant section requirements and latest technical audit reports.
 
-The 15 December continuation report is the immediate handoff and implementation checklist. If older documents disagree with its dated superseding sections, use the newer section.
+The 16 December full-project audit and later technical reports are historical snapshots of code, database and infrastructure. They are useful evidence, but they do not override the 17 December development-process decision or prove that untested runtime behaviour currently works.
 
 ## Current project direction
 
