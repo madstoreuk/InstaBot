@@ -351,3 +351,24 @@ When a product is first created, the system must not assume that the administrat
 - Later counts/corrections must be auditable and must not silently overwrite the other location's balance.
 
 The exact UI for opening balances, who can confirm another location's count, and how initial stock is distinguished from a later adjustment remain to be designed. No database or inventory mutation is authorised by this requirement note alone.
+
+
+## Authoritative architecture update — scalable user-owned inventory (17 December 2026)
+
+Read this section together with docs/requirements/SHARED_THEME_AND_ACCOUNT_SETTINGS_2026-12-17.md. The general N-user model there supersedes the older fixed-two-administrator/two-location assumptions in this document wherever they conflict.
+
+- The shop has one shared workspace and one shared product catalogue/order system. The system must support an arbitrary number of independent user accounts; do not hard-code two administrators, two balance columns, or a special third account.
+- All authorised workspace users can see the relevant per-user inventory balances. A user can change, receive, correct or otherwise mutate only the stock balance owned/assigned to that user's account, subject to the final permission model. Enforce this in backend/database authorization, not only by hiding UI controls.
+- Each new account receives its own inventory scope dynamically. Existing users' balances remain separate; a new user does not inherit or overwrite another user's stock. Do not invent opening quantities or default-zero semantics before the opening-stock workflow is agreed.
+- Keep user identity, shared workspace, stock ownership and physical location as separate concepts. It is not yet decided whether one account always maps to one physical location, or whether stock owner and physical location are distinct entities.
+- Preserve existing product/variant IDs, stock balances and inventory movement history during any future migration. Audit actor, stock owner/scope, product/variant, quantity, operation and timestamp.
+- The older two-location examples remain historical context only; they must not be implemented as a permanent fixed two-slot schema.
+
+## Authoritative user clarification — Nova Poshta in the order-creation workflow (17 December 2026)
+
+- Creating a Nova Poshta electronic waybill through the official API must be available from the same workflow in which the administrator creates the order card.
+- Manual TTN entry remains available at all times for shipments created outside the admin/under another sender account.
+- Save the order first; carrier API failure must not discard it. Waybill creation is an explicit reviewed action, not an invisible side effect. The order can be saved without complete delivery data if the administrator will enter a manual TTN later; API creation itself requires the relevant recipient and parcel data.
+- API-created and manually entered TTNs use the same order tracking field/workflow. Do not mark a parcel physically dispatched merely because a waybill has been generated.
+- This supersedes the 16 December audit's temporary description of the process as external/manual only. It does not authorise implementation before the agreed visual-first order-card design stage.
+
