@@ -137,3 +137,12 @@ This list is deliberately provisional and is only a concrete example to help rev
 - Filling/stuffing should not automatically be a separate top-level field for every product. Where relevant, it can be represented as part of the material information, for example **Зовнішній матеріал** and **Внутрішній матеріал / наповнювач**.
 - Keep the field set flexible and optional, suitable for both toys and household goods. The final structure still requires the planned review of actual AliExpress and Temu listing attributes before it is finalised.
 - The immediate UI example should prioritise easy one-tap copying of a complete individual fact, without requiring text selection. Avoid an oversized generic “Характеристики” text area.
+
+
+## User clarification — shop assortment and implemented copy/colour interaction
+
+- The shop mainly sells toys, particularly larger soft toys. Occasionally it has a practical household item (for example, a grater plate) and rarely pyjamas. It is not a broad general household-goods assortment.
+- Keep the catalogue centred on toys and do not make care instructions or package contents universal/required fields. Filling can be part of material information when relevant.
+- The product form now has a short description and optional individual information rows (initial examples: **Матеріал**, **Розмір / габарити**). Administrators can add/remove rows. The product detail has a separate one-tap copy action for the description and each populated fact.
+- A single-colour product hides the redundant colour selector in product details. Multiple colours display circular swatches.
+- In the editor, colours are selected from a palette. Adding further colours reveals all existing colour groups, including the first; each group must have a palette colour before saving.
