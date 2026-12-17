@@ -4,6 +4,8 @@ Read current state before implementation. Dated superseding sections take preced
 
 ## Source-of-truth order
 
+0. [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) — agreed development sequence and visual-first feature cycle.
+
 1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — collaboration rules and hard boundaries.
 2. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
 3. [Latest continuation handoff](CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md) — current audit findings and implementation checklist.
