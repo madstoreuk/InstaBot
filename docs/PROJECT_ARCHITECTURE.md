@@ -449,3 +449,13 @@ For each feature slice:
 This means visual design precedes new functional/backend connection for that slice. It does not mean the existing backend is deleted, ignored or automatically replaced. Existing code and database structures must be inspected before changes and preserved unless a deliberate, reviewed migration or replacement is approved.
 
 The immediate visual foundation begins with the catalogue/product area. Other sections (orders, finance, delivery, integrations and settings) remain on the overall project map, but are not automatically authorised for implementation just because they are documented.
+
+
+## Authoritative multi-user architecture update — 17 December 2026
+
+The scalable N-user model in docs/requirements/SHARED_THEME_AND_ACCOUNT_SETTINGS_2026-12-17.md is authoritative. This project is one shared shop/workspace with a common catalogue and shared business functions, while each person has an independent user identity/account. Do not design the data model around exactly two administrators or fixed per-user columns.
+
+Inventory balances are visible to authorised workspace users but are owned/scoped individually; each user may mutate only their own assigned balance. New users receive their own scope dynamically without inheriting existing users' quantities. User identity, workspace membership, stock owner and physical location must remain distinct domain concepts until their relationship is explicitly decided. Enforce ownership in server/database authorization and retain an audit trail. Older two-administrator/two-location descriptions are historical requirements to reconcile, not a fixed schema mandate.
+
+The Nova Poshta order-creation requirement is recorded in the order, inventory and integration requirement documents: create an API waybill within the same order workflow when recipient/parcel details are available, while always retaining manual TTN entry. Saving the order must not depend on API success. This is a requirement, not evidence that the integration is implemented or configured.
+
