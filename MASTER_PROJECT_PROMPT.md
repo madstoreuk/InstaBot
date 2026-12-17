@@ -228,3 +228,29 @@ The agreed order is:
 This is a planned, incremental process, not a requirement to fully specify every future feature before development. The assistant is responsible for keeping the stages separate and maintaining the documentation. The user does not need to know programming terminology or decide technical implementation order.
 
 Existing code, APIs and database structures are not to be deleted or reset because the project is adopting a visual-first workflow. Inspect and preserve them; avoid adding new backend dependencies during visual design unless the user explicitly changes this decision.
+
+
+## Authoritative resume protocol — 17 December 2026
+
+This section supersedes older resume instructions above that point to the 9 or 11 December screenshot/hosting handoffs as the current continuation point, or direct immediate implementation of Active Orders without the later visual-first review.
+
+**When the user says “продолжаем”, do not ask them to repeat requirements or choose among old prompts.** Resume from:
+1. `PROJECT_STATUS.md` — its first section, **Latest authoritative continuation checkpoint — 17 December 2026**.
+2. `docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md` — the current consolidated resume point.
+3. The detailed source-of-truth requirements and the relevant historical technical handoffs listed in that report.
+4. The current live branch/code/database/infrastructure state, which must be freshly verified before implementation.
+
+The older continuation reports are retained intentionally as historical technical records and are not deleted or replaced:
+- `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md`
+- `docs/CONTINUATION_REPORT_2026-12-09_SCREENSHOT_HANDOFF.md`
+- `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md`
+- `docs/CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md`
+- `docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md`
+- `docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md`
+- `docs/CONTINUATION_REPORT_2026-12-16_PRODUCT_CATALOGUE_IMPLEMENTATION.md`
+- `docs/VISUAL_FOUNDATION_AUDIT_2026-12-17.md`
+- `docs/WORKING_DISCUSSION_LOG_2026-12-08.md`
+
+Use historical reports for their recorded code/schema/security/deployment evidence and decision chronology only. Their old next-step instructions are not automatically current. Later explicit user decisions and the latest continuation report take precedence. Never erase detailed requirements merely because their feature is postponed; keep active, postponed, superseded, cancelled and open statuses distinct.
+
+The 17 December continuation report is an index/checkpoint, not a substitute for reading relevant detailed specifications or the historical audit evidence. The next task remains a read-only full audit followed by a dependency-ordered correction plan. Do not implement or clean up before that audit and plan.
