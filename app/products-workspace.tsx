@@ -110,18 +110,17 @@ export default function ProductsWorkspace() {
   };
 
   return <main className="workspace">
-    <header className="top"><div className="top-left"><button className="menu-trigger" aria-label="Відкрити меню" aria-expanded={navOpen} onClick={()=>setNavOpen(true)}>☰</button><div><div className="brand">Fayniy Svit</div><div className="subtitle">Каталог товарів</div></div></div><span className="top-caption">Приватна адмінка</span></header>
-    {navOpen&&<div className="nav-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setNavOpen(false);}}><aside className="nav-drawer"><div className="nav-drawer-head"><div><strong>Fayniy Svit</strong><small>Меню</small></div><button className="close" onClick={()=>setNavOpen(false)}>×</button></div><a className="nav-link active" href="/">Товари</a><a className="nav-link" href="/orders">Замовлення</a><div className="nav-drawer-bottom"><SignOutButton/></div></aside></div>}
+    <header className="top"><div className="top-left"><div className="brand">Fayniy Admin</div><span className="subtitle">Панель адміністрування</span></div><nav className="top-nav" aria-label="Основна навігація"><a className="top-nav-link active" href="/">Товари</a><a className="top-nav-link" href="/orders">Замовлення</a><div className="top-signout"><SignOutButton/></div></nav></header>
     <div className="page-head"><div><h1>Товари</h1><p>Каталог і залишки магазину</p></div></div>
     {notice&&<p className="notice">{notice}</p>}{error&&<p className="error">{error}</p>}
     {loading?<p className="muted">Завантаження…</p>:<div className="grid">{products.map(p=><button className="tile" key={p.id} onClick={()=>{setSelected(p);setSelectedColors(old=>({...old,[p.id]:old[p.id]||p.colors[0]?.id||""}));setSelectedSizes(old=>({...old,[p.id]:old[p.id]||p.colors[0]?.sizes[0]?.id||p.sizes[0]?.id||""}));}}>
-      <div className="tile-photo">{p.photo?<img src={p.photo} alt=""/>:<span>✳</span>}</div><div className="tile-copy"><div className="product-title-line"><strong>{p.name}</strong><span className={"source-badge "+(p.source==="Temu"?"temu":"aliexpress")}>{p.source}</span></div><div className="stock-pills"><span className="physical"><i/> {stockTotal(p)} шт.</span>{(p.colors.length+p.sizes.length)>0&&<span className="variants">{p.colors.length?p.colors.length+" кольор.":p.sizes.length+" розм."}</span>}{(p.colors.length||p.sizes.length?p.colors.reduce((n,c)=>n+(c.sizes.length?c.sizes.reduce((a,x)=>a+x.expected,0):c.expected),0)+p.sizes.reduce((n,x)=>n+x.expected,0):p.expected)>0&&<span className="expected">Очікується {p.colors.length||p.sizes.length?p.colors.reduce((n,c)=>n+(c.sizes.length?c.sizes.reduce((a,x)=>a+x.expected,0):c.expected),0)+p.sizes.reduce((n,x)=>n+x.expected,0):p.expected}</span>}</div></div>
+      <div className="tile-photo">{p.photo?<img src={p.photo} alt=""/>:<span>✳</span>}</div><div className="tile-copy"><div className="product-title-line"><strong>{p.name}</strong></div><div className="stock-pills"><span className="physical"><i/> {stockTotal(p)} шт.</span>{(p.colors.length+p.sizes.length)>0&&<span className="variants">{p.colors.length?p.colors.length+" кольор.":p.sizes.length+" розм."}</span>}{(p.colors.length||p.sizes.length?p.colors.reduce((n,c)=>n+(c.sizes.length?c.sizes.reduce((a,x)=>a+x.expected,0):c.expected),0)+p.sizes.reduce((n,x)=>n+x.expected,0):p.expected)>0&&<span className="expected">Очікується {p.colors.length||p.sizes.length?p.colors.reduce((n,c)=>n+(c.sizes.length?c.sizes.reduce((a,x)=>a+x.expected,0):c.expected),0)+p.sizes.reduce((n,x)=>n+x.expected,0):p.expected}</span>}</div></div>
     </button>)}<button className="tile add-tile" onClick={beginAdd}><span className="add-tile-icon">＋</span><strong>Додати товар</strong><small>Нова картка каталогу</small></button></div>}
 
     {selected&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}><section className="sheet">
       <div className="sheet-top"><button className="back" onClick={()=>setSelected(null)}>← Каталог</button><button className="close" onClick={()=>setSelected(null)}>×</button></div>
       <div className="detail-photo">{selected.photo?<img src={selected.photo} alt=""/>:<span>✳</span>}</div>
-      <div className="detail-body"><div className="detail-title"><div><h2>{selected.name}</h2><span className="source">{selected.source}</span></div><button className="quiet" onClick={beginEdit}>Редагувати</button></div>
+      <div className="detail-body"><div className="detail-title"><div><h2>{selected.name}</h2></div><button className="quiet" onClick={beginEdit}>Редагувати</button></div>
         {selected.description&&<p className="description">{selected.description}</p>}
         {selected.facts.length>0&&<div className="facts">{selected.facts.map((f,i)=><p key={i}><span>{f.label||f.category}</span><strong>{f.value}</strong></p>)}</div>}
         {selected.colors.length>0&&<div className="variant-section"><h3>Колір</h3><div className="chips">{selected.colors.map(c=><button key={c.id} className={(chosenColor(selected)?.id===c.id?"chip active":"chip")} onClick={()=>{setSelectedColors(o=>({...o,[selected.id]:c.id}));setSelectedSizes(o=>({...o,[selected.id]:c.sizes[0]?.id||""}));}}>{c.name}</button>)}</div></div>}
@@ -137,7 +136,7 @@ export default function ProductsWorkspace() {
 
     {editor&&<div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget&&!busy)setEditor(null);}}><section className="sheet form-sheet"><div className="sheet-top"><div><h2>{editor==="add"?"Нова картка товару":"Редагування товару"}</h2><p className="sheet-subtitle">{editor==="add"?"Заповніть основне — решту можна додати пізніше.":"Зміни збережуться в цій картці товару."}</p></div><button className="close" disabled={busy} onClick={()=>setEditor(null)}>×</button></div>
       <div className="detail-body editor-body">
-        <section className="editor-section"><h3>Основне</h3><label>Назва товару<input autoFocus value={form.name} placeholder="Наприклад, плюшева іграшка" onChange={e=>setForm({...form,name:e.target.value})}/></label><div className="field-grid"><label>Джерело<select value={form.source} onChange={e=>setForm({...form,source:e.target.value})}><option>AliExpress</option><option>Temu</option></select></label><label>Фото — посилання<input type="url" inputMode="url" placeholder="https://" value={form.photo} onChange={e=>setForm({...form,photo:e.target.value})}/></label></div><label>Посилання постачальника<input type="url" inputMode="url" placeholder="Необов’язково" value={form.supplierUrl} onChange={e=>setForm({...form,supplierUrl:e.target.value})}/></label><label>Опис<textarea rows={3} placeholder="Коротко про товар (необов’язково)" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label></section>
+        <section className="editor-section"><h3>Основне</h3><label>Назва товару<input autoFocus value={form.name} placeholder="Наприклад, плюшева іграшка" onChange={e=>setForm({...form,name:e.target.value})}/></label><div className="field-grid"><label>Фото — посилання<input type="url" inputMode="url" placeholder="https://" value={form.photo} onChange={e=>setForm({...form,photo:e.target.value})}/></label></div><label>Посилання постачальника<input type="url" inputMode="url" placeholder="Необов’язково" value={form.supplierUrl} onChange={e=>setForm({...form,supplierUrl:e.target.value})}/></label><label>Опис<textarea rows={3} placeholder="Коротко про товар (необов’язково)" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label></section>
         <section className="editor-section"><h3>Залишок</h3>{editColors.length===0&&editSizes.length===0?<><div className="field-grid"><label>Фізично є, шт.<input type="number" min="0" step="1" inputMode="numeric" value={form.stock} onChange={e=>setForm({...form,stock:e.target.value})}/></label><label>Очікується, шт.<input type="number" min="0" step="1" inputMode="numeric" value={form.expected} onChange={e=>setForm({...form,expected:e.target.value})}/></label></div><p className="field-hint">Вкажіть, скільки одиниць уже є та скільки ще в дорозі.</p></>:<p className="field-hint">Залишки задаються нижче окремо для кожного кольору або розміру.</p>}</section>
         <section className="editor-section variant-editor"><div className="section-heading"><div><h3>Кольори та розміри</h3><p>Необов’язково. Додавайте, якщо товар має варіанти.</p></div></div>
           {editColors.map(color=><div className="variant-group" key={color.id}><div className="variant-group-head"><strong>Колір</strong><button className="remove-variant" type="button" onClick={()=>setEditColors(current=>current.filter(x=>x.id!==color.id))}>Прибрати</button></div><div className="field-grid"><label>Назва<input value={color.name} onChange={e=>setEditColors(current=>current.map(x=>x.id===color.id?{...x,name:e.target.value}:x))}/></label><label>Фото кольору — URL<input value={color.imageUrl} placeholder="Необов’язково" onChange={e=>setEditColors(current=>current.map(x=>x.id===color.id?{...x,imageUrl:e.target.value}:x))}/></label></div><div className="field-grid"><label>Фізично є, шт.<input type="number" min="0" step="1" disabled={color.sizes.length>0} value={color.stock} onChange={e=>setEditColors(current=>current.map(x=>x.id===color.id?{...x,stock:number(e.target.value)}:x))}/></label><label>Очікується, шт.<input type="number" min="0" step="1" disabled={color.sizes.length>0} value={color.expected} onChange={e=>setEditColors(current=>current.map(x=>x.id===color.id?{...x,expected:number(e.target.value)}:x))}/></label></div>{color.sizes.length>0&&<p className="field-hint">Залишок цього кольору рахується за розмірами нижче.</p>}
@@ -165,6 +164,72 @@ export default function ProductsWorkspace() {
       .add-tile{aspect-ratio:.74;min-height:215px;border:1.5px dashed #b5c0b4;background:linear-gradient(145deg,#f2f5f0,#e8eee7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;color:#415746}.add-tile:hover{background:#e4ece3;border-color:#829785}.add-tile-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#dbe6da;color:#3f6547;font-size:30px;font-weight:400}.add-tile strong{font-size:13px}.add-tile small{font-size:10px;color:#7c8b7e}
       .product-title-line{display:flex;align-items:center;gap:6px;min-width:0}.product-title-line strong{min-width:0;overflow:hidden;text-overflow:ellipsis}.source-badge{flex-shrink:0;font-size:8px;padding:3px 5px;border-radius:5px;background:#f3eee8;color:#93613d}.source-badge.temu{background:#fff0eb;color:#c24e31}.expected{background:#f5efdf;color:#94712f}
       .sheet-subtitle{font-size:11px;color:#858b83;margin:5px 0 0}.editor-body{gap:13px}.editor-section{border:1px solid #e7ebe4;border-radius:12px;padding:14px;background:#fbfcfa}.editor-section h3{font-size:13px;margin:0 0 12px;color:#35463a}.editor-section>label{margin-top:10px}.editor-section>label:first-of-type{margin-top:0}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.field-grid label{min-width:0}.field-grid input:disabled{background:#f0f2ee;color:#999}.field-hint{font-size:10px;line-height:1.45;color:#818a80;margin:8px 0 0}.section-heading p{font-size:10px;line-height:1.4;color:#858b83;margin:0 0 12px}.variant-group{border:1px solid #e4e9e1;background:#fff;border-radius:10px;padding:12px;margin:10px 0}.variant-group-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:11px}.remove-variant{border:0;background:transparent;color:#9a6b60;font-size:10px;padding:5px}.size-variant-row{border-top:1px solid #edf0ea;padding-top:9px;margin-top:9px}.size-variant-row .field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.size-variant-row label{font-size:10px}.add-row button:disabled{opacity:.45}.save-product{position:sticky;bottom:0;box-shadow:0 -8px 18px #fff}
+
+      /* Cream visual direction — first pass after user review */
+      .workspace{background:#f3eee4;color:#453d34}
+      .top{min-height:76px;height:auto;background:#fffaf1;border-bottom:1px solid #e8ddcb;padding:10px 28px;gap:20px}
+      .brand{font-size:19px;color:#554638;letter-spacing:-.5px}
+      .subtitle{font-size:11px;color:#9b8874;margin:0 0 0 2px}
+      .top-left{gap:12px;flex-wrap:wrap}
+      .top-nav{display:flex;align-items:center;gap:8px}
+      .top-nav-link{padding:10px 16px;border-radius:999px;text-decoration:none;color:#776858;font-size:13px;font-weight:650;transition:background .18s,color .18s}
+      .top-nav-link:hover,.top-nav-link.active{background:#eadcc7;color:#5b4734}
+      .top-signout{margin-left:8px;padding-left:14px;border-left:1px solid #e6d9c6}
+      .top-signout button{border:0!important;background:transparent!important;color:#786653!important;font-size:12px}
+      .page-head h1{color:#554638}
+      .page-head p{color:#93816e}
+      .tile{background:#fffaf2;border:1px solid #e8dece;border-radius:22px;box-shadow:0 3px 12px #6b54300b}
+      .tile:hover{border-color:#d8c4a8;box-shadow:0 8px 22px #6b543018;transform:translateY(-2px)}
+      .tile,.tile-photo,.tile-copy{transition:all .18s ease}
+      .tile-photo{background:#eee3d2}
+      .tile-copy{background:#fffaf2}
+      .physical{background:#e6efe3;color:#4d704c}
+      .variants{background:#eee7dc;color:#7b6a56}
+      .expected{background:#f4ead8;color:#927348}
+      .add-tile{background:#f7efe3;border:1.5px dashed #d7c3a7;color:#79634b;border-radius:22px}
+      .add-tile:hover{background:#f1e5d4;border-color:#bda17c}
+      .add-tile-icon{background:#eadbc5;color:#866b4d}
+      .add-tile small{color:#9b8874}
+      .overlay{background:#44372c80}
+      .sheet{background:#fffaf2;border-radius:28px 0 0 28px}
+      .sheet-top{background:#fff8ed;border-bottom-color:#eee2d0}
+      .detail-photo{background:#f0e6d7}
+      .detail-title h2{color:#554638}
+      .description{color:#746554}
+      .stock-card{background:#f5eee3;border-color:#e6d9c6;border-radius:20px}
+      .stock-number{border-bottom-color:#e9dece}
+      .editor-section{background:#f8f1e7;border-color:#e8dccb;border-radius:20px}
+      .editor-section h3{color:#6a533d}
+      .variant-group{border-color:#e8dccb;background:#fffaf3;border-radius:17px}
+      .detail-body input,.detail-body select,.detail-body textarea{border-color:#e3d5c1;background:#fffdf9;color:#514538;border-radius:14px}
+      .detail-body input:focus,.detail-body select:focus,.detail-body textarea:focus{outline:2px solid #c8ad88;outline-offset:1px}
+      .quiet,.secondary{border-color:#e2d4c0;background:#fffaf2;color:#745d43;border-radius:14px}
+      .chip{border-color:#e2d4c0;background:#fffaf2;color:#6e5b48;border-radius:999px}
+      .chip.active{border-color:#b99a70;background:#eee0ca;color:#654b2e}
+      .primary{background:#806648;border-radius:999px}
+      .primary:hover{background:#6e563c}
+      .notice{background:#edf2e8;color:#4e704b;border:1px solid #d8e4d0;border-radius:14px}
+      .error{color:#a34e42}
+      .form-sheet .sheet-top{background:#fff8ed}
+      .editor-section .field-hint,.section-heading p{color:#94816b}
+      .save-product{box-shadow:0 -8px 18px #fffaf2}
+      .top-caption,.menu-trigger,.nav-overlay{display:none!important}
+      @media(max-width:760px){
+        .top{padding:12px 14px;align-items:flex-start;flex-direction:column;gap:8px}
+        .top-left{gap:7px;flex-direction:column;align-items:flex-start}
+        .top-nav{width:100%;gap:5px;justify-content:flex-start;overflow-x:auto}
+        .top-nav-link{padding:8px 13px;white-space:nowrap}
+        .top-signout{margin-left:auto;padding-left:10px;white-space:nowrap}
+        .sheet{border-radius:24px 24px 0 0}
+        .tile{border-radius:18px}
+        .editor-section{border-radius:17px}
+      }
+      @media(min-width:761px) and (max-width:1100px){
+        .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .tile{border-radius:22px}
+      }
+      @media(min-width:1101px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
       /* Visual foundation: clearer surfaces and stronger hierarchy */
       .workspace{background:#e8ebe5;color:#26342b}
       .top{background:#263b30;border-bottom:1px solid #1d3026;color:#f7f8f4}
