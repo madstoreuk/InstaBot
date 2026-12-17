@@ -321,3 +321,18 @@ This section supersedes any earlier wording that treats stock as one undifferent
 - Physical stock is decremented from the actual dispatch location at confirmed dispatch, not from the order creator's location merely because she created the card.
 
 These requirements describe the intended workflow. They do not assert that the current schema or UI already implements location balances, stock allocation, transfer, order handoff or carrier tracking.
+
+
+## Authoritative development-stage and stock-model reconciliation — 17 December 2026
+
+This section clarifies precedence between older stock descriptions and the later 16 December shared-catalogue/location-specific stock decision.
+
+- There is one shared catalogue and one shared order system, with two physical stock locations and two administrator accounts.
+- For each product or exact sellable variant, the intended model distinguishes physical saleable stock at each location, incoming supplier quantity assigned to each destination, quantities committed by active orders, and combined shop availability after reservations.
+- The 16 December 2026 section **"Authoritative clarification — shared catalogue, location-specific stock and whole-order fulfilment"** is the controlling requirement for location-specific balances, transfers and whole-order allocation. Earlier wording that describes one undifferentiated physical/in-transit balance or says not to split incoming balances by destination is superseded where it conflicts.
+- A product is created once. Do not duplicate product records to represent stock held at different locations.
+- This requirement describes the target model; it is not a claim that the current database or UI already supports all location-specific balances and allocation rules.
+- The current development sequence is visual-first. Before implementing location-aware inventory logic, first design and review how the catalogue/product screen should display the two locations, incoming stock, commitments and availability without making the interface complicated.
+- No new schema changes, stock migrations, transfers, allocation logic or order-side stock automation are part of the visual-design stage.
+
+The exact business rules for order reservation, dispatch deduction, refusal/cancellation and return-to-stock must be reconciled against the order lifecycle before those operations are implemented. Do not infer them from a status label.
