@@ -846,3 +846,29 @@ This section supersedes older dated instructions that say to continue adding pro
 - The visual design must account for the latest confirmed stock model: one shared catalogue, two physical stock locations, location-specific physical quantities, location-specific incoming quantities, active-order commitments and combined availability. Exact presentation and neutral location markers remain for visual review.
 - Keep the product selling price out of the catalogue. It is entered manually on each order line, according to the latest active product-stage clarification.
 - The next step is visual inspection and design, not further parser, AI, supplier import or backend implementation.
+
+
+
+## User review corrections — 17 December 2026
+
+The user has reviewed the current Preview catalogue and supplied the following active design/product requirements:
+
+- Visual direction: light cream/beige background, not the previous dark green page treatment. The user may supply exact colour codes later; keep the palette easy to adjust.
+- The main navigation must be visible directly in the header, not hidden in a slide-out drawer.
+- Admin product name/brand in the interface: **Fayniy Admin**.
+- Use a softer, smoother visual language with more rounded cards, panels, fields and controls, including on tablet layouts. Avoid square-looking surfaces.
+- Remove the separate supplier-source badge/field from the user-facing product presentation. Supplier origin can be inferred from the supplier link/domain. Preserve existing stored source values for backward compatibility until the data/API migration is reviewed.
+- A product may have multiple supplier links, with the ability to add additional link rows. The same item may be purchased from more than one supplier. This requires a proper persisted multi-link model; do not silently overwrite the existing single `supplier_url` field or discard old links.
+- Product photography should be selectable/uploadable directly from the phone/tablet photo library, not limited to pasting an AliExpress image URL. Review existing Supabase Storage setup and permissions before implementation; do not create a bucket or change Storage policy without inspection.
+- Replace the single generic description field with structured product-information blocks. Initial candidate blocks: Description, Material, Dimensions/size, and other seller-provided specifications where applicable. Keep facts separate, optional and editable; do not invent missing values. The product detail card must offer one-tap copy for each individual block, so the administrator can copy only the information needed for a customer.
+- The account/settings area may eventually allow changing the admin background colour. Treat this as a planned user preference, not as a reason to add a new settings screen before the current visual direction is agreed. A sensible default is the approved cream theme; exact palette codes may be supplied later.
+
+### First product stock entry with two administrators
+
+- Create one shared product record, not one duplicate per administrator.
+- Initial stock setup must allow the administrator to enter the known physical quantity separately for each of the two stock locations (mother and aunt), and incoming supplier quantities separately for the intended destination.
+- Do not assume the first administrator knows the other location's quantity. Allow a location's opening quantity to remain explicitly **not counted / unknown** until confirmed; do not silently convert unknown to zero.
+- The two administrators work in the same shared catalogue. Stock location is a property of inventory, not product ownership or a separate product catalogue.
+- Exact first-entry UI and the treatment of opening balances need to be reviewed before implementation. Existing generic `stock_quantity` and `expected_quantity` must not be misrepresented as location-specific balances.
+
+These are product/UI requirements. Multi-link persistence, image upload, structured fact persistence and location-specific opening balances require separate schema/API/storage review before implementation.
