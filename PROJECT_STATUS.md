@@ -669,3 +669,25 @@ The current active task remains product creation/catalogue usability. Do not div
 
 - Additional stock-safety migration applied: 20261216210703_respect_inactive_variants_in_stock_movements. The existing atomic inventory movement function now ignores deactivated colour/size rows when deciding whether a stock target is valid. This is necessary because variant rows are preserved as inactive rather than deleted.
 - Tested a colour that previously had a size: deactivated the old size, restored colour-level stock, and successfully recorded a partial receipt against the colour. The test transaction was rolled back; a follow-up query confirmed no test product remains.
+
+
+
+## Latest user-reviewed catalogue direction — 17 December 2026
+
+User opened the previous Preview and gave direct feedback. The next visual pass was committed to the existing `feature/admin-foundation` branch:
+- Light cream/beige base instead of the previous dark green/grey direction.
+- Main navigation displayed in the header, no slide-out menu.
+- Interface label changed to **Fayniy Admin**.
+- More rounded, softer cards and panels, including tablet breakpoints.
+- Supplier-source badge and source selector removed from the visible catalogue/editor UI; existing source value remains in the payload for compatibility.
+
+Implementation commit: `b8fd5fe9143b211357fa9548ff3fd44fac065a9d` (latest UI commit at the time of this note). Preview deployment for this new commit has not yet been started.
+
+Additional requirements recorded for the next product/data-model pass:
+- Multiple supplier links per product with add-row controls.
+- Product photo upload from device library, after inspecting existing Storage configuration.
+- Structured seller information blocks (description, material, dimensions/size, other relevant facts), each individually copyable in the product detail card.
+- Possible account-level background colour preference; exact UX/palette remains open.
+- First stock entry must support two separate locations and allow the other location to remain explicitly unknown/not counted until its administrator confirms the opening quantity. Do not treat unknown as zero.
+
+The existing app and data must remain in use. Do not create a separate prototype, account, key set, or database. Preserve current API and product data while making visual changes. Backend changes for the additional requirements require schema/API/Storage review first.
