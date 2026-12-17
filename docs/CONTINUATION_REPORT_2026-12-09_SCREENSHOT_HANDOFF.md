@@ -118,3 +118,50 @@ This is the current authoritative rule and supersedes earlier text in this repor
 - Keep this variant logic separate from the pastel full-width Fayniy Admin header and separate from the two-location stock/permission model.
 
 The detailed source of truth is docs/requirements/CATALOGUE_UX_AND_STOCK_CLARIFICATIONS_2026-12-17.md.
+
+
+## Preview regression investigation — 17 December 2026
+
+### Deployment and Preview access
+
+- The branch Preview alias `instabot-git-feature-admin-foundation-mad-project.vercel.app` currently resolves to deployment `dpl_3H3qQ8zc2MrKR8p2yLyfy5PDNcS1`, commit `61f0eb80a18fc7f382fae828fc482dcb40502eeb`, state **READY**.
+- That commit is documentation-only; it does not contain the requested product editor or visual-shell implementation.
+- Vercel retains previous deployment records and their unique deployment URLs. Routine releases do not require deleting older deployments. The branch Preview alias is the moving reference and must be checked after each release; older deployments are useful for comparison and rollback.
+- The Vercel project has SSO protection enabled for all non-custom domains. A live request to the Preview `/login` route is redirected to Vercel's own login page (`vercel.com/login?next=/sso-api...`) before the Next.js application can render. This is why the app's email/password screen is not visible at the Preview alias.
+- The application login route still exists and uses Supabase `signInWithPassword`. Middleware explicitly allows `/login` and `/setup`. The app login has not been deleted. Do not confuse Vercel SSO with the app's own administrator authentication.
+- Do not disable Preview SSO protection without a deliberate access/security decision. Any change must remain Preview-only and preserve the application's own email/password authentication.
+
+### Confirmed source of the green visual regression
+
+- The cream/beige theme exists in `app/products-workspace.tsx`, including a block labelled “Final user-approved visual overrides”.
+- Commit `90319f0552ace88428844569e49e90c06e5a3865` added a dark-green visual foundation to the product workspace.
+- Commit `63acbae6e4aec061cab164822d0ea02bd63d2442` added dark-green styling to Orders.
+- Later shared-header CSS in the product and order components sets `.app-header` to `#263b30!important`, so it overrides the intended cream/pink direction. The old and new style blocks coexist.
+- This is a source-code cascade/regression, not a reason to delete old deployments or ask the user to clear browser cache.
+- Required correction: consolidate the shared header and page styling, remove obsolete/conflicting declarations, preserve beige workspace surfaces, and style only the separate full-width Fayniy Admin header in soft pastel pink with rounded corners and subtle shadow. Header text only; no subtitle.
+
+### Product editor implementation gap
+
+- Current Preview source still contains the older editor interaction: the colour palette is shown before the administrator chooses “Додати колір”; the first colour group is created only after a palette colour is picked; size-only controls are separate; and the save path does not enforce the latest minimum-two-colours rule.
+- The latest authoritative requirement is in `docs/requirements/CATALOGUE_UX_AND_STOCK_CLARIFICATIONS_2026-12-17.md`: exactly two initial actions (“Додати колір” and “Додати розмір”); no blank selectors/rows; colour mode requires at least two assigned colours; size-only mode has product-level sizes; the two structures cannot be mixed.
+- The existing database supports nullable `product_sizes.color_id`, and the transactional product-save function has a product-level size path. Existing colour/size IDs must be preserved.
+- The API and database save function still require `supplier_source` to be either AliExpress or Temu. This must be reconciled with the latest no-source-selector / multi-link product editor requirement before changing the form or payload.
+
+### Two-location stock and account model — implementation blocker
+
+- Preview currently has aggregate `stock_quantity` and `expected_quantity` fields on products/colours/sizes.
+- `inventory_movements` currently records product/colour/size, movement type, quantity delta, note and timestamp; it has no destination location or acting administrator identity.
+- The current admin identity helper contains one fixed allowlisted email, not a two-account-to-location mapping.
+- Therefore two-location physical/in-transit balances, receipt ownership and audit cannot be implemented as four cosmetic form fields. They require a coordinated backward-compatible database/API/authentication design, with existing product/variant IDs and movement history preserved.
+- Preview's current public product, colour, size, order and movement tables report zero rows at the time of this inspection. No destructive reset or delete/recreate operation is authorised.
+
+### Next implementation sequence
+
+1. Keep Production and all MadStore resources untouched.
+2. Resolve Preview access deliberately: Vercel SSO is a separate outer gate; preserve the app's email/password login.
+3. Consolidate the shared app header and visual styles; remove duplicate/conflicting CSS rather than append overrides.
+4. Rebuild the product variant editor to the latest two-action / minimum-two-colour specification and align the API/database payload with the no-source-selector, multiple-link requirement.
+5. Design and implement the two-location inventory model, account-to-location mapping, backend receipt ownership and audit before exposing the four quantities in the UI.
+6. Run build and focused checks, inspect the resulting Preview deployment and verify the branch alias target. Deploy one coherent Preview batch only after it is ready. Do not delete older deployments as routine cleanup.
+
+**Status:** Investigation findings recorded. No application code, database schema, Vercel protection setting or deployment was changed during this investigation pass.
