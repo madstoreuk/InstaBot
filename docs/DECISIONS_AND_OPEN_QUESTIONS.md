@@ -597,3 +597,29 @@ The method is planned and incremental: enough overall design to avoid contradict
 This decision does not authorise deleting existing code, resetting data, changing the database, deploying Preview or touching Production. Existing implementation must be inspected and preserved. The immediate visual foundation is the catalogue/product area.
 
 See [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) for the complete working procedure.
+
+
+
+## User's Preview review — visual and product corrections (17 December 2026)
+
+**Confirmed direction:**
+- Use a light cream/beige visual theme. Exact colour codes may be supplied later.
+- Keep the main navigation visible in the header.
+- Name the admin interface **Fayniy Admin**.
+- Make the interface softer and more rounded, especially on tablet.
+- Remove supplier-source labels from the product card/editor presentation; supplier links themselves indicate origin. Existing source data may remain stored for compatibility until reviewed.
+- Support multiple supplier links per product, with addable input rows.
+- Support choosing/uploading product photos from the phone/tablet library.
+- Replace one generic description with optional structured information blocks (description, material, dimensions/size and other applicable seller specs). Each block must be individually copyable from the product detail card.
+- Consider an account setting for the admin background colour. Exact preference UI and palette remain open; do not add a new separate app or duplicate account settings.
+
+**Opening inventory with two administrators:**
+- One shared product catalogue, two stock locations.
+- At initial product entry, physical quantities are entered independently per location. A location may remain explicitly uncounted/unknown until the second administrator confirms it; unknown must not be treated as zero.
+- Incoming quantities are assigned to the destination administrator/location separately.
+- Product creation must not require knowing both opening balances at once. The exact onboarding flow and count-confirmation permissions remain open for design.
+
+**Implementation boundary:**
+- Continue in the existing application and existing Preview environment, same branch, auth, APIs and database. No second prototype app, isolated database, new credentials or duplicated infrastructure.
+- Visual changes are made directly in the existing UI while preserving live data and working server behaviour. When an accepted screen requires backend/schema/API changes, implement them in the same project after reviewing the existing data model and migration history.
+- The current cream/header pass is presentation-only. Multi-supplier links, direct photo upload, structured fact blocks, user-selectable background and location-aware opening stock need a separate compatibility review before backend implementation.
