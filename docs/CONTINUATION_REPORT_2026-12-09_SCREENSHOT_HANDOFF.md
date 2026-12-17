@@ -186,3 +186,63 @@ The detailed source of truth is docs/requirements/CATALOGUE_UX_AND_STOCK_CLARIFI
 - Keep this work separate from the current login/session bug investigation. Do not reset credentials, create accounts or change authentication settings as part of documenting this requirement.
 
 **Implementation status:** Requirements recorded only. No application code, authentication configuration, database schema or deployment was changed by this documentation update.
+
+
+## 15. Multi-user model, shared resources and personal integrations — 17 December 2026
+
+### Correction to the earlier account-settings wording
+The earlier wording that framed this as “two separate administrator accounts” is too narrow and is superseded. The application must not be architected around exactly two fixed users.
+
+### Confirmed direction
+- Any number of users (including a hypothetical third user) should have the same basic application functionality and interface.
+- Some resources/integrations belong to the shared shop/workspace and are available to authorised users. Example: the Fayniy Svit Instagram connection is shared.
+- Other integrations belong to an individual user. Example: each user may connect their own OLX account with their own API credentials in their own account settings.
+- A user's personal OLX connection and credentials must not be visible or usable by other users. A third user should be able to connect a separate OLX account and use the same OLX feature independently.
+- Shared integrations must remain shared; a personal connection must not overwrite the shared connection.
+- The distinction is by resource scope/ownership, not by hard-coded account number.
+
+### Architecture requirements
+- Separate user identity from shared shop/workspace identity.
+- Give each integration an explicit scope/owner: shared workspace or individual user.
+- Enforce access and credential isolation in backend/API/database policies, not only in the UI.
+- Keep API keys/tokens secret and out of client-visible code.
+- Reconcile this general model with existing location-specific stock/receipt permissions; these are distinct access rules and must not be collapsed into “user 1/user 2”.
+- Exact roles, invitations, shared-integration management, multi-workspace membership and the full integration scope matrix remain undecided. Do not invent them.
+
+Source of truth: `docs/requirements/SHARED_THEME_AND_ACCOUNT_SETTINGS_2026-12-17.md`.
+
+## 16. First next phase: complete project audit and consolidation — 17 December 2026
+
+The next work session must begin with a full factual audit before adding more features or changing architecture.
+
+### Audit scope
+1. **Documentation:** all project docs, requirements, continuation reports, architecture/status notes, duplicate instructions and stale decisions.
+2. **Repository/code:** routes, screens, components, CSS/theme, API handlers, server actions, middleware, auth and authorization.
+3. **Database:** actual Preview schema, migrations, RLS policies, RPC/functions, constraints, indexes, triggers and existing data.
+4. **Workflows:** product create/edit/list/detail, variants, stock, receipts/transfers, orders, order lines, shipping/waybills and economic records.
+5. **Integrations:** Instagram/shared resources, personal OLX connections, AliExpress screenshot/AI handoff, provider credentials and future connectors.
+6. **Infrastructure:** Git branch, latest commits, Vercel Preview deployment/build/runtime, environment-variable scope and Supabase Preview linkage. Production and MadStore are explicitly out of scope.
+7. **Visual/functional verification:** compare actual Preview behaviour with the agreed requirements, including login theme, shared shell, Products and Orders.
+
+### Required audit output
+- A clear inventory of what is actually implemented and working.
+- What is partially implemented, broken, duplicated, conflicting, obsolete or absent.
+- Documentation contradictions and the authoritative requirement for each subject.
+- Code/database/API mismatches and security/data-integrity risks.
+- A prioritised correction plan with dependencies and a sensible implementation order.
+- A list of files/tables/functions that can be removed or consolidated, with dependency checks.
+- A checkpoint/continuation report so work can resume without asking the user to repeat decisions.
+
+### Cleanup principle — one authoritative implementation
+- Do not keep obsolete CSS, duplicate components, parallel business logic or old flows layered under new overrides.
+- Once the audit confirms a replacement is complete and dependencies are migrated, remove the superseded implementation.
+- Do not delete working functionality, migration history, IDs, audit records or user data merely because it looks old.
+- Database cleanup must be migration-based, reviewed and data-preserving. No destructive reset/recreate.
+- Keep one clear source of truth for each visual token, workflow and business rule.
+- Verify after each coherent cleanup batch; do not combine unrelated risky changes.
+
+### Execution boundary
+- Start with read-only inspection and documentation reconciliation.
+- Do not modify Production, MadStore, production data, Vercel protection or authentication settings during the audit.
+- Preview code/schema changes come after the audit findings and dependency-aware plan.
+- This is the next planned phase; no claim is made that the full audit or cleanup has already been performed.
