@@ -329,3 +329,23 @@ This section records the latest user direction and takes precedence over earlier
 - Keep the existing shared catalogue and preserve product/variant IDs and movement history.
 - Record shared actions versus account-owned actions separately in the future permission matrix. The receipt ownership rule is already confirmed; other restrictions need deliberate review rather than assumptions.
 - Do not deploy a documentation-only change as if these UI/workflow features were implemented. Code and Preview deployment remain subject to the consolidated design/review gate already recorded above.
+
+
+## Separate clarification — current product editor defects observed by the user (17 December 2026)
+
+This is a report of defects in the current Preview form, separate from the new add-on-demand colour/size interaction specified above.
+
+- After a colour has been selected, the old colour selector remains visible. In the redesigned interaction, the chooser should not remain open as a redundant persistent selector after the choice is made. The selected colour should be represented clearly, with an intentional action to change it if needed.
+- Stock quantity inputs currently appear in the middle of the colour-selector block. This is a misplaced layout: stock entry must have its own clearly separated section and must not interrupt or overlay colour selection.
+- An unrelated text input labelled “необов'язково” appears over/on top of the selector. The user does not understand its purpose and it should not be present there. Remove it from that position; do not invent a replacement field. If the field is actually required for a separately confirmed purpose, first identify its data meaning and place it in the correct section rather than overlaying the colour UI.
+- These are current implementation defects to inspect in the actual product editor before redesign. Do not assume the user is asking to preserve any of these controls.
+
+## Explicit separation of independent workstreams
+
+The following are separate workstreams and must not be described as one dependent feature or one UI interaction:
+
+1. **Application brand header:** the full-width pastel-pink rounded Fayniy Admin header is an app-wide visual-shell change. It is independent of product variant creation and inventory logic.
+2. **Product variant editor:** add colour and size only after the administrator taps the corresponding add action; colour groups own their sizes. This is a product-form interaction.
+3. **Inventory and two-account permissions:** four per-location quantities, receipt ownership, shared versus account-restricted actions and backend permission enforcement. This is a data/workflow/security design.
+
+They may be reviewed and implemented in a coordinated project release if useful, but one is not a prerequisite for another. Keep requirements, implementation tasks and acceptance checks distinct for each workstream.
