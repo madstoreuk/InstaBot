@@ -56,3 +56,8 @@ Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATI
 ## Latest decisions checkpoint — 17 December 2026
 
 Read [Latest Decisions Continuation Report — 17 December 2026](CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md) before resuming. It supersedes conflicting 16 December Nova Poshta/manual-only wording and fixed-two-user inventory assumptions. It records the scalable N-user inventory ownership model, Nova Poshta waybill creation in the same order workflow with manual TTN fallback, current boundaries and the next audit sequence.
+
+
+## Resume protocol and historical handoffs
+
+When resuming, start with `PROJECT_STATUS.md` and `CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md`. The latest report is a consolidated checkpoint, not a replacement for detailed requirements or historical evidence. All earlier dated handoffs remain in this folder and must be consulted when their subject is relevant; their old “next step” instructions are historical unless reaffirmed by the latest user decision. See the authoritative resume protocol in `MASTER_PROJECT_PROMPT.md`.
