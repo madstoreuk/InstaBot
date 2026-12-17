@@ -77,3 +77,21 @@ Never hardcode sample UUIDs from tutorials. Do not assume the aunt's account use
 ## Current project integration points
 
 The order table currently has a generic `tracking_number` field, but no Nova Poshta API client, document Ref, sender profile or waybill route. The current order UI is not complete yet. Nova Poshta should be added inside the same order card, not as a separate delivery app.
+
+
+## Latest user-confirmed scope — create the waybill from order creation (17 December 2026)
+
+**Status:** confirmed product requirement; implementation and account connection are not yet complete. No API key has been added and no shipment has been created.
+
+This supersedes any statement in the 16 December technical checkpoint that Nova Poshta must remain external/manual only.
+
+- The administrator must be able to create the Nova Poshta electronic waybill (ЕН/ТТН) within the same admin workflow used to create the order card. It belongs to the order form/card, not a separate shipping module.
+- Keep manual TTN entry available. This covers parcels created in the Nova Poshta app or under another sender's account; no second sender API integration is implied.
+- Persist the order in the project's database first. Then, within the same order workflow, offer an explicit waybill-creation action after recipient and parcel details have been reviewed. A carrier API failure must leave the order intact and permit retry or manual TTN entry.
+- Delivery details needed by the API may be collected/reused in the order workflow. They are prerequisites for API waybill creation, not a reason to block saving an order that will receive a manually entered TTN later.
+- Save the returned human-readable TTN (IntDocNumber), Nova Poshta document Ref, and creation source on the existing order. Manual TTNs use the same tracking field and dispatch workflow; source metadata distinguishes them where useful.
+- Generating a waybill is not proof that the parcel has been physically handed to the carrier. Keep waybill creation and actual dispatch/handover distinct in status and audit history.
+- Use the configured mother's Nova Poshta business account for API creation unless the user later confirms a different arrangement. Do not request or assume another person's API credentials.
+- The API key remains server-only and Preview/active-branch scoped during development. No Production credentials or deployment.
+- The feature is in the confirmed order-module scope, but implementation must follow the project's visual-first stage sequence: design/review the order list/card and required data flow first, then implement the connected API/database workflow as a coherent stage.
+
