@@ -1,73 +1,88 @@
-# Shared visual theme and account settings — 17 December 2026
+# Shared visual theme and user/account settings — 17 December 2026
 
-**Status:** Requirements and future design work only. This document does not authorise code, authentication, database or deployment changes.
+**Status:** Confirmed direction and future design requirements. This document does not authorise changes to authentication, database or deployment by itself.
 
-## 1. One shared colour language
+## 1. One shared visual language
 
-The Fayniy Admin palette must be consistent throughout the whole application, including screens that appear before entering the admin workspace.
+The same visual system applies to the entire application, including:
+- email/password login and account-related screens;
+- every admin section and shared navigation;
+- dialogs, forms, buttons, inputs, menus and notifications;
+- empty, loading, error, success, focus and disabled states.
 
-Scope includes:
-- email/password login screen;
-- account-related screens and settings;
-- all existing admin tabs;
-- shared navigation, menus, dialogs, forms and controls;
-- empty, loading, error, success and focus states.
+The login screen must not retain a separate blue/navy visual identity.
 
-The login page currently uses blue/navy styling that does not match the agreed application direction. It must be brought into the same shared visual system rather than treated as a separate design.
-
-### Agreed direction to preserve
+### Agreed visual direction
 - Main working surfaces: calm beige/cream.
-- Shared top brand header: a separate full-width soft pastel-pink band, rounded corners and subtle shadow.
-- Header text: exactly “Fayniy Admin”, without a subtitle.
-- Pink is for the distinct header band; do not make every page/card pink.
-- Do not introduce unrelated blue/navy accents on login or account pages.
+- Shared brand header: separate full-width soft pastel-pink band, rounded corners and subtle shadow.
+- Header text exactly: “Fayniy Admin”, without a subtitle.
+- Pink belongs to the distinct header band; do not turn every page/card pink.
+- Avoid unrelated blue/navy accents.
 
-### Design/implementation rules
-- Define central reusable theme tokens for backgrounds, surfaces, typography, borders, buttons, inputs, focus/active states and status colours.
-- Reuse the same tokens and shared components across every screen.
-- Ensure readable contrast and clear separation between controls and their backgrounds; consistency must not mean making everything one flat colour.
-- Consolidate/remove obsolete conflicting styles. Do not keep appending CSS override blocks.
-- Review the complete application, not only Products and Orders, before considering the theme complete.
+### Implementation rules
+- Establish one central set of reusable theme tokens and shared components.
+- Use the same tokens for all routes and states.
+- Keep contrast and visual separation clear.
+- Consolidate the styling into one coherent source of truth. Do not append override blocks over old rules.
+- Remove obsolete/conflicting declarations after checking their use and dependencies.
+- Audit every screen, not only Products and Orders.
 
-## 2. Account settings — future design and simplification
+## 2. User accounts: same product, same capabilities, different connections and access
 
-The account/settings area needs a dedicated design pass for the two administrators using the shared shop system.
+This is a multi-user design requirement, not a design for exactly two fixed administrator accounts.
 
-### Confirmed context
-- There are two distinct administrator accounts.
-- Both work with one shared product catalogue.
-- Some information/actions are shared; some stock and receipt actions are tied to a particular administrator/location.
-- The system should be straightforward for non-technical users. Avoid exposing technical infrastructure concepts or a complicated permissions dashboard.
+The system must support a third or later user registering without changing the product's basic functionality or requiring a special hard-coded account setup. Each user should receive the same application structure and the same general feature set, subject to permissions and available integrations.
 
-### What needs to be designed
-- A simple, understandable account/settings entry point.
-- Which basic account details each administrator needs to see or change.
-- How the two administrator accounts are represented and distinguished without confusing labels.
-- How account identity relates to the administrator's stock location and restricted actions.
-- What happens when an administrator needs help accessing the account or changing credentials.
-- Which settings are shared for the shop and which are personal to one account.
+### Shared resources
+Some integrations and data belong to the shared shop/workspace and are available to authorised users. Example: the Fayniy Svit Instagram connection is a shared connection, not a separate Instagram connection that every administrator must configure.
 
-### Not decided — do not assume
-- Exact settings menu structure and wording.
-- Whether administrators can edit each other's details or manage accounts.
-- Whether password changes, recovery, sessions, passkeys or other security controls belong in this screen and how they should work.
-- The complete shared-versus-restricted permission matrix.
-- Whether any account-management actions require confirmation.
+### Personal connections
+Other integrations belong to an individual user and must be isolated from other users. Example: one user may connect their own OLX account using their own API credentials in their account settings. Other users must not see, use or retrieve those credentials or that connection. A third user can connect a separate OLX account and receive the same OLX feature through their own connection.
 
-Do not build a generic enterprise role-management interface. First propose the smallest practical flow, in plain language, and review it with the user.
+The examples illustrate the intended distinction; the complete list of shared and personal integrations is not yet final.
 
-## 3. Relationship to authentication
+### Required model
+- A user identity is not the same thing as a shop/workspace identity.
+- Shared shop resources and personal user connections must be represented separately.
+- Each integration must have an explicit ownership/scope: shared workspace or individual user.
+- Credentials/tokens must be stored securely and never exposed to other users or sent to the client unnecessarily.
+- Server-side authorization must enforce ownership and access. Hiding a button in the UI is not security.
+- A user's personal connection must not overwrite or replace the shared connection.
+- The same feature should resolve the correct connection based on its declared scope and access rules.
+- The design must allow more users without adding account-specific hard-coded branches.
+- Account settings should explain simply which services are shared and which are connected personally.
 
-- Keep the application's existing email/password authentication unless a separately discussed decision changes it.
-- Do not confuse Vercel deployment protection with the application's own administrator login.
-- This design requirement does not authorise resetting passwords, creating/removing accounts, changing Supabase Auth settings or changing Vercel protection.
-- Any later authentication/security changes must preserve the two distinct administrator identities and be designed alongside backend-enforced location permissions.
+### Other access boundaries
+Some shop data/actions may be shared, while some are restricted by role, ownership or physical stock location. Existing two-location stock and receipt restrictions remain a separate domain rule and must be reconciled with the general user/workspace model. Do not assume every user maps permanently to one of two accounts or that every integration follows the stock-location rule.
+
+### Not decided yet
+- Exact roles and permission matrix.
+- Who can invite, approve, suspend or remove users.
+- Whether users can manage shared integrations or only workspace owners can.
+- Which integrations are shared versus personal, beyond the confirmed examples above.
+- Credential rotation, reconnect, disconnect and recovery flows.
+- Whether users can belong to more than one workspace/shop.
+- Exact account/settings screen layout and wording.
+
+Do not build a complex enterprise administration panel. First map the scopes and propose a small, understandable settings experience.
+
+## 3. Authentication and security boundaries
+
+- Preserve the application's existing email/password authentication unless a separate decision changes it.
+- Do not confuse Vercel deployment protection with application authentication.
+- Do not reset passwords, create/remove accounts or alter Supabase Auth settings as part of this documentation task.
+- Enforce access to shared and personal integrations on the server/backend.
+- Keep secrets out of browser-visible code, logs and ordinary user-facing settings.
+- Design any future passkey/session/recovery work as a separate explicit security task.
 
 ## 4. Work sequence
 
-1. Consolidate the global palette and shared theme tokens.
-2. Apply the same theme to the login screen and account/settings screens as well as all admin tabs.
-3. Separately propose a very simple account/settings structure and permission explanation for review.
-4. Only after review, implement the approved design in one coherent Preview batch.
+1. Complete a full audit of project documentation, repository code, database schema/RPCs, authentication/authorization, integrations, deployment configuration and Preview behaviour.
+2. Produce a factual inventory of implemented, partially implemented, duplicated, conflicting, obsolete and missing functionality.
+3. Reconcile documentation: identify the authoritative requirement for each area, resolve contradictions, mark superseded requirements and remove stale instructions only after confirming they are no longer needed.
+4. Design the shared-workspace versus personal-user connection model, including server-side access boundaries.
+5. Consolidate the visual theme and apply it to login, settings and all admin sections.
+6. Prepare a dependency-aware cleanup/refactor plan. Remove obsolete code/styles/components rather than layering replacements over them.
+7. Implement and verify coherent batches in Preview only. Keep Production and MadStore untouched.
 
-No Production changes. No implementation or deployment is implied by this document.
+A full audit and its report are the first planned work phase. Do not start broad destructive cleanup before the inventory, dependency checks and data-preservation plan are complete.
