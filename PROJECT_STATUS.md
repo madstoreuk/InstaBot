@@ -6,7 +6,7 @@
 - This is a presentation-only change. Existing product loading/saving, inventory actions, order composition, authentication, APIs and Supabase connections were left intact.
 - Commit: `0500349914d645f5984ebfd1eba95f8f35e141de`.
 - The updated file was fetched again from `feature/admin-foundation` and its new blob confirmed.
-- No Preview deployment was triggered. The most recent READY Preview deployment found still points to older commit `0cfb72a03bc3329356dfc00c4d4253236b200700`; the new styling has not yet been build-verified or visually checked in Preview.
+- A deliberate Preview deployment was started for commit `0500349914d645f5984ebfd1eba95f8f35e141de`: deployment `dpl_NCFV2AavyxHBkfDBJCD7MyWBKuSP`, URL `https://instabot-l1ggcp8lk-mad-project.vercel.app`. At the time of this update, Vercel had reported successful compilation, lint/type-check phase and static-page generation; final deployment readiness and live visual review were still pending.
 - No database, environment variables, API routes, business logic or Production resources were changed.
 
 **Current visual-work rule (supersedes any conflicting prototype wording below):** work directly inside the existing application on `feature/admin-foundation`, using its current authentication, data, APIs, database and settings. Do not create a second app, isolated test mode, parallel database or mock-data version. Start with presentation changes in the existing screens; preserve working behavior. If the agreed visual design later requires server/API changes, make those changes in the same project and verify them. Preview deployment remains a deliberate step, not an automatic side effect of every commit.
