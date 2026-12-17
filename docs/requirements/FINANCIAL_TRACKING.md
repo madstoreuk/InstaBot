@@ -180,3 +180,14 @@ The daily money register and product-economics comparison must be visible in the
 - An individual product card may provide an optional action to open/view that product's own economics details, but the comparative view across all products is the primary way to compare products. Do not force administrators to open cards one by one.
 - The user wants the information visually available in the admin website. Google Sheets may be evaluated as an underlying store/calculation option, but it is not the visual interface and no Google Sheets integration/storage decision is yet approved.
 - Gross profit, gross margin percentage and markup percentage remain separate candidate measures to explain/show in a separate, understandable analytics area. Do not choose one percentage formula as final until the mother confirms which concept she means. It is acceptable to prototype the alternatives clearly labelled for review.
+
+
+## Cross-section reconciliation note — 17 December 2026
+
+The confirmed 15 December order-to-money-register behaviour remains recorded and must not be silently rewritten. However, the requirements also distinguish the full agreed order amount from the prepayment actually received and describe the money register as tracking financial entries. This creates a terminology/data-semantics question that must be made explicit before financial automation:
+
+- Does the **Приход** entry on order creation represent the agreed order amount as an operational register entry, rather than cash actually received on that date?
+- How should the later actual prepayment and remaining collection be represented without double-counting?
+- How should ФОП / Не ФОП supplementary amounts be derived when the order's full amount and actual received money occur at different times?
+
+The currently recorded order-to-register rule remains a confirmed user requirement until clarified; this note does not change it. Do not implement financial automation or label the entry as actual cash received until this semantic distinction is resolved. The website visual prototype may explore clear labels and layouts, but must not invent or silently alter accounting behaviour.
