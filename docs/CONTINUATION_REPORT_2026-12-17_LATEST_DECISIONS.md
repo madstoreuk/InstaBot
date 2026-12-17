@@ -102,3 +102,22 @@ The following source-of-truth documents were updated on `feature/admin-foundatio
 - `docs/PROJECT_ARCHITECTURE.md` — shared workspace and scalable user/stock ownership architecture.
 
 No application code, database, secrets, external integrations, Preview or Production resources were changed.
+
+
+## 8. Previous technical specifications and handoffs — retained, not replaced
+
+The user also relies on earlier project instructions/specifications. They remain part of the repository and must not be discarded or treated as replaced by this short checkpoint. Consult the relevant original document for its detailed scope, implementation evidence and open issues:
+
+- `MASTER_PROJECT_PROMPT.md` — master project instructions, safety boundaries, collaboration and development rules.
+- `DEVELOPMENT_PLAYBOOK.md` and `docs/DEVELOPMENT_PROCESS_AND_PHASES.md` — general and project-specific staged development method.
+- `docs/CONTINUATION_REPORT_2026-12-09_HOSTING.md` — hosting portability, free-tier research and constraints.
+- `docs/CONTINUATION_REPORT_2026-12-09_SCREENSHOT_HANDOFF.md` — historical product-information screenshot handoff and its then-current technical state.
+- `docs/CONTINUATION_REPORT_2026-12-11_OPENAI_VISION_AND_FULL_AUDIT.md` — Vision experiment history and earlier full-audit findings; later manual-entry decision supersedes the Vision workflow.
+- `docs/CONTINUATION_REPORT_2026-12-14_API_SUPABASE_SECURITY_AUDIT.md` — API, Supabase and security audit evidence.
+- `docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md` — detailed active-order requirements and implementation handoff; its old immediate-next-task instruction is superseded by the later project-wide visual-first sequence.
+- `docs/CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md` — detailed code/database/migration/security/infrastructure snapshot; verify live state again before relying on it.
+- `docs/CONTINUATION_REPORT_2026-12-16_PRODUCT_CATALOGUE_IMPLEMENTATION.md` — catalogue implementation and verification history.
+- `docs/VISUAL_FOUNDATION_AUDIT_2026-12-17.md` — current visual foundation findings and design mismatches.
+- `docs/WORKING_DISCUSSION_LOG_2026-12-08.md` — chronology and context for decisions.
+
+The 17 December checkpoint does not replace any of these documents. It tells the next session where to start and which later decisions supersede older conflicting instructions. Read detailed source documents when the relevant module is audited or implemented.
