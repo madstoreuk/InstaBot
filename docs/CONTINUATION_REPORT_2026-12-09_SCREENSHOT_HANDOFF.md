@@ -188,28 +188,40 @@ The detailed source of truth is docs/requirements/CATALOGUE_UX_AND_STOCK_CLARIFI
 **Implementation status:** Requirements recorded only. No application code, authentication configuration, database schema or deployment was changed by this documentation update.
 
 
-## 15. Multi-user model, shared resources and personal integrations — 17 December 2026
+## 15. Multi-user model: shared workspace and N independent user accounts — 17 December 2026
 
-### Correction to the earlier account-settings wording
-The earlier wording that framed this as “two separate administrator accounts” is too narrow and is superseded. The application must not be architected around exactly two fixed users.
+This section supersedes the earlier two-administrator framing and the earlier wording that treated a third user's separate OLX connection as a concrete scenario.
 
 ### Confirmed direction
-- Any number of users (including a hypothetical third user) should have the same basic application functionality and interface.
-- Some resources/integrations belong to the shared shop/workspace and are available to authorised users. Example: the Fayniy Svit Instagram connection is shared.
-- Other integrations belong to an individual user. Example: each user may connect their own OLX account with their own API credentials in their own account settings.
-- A user's personal OLX connection and credentials must not be visible or usable by other users. A third user should be able to connect a separate OLX account and use the same OLX feature independently.
-- Shared integrations must remain shared; a personal connection must not overwrite the shared connection.
-- The distinction is by resource scope/ownership, not by hard-coded account number.
+- The system supports an arbitrary number of independent user accounts (N), not exactly two and not a hard-coded list.
+- One shared shop/workspace contains shared business data and shared functions, such as the common product catalogue and the authorised Fayniy Svit Instagram connection.
+- Every person has their own independent account/identity and account-scoped records.
+- The application functionality is generally the same for all users; access is determined by the relevant ownership and permission rules.
 
-### Architecture requirements
-- Separate user identity from shared shop/workspace identity.
-- Give each integration an explicit scope/owner: shared workspace or individual user.
-- Enforce access and credential isolation in backend/API/database policies, not only in the UI.
-- Keep API keys/tokens secret and out of client-visible code.
-- Reconcile this general model with existing location-specific stock/receipt permissions; these are distinct access rules and must not be collapsed into “user 1/user 2”.
-- Exact roles, invitations, shared-integration management, multi-workspace membership and the full integration scope matrix remain undecided. Do not invent them.
+### Inventory visibility and editing
+- The product catalogue is shared.
+- Users can see the relevant stock balances belonging to all users/accounts in the shared catalogue.
+- Each user can edit/change only their own assigned stock balance; they cannot change another user's stock.
+- Adding a new user must automatically provision a separate stock scope/balance for that account and make it visible in product cards/views. No manually created “third admin” field or fixed two-column design.
+- Existing users' balances remain separate and unchanged. A new user's stock is not copied from or merged with anyone else's.
+- Clearly distinguish balance owner and current user's edit permission.
+- Initial balance provisioning (zero, opening balance or another approved flow) remains to be designed; do not guess.
+- The future data model must support N owners. Do not use fixed user columns, hard-coded email branches or assume exactly two physical locations.
+- Backend/database authorization must enforce read-versus-write access, not merely disable frontend controls.
+- Preserve an audit trail with acting user, balance owner/scope, timestamp, product/variant, quantity and operation.
+
+### Shared and account-scoped resources
+- Shared examples: shop catalogue and one shared Instagram connection.
+- Account-scoped examples: user identity, credentials, personal settings and own stock ownership/edit rights.
+- Some records may be visible to other users but editable only by their owner; define these rules per data type.
+- OLX was only an illustration of a personal-integration ownership model. It is NOT a confirmed plan to add a third OLX connection, and the user did not claim that a third admin/OLX exists. Do not convert that example into a product requirement.
+- Distinguish user identity, workspace, account-scoped records, stock owner and physical location. Whether stock owner and physical location are the same concept remains unresolved.
+
+### Still undecided
+Roles/invitations, workspace membership, per-data-type read visibility, shared-integration management, new-user opening-balance workflow, and account/settings UX. Do not invent these decisions.
 
 Source of truth: `docs/requirements/SHARED_THEME_AND_ACCOUNT_SETTINGS_2026-12-17.md`.
+
 
 ## 16. First next phase: complete project audit and consolidation — 17 December 2026
 
