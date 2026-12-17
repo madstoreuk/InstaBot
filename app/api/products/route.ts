@@ -17,8 +17,8 @@ function validateProduct(body: any, requireId = false) {
   if (body.photo && (typeof body.photo !== "string" || !/^https?:\/\//i.test(body.photo.trim()))) {
     return "Посилання на фото має починатися з https:// або http://.";
   }
-  if (body.supplier_url && (typeof body.supplier_url !== "string" || !/^https?:\/\//i.test(body.supplier_url.trim()))) {
-    return "Посилання постачальника має починатися з https:// або http://.";
+  if (body.supplier_url && (typeof body.supplier_url !== "string" || body.supplier_url.split(/\\r?\\n/).map((url: string) => url.trim()).filter(Boolean).some((url: string) => !/^https?:\\/\\//i.test(url)))) {
+    return "Кожне посилання має починатися з https:// або http://.";
   }
   return null;
 }
