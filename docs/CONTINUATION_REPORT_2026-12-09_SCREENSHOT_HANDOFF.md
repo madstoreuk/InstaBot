@@ -104,3 +104,17 @@ A later idea for the admin (not the current MVP and not an autonomous chatbot):
 
 ### Implementation gate
 These requirements must be reconciled with authentication, database schema, APIs/RPCs, inventory movements and order workflow as one coherent design. No cosmetic four-field stock form or frontend-only permission checks. Preserve existing IDs/history. No implementation or Preview deployment is implied by this documentation update alone.
+
+
+## Latest correction — colour variants require at least two colours (17 December 2026)
+
+This is the current authoritative rule and supersedes earlier text in this report that allowed a single colour group.
+
+- Ordinary product: no colour group. If the item has one actual colour, do not model it as a colour variant and do not show a colour selector/swatches. Add product-level sizes only if needed.
+- Size-only product: no colours; sizes are attached directly to the product.
+- Multi-colour product: selecting “Додати колір” means there are at least two colour options. Colour-variant mode requires at least two assigned palette colours before saving.
+- A one-colour colour-group structure is invalid. If deleting a colour leaves one group, require adding another or exit colour-variant mode and safely return to an ordinary product structure.
+- In multi-colour mode, sizes belong inside each colour group. In ordinary/size-only mode, sizes belong at product level. Never mix the two.
+- Keep this variant logic separate from the pastel full-width Fayniy Admin header and separate from the two-location stock/permission model.
+
+The detailed source of truth is docs/requirements/CATALOGUE_UX_AND_STOCK_CLARIFICATIONS_2026-12-17.md.
