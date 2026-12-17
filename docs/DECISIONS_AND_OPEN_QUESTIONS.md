@@ -1,6 +1,6 @@
 # InstaBot — current decisions and open questions
 
-**Last updated:** 8 December 2026  
+**Last updated:** 17 December 2026  
 **Status:** living decision record. This file supersedes the older 3 December bot/Telegram-first plan.
 
 ## Confirmed by the user
@@ -574,3 +574,26 @@ The historical discussion log may retain older chatbot wording as history, but i
 
 **Scope:** Future Instagram integration only. Do not build Direct or change the current manual order workflow now.
 
+
+
+## Confirmed development-process decision — 17 December 2026
+
+**Status: confirmed by the user. This section supersedes conflicting older implementation sequencing.**
+
+The user wants the project developed in a clear professional sequence and does not expect to know programming terminology or independently decide technical phases.
+
+Agreed approach:
+- First establish the overall purpose, boundaries, main sections and high-level requirements.
+- Understand the main business workflows and how important records relate across sections.
+- Then design the visual experience and actual screens for the current feature slice.
+- Build an interactive visual prototype first. Basic client-side interactions and clearly labelled sample data are acceptable to demonstrate the screen.
+- Do not make visual design depend on new server logic, API calls, database writes, Supabase changes or external integrations.
+- Review and agree the visual result with the user.
+- After that, design and connect the required database/data model, server-side functionality, calculations and integrations gradually, feature by feature.
+- Test each connected feature before moving it to completed status.
+
+The method is planned and incremental: enough overall design to avoid contradictions, without forcing the user to specify every future detail in advance. The assistant is responsible for organising informal input, keeping requirements and proposals separate, maintaining project documents and preventing work from jumping between stages.
+
+This decision does not authorise deleting existing code, resetting data, changing the database, deploying Preview or touching Production. Existing implementation must be inspected and preserved. The immediate visual foundation is the catalogue/product area.
+
+See [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) for the complete working procedure.
