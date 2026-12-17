@@ -165,6 +165,47 @@ export default function ProductsWorkspace() {
       .add-tile{aspect-ratio:.74;min-height:215px;border:1.5px dashed #b5c0b4;background:linear-gradient(145deg,#f2f5f0,#e8eee7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;color:#415746}.add-tile:hover{background:#e4ece3;border-color:#829785}.add-tile-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#dbe6da;color:#3f6547;font-size:30px;font-weight:400}.add-tile strong{font-size:13px}.add-tile small{font-size:10px;color:#7c8b7e}
       .product-title-line{display:flex;align-items:center;gap:6px;min-width:0}.product-title-line strong{min-width:0;overflow:hidden;text-overflow:ellipsis}.source-badge{flex-shrink:0;font-size:8px;padding:3px 5px;border-radius:5px;background:#f3eee8;color:#93613d}.source-badge.temu{background:#fff0eb;color:#c24e31}.expected{background:#f5efdf;color:#94712f}
       .sheet-subtitle{font-size:11px;color:#858b83;margin:5px 0 0}.editor-body{gap:13px}.editor-section{border:1px solid #e7ebe4;border-radius:12px;padding:14px;background:#fbfcfa}.editor-section h3{font-size:13px;margin:0 0 12px;color:#35463a}.editor-section>label{margin-top:10px}.editor-section>label:first-of-type{margin-top:0}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.field-grid label{min-width:0}.field-grid input:disabled{background:#f0f2ee;color:#999}.field-hint{font-size:10px;line-height:1.45;color:#818a80;margin:8px 0 0}.section-heading p{font-size:10px;line-height:1.4;color:#858b83;margin:0 0 12px}.variant-group{border:1px solid #e4e9e1;background:#fff;border-radius:10px;padding:12px;margin:10px 0}.variant-group-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:11px}.remove-variant{border:0;background:transparent;color:#9a6b60;font-size:10px;padding:5px}.size-variant-row{border-top:1px solid #edf0ea;padding-top:9px;margin-top:9px}.size-variant-row .field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.size-variant-row label{font-size:10px}.add-row button:disabled{opacity:.45}.save-product{position:sticky;bottom:0;box-shadow:0 -8px 18px #fff}
+      /* Visual foundation: clearer surfaces and stronger hierarchy */
+      .workspace{background:#e8ebe5;color:#26342b}
+      .top{background:#263b30;border-bottom:1px solid #1d3026;color:#f7f8f4}
+      .top .brand{color:#fff}
+      .top .subtitle,.top-caption{color:#c5d0c6}
+      .menu-trigger{background:#344d3e;border-color:#526858;color:#fff}
+      .page-head h1{color:#263b30}
+      .page-head p{color:#68756a}
+      .tile{background:#fbfaf6;border-color:#d2d9d0;box-shadow:0 2px 7px #243b3010}
+      .tile:hover{border-color:#9eae9d;box-shadow:0 5px 14px #243b3018}
+      .tile-photo{background:#dce3da}
+      .tile-copy{background:#fbfaf6}
+      .physical{background:#dcebdd;color:#285b36}
+      .variants{background:#e5e8e1;color:#59665a}
+      .expected{background:#f1e8d2;color:#80632a}
+      .add-tile{background:#dce5da;border-color:#9eae9d;color:#344d3a}
+      .add-tile:hover{background:#d1ddcf;border-color:#718a73}
+      .add-tile-icon{background:#c4d4c2;color:#31583a}
+      .add-tile small{color:#617565}
+      .overlay{background:#15251dbd}
+      .sheet{background:#f4f5f0}
+      .sheet-top{background:#e7ebe4;border-bottom-color:#d5ddd3}
+      .detail-body{color:#26342b}
+      .detail-photo{background:#e1e6de}
+      .detail-title h2{color:#263b30}
+      .description{color:#566357}
+      .stock-card{background:#e8eee6;border-color:#cbd7c9}
+      .stock-number{border-bottom-color:#d4ddd1}
+      .editor-section{background:#e8ede6;border-color:#cfd9ce}
+      .editor-section h3{color:#304a37}
+      .variant-group{border-color:#d5ded3;background:#f8f9f5}
+      .detail-body input,.detail-body select,.detail-body textarea{border-color:#cbd5c9;background:#fff;color:#26342b}
+      .detail-body input:focus,.detail-body select:focus,.detail-body textarea:focus{outline:2px solid #78927a;outline-offset:1px}
+      .quiet,.secondary{border-color:#cbd5c9;background:#f8f9f5;color:#3e5543}
+      .chip{border-color:#c6d1c4;background:#f8f9f5;color:#405343}
+      .chip.active{border-color:#54785a;background:#dce9da;color:#285333}
+      .notice{background:#e1eee0;color:#285b36;border:1px solid #bfd3bd}
+      .error{color:#a13d35}
+      .form-sheet .sheet-top{background:#e7ebe4}
+      .editor-section .field-hint,.section-heading p{color:#68766a}
+      .save-product{box-shadow:0 -8px 18px #f4f5f0}
       @keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
       @media(min-width:761px) and (max-width:1099px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 22px}}
       @media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 22px}}
