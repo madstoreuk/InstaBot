@@ -74,3 +74,33 @@ A later idea for the admin (not the current MVP and not an autonomous chatbot):
 - Keep all economics product-wide, never per colour/size.
 - Show total historical purchase spend, total sales revenue, purchased/sold quantities, weighted average purchase cost and weighted average sale price.
 - Show an indicative gross result for sold units: sales revenue minus sold quantity multiplied by the product-wide weighted average purchase cost. Clearly distinguish this estimate from total purchase spend; it is not net profit or formal accounting.
+
+
+## 14. Fayniy Admin brand header, add-on-demand variants, and two-account ownership — 17 December 2026
+
+### Brand header direction
+- Keep the current page colours.
+- Give **Fayniy Admin** its own full-width header band at the top of the workspace, across phone/tablet/desktop.
+- Use a harmonising soft pastel pink, rounded corners and a gentle shadow; keep the text simply “Fayniy Admin”.
+- No subtitle and no “Панель адміністрування”.
+- This is a shared app-shell requirement for Products, Orders and the other existing sections, not an isolated page style.
+
+### Product variant creation interaction
+- Start with add actions only: **“Додати колір”** and **“Додати розмір”**. Do not render blank selectors/rows before the user chooses to add them.
+- “Додати колір” creates a colour group and then reveals its compact square-tile palette. Each colour group contains its own sizes.
+- “Додати розмір” with no colour groups creates a size-only structure; it must not force a colour selection.
+- Multiple colour groups and multiple sizes must be supported. No fake “без кольору” palette choice.
+- The selected colour must be visually clear and its name understandable. Reconcile this UX with existing variant records/IDs; no destructive recreation.
+
+### Two separate administrator accounts and permissions
+- The system has one shared shop catalogue, but two distinct administrator accounts.
+- Some actions/data are shared; some actions are restricted to the account that owns/manages the relevant stock location/resource.
+- Initial product setup may let the creating administrator enter both locations' known opening balances. This does not grant unrestricted rights to perform later location-owned operations.
+- Confirming goods received and moving quantity from in-transit to physical stock is restricted to the account associated with that destination location. Backend enforcement is required, not just hiding UI controls.
+- Keep both location balances visible in the shared product card; keep physical and in-transit amounts separate and calculate combined totals.
+- Record the acting account, timestamp, location, product/variant and quantity for stock receipt/movement audit.
+- Do not guess the full permission matrix. Design and document shared versus account-restricted actions before implementation. Receipt ownership is confirmed.
+- Order fulfilment must eventually identify the responsible stock location/account. Do not silently allocate deductions to either account or invent FIFO; define the assignment rule before implementing stock deductions.
+
+### Implementation gate
+These requirements must be reconciled with authentication, database schema, APIs/RPCs, inventory movements and order workflow as one coherent design. No cosmetic four-field stock form or frontend-only permission checks. Preserve existing IDs/history. No implementation or Preview deployment is implied by this documentation update alone.
