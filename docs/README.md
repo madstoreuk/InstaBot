@@ -51,3 +51,8 @@ Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATI
 - [Full project audit — 16 December 2026](CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md)
 - [Supabase migration reconciliation](architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md)
 - [Nova Poshta API research](requirements/NOVA_POSHTA_INTEGRATION_RESEARCH.md)
+
+
+## Latest decisions checkpoint — 17 December 2026
+
+Read [Latest Decisions Continuation Report — 17 December 2026](CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md) before resuming. It supersedes conflicting 16 December Nova Poshta/manual-only wording and fixed-two-user inventory assumptions. It records the scalable N-user inventory ownership model, Nova Poshta waybill creation in the same order workflow with manual TTN fallback, current boundaries and the next audit sequence.
