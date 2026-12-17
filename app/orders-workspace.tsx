@@ -179,12 +179,7 @@ export default function OrdersWorkspace() {
         .empty{max-width:900px;margin:50px auto;text-align:center;color:#7a857c;padding:0 18px}.empty h2{color:#37433a;font-size:18px}.empty p{font-size:12px}
         .empty-symbol{font-size:32px}.muted,.error{max-width:900px;margin:12px auto;padding:0 18px;font-size:13px}.error{color:#a23e37}
         @media(max-width:600px){.ttn-search{padding:0 10px;flex-wrap:wrap}.ttn-search input{flex-basis:100%}.top{padding:0 13px}.top-actions{gap:12px}.page-head{margin:22px auto 14px;padding:0 13px}.order-list{padding:0 10px}.order-card{padding:14px}.item{grid-template-columns:minmax(0,1fr) auto;gap:6px}.item b{grid-column:2}.card-head h2{font-size:15px}.status{font-size:10px;padding:6px 8px}}
-      `}</style>
-    </main>
-  );
-}
-
-      /* Shared responsive header — same structure as the catalogue */
+        /* Shared responsive header — same structure as the catalogue */
       .app-header{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;min-height:76px!important;height:auto!important;padding:12px 28px!important;background:#263b30!important;border-bottom:1px solid #1d3026!important;gap:24px!important}
       .app-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:40%!important;white-space:nowrap!important}
       .app-brand .brand{font-family:Georgia,'Times New Roman',serif!important;font-size:20px!important;font-weight:700!important;letter-spacing:.02em!important;color:#fff!important;line-height:1.2!important}
@@ -194,12 +189,9 @@ export default function OrdersWorkspace() {
       .app-nav .top-signout{margin-left:10px!important;padding-left:16px!important;border-left:1px solid #526558!important;white-space:nowrap!important;flex:0 0 auto!important}
       .app-nav .top-signout button{color:#f2f5f1!important;background:transparent!important;border:0!important}
       @media(min-width:761px) and (max-width:1100px){.app-header{padding:12px 20px!important;gap:14px!important}.app-brand .brand{font-size:19px!important}.app-nav{gap:4px!important}.app-nav .nav-link{padding:9px 10px!important;font-size:12px!important}.app-nav .top-signout{margin-left:5px!important;padding-left:10px!important}}
-      @media(max-width:760px){
-        .app-header{min-height:0!important;padding:14px 12px 10px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important}
-        .app-brand{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:none!important;justify-content:center!important}
-        .app-brand .brand{font-size:20px!important}
-        .app-nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;overflow:visible!important}
-        .app-nav .nav-link{padding:9px 13px!important;font-size:12px!important}
-        .app-nav .top-signout{margin-left:auto!important;padding-left:12px!important}
-        .app-nav .top-signout button{font-size:12px!important}
-      }
+      @media(max-width:760px){.app-header{min-height:0!important;padding:14px 12px 10px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important}.app-brand{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:none!important;justify-content:center!important}.app-brand .brand{font-size:20px!important}.app-nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;overflow:visible!important}.app-nav .nav-link{padding:9px 13px!important;font-size:12px!important}.app-nav .top-signout{margin-left:auto!important;padding-left:12px!important}.app-nav .top-signout button{font-size:12px!important}}
+    `}</style>
+    </main>
+  );
+}
+
