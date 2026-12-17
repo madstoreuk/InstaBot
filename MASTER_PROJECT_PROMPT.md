@@ -1,6 +1,6 @@
 # InstaBot — Master Project Prompt
 
-**Last updated:** 8 December 2026  
+**Last updated:** 17 December 2026  
 **Repository:** `madstoreuk/InstaBot`  
 **Active branch:** `feature/admin-foundation`
 
@@ -210,3 +210,21 @@ This section supersedes any earlier conflicting requirement in this document or 
 - **No dedicated stock-history screen.** Keep the inventory movement ledger as an internal technical/audit record used to maintain stock integrity and help development/testing; do not add another administrator workflow by assumption.
 - Nova Poshta: research and document API capability now; do not connect an account or add an API key yet. The future order integration must support both API-created TTN under the mother's account and manual TTN supplied by the aunt.
 - Database test data may be cleared when explicitly authorised. Preserve schema and migration history; do not reset the database or replay migrations as a substitute for clearing test rows.
+
+
+## 10. Authoritative development workflow — 17 December 2026
+
+The project follows the staged, incremental process in [Development Process and Project Phases](docs/DEVELOPMENT_PROCESS_AND_PHASES.md). This section supersedes any older wording that implies jumping directly from discussion into backend implementation.
+
+The agreed order is:
+1. Establish the product purpose, boundaries, overall sections and high-level requirements.
+2. Understand the important business workflows, shared information and relationships between sections.
+3. Design the user experience and visual appearance of the current feature slice.
+4. Implement an interactive visual prototype, using clearly identified sample data and client-side interactions where useful. Do not make this stage depend on new APIs, database writes or integrations.
+5. Review and agree the visual result with the user.
+6. Only then design and connect the required data, database, server-side rules and integrations for that slice.
+7. Test the connected workflow and its effects on related sections before treating it as complete.
+
+This is a planned, incremental process, not a requirement to fully specify every future feature before development. The assistant is responsible for keeping the stages separate and maintaining the documentation. The user does not need to know programming terminology or decide technical implementation order.
+
+Existing code, APIs and database structures are not to be deleted or reset because the project is adopting a visual-first workflow. Inspect and preserve them; avoid adding new backend dependencies during visual design unless the user explicitly changes this decision.
