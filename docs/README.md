@@ -2,6 +2,10 @@
 
 Read current state before implementation. Dated superseding sections take precedence over older historical passages.
 
+## Reusable development method
+
+- [Universal Development Playbook](../DEVELOPMENT_PLAYBOOK.md) — project-independent principles and stages to reuse alongside any project's Master Project document.
+
 ## Source-of-truth order
 
 0. [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) — agreed development sequence and visual-first feature cycle.
