@@ -336,3 +336,18 @@ This section clarifies precedence between older stock descriptions and the later
 - No new schema changes, stock migrations, transfers, allocation logic or order-side stock automation are part of the visual-design stage.
 
 The exact business rules for order reservation, dispatch deduction, refusal/cancellation and return-to-stock must be reconciled against the order lifecycle before those operations are implemented. Do not infer them from a status label.
+
+
+
+## Opening stock setup — two administrators (17 December 2026)
+
+When a product is first created, the system must not assume that the administrator entering it knows the other administrator's current quantity.
+
+- One shared product/variant record is created once.
+- Opening physical stock is recorded separately for each of the two locations (mother and aunt).
+- Each location may be marked as not yet counted/unknown. Unknown is not the same as zero.
+- Incoming quantities are assigned to the intended destination separately from physical stock.
+- The product may be saved before both locations have completed their opening count; the UI must visibly distinguish counted quantities from unknown quantities.
+- Later counts/corrections must be auditable and must not silently overwrite the other location's balance.
+
+The exact UI for opening balances, who can confirm another location's count, and how initial stock is distinguished from a later adjustment remain to be designed. No database or inventory mutation is authorised by this requirement note alone.
