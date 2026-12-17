@@ -146,3 +146,45 @@ This list is deliberately provisional and is only a concrete example to help rev
 - The product form now has a short description and optional individual information rows (initial examples: **Матеріал**, **Розмір / габарити**). Administrators can add/remove rows. The product detail has a separate one-tap copy action for the description and each populated fact.
 - A single-colour product hides the redundant colour selector in product details. Multiple colours display circular swatches.
 - In the editor, colours are selected from a palette. Adding further colours reveals all existing colour groups, including the first; each group must have a palette colour before saving.
+
+
+## User feedback from Preview review — 17 December 2026
+
+The following corrections are confirmed requirements. They must be reconciled with the whole-app visual foundation; do not implement them as isolated styling patches on the product page.
+
+### Product creation interaction
+- Opening the new-product sheet from the add (+) action must not automatically focus an input or open the device keyboard.
+- The keyboard must appear only after the administrator explicitly taps an input.
+- Do not auto-select or auto-focus the first field on create or edit unless the user explicitly requests it.
+
+### Colour palette interaction
+- A native text `select` is not an acceptable colour picker. It opens a platform-sized text menu and does not provide the intended visual interaction.
+- Replace it with an in-app visual palette rendered inside the product editor. The palette must show coloured circular swatches; selecting a swatch assigns that colour to the relevant colour group.
+- The visual palette must be available for every colour group, including the first. Multi-colour products must show each assigned swatch and prevent saving any unassigned colour group.
+- Keep the existing product → colour group → sizes hierarchy. Do not use a full-screen native selector for colour selection.
+
+### Initial location stock during product creation
+- The product creation workflow must provide a clear way to enter initial quantities by each of the two administrator stock locations, rather than only a combined/general stock figure.
+- For each location, distinguish:
+  - physical quantity currently held there;
+  - quantity ordered / in transit to that same location.
+- Both locations' values must be enterable by the administrator creating the shared product record; do not require the other administrator to sign in to complete creation.
+- The values may be entered when known. If a quantity is not yet known, preserve an explicit unknown/not-counted state; do not silently convert it to zero.
+- The combined shop totals may be calculated and displayed, but they must not replace or hide the two location-specific breakdowns.
+- In-transit quantities must not count as physical or available-to-sell stock. Receiving goods later moves the actually received quantity into physical stock at the same destination; partial receiving remains supported.
+- This is a required part of the product/inventory workflow, not a later optional enhancement. Before coding, inspect the existing schema, APIs and movement history and preserve IDs/history; do not introduce destructive delete-and-recreate behaviour.
+
+### Product facts editor
+- Do not create default fact rows automatically (including “Матеріал” and “Розмір / габарити”).
+- The facts area starts empty. The administrator adds a row only by tapping “Додати характеристику”, then enters its label and value.
+- Keep “Опис” as its own separate field and retain one-tap copy for each saved description/fact.
+
+### App header and shared visual foundation
+- Centre the “Admin” brand/title in the application header.
+- Refine its typography and treatment with a considered font, weight, spacing and alignment. The result should be restrained and polished, not oversized or decorative.
+- These changes must be designed as part of one shared visual system for the entire application. Existing sections (including Orders and other already-present pages) must not remain on an older visual treatment while Products is styled separately.
+- Before further isolated page-level changes, audit the current app shell and all existing sections, define shared tokens/components (backgrounds, surfaces, text contrast, typography, controls, cards, spacing, navigation and responsive behaviour), then align the existing pages to that foundation in a coherent batch.
+
+### Review and release gate
+- The user has not created product records in Preview yet; do not ask them to create test products until the interaction corrections and agreed design are implemented.
+- Do not deploy after each clarification. First reconcile these points with the existing catalogue, inventory and app-wide requirements; present one coherent plan for review. Implement only after approval, then deploy to Preview for a focused check. Production and MadStore remain out of scope.
