@@ -140,7 +140,14 @@ export default function ProductsWorkspace() {
       <div className="detail-body"><div className="detail-title"><div><h2>{selected.name}</h2></div><button className="quiet" onClick={beginEdit}>Редагувати</button></div>
         {selected.description&&<div className="copy-field"><div><span>Опис</span><p className="description">{selected.description}</p></div><button type="button" className="copy-button" onClick={()=>copyText(selected.description)}>Копіювати</button></div>}
         {selected.facts.length>0&&<div className="facts">{selected.facts.map((f,i)=><div className="fact-copy-row" key={i}><div><span>{f.label||f.category}</span><strong>{f.value}</strong></div><button type="button" className="copy-button" onClick={()=>copyText(f.value||"")}>Копіювати</button></div>)}</div>}
-        {selected.colors.length>1&&<div className="variant-section"><h3>Колір</h3><div className="color-swatches">{selected.colors.map(c=><button type="button" key={c.id} title={c.name} aria-label={c.name} className={chosenColor(selected)?.id===c.id?"color-swatch active":"color-swatch"} style={{background:colorHex(c.name)}} onClick={()=>{setSelectedColors(o=>({...o,[selected.id]:c.id}));setSelectedSizes(o=>({...o,[selected.id]:c.sizes[0]?.id||""}));}} /></div><p className="field-hint">{chosenColor(selected)?.name}</p></div>}
+        {selected.colors.length>1&&<div className="variant-section"><h3>Колір</h3><div className="color-swatches">{selected.colors.map(c=>(
+          <button type="button" key={c.id} title={c.name} aria-label={c.name}
+            className={chosenColor(selected)?.id===c.id?"color-swatch active":"color-swatch"}
+            style={{background:colorHex(c.name)}}
+            onClick={()=>{setSelectedColors(o=>({...o,[selected.id]:c.id}));setSelectedSizes(o=>({...o,[selected.id]:c.sizes[0]?.id||""}));}}>
+            <span className="sr-only">{c.name}</span>
+          </button>
+        ))}</div><p className="field-hint">{chosenColor(selected)?.name}</p></div>}
         {((chosenColor(selected)?.sizes.length||0)>0||(!selected.colors.length&&selected.sizes.length>0))&&<div className="variant-section"><h3>Розмір</h3><div className="chips">{(chosenColor(selected)?.sizes.length?chosenColor(selected)!.sizes:selected.sizes).map(s=><button key={s.id} className={(chosenSize(selected)?.id===s.id?"chip active":"chip")} onClick={()=>setSelectedSizes(o=>({...o,[selected.id]:s.id}))}>{s.name}</button>)}</div></div>}
         <div className="stock-card"><h3>Наявність</h3><div className="stock-number"><span>Фізично є</span><strong>{chosenStock(selected)} шт.</strong></div>
           <div className="stock-number incoming"><span>Очікується</span><strong>{(chosenColor(selected)?.sizes.length?chosenSize(selected)?.expected:chosenColor(selected)?.expected)??(selected.sizes.length?chosenSize(selected)?.expected:selected.expected)??0} шт.</strong></div>
