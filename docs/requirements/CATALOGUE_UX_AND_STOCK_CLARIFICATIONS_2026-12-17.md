@@ -278,3 +278,54 @@ The active Preview Supabase project is pycwcdtvuqvtgekponkq (the branch-scoped P
 **Изменение:** обе страницы используют одинаковые семантические зоны app-brand, app-nav, top-signout; адаптивные правила заданы единым заключительным блоком с явным приоритетом. Подпись «Панель адміністрування» удалена из JSX. Заголовки самих страниц («Товари», «Замовлення») остаются в контентной области, отдельно от шапки.
 
 **Проверка:** требуется сборка Preview и визуальная проверка на телефоне и планшете. Production не затрагивать.
+
+
+## User clarification — separate pastel brand header, add-on-demand variants, and account-owned inventory actions (17 December 2026)
+
+This section records the latest user direction and takes precedence over earlier conflicting presentation details.
+
+### Fayniy Admin brand header
+
+- Keep the existing page colour palette; the user is generally happy with the current colours.
+- Move the **Fayniy Admin** brand into its own distinct header band at the very top of the workspace.
+- The header band should span the full available page/workspace width on phone, tablet and desktop; it must not be squeezed into the same row as page navigation/content.
+- Use a soft pastel pink surface that harmonises with the existing application palette.
+- Give the band generously rounded corners and a soft, restrained shadow. The overall treatment should feel smooth, gentle and polished, not sharp, flat or heavily decorative.
+- Keep the brand text simply **Fayniy Admin** for now. Do not add a subtitle or the removed “Панель адміністрування” text.
+- Navigation and account actions must remain clearly separated from the brand band and retain a coherent responsive layout.
+- This is an app-wide shell/header requirement, not a Products-only decoration. Review Products and Orders together and use one shared implementation/design rule.
+
+### Add colour and size only when requested
+
+- The product editor must not open with an empty colour selector or empty size selector already displayed.
+- Initially offer clear add actions: **“Додати колір”** and **“Додати розмір”**.
+- When the administrator taps **“Додати колір”**, create a colour group. Only then show the compact in-app square-tile colour palette for that group. The selected colour is displayed as a circular swatch where appropriate.
+- Each created colour group owns its own sizes. The administrator can add sizes inside that colour group; do not detach those sizes or flatten colour/size combinations.
+- When the administrator taps **“Додати розмір”** without creating colour groups, create a size-only product structure: show the size controls/list directly, without forcing the administrator to create or choose a colour first.
+- Do not show a pre-created colour group, blank palette, or empty size row before the corresponding add action.
+- The editor must support repeated additions: multiple colours, and multiple sizes in the relevant size-only product or individual colour group.
+- Keep the interaction compact and intuitive. The user specifically objected to the current undersized/poor selector and to colour options that do not visibly show their colour names. The revised palette must make the selected colour and its name understandable; do not leave colour choices as unexplained blank-looking tiles.
+- Do not add a “colourless”/“без кольору” pseudo-colour as a normal palette option. A size-only product is represented by not creating colour groups, not by selecting a fake colour.
+- Preserve existing product → colour group → sizes data relationships and IDs when implementing. Reconcile the new add-on-demand UX with existing saved products rather than destructively rebuilding variants.
+
+### Two administrator accounts and ownership-scoped actions
+
+- The application is one shared shop/admin system with one shared product catalogue and shared information where appropriate, but it will have **two separate administrator accounts**.
+- Each account has an identity and a defined set of permissions. Some functions/data/actions are common to both accounts; other actions are restricted to the account that owns or is responsible for the relevant resource/location.
+- Do not treat the two accounts as merely two labels in the stock form. Account identity and permissions must be represented in the application/backend access model.
+- The two stock locations are associated with the two administrator accounts. The product's shared card can show both locations and their combined totals, but the ownership of each location's stock remains explicit.
+- The initial product setup may allow the creating administrator to enter both administrators' known opening quantities (as already specified above). This is an explicit exception for shared setup/data entry; it does not mean that all subsequent location-specific actions are unrestricted.
+- A location-specific receipt action — confirming that goods have actually arrived and moving quantity from “in transit” to “physical” — must be performed by the administrator account that owns/manages that destination location. For example, the account associated with location 1 confirms receipts for location 1; the account associated with location 2 confirms receipts for location 2.
+- The backend must enforce ownership/permission checks; hiding a button in the UI alone is not sufficient.
+- Shared actions and account-restricted actions must be deliberately classified. Do not invent the full permission matrix yet; document and design it before implementation, with the receipt ownership rule above treated as confirmed.
+- Order fulfilment and stock deduction must eventually identify the responsible stock location/account. Do not silently deduct from administrator 1, administrator 2, or use FIFO. The order workflow must provide a clear assignment/selection rule before location-specific stock deduction is implemented.
+- Keep the required four quantities for every relevant product/variant: physical at account/location 1, physical at account/location 2, in transit to account/location 1, in transit to account/location 2. Combined totals are calculated, never separately entered. Receiving transfers the actually received amount from that same account/location's in-transit balance to its physical balance; partial receipt is supported.
+- Preserve auditability: location-specific receipt and stock changes should record which administrator account performed the action, when, for which product/variant/location, and the quantity change.
+
+### Implementation/review gate
+
+- These are confirmed requirements to incorporate into the consolidated product, inventory, authentication and permissions design.
+- Do not implement this as four cosmetic fields or a frontend-only permissions check. First inspect and design the database model, APIs/RPCs, authentication identity mapping, inventory movement history, receipt workflow and order stock allocation together.
+- Keep the existing shared catalogue and preserve product/variant IDs and movement history.
+- Record shared actions versus account-owned actions separately in the future permission matrix. The receipt ownership rule is already confirmed; other restrictions need deliberate review rather than assumptions.
+- Do not deploy a documentation-only change as if these UI/workflow features were implemented. Code and Preview deployment remain subject to the consolidated design/review gate already recorded above.
