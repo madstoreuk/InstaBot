@@ -349,3 +349,15 @@ The following are separate workstreams and must not be described as one dependen
 3. **Inventory and two-account permissions:** four per-location quantities, receipt ownership, shared versus account-restricted actions and backend permission enforcement. This is a data/workflow/security design.
 
 They may be reviewed and implemented in a coordinated project release if useful, but one is not a prerequisite for another. Keep requirements, implementation tasks and acceptance checks distinct for each workstream.
+
+
+## Final clarification — the two initial variant actions define the product structure (17 December 2026)
+
+- When a new product has no variants yet, show exactly two initial actions: **“Додати колір”** and **“Додати розмір”**. Do not show an empty colour selector, empty size selector, pre-created colour group, or pre-created size row.
+- These are two alternative ways to start defining the product's variants:
+  - **“Додати колір”** starts the colour-variant structure. It creates the first colour group and makes it possible to add further colour groups. From this point, any sizes belong inside their respective colour groups. Each colour can have its own size list; sizes are not a separate product-level list in this mode.
+  - **“Додати розмір”** starts the size-only structure for a product with no colour variants. Sizes are added directly at product level.
+- The choice of structure must remain clear and consistent. Do not mix product-level size-only entries with colour-group sizes in the same variant structure.
+- In colour mode, show the add-size action within each colour group, not as a detached product-level size list. In size-only mode, show the add-size action at product level.
+- The first tap on “Додати колір” does not mean that the administrator must immediately create two colours; it starts a colour-variant structure that supports one or multiple colour groups. The administrator can add another colour when needed.
+- This clarification supersedes any ambiguous wording that suggested a free-standing “Додати розмір” action should remain available alongside already-created colour groups.
