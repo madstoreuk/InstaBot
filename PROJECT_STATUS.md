@@ -1,13 +1,46 @@
 # InstaBot — Current Project Status
 
+**Authoritative process update:** 17 December 2026
+
 **Last reviewed:** 15 December 2026, 17:20 UTC  
 **Repository:** `madstoreuk/InstaBot`  
 **Active branch:** `feature/admin-foundation`  
 **Current branch HEAD before this documentation update:** `82b1dea749e1697e79832d328a0ad19ac1e8a495`
 
+
+## Current project stage — 17 December 2026 (authoritative)
+
+**The active stage is project-structure alignment followed by visual-first design.** This update supersedes older dated instructions later in this file that direct immediate implementation of Active Orders, product backend work or other server-side features.
+
+The user clarified that development must be organised into understandable stages:
+1. Establish the overall product purpose, boundaries, main sections and high-level requirements.
+2. Understand the important workflows and relationships between sections.
+3. Design the actual screens and visual language for the current feature slice.
+4. Build an interactive visual prototype using sample data/client-side interactions, without introducing new backend dependencies.
+5. Review and agree the visual result with the user.
+6. Only then connect real data, database operations, server-side rules, calculations and integrations for that slice.
+7. Test the complete connected workflow.
+
+The detailed process is in `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`. The confirmed decision is in `docs/DECISIONS_AND_OPEN_QUESTIONS.md`.
+
+### Immediate next work
+
+- Reconcile the project-wide structure and confirmed requirements into a concise map. Do not expand every future feature into a detailed specification.
+- Identify the main cross-section relationships that affect the design.
+- Then begin the visual foundation with the catalogue/product area.
+- The user will provide visual preferences and corrections gradually. Do not invent a final colour palette or impose a full UI design without that input.
+- Keep visual prototypes independent from new APIs, database writes and server-side business logic until the relevant screen is accepted.
+
+### Existing implementation and safety
+
+The repository already contains application code, API routes, Supabase structures and previous implementation work. This process change does not mean the project is blank or that existing backend work should be deleted. Before making implementation changes, re-inspect the current branch and establish the actual current code/database state. Earlier dated audits and implementation reports are historical snapshots, not proof of current runtime behaviour.
+
+No application code, database schema/data, environment variables, external integrations, Preview deployment or Production resources were changed as part of this process/documentation update. Production and MadStore remain out of scope. Do not trigger a deployment for documentation-only changes.
+
 ## Read this first when resuming
 
 1. `MASTER_PROJECT_PROMPT.md`
+2. `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`
 2. This file
 3. `docs/PROJECT_ARCHITECTURE.md`
 4. `docs/DECISIONS_AND_OPEN_QUESTIONS.md`
