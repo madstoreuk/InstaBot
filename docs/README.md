@@ -10,10 +10,11 @@ Read current state before implementation. Dated superseding sections take preced
 
 0. [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md) — agreed development sequence and visual-first feature cycle.
 0. [Project Scope and Module Map](PROJECT_SCOPE_AND_MODULE_MAP.md) — overall product scope, modules, dependencies and development order.
+0. [Visual Foundation Audit — 17 December 2026](VISUAL_FOUNDATION_AUDIT_2026-12-17.md) — actual catalogue UI source, styling, API dependencies and design gaps.
 
 1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — collaboration rules and hard boundaries.
-3. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
-4. [Project Architecture](PROJECT_ARCHITECTURE.md) — system structure and boundaries.
+2. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
+3. [Project Architecture](PROJECT_ARCHITECTURE.md) — system structure and boundaries.
 5. [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed decisions and unresolved implementation details.
 6. [Section requirements](requirements/README.md) — detailed acceptance requirements.
 7. [Ideas](ideas/README.md) — unapproved proposals and later-phase concepts.
