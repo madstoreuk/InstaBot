@@ -1,6 +1,6 @@
 # InstaBot — current project architecture
 
-**Last updated:** 8 December 2026  
+**Last updated:** 17 December 2026  
 **Status:** current high-level direction. This document supersedes older Telegram-first and customer-facing-bot architecture.
 
 ## 1. Foundation
@@ -430,3 +430,22 @@ This architecture is the current product increment, not a claim that the full In
 
 - The atomic inventory movement function also checks is_active on colour and size targets and considers only active child variants when deciding whether a colour-level or product-level stock target is valid. This keeps soft-deactivated variant history from blocking current stock operations.
 - Migration: supabase/migrations/20261216210703_respect_inactive_variants_in_stock_movements.sql.
+
+
+## 8. Development sequence — authoritative update, 17 December 2026
+
+The project uses a planned, incremental workflow described in [Development Process and Project Phases](DEVELOPMENT_PROCESS_AND_PHASES.md).
+
+The high-level system structure and major cross-section relationships must be understood before detailed screen work. However, the entire product does not need a frozen, exhaustive specification before implementation.
+
+For each feature slice:
+1. Clarify the administrator's task and the information/actions required.
+2. Design the screen and its visual states.
+3. Build and review an interactive visual prototype, independent of new backend/API/database dependencies.
+4. After visual acceptance, define the data contract, validation, permissions and business rules.
+5. Connect the screen to real data and implement server-side behaviour.
+6. Test the complete workflow, including effects on related records.
+
+This means visual design precedes new functional/backend connection for that slice. It does not mean the existing backend is deleted, ignored or automatically replaced. Existing code and database structures must be inspected before changes and preserved unless a deliberate, reviewed migration or replacement is approved.
+
+The immediate visual foundation begins with the catalogue/product area. Other sections (orders, finance, delivery, integrations and settings) remain on the overall project map, but are not automatically authorised for implementation just because they are documented.
