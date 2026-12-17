@@ -240,3 +240,26 @@ This section is the latest clarification and takes precedence over any earlier c
 - The centred, refined “Admin” header and shared visual foundation apply to the entire app, not only the product editor. Existing Orders and other sections must be brought into the same shared design system.
 - The user has asked to deploy the coherent set of changes for Preview review. This does **not** authorise a docs-only deployment presented as a completed UI update.
 - Before a Preview deployment, implement the agreed UI and workflow changes in the existing application, verify the relevant APIs/data model and preserve existing data/history, then build and deploy to Preview only. Production and MadStore must remain untouched.
+
+## Latest correction — supplier link button wording
+
+- The section label remains **“Посилання на товар”**.
+- The add button must say exactly **“Додати посилання”** — not “Додати посилання на товар”.
+- Start with no URL input. After adding one link, keep the add action available below so more links can be added.
+- Do not add source/platform selectors, source restrictions, explanatory paragraphs, seller labels, or other extra UI around these links. A link is simply a URL; do not invent additional requirements.
+
+## Implementation progress — first UI slice
+
+The following code changes have been committed to the existing Preview branch:
+- Removed automatic focus from the product-name field when opening the editor.
+- Removed automatically-created Material and Size fact rows; the facts section starts empty.
+- Replaced native text colour selects with a compact in-app square-tile palette; circular swatches remain the display treatment in product details.
+- Changed supplier links to an initially empty repeatable list, with the exact add button text **“Додати посилання”**. Multiple URLs are stored in the existing legacy supplier_url text field as newline-separated values for backward compatibility; the API validates each URL separately.
+- Updated the existing Orders page branding and dark visual treatment to align it with Products.
+
+### Still not implemented in this slice
+- Four required per-administrator inventory quantities and their persistent storage.
+- Location-specific stock display and receiving/movement handling.
+- A complete shared component/token layer across every existing route.
+
+The active Preview Supabase project is pycwcdtvuqvtgekponkq (the branch-scoped Preview NEXT_PUBLIC_SUPABASE_URL points to this project). Its current schema has only aggregate stock columns on products, colours and sizes, plus aggregate in-transit quantities; no per-administrator inventory table exists. The project currently has zero product and movement rows. Before adding the per-location model, reconcile how order shipment stock deductions are assigned to one of the two administrator locations so that the location balances cannot drift from aggregate stock. Do not display four fields as if they are saved until the backend model and receiving/order movements support them.
