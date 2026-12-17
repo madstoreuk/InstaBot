@@ -832,3 +832,17 @@ This dated section is the current implementation direction and supersedes earlie
 - The save operation must calculate product availability using active variant stock as well as product-level stock.
 
 This is the active product stage. Continue adding and validating functionality against the working catalogue instead of extending the roadmap indefinitely.
+
+
+## Authoritative development-stage update — visual-first sequence (17 December 2026)
+
+This section supersedes older dated instructions that say to continue adding product functionality immediately. It does not cancel the existing product requirements; it changes the order in which new work is carried out.
+
+- The product/catalogue area remains the first visual feature slice.
+- First inspect the current catalogue and product editor as they actually exist in the branch. Then agree the visual language, screen hierarchy, product cards, product detail/edit surface and add-product experience with the user.
+- The current user-approved development process requires a reviewable visual prototype before adding new server-side logic, database operations, API dependencies or integrations for this slice.
+- Basic client-side interactions and clearly identified sample data may be used to demonstrate the interface. Do not present mock values as live shop records.
+- Preserve the existing catalogue backend, database schema, migrations and data. Do not reset, replace or extend them merely to create a visual prototype.
+- The visual design must account for the latest confirmed stock model: one shared catalogue, two physical stock locations, location-specific physical quantities, location-specific incoming quantities, active-order commitments and combined availability. Exact presentation and neutral location markers remain for visual review.
+- Keep the product selling price out of the catalogue. It is entered manually on each order line, according to the latest active product-stage clarification.
+- The next step is visual inspection and design, not further parser, AI, supplier import or backend implementation.
