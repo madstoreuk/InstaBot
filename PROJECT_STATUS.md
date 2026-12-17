@@ -21,12 +21,13 @@ The user clarified that development must be organised into understandable stages
 6. Only then connect real data, database operations, server-side rules, calculations and integrations for that slice.
 7. Test the complete connected workflow.
 
-The detailed process is in `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`. The confirmed decision is in `docs/DECISIONS_AND_OPEN_QUESTIONS.md`.
+The detailed process is in `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`. The project map is in `docs/PROJECT_SCOPE_AND_MODULE_MAP.md`. The confirmed process decision is in `docs/DECISIONS_AND_OPEN_QUESTIONS.md`. The current catalogue source audit is in `docs/VISUAL_FOUNDATION_AUDIT_2026-12-17.md`.
 
 ### Immediate next work
 
 - The project-wide module map and its main cross-section relationships are now recorded in `docs/PROJECT_SCOPE_AND_MODULE_MAP.md`.
-- Next, begin the visual foundation with the catalogue/product area, starting by inspecting the current UI source and reconciling the latest product requirements. Do not add backend dependencies during the visual design stage.
+- The current catalogue UI source has now been inspected and recorded in `docs/VISUAL_FOUNDATION_AUDIT_2026-12-17.md`.
+- The next step is to agree the catalogue's visual direction and screen hierarchy with the user, then make a backend-independent visual revision. Do not add backend dependencies during the visual design stage.
 - The user will provide visual preferences and corrections gradually. Do not invent a final colour palette or impose a full UI design without that input.
 - Keep visual prototypes independent from new APIs, database writes and server-side business logic until the relevant screen is accepted.
 
@@ -44,7 +45,8 @@ No application code, database schema/data, environment variables, external integ
 4. This file
 5. `docs/PROJECT_ARCHITECTURE.md`
 6. `docs/DECISIONS_AND_OPEN_QUESTIONS.md`
-7. Relevant section requirements and latest technical audit reports.
+7. `docs/VISUAL_FOUNDATION_AUDIT_2026-12-17.md`
+8. Relevant section requirements and latest technical audit reports.
 
 The 16 December full-project audit and later technical reports are historical snapshots of code, database and infrastructure. They are useful evidence, but they do not override the 17 December development-process decision or prove that untested runtime behaviour currently works.
 
