@@ -25,9 +25,8 @@ The detailed process is in `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`. The confirm
 
 ### Immediate next work
 
-- Reconcile the project-wide structure and confirmed requirements into a concise map. Do not expand every future feature into a detailed specification.
-- Identify the main cross-section relationships that affect the design.
-- Then begin the visual foundation with the catalogue/product area.
+- The project-wide module map and its main cross-section relationships are now recorded in `docs/PROJECT_SCOPE_AND_MODULE_MAP.md`.
+- Next, begin the visual foundation with the catalogue/product area, starting by inspecting the current UI source and reconciling the latest product requirements. Do not add backend dependencies during the visual design stage.
 - The user will provide visual preferences and corrections gradually. Do not invent a final colour palette or impose a full UI design without that input.
 - Keep visual prototypes independent from new APIs, database writes and server-side business logic until the relevant screen is accepted.
 
@@ -41,13 +40,11 @@ No application code, database schema/data, environment variables, external integ
 
 1. `MASTER_PROJECT_PROMPT.md`
 2. `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`
-2. This file
-3. `docs/PROJECT_ARCHITECTURE.md`
-4. `docs/DECISIONS_AND_OPEN_QUESTIONS.md`
-5. `docs/requirements/PRODUCTS_AND_VARIANTS.md`
-6. `docs/requirements/INVENTORY_AND_ORDERS.md`
-7. `docs/requirements/FINANCIAL_TRACKING.md`
-8. **`docs/CONTINUATION_REPORT_2026-12-15_ACTIVE_ORDERS_HANDOFF.md`** — exact audit findings and the next implementation task.
+3. `docs/PROJECT_SCOPE_AND_MODULE_MAP.md`
+4. This file
+5. `docs/PROJECT_ARCHITECTURE.md`
+6. `docs/DECISIONS_AND_OPEN_QUESTIONS.md`
+7. Relevant section requirements and latest technical audit reports.
 
 The 15 December continuation report is the immediate handoff and implementation checklist. If older documents disagree with its dated superseding sections, use the newer section.
 
