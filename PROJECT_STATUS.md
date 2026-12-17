@@ -1,5 +1,18 @@
 # InstaBot — Current Project Status
 
+## Latest authoritative continuation checkpoint — 17 December 2026
+
+The latest confirmed decisions are recorded in [docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md](docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md). This dated checkpoint supersedes conflicting older text in this long status file and historical technical reports.
+
+- **Multi-user architecture:** one shared workspace/catalogue with an arbitrary number of independent user accounts. All authorised users can view relevant stock balances; each user can mutate only their own assigned stock scope. No fixed two-user/two-column/third-user schema. User identity, workspace membership, stock owner and physical location remain distinct until their relationship is decided.
+- **Nova Poshta:** API waybill creation belongs in the same order-creation workflow; manual TTN entry remains available. Save the order independently of carrier API success. API waybill creation is explicit after recipient/parcel review; missing delivery data must not block saving an order intended for manual TTN entry. Waybill creation is not proof of physical dispatch.
+- **Order/product rules:** preserve the canonical manual-first order workflow, future Instagram intake into the same model, active commitments separate from physical stock, manual per-order-line prices, hierarchical product variants, empty optional facts and the approved simple product-editor interactions.
+- **Development process:** visual-first sequence remains in force. Do not implement Nova Poshta or redesign orders before the order-card visual/data-flow stage is reviewed. Do not auto-deploy.
+- **Next task:** read the latest continuation report, then perform a fresh read-only audit of current docs, code, Preview DB/schema/RLS/RPCs, auth, workflows, integrations and Vercel Preview. The 16 December audit is a historical snapshot and must be re-verified. Produce a correction/cleanup plan before implementation.
+- **Hard boundaries:** madstoreuk/InstaBot, feature/admin-foundation only; no Production, MadStore, TinyFish, destructive DB reset, migration-history deletion or unapproved external account changes.
+
+This is a documentation/status update only. It does not mean these requirements are implemented or runtime-verified.
+
 **Latest implementation update:** 17 December 2026, 14:55 UTC
 
 - Updated the existing catalogue UI styling in `app/products-workspace.tsx` to create clearer contrast between the dark green header, muted page background, product cards, image areas, stock indicators and detail/editor panels.
