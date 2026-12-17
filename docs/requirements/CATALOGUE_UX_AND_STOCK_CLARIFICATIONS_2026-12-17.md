@@ -361,3 +361,17 @@ They may be reviewed and implemented in a coordinated project release if useful,
 - In colour mode, show the add-size action within each colour group, not as a detached product-level size list. In size-only mode, show the add-size action at product level.
 - The first tap on “Додати колір” does not mean that the administrator must immediately create two colours; it starts a colour-variant structure that supports one or multiple colour groups. The administrator can add another colour when needed.
 - This clarification supersedes any ambiguous wording that suggested a free-standing “Додати розмір” action should remain available alongside already-created colour groups.
+
+
+## Latest user correction — minimum two colours for colour-variant mode (17 December 2026)
+
+This correction supersedes every earlier statement in this document that permits a colour-variant product to contain only one colour group, including the previous clarification that the first colour may stand alone.
+
+- A product with no meaningful colour options has no colour group. It may optionally have product-level sizes (size-only mode).
+- A product with exactly one actual colour is also not a colour-variant product: do not create a colour group or show a colour selector/swatches. Treat it as an ordinary product; add sizes at product level only if needed.
+- Choosing “Додати колір” explicitly means the product has multiple colour options. The colour-variant structure must contain at least two colour groups.
+- The first colour action must guide the administrator through a multi-colour setup, not leave a valid one-colour structure. The administrator must add and assign a second palette colour before the product can be saved in colour-variant mode.
+- If a colour group is removed and only one remains, the product cannot remain in colour-variant mode with one group. Require adding another colour or removing the colour-variant structure and returning to an ordinary product, preserving applicable product-level sizes safely.
+- In colour-variant mode, sizes belong only inside their respective colour groups. In ordinary/size-only mode, sizes belong at product level. Never mix these structures.
+- The two starting actions remain “Додати колір” and “Додати розмір”; the latter creates size-only mode. Do not show blank selectors or rows before an action is chosen.
+- Keep this variant rule independent from the Fayniy Admin header and from two-location inventory/permissions.
