@@ -375,3 +375,15 @@ This correction supersedes every earlier statement in this document that permits
 - In colour-variant mode, sizes belong only inside their respective colour groups. In ordinary/size-only mode, sizes belong at product level. Never mix these structures.
 - The two starting actions remain “Додати колір” and “Додати розмір”; the latter creates size-only mode. Do not show blank selectors or rows before an action is chosen.
 - Keep this variant rule independent from the Fayniy Admin header and from two-location inventory/permissions.
+
+
+## User correction — preserve the beige workspace and isolate the Fayniy Admin header (17 December 2026)
+
+- The existing beige/cream visual theme of the workspace is to remain unchanged.
+- The only requested colour addition is a separate, wide, full-width **Fayniy Admin** header band at the top of the workspace.
+- The header band should use a soft pastel pink that harmonises with the existing beige surfaces, rounded corners and a subtle shadow.
+- The header contains only the text **Fayniy Admin**. No subtitle, explanatory label or “Панель адміністрування”.
+- Do not apply a green/dark-green re-theme to the catalogue, order cards, product editor, navigation or other work areas.
+- This header is shared across the existing admin sections; implement it as one shared visual component/style source rather than independently duplicating page-specific header rules.
+- Before adding new visual rules, remove or consolidate obsolete and duplicate CSS declarations that compete for the same selectors. Do not stack another override block or rely on repeated `!important` declarations to hide earlier rules.
+- Preserve the existing beige surfaces, card boundaries, typography and contrast hierarchy except where a separate, explicitly approved adjustment is made.
