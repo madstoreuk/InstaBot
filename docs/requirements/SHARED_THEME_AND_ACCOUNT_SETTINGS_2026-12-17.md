@@ -1,88 +1,104 @@
-# Shared visual theme and user/account settings — 17 December 2026
+# Shared visual theme and multi-user account model — 17 December 2026
 
-**Status:** Confirmed direction and future design requirements. This document does not authorise changes to authentication, database or deployment by itself.
+**Status:** Confirmed product direction and future design requirements. This document does not itself authorise authentication, database or deployment changes.
 
 ## 1. One shared visual language
 
-The same visual system applies to the entire application, including:
-- email/password login and account-related screens;
-- every admin section and shared navigation;
-- dialogs, forms, buttons, inputs, menus and notifications;
-- empty, loading, error, success, focus and disabled states.
+The same visual system applies throughout the application: login, account/settings screens, every admin section, navigation, dialogs, forms, controls and all interface states. The login screen must not retain a separate blue/navy visual identity.
 
-The login screen must not retain a separate blue/navy visual identity.
-
-### Agreed visual direction
+Agreed direction:
 - Main working surfaces: calm beige/cream.
 - Shared brand header: separate full-width soft pastel-pink band, rounded corners and subtle shadow.
-- Header text exactly: “Fayniy Admin”, without a subtitle.
+- Header text exactly “Fayniy Admin”, without a subtitle.
 - Pink belongs to the distinct header band; do not turn every page/card pink.
 - Avoid unrelated blue/navy accents.
 
-### Implementation rules
-- Establish one central set of reusable theme tokens and shared components.
-- Use the same tokens for all routes and states.
-- Keep contrast and visual separation clear.
-- Consolidate the styling into one coherent source of truth. Do not append override blocks over old rules.
-- Remove obsolete/conflicting declarations after checking their use and dependencies.
-- Audit every screen, not only Products and Orders.
+Implementation rules:
+- One central set of theme tokens and shared components.
+- Consistent tokens across all routes and states, with readable contrast.
+- Consolidate styles; do not append override blocks over old rules.
+- Remove obsolete/conflicting declarations after checking dependencies.
+- Audit all screens, not only Products and Orders.
 
-## 2. User accounts: same product, same capabilities, different connections and access
+## 2. Multi-user model: one shared system, independent user accounts
 
-This is a multi-user design requirement, not a design for exactly two fixed administrator accounts.
+This is a general multi-user architecture. The system must not be designed around exactly two administrators, a fixed number of accounts, or a hard-coded list of users. An arbitrary number of people must be able to have their own accounts in the same application/workspace.
 
-The system must support a third or later user registering without changing the product's basic functionality or requiring a special hard-coded account setup. Each user should receive the same application structure and the same general feature set, subject to permissions and available integrations.
+The analogy is ordinary independent user accounts in a shared platform: each person has their own identity and account boundary, while selected information and functions are shared according to the product's rules. This is an architectural analogy only, not a literal copy of a social network.
 
-### Shared resources
-Some integrations and data belong to the shared shop/workspace and are available to authorised users. Example: the Fayniy Svit Instagram connection is a shared connection, not a separate Instagram connection that every administrator must configure.
+### 2.1 User account and shared workspace are different things
 
-### Personal connections
-Other integrations belong to an individual user and must be isolated from other users. Example: one user may connect their own OLX account using their own API credentials in their account settings. Other users must not see, use or retrieve those credentials or that connection. A third user can connect a separate OLX account and receive the same OLX feature through their own connection.
+- The shared workspace/shop is the common business environment: common catalogue, shared integrations and other explicitly shared business data.
+- Each person has an independent user account and identity.
+- Each user receives the same application structure and general functionality; access to particular actions/data depends on the defined permissions.
+- Adding a new user must automatically create/allocate that user's own account-scoped records and default state. It must not require a developer to create a new hard-coded account or manually add columns/tables for “admin 3”.
+- The system must support N users, not only the currently known two.
 
-The examples illustrate the intended distinction; the complete list of shared and personal integrations is not yet final.
+### 2.2 Inventory: shared visibility, individual ownership and editing
 
-### Required model
-- A user identity is not the same thing as a shop/workspace identity.
-- Shared shop resources and personal user connections must be represented separately.
-- Each integration must have an explicit ownership/scope: shared workspace or individual user.
-- Credentials/tokens must be stored securely and never exposed to other users or sent to the client unnecessarily.
-- Server-side authorization must enforce ownership and access. Hiding a button in the UI is not security.
-- A user's personal connection must not overwrite or replace the shared connection.
-- The same feature should resolve the correct connection based on its declared scope and access rules.
-- The design must allow more users without adding account-specific hard-coded branches.
-- Account settings should explain simply which services are shared and which are connected personally.
+The catalogue is shared, but inventory balances are scoped to the individual account/location/stock owner.
 
-### Other access boundaries
-Some shop data/actions may be shared, while some are restricted by role, ownership or physical stock location. Existing two-location stock and receipt restrictions remain a separate domain rule and must be reconciled with the general user/workspace model. Do not assume every user maps permanently to one of two accounts or that every integration follows the stock-location rule.
+- Every authorised user can see the relevant inventory balances for all users/stock locations in the shared catalogue.
+- Each user can edit, receive, correct or otherwise change only the stock balance assigned to their own account/location, subject to the final permission rules.
+- A user must not be able to change another user's stock, even if they can see it.
+- When a new user/account is added, its own inventory scope/balance becomes available automatically in product cards and inventory views. It should appear as a new account/location balance without redesigning the product or manually adding a special “third administrator” field.
+- Existing balances belonging to other users remain visible and unchanged. The new user does not inherit ownership or editing rights over them.
+- The UI should clearly distinguish whose balance is shown and which balance the current user is allowed to edit.
+- Empty/new-user balances need an explicit, consistent initial state; never silently copy another user's stock or merge balances.
+- The exact initial quantity/default-zero and any opening-balance entry flow must be specified during the audit/design stage.
 
-### Not decided yet
-- Exact roles and permission matrix.
-- Who can invite, approve, suspend or remove users.
-- Whether users can manage shared integrations or only workspace owners can.
-- Which integrations are shared versus personal, beyond the confirmed examples above.
-- Credential rotation, reconnect, disconnect and recovery flows.
-- Whether users can belong to more than one workspace/shop.
-- Exact account/settings screen layout and wording.
+This supersedes the old assumption that the inventory system is permanently limited to exactly two administrator/location columns or two fixed accounts. Preserve historical movements and existing balances when migrating to a scalable model.
 
-Do not build a complex enterprise administration panel. First map the scopes and propose a small, understandable settings experience.
+### 2.3 Shared data versus account-private data
+
+Examples of intended boundaries:
+- Shared: one Fayniy Svit Instagram connection and the shop catalogue, available to authorised users.
+- User-scoped: that user's identity, credentials, personal settings and own stock balance/editing rights.
+- Other business data may be visible across accounts but editable only by its owner. The visibility and edit rules must be explicitly defined per data type.
+
+The OLX example is only an illustration of a personal integration scope. **It is not a confirmed requirement to add a third OLX account, nor does the user assert that a third administrator or third OLX connection currently exists.** Do not treat that example as an actual planned integration or infer a number of OLX accounts.
+
+### 2.4 Authorization and data model requirements
+
+- Separate user identity, shared workspace identity, account-scoped records and stock ownership.
+- Model ownership/visibility/edit permissions explicitly and flexibly for N users.
+- Enforce all read/write boundaries on the server/database (including RLS and RPCs where applicable), not only by hiding frontend controls.
+- A user may have read access to another user's balance while lacking write access to it.
+- New account creation must provision its own scoped state through a consistent workflow.
+- Do not encode user 1/user 2/user 3 as fixed columns, hard-coded email checks or frontend branches.
+- Do not assume every account maps to a permanently fixed physical location. Determine whether account, stock owner and physical location are separate concepts during the audit.
+- Keep audit history: acting user, affected owner/scope, timestamp, item/variant, quantity and operation.
+- Existing two-account/two-location rules are legacy requirements to reconcile, not proof that the future model has only two slots.
+
+### 2.5 Not yet decided
+
+- Exact roles and who can invite, approve, suspend or remove users.
+- Whether users can belong to multiple workspaces.
+- Exact read visibility for every business-data type.
+- Who can manage shared integrations.
+- How new users receive opening stock (zero by default, entered by an authorised person, or another approved workflow).
+- Whether stock owner and physical location are the same entity.
+- Exact account/settings layout and wording.
+
+Do not invent these decisions or build a complex enterprise permissions console. First map the data scopes and propose a simple interface.
 
 ## 3. Authentication and security boundaries
 
-- Preserve the application's existing email/password authentication unless a separate decision changes it.
+- Preserve the application's existing email/password authentication unless separately agreed.
 - Do not confuse Vercel deployment protection with application authentication.
-- Do not reset passwords, create/remove accounts or alter Supabase Auth settings as part of this documentation task.
-- Enforce access to shared and personal integrations on the server/backend.
-- Keep secrets out of browser-visible code, logs and ordinary user-facing settings.
-- Design any future passkey/session/recovery work as a separate explicit security task.
+- Do not reset passwords, create/remove accounts or change Supabase Auth settings as part of documentation work.
+- Enforce account and stock ownership rules on the backend/database.
+- Keep credentials and tokens secret and out of client-visible code/logs.
+- Treat passkeys, session controls and recovery as a separate explicit security design task.
 
 ## 4. Work sequence
 
-1. Complete a full audit of project documentation, repository code, database schema/RPCs, authentication/authorization, integrations, deployment configuration and Preview behaviour.
-2. Produce a factual inventory of implemented, partially implemented, duplicated, conflicting, obsolete and missing functionality.
-3. Reconcile documentation: identify the authoritative requirement for each area, resolve contradictions, mark superseded requirements and remove stale instructions only after confirming they are no longer needed.
-4. Design the shared-workspace versus personal-user connection model, including server-side access boundaries.
-5. Consolidate the visual theme and apply it to login, settings and all admin sections.
-6. Prepare a dependency-aware cleanup/refactor plan. Remove obsolete code/styles/components rather than layering replacements over them.
+1. Full read-only audit of documentation, repository, database/RLS/RPCs, authentication/authorization, inventory ownership, workflows, integrations, Preview deployment and environment configuration.
+2. Produce a factual inventory of implemented, partial, broken, duplicated, conflicting, obsolete and missing functionality.
+3. Reconcile documentation: establish one authoritative requirement per subject, identify superseded decisions and remove stale docs only after dependency/reference checks.
+4. Design the scalable N-user/shared-workspace/account-scoped data model, including inventory visibility versus edit rights and new-account provisioning.
+5. Consolidate the visual theme across login, settings and every admin section.
+6. Prepare a dependency-aware cleanup/refactor plan; remove obsolete implementations rather than layering replacements over them.
 7. Implement and verify coherent batches in Preview only. Keep Production and MadStore untouched.
 
-A full audit and its report are the first planned work phase. Do not start broad destructive cleanup before the inventory, dependency checks and data-preservation plan are complete.
+The audit and its report are the first planned work phase. No broad destructive cleanup before the inventory, dependency checks and data-preservation plan.
