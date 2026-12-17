@@ -12,7 +12,7 @@ Read current state before implementation. Dated superseding sections take preced
 0. [Project Scope and Module Map](PROJECT_SCOPE_AND_MODULE_MAP.md) — overall product scope, modules, dependencies and development order.
 
 1. [Master Project Prompt](../MASTER_PROJECT_PROMPT.md) — collaboration rules and hard boundaries.
-2. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
+3. [Project Status](../PROJECT_STATUS.md) — current implementation state and exact next task.
 4. [Project Architecture](PROJECT_ARCHITECTURE.md) — system structure and boundaries.
 5. [Decisions and Open Questions](DECISIONS_AND_OPEN_QUESTIONS.md) — confirmed decisions and unresolved implementation details.
 6. [Section requirements](requirements/README.md) — detailed acceptance requirements.
