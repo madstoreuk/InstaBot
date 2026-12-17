@@ -128,7 +128,7 @@ export default function ProductsWorkspace() {
   };
 
   return <main className="workspace">
-    <header className="top"><div className="top-left"><div className="brand">Fayniy Admin</div><span className="subtitle">Панель адміністрування</span></div><nav className="top-nav" aria-label="Основна навігація"><a className="top-nav-link active" href="/">Товари</a><a className="top-nav-link" href="/orders">Замовлення</a><div className="top-signout"><SignOutButton/></div></nav></header>
+    <header className="top app-header"><div className="top-left app-brand"><div className="brand">Fayniy Admin</div></div><nav className="top-nav app-nav" aria-label="Основна навігація"><a className="top-nav-link active" href="/">Товари</a><a className="top-nav-link" href="/orders">Замовлення</a><div className="top-signout"><SignOutButton/></div></nav></header>
     <div className="page-head"><div><h1>Товари</h1><p>Каталог і залишки магазину</p></div></div>
     {notice&&<p className="notice">{notice}</p>}{error&&<p className="error">{error}</p>}
     {loading?<p className="muted">Завантаження…</p>:<div className="grid">{products.map(p=><button className="tile" key={p.id} onClick={()=>{setSelected(p);setSelectedColors(old=>({...old,[p.id]:old[p.id]||p.colors[0]?.id||""}));setSelectedSizes(old=>({...old,[p.id]:old[p.id]||p.colors[0]?.sizes[0]?.id||p.sizes[0]?.id||""}));}}>
@@ -363,3 +363,23 @@ export default function ProductsWorkspace() {
     `}</style>
   </main>;
 }
+
+      /* Shared responsive header — phone, tablet and desktop */
+      .app-header{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;min-height:76px!important;height:auto!important;padding:12px 28px!important;background:#263b30!important;border-bottom:1px solid #1d3026!important;gap:24px!important}
+      .app-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:40%!important;white-space:nowrap!important}
+      .app-brand .brand{font-family:Georgia,'Times New Roman',serif!important;font-size:20px!important;font-weight:700!important;letter-spacing:.02em!important;color:#fff!important;line-height:1.2!important}
+      .app-nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;width:100%!important;min-width:0!important}
+      .app-nav .top-nav-link{color:#e5eee6!important;padding:10px 14px!important;border-radius:10px!important;white-space:nowrap!important;font-size:13px!important}
+      .app-nav .top-nav-link:hover,.app-nav .top-nav-link.active{background:#3b5545!important;color:#fff!important}
+      .app-nav .top-signout{margin-left:10px!important;padding-left:16px!important;border-left:1px solid #526558!important;white-space:nowrap!important;flex:0 0 auto!important}
+      .app-nav .top-signout button{color:#f2f5f1!important;background:transparent!important;border:0!important}
+      @media(min-width:761px) and (max-width:1100px){.app-header{padding:12px 20px!important;gap:14px!important}.app-brand .brand{font-size:19px!important}.app-nav{gap:4px!important}.app-nav .top-nav-link{padding:9px 10px!important;font-size:12px!important}.app-nav .top-signout{margin-left:5px!important;padding-left:10px!important}}
+      @media(max-width:760px){
+        .app-header{min-height:0!important;padding:14px 12px 10px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:12px!important}
+        .app-brand{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:none!important;justify-content:center!important}
+        .app-brand .brand{font-size:20px!important}
+        .app-nav{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;overflow:visible!important}
+        .app-nav .top-nav-link{padding:9px 13px!important;font-size:12px!important}
+        .app-nav .top-signout{margin-left:auto!important;padding-left:12px!important}
+        .app-nav .top-signout button{font-size:12px!important}
+      }
