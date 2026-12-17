@@ -307,3 +307,14 @@ This clarification supersedes older wording in this document wherever it conflic
 - Both intake modes must use the same products/variants, order records, stock commitments, status lifecycle and financial rules. Do not create separate order databases or parallel workflows.
 
 The historical discussion log may retain older chatbot wording as history, but it must not be treated as current product direction.
+
+
+## Authoritative development-process update — 17 December 2026
+
+The project now follows the visual-first, incremental process in `docs/DEVELOPMENT_PROCESS_AND_PHASES.md`.
+
+- Manual order entry remains the first order-intake mode; future Instagram intake must use the same canonical order model.
+- The order module remains a later feature slice after the catalogue/inventory visual foundation.
+- Before implementing order-card screens or changing order APIs/database behaviour, first reconcile the existing confirmed order-card requirements and design the visual order list/card with the user.
+- The order card must eventually accommodate delivery/waybill information within the order workflow. Nova Poshta API creation and manual TTN entry are both intended; neither is authorised for implementation during the current catalogue visual stage.
+- Existing order, inventory, finance and delivery requirements remain recorded. This sequencing update does not resolve open business rules or authorise new server-side implementation.
