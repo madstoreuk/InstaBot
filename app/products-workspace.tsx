@@ -21,6 +21,7 @@ const COLOR_PALETTE = [
 ];
 const colorHex = (name: string) => COLOR_PALETTE.find(x => x.name === name)?.hex || "#D8C2A2";
 const linkPlatform = (value: string) => { try { const host = new URL(value).hostname.toLowerCase().replace(/^www\./, ""); if (host === "aliexpress.com" || host.endsWith(".aliexpress.com")) return "AliExpress"; if (host === "temu.com" || host.endsWith(".temu.com")) return "Temu"; } catch {} return ""; };
+const linkPlatforms = (value: string) => Array.from(new Set(value.split(/\r?\n/).map(linkPlatform).filter(Boolean)));
 
 
 export default function ProductsWorkspace() {
