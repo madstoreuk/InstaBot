@@ -68,3 +68,21 @@ This clarification replaces any earlier suggestion to show a long next-step inst
 - Adding the waybill number is not dispatch confirmation. The order remains **«Очікує відправлення»** until physical handover to the carrier is separately confirmed.
 - Keep the interface concise: short labels, small contextual hints/tooltips where genuinely useful, and no large blocks of hidden explanatory text. The user likes helpful, unobtrusive hints, but they must not clutter the card.
 - This is a future order-card requirement; current development remains focused on products.
+
+
+## User correction — order lifecycle, payment and delivery are separate dimensions (18 December 2026)
+
+Important correction: **«Очікує відправлення» is not the permanent or universal status of an order.** It describes only the relevant delivery/dispatch stage. The order has a broader lifecycle with other stages and outcomes, which must be designed and documented separately.
+
+Do not compress every aspect of an order into one status field or one linear list. Keep these concepts distinct in the order card:
+
+1. **Order processing / lifecycle:** the general stage of the order as it moves through work. It must include more than shipping and delivery; exact stages and Ukrainian labels are not yet fully agreed.
+2. **Payment state:** separate from the order lifecycle and shipment. The card must distinguish whether the order is unpaid, partially paid, or paid (using the recorded order total and amounts actually received). Do not make «Оплачено» / «Не оплачено» the same kind of status as «Очікує відправлення».
+3. **Delivery / shipment state:** a separate dimension. For example, «Очікує відправлення» concerns dispatch, a waybill being entered is only a recorded waybill, and physical handover to the carrier is a separate confirmed event. The compact «Накладну не додано» warning appears only while the waybill number is absent; it disappears after entry. «Відправлено» must remain unavailable until a waybill exists.
+4. **Order outcome / exception actions:** the workflow must include an explicit refusal outcome/action (the user described a button for refusal), not only successful delivery. Do not assume every order ends as delivered. Exact handling and labels for refusal, cancellation, return or other exceptional outcomes remain to be clarified; do not silently merge them or invent their business rules.
+
+The order card should present these as clearly separated, compact pieces of information (or grouped indicators), not a confusing pile of interchangeable statuses. The interface should make it immediately clear what stage the order is in, whether payment is complete, and what happened with delivery/outcome. Use concise Ukrainian labels and small contextual hints where useful.
+
+Known related context: order records already need to preserve the total, prepayment and remaining balance; amounts received and the payment state must remain distinguishable. A prior finance clarification about how the full order sum is recorded in «Приход» even when only a prepayment has been received was left unresolved and must not be silently reinterpreted here.
+
+This correction supersedes any wording in the preceding waybill clarification that could be read as saying the order's overall status is always «Очікує відправлення». That phrase applies only to the delivery/dispatch dimension. Detailed lifecycle stages, refusal flow, payment labels/calculation presentation, and how these groups appear in the UI still need a dedicated design pass before order implementation.
