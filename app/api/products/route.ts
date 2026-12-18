@@ -11,9 +11,6 @@ function validateProduct(body: any, requireId = false) {
   if (typeof body.name !== "string" || !body.name.trim()) {
     return "Вкажіть назву товару.";
   }
-  if (body.supplier_source !== "AliExpress" && body.supplier_source !== "Temu") {
-    return "Оберіть джерело товару: AliExpress або Temu.";
-  }
   if (body.photo && (typeof body.photo !== "string" || !/^https?:\/\//i.test(body.photo.trim()))) {
     return "Посилання на фото має починатися з https:// або http://.";
   }
@@ -46,7 +43,7 @@ export async function GET() {
   try {
     if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { data, error } = await supabaseAdmin.from("products")
-      .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,supplier_source,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,is_active,product_sizes(id,name,stock_quantity,expected_quantity,sort_order,is_active)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order,is_active)")
+      .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,is_active,product_sizes(id,name,stock_quantity,expected_quantity,sort_order,is_active)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order,is_active)")
       .order("created_at", { ascending: false });
     if (error) throw error;
     const products = (data ?? []).map((product: any) => ({
