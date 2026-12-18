@@ -126,3 +126,8 @@ Rule: **Залишок = Повна сума − Передоплата**. The e
 Example: 750 ₴ full amount, 100 ₴ prepayment → 100 ₴ ФОП; 650 ₴ follows the order-card selector.
 
 This is the confirmed compact UI model; do not add a selector to product cards or create separate payment UI flows. No bank/NovaPay integration. Delivery-charge versus collected-prepayment difference is still a later finance-table logic detail. Product-card work remains the current implementation priority.
+
+
+## Latest product-form decision — remove product source entirely (18 December 2026)
+
+The user explicitly rejected any separate product-source concept. The product form, product API, database and current product requirements must not expose, require or store a source/platform field. Products may have any number of plain supplier/product URLs, including multiple AliExpress and Temu links mixed in one card. The URL list starts empty; «＋ Додати посилання» is always below the rows and each press adds one row. No parsers or supplier APIs are involved. A tiny AliExpress/Temu mark may be derived locally from a clearly matching URL hostname as a visual convenience only; omit it if unreliable or unnecessarily complex. Product facts are approved and must not be changed. Order development remains deferred.
