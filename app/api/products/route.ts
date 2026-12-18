@@ -48,22 +48,52 @@ async function saveProduct(body: any) {
 
 export async function GET() {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    const { data, error } = await supabaseAdmin.from("products")
-      .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,is_active,product_color_images(image_url,sort_order),product_sizes(id,name,stock_quantity,expected_quantity,sort_order,is_active)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order,is_active)")
-      .order("created_at", { ascending: false });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const [{ data, error }, { data: adminRows, error: adminError }, { data: balances, error: balanceError }] = await Promise.all([
+      supabaseAdmin.from("products")
+        .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,is_active,product_color_images(image_url,sort_order),product_sizes(id,name,stock_quantity,expected_quantity,sort_order,is_active)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order,is_active)")
+        .order("created_at", { ascending: false }),
+      supabaseAdmin.from("admin_profiles").select("user_id,email,display_name,created_at").order("created_at", { ascending: true }),
+      supabaseAdmin.from("admin_inventory_balances").select("id,admin_user_id,product_id,color_id,size_id,physical_quantity,in_transit_quantity"),
+    ]);
     if (error) throw error;
+    if (adminError) throw adminError;
+    if (balanceError) throw balanceError;
+    const admins = (adminRows ?? []).map((admin: any, index: number) => ({
+      user_id: admin.user_id,
+      label: admin.display_name?.trim() || `Адміністратор ${index + 1}`,
+    }));
+    const inventoryFor = (productId: string, colorId: string | null = null, sizeId: string | null = null) =>
+      admins.map((admin: any) => {
+        const balance = (balances ?? []).find((item: any) =>
+          item.admin_user_id === admin.user_id && item.product_id === productId &&
+          item.color_id === colorId && item.size_id === sizeId
+        );
+        return {
+          admin_user_id: admin.user_id,
+          label: admin.label,
+          physical: Number(balance?.physical_quantity ?? 0),
+          in_transit: Number(balance?.in_transit_quantity ?? 0),
+        };
+      });
     const products = (data ?? []).map((product: any) => ({
       ...product,
+      inventory: inventoryFor(product.id),
       product_colors: (product.product_colors ?? [])
         .filter((color: any) => color.is_active !== false)
         .map((color: any) => ({
           ...color,
-          product_sizes: (color.product_sizes ?? []).filter((size: any) => size.is_active !== false),
+          inventory: inventoryFor(product.id, color.id),
+          product_sizes: (color.product_sizes ?? []).filter((size: any) => size.is_active !== false).map((size: any) => ({
+            ...size, inventory: inventoryFor(product.id, color.id, size.id),
+          })),
         })),
-      product_sizes: (product.product_sizes ?? []).filter((size: any) => size.is_active !== false),
+      product_sizes: (product.product_sizes ?? []).filter((size: any) => size.is_active !== false).map((size: any) => ({
+        ...size, inventory: inventoryFor(product.id, null, size.id),
+      })),
     }));
-    return NextResponse.json({ products });
+    return NextResponse.json({ products, admins, currentAdminUserId: adminUser.id });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося завантажити товари." }, { status: 500 });
   }
