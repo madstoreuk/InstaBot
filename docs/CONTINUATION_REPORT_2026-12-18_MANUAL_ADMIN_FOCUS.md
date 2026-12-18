@@ -110,3 +110,19 @@ The previous payment-routing note in this report contained misunderstandings. Us
 Do not use the former incorrect distinction between separate 100 ₴ and 150 ₴ prepayment types, and do not hard-code any amount or force COD to ФОП.
 
 No bank/NovaPay integration or automatic payment verification is requested. Product-card work remains the current priority; order/finance implementation stays deferred.
+
+
+## Latest payment UI simplification — confirmed selector location (18 December 2026)
+
+The user confirmed: the ФОП / Не ФОП selector is in the **order card**, not the product card.
+
+Minimal order-card fields:
+- **Повна сума** — entered manually.
+- **Передоплата** — entered manually.
+- **ФОП / Не ФОП** — selector for the calculated remainder.
+
+Rule: **Залишок = Повна сума − Передоплата**. The entire entered prepayment is always counted as **ФОП**. The remainder is counted according to the selector. If prepayment is zero, the entire amount follows the selector (including COD without prepayment).
+
+Example: 750 ₴ full amount, 100 ₴ prepayment → 100 ₴ ФОП; 650 ₴ follows the order-card selector.
+
+This is the confirmed compact UI model; do not add a selector to product cards or create separate payment UI flows. No bank/NovaPay integration. Delivery-charge versus collected-prepayment difference is still a later finance-table logic detail. Product-card work remains the current implementation priority.
