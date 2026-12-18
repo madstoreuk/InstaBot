@@ -24,7 +24,8 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     const productId = typeof body.product_id === "string" ? body.product_id : "";
     const colorId = typeof body.color_id === "string" && body.color_id ? body.color_id : null;
