@@ -718,3 +718,33 @@ The existing app and data must remain in use. Do not create a separate prototype
 ### UI simplicity clarification — 18 December 2026
 - Do not add microphone buttons, tooltip bubbles, onboarding hints or popovers beside ordinary, clearly labelled product-form controls.
 - The two administrators will be shown the interface directly. Keep the UI uncluttered; add contextual help only in response to a demonstrated usability problem.
+
+
+## Authoritative product-form and per-administrator inventory correction — 18 December 2026
+
+This section is the latest user-confirmed direction and supersedes conflicting older wording about one shared stock balance, two physical locations, or not separating administrators' quantities.
+
+### Photos
+- Rename the awkward «Фото — посилання» field/label. The product-form section should be titled «Фото».
+- A product can have multiple photo URL rows. Start with no visible empty URL input; add a row only after pressing «＋ Додати фото», matching the existing repeatable characteristics/links interaction.
+- Photos may also be associated with a specific colour. Each colour block has its own initially empty repeatable photo-URL list and its own «＋ Додати фото» button.
+- These are colour-level photos, not size-level photos. Do not add photo fields to sizes.
+- A product with one colour can have multiple photos for that colour. When multiple colours are used, each colour's photo list belongs only to that selected colour.
+- For now this means URL references, not binary uploads or a Storage integration. Do not create a Storage bucket.
+- Keep the first product photo as the representative catalogue image unless the user later specifies a different selection rule.
+
+### Form simplicity
+- Remove placeholder/example text from inputs and textareas throughout the product form. Labels provide the field meaning; do not rely on truncated placeholders.
+- The product-name field remains labelled «Назва товару» and does not need an example placeholder.
+- Keep the existing clean add-row interaction: no empty rows before a button is pressed.
+- Do not add tooltip bubbles, microphone controls or onboarding hints.
+
+### Per-administrator inventory — authoritative correction
+- Product stock is not one shared total and is not divided into two fixed physical locations. Each administrator account has its own independent stock balance for the same shared product/colour/size.
+- For each administrator and each applicable inventory target (product without variants, colour without size children, or an individual size), track two separate quantities: physical stock and incoming/in-transit stock. Thus, with two current administrators, the UI has four values: Admin 1 physical + Admin 1 in transit; Admin 2 physical + Admin 2 in transit.
+- The two administrators' figures must not be merged or overwritten by one another. The product itself remains one shared catalogue record.
+- The model must be account-driven and dynamic: when another administrator account is added, that account receives its own stock/in-transit balances automatically. Do not hard-code two administrators or create fixed columns named Admin 1/Admin 2 in the database.
+- UI labels may temporarily use neutral placeholders such as «Адміністратор 1» and «Адміністратор 2» until account names are available. Do not label the stock by family relationship or physical location.
+- Preserve partial receipt semantics: «Доставлено» reduces that administrator's incoming quantity and increases that same administrator's physical quantity. It must not alter another administrator's balance.
+- Existing aggregate products/product_colors/product_sizes stock_quantity and expected_quantity fields do not satisfy this requirement. The live schema inspection on 18 December 2026 confirmed there is no administrator dimension in inventory. This is a schema/API/RPC gap, not just a missing UI control.
+- Before declaring this complete, implement and test an account-keyed inventory model, including account creation/default balance initialization and authenticated ownership/authorization. Preserve product, colour, size, order and inventory history references. Do not silently reinterpret the old aggregate fields as administrator-specific balances.
