@@ -1,6 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { isAdminEmail } from "@/lib/admin-identity";
 
 export async function requireAdminUser() {
   const cookieStore = await cookies();
@@ -16,5 +15,8 @@ export async function requireAdminUser() {
   });
 
   const { data: { user }, error } = await supabase.auth.getUser();
-  return !error && user && isAdminEmail(user.email) ? user : null;
+  if (error || !user) return null;
+  const { data: profile, error: profileError } = await supabase
+    .from("admin_profiles").select("user_id").eq("user_id", user.id).maybeSingle();
+  return !profileError && profile ? user : null;
 }
