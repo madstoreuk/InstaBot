@@ -713,3 +713,8 @@ The existing app and data must remain in use. Do not create a separate prototype
 - The URL list starts empty; «＋ Додати посилання» is placed below the list and adds one row per press.
 - No supplier parser, scraper or platform API is part of this flow. Optional tiny platform marks are derived locally from each URL hostname only.
 - Product characteristics remain unchanged. Orders remain deferred.
+
+
+### UI simplicity clarification — 18 December 2026
+- Do not add microphone buttons, tooltip bubbles, onboarding hints or popovers beside ordinary, clearly labelled product-form controls.
+- The two administrators will be shown the interface directly. Keep the UI uncluttered; add contextual help only in response to a demonstrated usability problem.
