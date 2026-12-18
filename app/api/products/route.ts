@@ -20,6 +20,19 @@ function validateProduct(body: any, requireId = false) {
   )) {
     return "Кожне посилання на фото кольору має починатися з https:// або http://.";
   }
+  const validInventory = (rows: any) => !Array.isArray(rows) || rows.every((row: any) =>
+    typeof row.admin_user_id === "string" && /^[0-9a-f-]{36}$/i.test(row.admin_user_id) &&
+    Number.isSafeInteger(Number(row.physical)) && Number(row.physical) >= 0 &&
+    Number.isSafeInteger(Number(row.in_transit)) && Number(row.in_transit) >= 0
+  );
+  if (!validInventory(body.inventory) ||
+      (Array.isArray(body.colors) && body.colors.some((color: any) =>
+        !validInventory(color.inventory) ||
+        (Array.isArray(color.sizes) && color.sizes.some((size: any) => !validInventory(size.inventory)))
+      )) ||
+      (Array.isArray(body.sizes) && body.sizes.some((size: any) => !validInventory(size.inventory)))) {
+    return "Перевірте фізичний залишок і кількість у дорозі для кожного адміністратора.";
+  }
   if (body.supplier_url && (typeof body.supplier_url !== "string" || body.supplier_url.split(/\r?\n/).map((url: string) => url.trim()).filter(Boolean).some((url: string) => !/^https?:\/\//i.test(url)))) {
     return "Кожне посилання має починатися з https:// або http://.";
   }
