@@ -374,7 +374,7 @@ begin
   perform public.sync_admin_inventory_for_product(v_product_id);
   return v_product_id;
 end;
-$;
+$$;
 
 revoke all on function public.save_catalog_product(jsonb) from public, anon, authenticated;
 grant execute on function public.save_catalog_product(jsonb) to service_role;
