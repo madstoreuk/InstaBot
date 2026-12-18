@@ -86,3 +86,12 @@ Do not interpret the earlier note about distinct payment and delivery facts as a
 - Shopify's saved order views and filters are a useful UX reference for queues, not a design to copy literally. Detailed reference and citations are in the requirements document linked from this continuation report.
 
 Order-card work remains deferred. Current focus is product cards.
+
+
+## Payment routing note saved for the future order-card stage — 18 December 2026
+
+The user has described the payment patterns that the future order card must represent: full amount in advance (route may be ФОП or Не ФОП); a small ~100 ₴ / delivery-sized advance (also may be ФОП or Не ФОП); usual ~150 ₴ prepayment (always classified as ФОП); or no prepayment with NovaPay cash-on-delivery (currently always routed through ФОП). The future order card needs a compact ФОП / Не ФОП selector for applicable incoming amounts, especially the remaining balance, and this classification must feed the finance register's overall ФОП / Не ФОП totals.
+
+This is manual classification only. No bank/NovaPay integration, automatic payment verification, formulas or ledger automation are part of the current stage. The user will explain exact financial logic during implementation. COD selector behaviour remains an explicit clarification point because the user mentioned a selector and also stated COD is always ФОП.
+
+**Current development priority is unchanged: continue implementing and refining product creation/product cards.** Do not switch to orders or finance implementation yet.
