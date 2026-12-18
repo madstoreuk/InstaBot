@@ -122,3 +122,25 @@ This clarification refines the previous section about separate lifecycle/payment
 Shopify's order administration is a useful UX reference, not a template to copy literally: it offers saved order views based on filters (including unpaid and unfulfilled queues), while payment and fulfillment information remain visible in order lists/details. This supports the proposed pattern of **work queues + one order card with payment amounts and delivery facts**, rather than forcing administrators to manage several unrelated status selectors. See Shopify Help Center: [Filtering orders](https://help.shopify.com/en/manual/fulfillment/managing-orders/viewing-orders/filtering-orders), [How order statuses work](https://help.shopify.com/en/manual/fulfillment/managing-orders/order-status), and [Searching and viewing orders](https://help.shopify.com/en/manual/fulfillment/managing-orders/viewing-orders/searching-orders).
 
 This remains requirements/design documentation only. Order-card implementation is deferred while the current development focus remains product cards.
+
+
+## User clarification — payment scenarios and FOP / non-FOP routing (18 December 2026)
+
+The order card must support the following real-world payment patterns. This is manual recording by the administrator; it does not require bank or NovaPay integration. The mother chooses which card/account receives transfers.
+
+- **Full amount in advance:** record whether the amount is routed through **ФОП** or **Не ФОП**.
+- **Small advance around 100 ₴ / delivery-sized amount:** this is not invariably routed through ФОП; the administrator must be able to record **ФОП** or **Не ФОП**.
+- **Usual fixed prepayment around 150 ₴:** the user clarified that this prepayment is **always ФОП**. Keep it separately recorded from the remaining balance.
+- **No prepayment, cash on delivery (наложенный платёж):** currently handled through NovaPay and routed through **ФОП**, according to the user's description.
+
+### Required future order-card control
+
+Provide a compact two-choice **ФОП / Не ФОП** control for classifying the route of the remaining amount / applicable incoming amount. The choice must feed the future financial register's overall ФОП and Не ФОП totals. It is a manual classification only; do not connect NovaPay, banks or payment APIs.
+
+Do not treat the 100 ₴ delivery-sized advance and the 150 ₴ usual prepayment as the same fixed rule. Amounts are examples/current practice, not hard-coded constants.
+
+### Open point to preserve
+
+The user also mentioned a ФОП / Не ФОП selector for cash-on-delivery, but immediately clarified that NovaPay cash-on-delivery is always routed through ФОП. Preserve ФОП as the current COD route and confirm at implementation whether any selector is needed in that case. Do not expose a contradictory non-ФОП COD option by assumption.
+
+The exact moment when the route is selected (intended destination versus actual received route), ledger row timing, formulas and refund accounting remain for the user's later explanation. Do not implement or invent them now.
