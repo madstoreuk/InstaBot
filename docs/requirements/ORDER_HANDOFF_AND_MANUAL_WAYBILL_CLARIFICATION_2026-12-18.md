@@ -1,38 +1,45 @@
 # Order handoff and manual waybill clarification — 18 December 2026
 
-**Status:** User-confirmed requirements for the future order-card stage. This document records requirements only; it does not authorise implementation now.
+**Status:** User-confirmed requirements for the future order-card stage. This document records requirements only; it does not authorise implementation now. Detailed status names, assignment mechanics and safeguards will be designed separately when order cards become the active task.
 
-## Shared work across administrator accounts
+## Transfer of responsibility between administrator accounts
 
-- Orders and their records are shared across administrator accounts. The workflow must not isolate an order inside the account that first created it.
-- Any authorised administrator who can access the shared admin should be able to continue working with the same order from their own account.
-- Example: Olya receives the request, creates and completes the order card, then hands the order over to the mother. The mother opens that same order from her account, prepares/handles dispatch and confirms the relevant action there.
-- Handover must be possible before a waybill/tracking number has been entered. For example, the aunt may create and prepare an order while the mother will create the shipment and enter the waybill under her own Nova Poshta account.
-- The order should make clear who created it and, where relevant, who it is currently handed to / who performed an important action. Exact assignment UI, permissions, notifications and audit details remain to be designed; do not invent a fixed two-account limit. The system should support the intended multi-administrator model.
+- An order is not permanently tied to the account that created it. It can be transferred between administrator accounts so another administrator can continue the work from their own account.
+- **Transfer means responsibility and access move to the receiving administrator.** After a successful handoff, the previous administrator should no longer have ordinary working access to that order. Do not interpret this as both administrators continuing to edit the same order independently.
+- Example: Olya receives the request and creates/prepares the order card. She transfers it to the mother; the mother then opens it from her own account and handles the next steps, such as dispatch and confirming that she sent it.
+- Transfer should be possible at different stages of the order, including before a waybill number exists. The exact interaction, confirmation step, accidental-transfer protection, permissions and any exceptional/re-transfer flow are deliberately left for the order-design stage.
+- Do not hard-code a two-account limit. The model should support the intended multi-administrator setup, while each order has a clear current responsible administrator.
+- The interface must make transfer deliberate and hard to trigger accidentally. Do not invent complex restrictions that make the normal handoff difficult.
 
-## Waybill / tracking number — manual entry
+## Order card and manual waybill entry
 
-- There is no Nova Poshta API integration in the current scope. Nova Poshta waybills are created separately, outside this admin, by whichever administrator handles shipping.
-- The order card must allow a normal manual entry of the waybill/tracking number, regardless of which person or external account created it.
-- The number may be entered during order creation or later. It must not be a prerequisite for creating the order or handing the order to another administrator.
+- There is no Nova Poshta API integration in the current scope. Waybills are created separately, outside this admin, by whichever administrator handles shipping.
+- The order card can be saved before a waybill number exists. This is a valid saved order, for example in a status such as **«Очікує відправлення»**.
+- A missing waybill number means the shipment details are not yet completed: the responsible administrator knows that they still need to arrange dispatch and enter the waybill number.
+- The admin must allow a normal manual entry of the waybill/tracking number, regardless of which person or external account created it. The number can be added after the order card has been saved.
+- The waybill number is needed to complete the shipment information / move the order through the appropriate dispatch workflow. The exact status transition and whether further confirmation is required will be designed later.
+- Do not treat a saved order without a waybill as invalid. Do not treat entering a waybill number by itself as proof that the parcel has physically been handed to the carrier.
+- Transfer of responsibility must not depend on the waybill already being entered.
 - Do not confuse manual waybill entry with Nova Poshta API integration. The API is a separate, postponed capability.
 - Instagram integration is also separate and postponed. Neither integration should be required for manual order creation, handoff or status management.
 
 ## Order statuses and manual/semi-automatic workflow
 
-- The order lifecycle and status names must be reviewed and designed when development reaches order cards.
+- The order lifecycle and exact Ukrainian status names must be reviewed and designed when development reaches order cards.
 - The user wants a convenient, partly automated experience: the system should reflect meaningful progress and offer clear contextual actions (for example, a button to confirm that an order has been sent), rather than requiring the administrator to manually type or select every status at every step.
-- Do not assume that saving a waybill alone proves the parcel was physically handed to the carrier. Waybill creation/entry and actual dispatch confirmation are distinct events unless the later workflow design explicitly establishes otherwise.
-- The workflow must support the real handoff: one administrator can prepare the order, another can dispatch it and confirm dispatch from their own account; the shared order then reflects that confirmation for everyone.
-- Exact status transitions, which actions trigger them, who may perform each action, and whether any transition can be inferred from saved data remain open for the order-card design stage.
+- A saved order awaiting dispatch, an order with a waybill entered, and an order confirmed as physically dispatched are conceptually different stages. Do not collapse them into one state.
+- The workflow must support the real handoff: one administrator can prepare the order, transfer responsibility, and another can enter the waybill and/or confirm dispatch from their own account.
+- Exact status transitions, which actions trigger them, required fields, safeguards against accidental actions, and who may perform each action remain open for the order-card design stage.
 
 ## Deferred until order-card work
 
 Do not implement these requirements during the current product-card work. When the order stage begins, revisit:
-1. shared order visibility and cross-account handoff;
-2. manual waybill entry at creation or later;
-3. assignment/transfer before a waybill exists;
-4. status model and contextual action buttons;
-5. dispatch confirmation by a different administrator from the one who created the order.
+1. current responsible administrator and exclusive working access after transfer;
+2. deliberate transfer between accounts, including protection against accidental transfer;
+3. transfer at different order stages, including before a waybill exists;
+4. saving an order without a waybill in a clear awaiting-dispatch status;
+5. manual waybill entry after saving the order;
+6. distinct status/action for waybill entered versus parcel physically dispatched;
+7. contextual buttons and a simple Ukrainian status model.
 
-This addendum supersedes the 17 December 2026 requirement that the Nova Poshta API should create a waybill as part of order creation in the current planned order workflow. API integration is postponed for an unspecified period. It also clarifies that manual TTN entry is independent of the API and remains required.
+This addendum supersedes the 17 December 2026 requirement that the Nova Poshta API should create a waybill as part of order creation in the current planned order workflow. API integration is postponed for an unspecified period. Manual TTN entry remains required and is independent of that API.
