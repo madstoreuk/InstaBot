@@ -11,8 +11,14 @@ function validateProduct(body: any, requireId = false) {
   if (typeof body.name !== "string" || !body.name.trim()) {
     return "Вкажіть назву товару.";
   }
-  if (body.photo && (typeof body.photo !== "string" || !/^https?:\/\//i.test(body.photo.trim()))) {
-    return "Посилання на фото має починатися з https:// або http://.";
+  const photoUrls = Array.isArray(body.photos) ? body.photos : (body.photo ? [body.photo] : []);
+  if (photoUrls.some((url: unknown) => typeof url !== "string" || !/^https?:\/\//i.test(url.trim()))) {
+    return "Кожне посилання на фото має починатися з https:// або http://.";
+  }
+  if (Array.isArray(body.colors) && body.colors.some((color: any) =>
+    Array.isArray(color.photos) && color.photos.some((url: unknown) => typeof url !== "string" || !/^https?:\/\//i.test(url.trim()))
+  )) {
+    return "Кожне посилання на фото кольору має починатися з https:// або http://.";
   }
   if (body.supplier_url && (typeof body.supplier_url !== "string" || body.supplier_url.split(/\r?\n/).map((url: string) => url.trim()).filter(Boolean).some((url: string) => !/^https?:\/\//i.test(url)))) {
     return "Кожне посилання має починатися з https:// або http://.";
@@ -29,6 +35,7 @@ async function saveProduct(body: any) {
       description: typeof body.description === "string" ? body.description : "",
       supplier_url: typeof body.supplier_url === "string" ? body.supplier_url.trim() : "",
       photo: typeof body.photo === "string" ? body.photo.trim() : "",
+      photos: Array.isArray(body.photos) ? body.photos.map((url: unknown) => String(url).trim()).filter(Boolean) : (body.photo ? [String(body.photo).trim()] : []),
       stock_quantity: Math.max(0, Math.floor(Number(body.stock_quantity) || 0)),
       expected_quantity: Math.max(0, Math.floor(Number(body.expected_quantity) || 0)),
       colors: Array.isArray(body.colors) ? body.colors : [],
@@ -43,7 +50,7 @@ export async function GET() {
   try {
     if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { data, error } = await supabaseAdmin.from("products")
-      .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,is_active,product_sizes(id,name,stock_quantity,expected_quantity,sort_order,is_active)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order,is_active)")
+      .select("id,name,short_description,description,availability_status,is_published,stock_quantity,expected_quantity,supplier_url,product_facts,product_images(image_url,is_primary,sort_order),product_colors(id,name,image_url,stock_quantity,expected_quantity,sort_order,is_active,product_color_images(image_url,sort_order),product_sizes(id,name,stock_quantity,expected_quantity,sort_order,is_active)),product_sizes(id,name,color_id,stock_quantity,expected_quantity,sort_order,is_active)")
       .order("created_at", { ascending: false });
     if (error) throw error;
     const products = (data ?? []).map((product: any) => ({
