@@ -74,7 +74,7 @@ If documents conflict, prefer the newest explicit user-confirmed decision and up
 ## 6. Current product/business facts
 
 - Shop currency: Ukrainian hryvnia (UAH / ₴).
-- Product sources include AliExpress and Temu; source parsing must not silently change the original market/locale.
+- Product records do not have a source/platform field. Optional plain product URLs may point to any website and can be mixed within one product record.
 - Selling price is entered manually by an administrator; no automatic multiplier or markup formula.
 - Administrators choose which supplier options/variants the shop actually sells.
 - Supplier availability is not the shop's stock.
