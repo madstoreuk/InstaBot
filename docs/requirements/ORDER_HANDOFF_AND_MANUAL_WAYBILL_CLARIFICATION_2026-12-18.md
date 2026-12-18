@@ -54,3 +54,17 @@ This addendum supersedes the 17 December 2026 requirement that the Nova Poshta A
 - After a waybill is entered, the order should show that the waybill is present and that physical dispatch is still pending. Actual dispatch must be confirmed as a separate event/action when the parcel is handed to the carrier. The app can then reflect the dispatched stage.
 - Therefore, do not design a single manually toggled status field as the entire workflow. Design the order card around the real stages, data entered and explicit actions, with statuses displayed from those facts. Keep exact Ukrainian status labels, transitions and action design open for the dedicated order-card design stage.
 - This clarification does not change the current development priority: order cards remain deferred while work continues on products.
+
+
+## User clarification — compact waybill warning and dispatch gate (18 December 2026)
+
+This clarification replaces any earlier suggestion to show a long next-step instruction or to change the displayed order status when the waybill number is entered.
+
+- If no waybill number has been entered, the order still exists as a saved order. Do not treat the absence of a waybill as meaning that there is no order.
+- The displayed order status remains **«Очікує відправлення»** while the parcel has not been physically handed to the carrier. This status does not change merely because a waybill number is added.
+- When the waybill number is missing, show a small, immediately understandable warning in the order card: a red warning-triangle/exclamation icon with a short Ukrainian label. Preferred wording to refine for naturalness: **«Накладну не додано»**. Avoid awkward wording such as «Потребує накладну» and avoid long explanatory text.
+- Once a waybill number is entered, remove that warning. Do not replace it with another verbose instruction or make the card noisy.
+- The **«Відправлено»** action must be unavailable until a waybill number has been entered. It must never be possible to mark an order as dispatched before the waybill is recorded.
+- Adding the waybill number is not dispatch confirmation. The order remains **«Очікує відправлення»** until physical handover to the carrier is separately confirmed.
+- Keep the interface concise: short labels, small contextual hints/tooltips where genuinely useful, and no large blocks of hidden explanatory text. The user likes helpful, unobtrusive hints, but they must not clutter the card.
+- This is a future order-card requirement; current development remains focused on products.
