@@ -95,3 +95,18 @@ The user has described the payment patterns that the future order card must repr
 This is manual classification only. No bank/NovaPay integration, automatic payment verification, formulas or ledger automation are part of the current stage. The user will explain exact financial logic during implementation. COD selector behaviour remains an explicit clarification point because the user mentioned a selector and also stated COD is always ФОП.
 
 **Current development priority is unchanged: continue implementing and refining product creation/product cards.** Do not switch to orders or finance implementation yet.
+
+
+## Critical correction — payment scenarios (18 December 2026)
+
+The previous payment-routing note in this report contained misunderstandings. Use this correction instead:
+
+- There is one **delivery prepayment**, entered manually at whatever amount the administrator decides. It is collected to cover delivery if the customer refuses the parcel. It is **always counted as ФОП**; no selector is needed for this field.
+- The **remaining balance** has a **ФОП / Не ФОП** selector because the family decides where it will be received.
+- **Full amount paid in advance:** choose **ФОП / Не ФОП** for that amount.
+- **No prepayment** (prepayment remains zero), payment by **наложенный платёж:** also choose **ФОП / Не ФОП** for the incoming amount. Do not assume this is always ФОП.
+- The collected delivery prepayment and actual delivery cost are separate. Delivery cost varies; the difference may be positive (e.g. 100 collected, 80 paid) or negative (100 collected, 130 paid). The future finance table must account for that difference, but the exact formula/entries will be explained by the user later.
+
+Do not use the former incorrect distinction between separate 100 ₴ and 150 ₴ prepayment types, and do not hard-code any amount or force COD to ФОП.
+
+No bank/NovaPay integration or automatic payment verification is requested. Product-card work remains the current priority; order/finance implementation stays deferred.
