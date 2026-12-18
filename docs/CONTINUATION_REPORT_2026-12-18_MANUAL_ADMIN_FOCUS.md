@@ -68,3 +68,21 @@ Keep separate in the future order-card design:
 The card should show these groups clearly and compactly, rather than forcing unrelated facts into one status selector. Preserve order total, prepayment and remaining balance as separate financial facts. A previous question about recording the full order amount in «Приход» when only a prepayment was received remains unresolved; do not change that rule by assumption.
 
 This correction is a documentation requirement only. Order implementation remains deferred while the current focus is product cards.
+
+
+## Latest order workflow clarification — one flow, work queues and financial records (18 December 2026)
+
+Do not interpret the earlier note about distinct payment and delivery facts as a request for several unrelated status systems. The user wants **one operational order progression** whose current stage tells the administrator what needs to be processed next.
+
+- Use work queues/views to group orders by the next work to do. Candidate labels to explore: **«Очікують оплати»**, **«До відправлення»**, **«Відправлені»**, **«Доставлені»**, plus a separate refusal outcome/view. These are examples for the future design pass, not a finalized exhaustive status list.
+- Payment is discussed and confirmed between the customer and administrator in Instagram Direct. The app records the amount and administrator's confirmation; it does not verify bank transfers or require a payment-provider integration.
+- The card must preserve and compactly show **order total, prepayment/payments received, and remaining balance** (e.g. total 750 ₴, prepayment 150 ₴, remaining 600 ₴).
+- A partially paid order must be representable. Do not assume every partial prepayment is enough for dispatch; the administrator deliberately confirms when the order is ready to move from the payment queue to the dispatch queue.
+- Do not show «Оплачено» / «Не оплачено» as a second competing master status. Payment amounts are recorded facts that inform the operational stage.
+- User explicitly expects financial data to be collected in a **separate table** for later accounting/reporting. Existing context says order records already contain total/prepayment/balance, but the exact separate financial table/schema and its event model are not yet specified. Inspect current schema before implementation; do not assume the existing order fields fulfil this requirement.
+- The accounting rule for whether the full order total belongs in «Приход» when only a prepayment has actually been received remains unresolved. Do not invent it or count an unpaid balance as received money.
+- Delivery remains part of the same journey: show **«Накладну не додано»** only when no waybill number exists; adding the number removes the warning but does not mean the parcel was handed to the carrier. Confirm physical handover separately before «Відправлено».
+- Keep «Відмова» as a distinct outcome. Exact cancellation/return rules are still open.
+- Shopify's saved order views and filters are a useful UX reference for queues, not a design to copy literally. Detailed reference and citations are in the requirements document linked from this continuation report.
+
+Order-card work remains deferred. Current focus is product cards.
