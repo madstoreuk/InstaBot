@@ -185,3 +185,12 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Applied migrations: `20261218193000_admin_scoped_inventory`, `20261218194500_save_admin_inventory_balances`, `20261218200000_admin_profile_self_access`, `20261218201000_admin_scoped_orders`, `20261218201500_grant_admin_profile_self_select`.
 - Verified DB state: one admin profile, zero balances because there are currently no products, account-creation trigger present, authenticated self-profile SELECT privilege and RLS policy active.
 - Rollback-only DB checks passed for product-level inventory save, account-attributed order creation/shipment, movement history, and variant-specific colour/size inventory. These checks created no persistent test records.
+
+
+### Preview build after account-scoped inventory and photo updates — 18 December 2026
+- Preview deployment: https://instabot-1kkd64mw6-mad-project.vercel.app
+- Stable branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app
+- Deployment ID: `dpl_7FHmhwwKGLCrYdddGMREJw9Tmm7L`; state `READY`; branch `feature/admin-foundation`; source commit `b59d557fe19578b8bf381130ff8f63e1f37e5b8c`.
+- Vercel build passed: Next.js compilation, lint/type validation, static page generation (11/11), and deployment packaging. Only the existing lockfile/SWC dependency warning remained.
+- This is the first Preview build containing the repeatable product/colour photo URLs and dynamic account-scoped stock UI/API, plus account-attributed order reservation/shipment logic.
+- No phone/browser visual acceptance test has been performed yet. Next step is the user's manual review of this new Preview. Production and MadStore were not changed.
