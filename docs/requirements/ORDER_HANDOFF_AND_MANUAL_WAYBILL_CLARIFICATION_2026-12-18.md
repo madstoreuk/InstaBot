@@ -43,3 +43,14 @@ Do not implement these requirements during the current product-card work. When t
 7. contextual buttons and a simple Ukrainian status model.
 
 This addendum supersedes the 17 December 2026 requirement that the Nova Poshta API should create a waybill as part of order creation in the current planned order workflow. API integration is postponed for an unspecified period. Manual TTN entry remains required and is independent of that API.
+
+
+## User clarification — statuses derived from workflow, not manually toggled (18 December 2026)
+
+- The order status should be **semi-automatic / derived from the actual workflow**. Administrators should not have to keep manually clicking status selectors just to describe what is happening. The application should reflect the current stage from the order's saved information and completed actions.
+- The order-creation process itself has stages: what information is still missing, what has already been entered, and what needs to happen next. The order card should make the current stage and next required action visible.
+- If no waybill number has been entered, the order is awaiting dispatch preparation. The previously discussed Ukrainian status **«Очікує відправлення»** can represent this pending state, while the card separately indicates the next required step: **create the waybill outside the admin and enter its number**.
+- Entering the waybill number records that the waybill has been created/added. It does **not** mean the parcel has been sent. The mother normally creates the waybill before physically handing over the parcel, so these events must remain distinct.
+- After a waybill is entered, the order should show that the waybill is present and that physical dispatch is still pending. Actual dispatch must be confirmed as a separate event/action when the parcel is handed to the carrier. The app can then reflect the dispatched stage.
+- Therefore, do not design a single manually toggled status field as the entire workflow. Design the order card around the real stages, data entered and explicit actions, with statuses displayed from those facts. Keep exact Ukrainian status labels, transitions and action design open for the dedicated order-card design stage.
+- This clarification does not change the current development priority: order cards remain deferred while work continues on products.
