@@ -53,3 +53,18 @@ The latest user clarification narrows the waybill/status presentation described 
 - Use concise labels and small, unobtrusive contextual hints/tooltips only where useful; no large hidden text blocks.
 
 This clarification supersedes the earlier idea of changing the visible status when the waybill is entered or showing a long «create waybill and enter number» instruction. Order cards are still deferred; the current implementation focus remains products.
+
+
+## Correction — order statuses are grouped by meaning, not one universal status (18 December 2026)
+
+Do not read the waybill note above as saying every order always has the overall status «Очікує відправлення». That wording applies only to the **delivery/dispatch stage**. The order needs a broader lifecycle with several stages and outcomes.
+
+Keep separate in the future order-card design:
+- **Order lifecycle / processing stage:** more than shipping and delivered; exact stages and Ukrainian labels still need to be mapped.
+- **Payment state:** unpaid, partially paid, paid, based on order total and amounts actually received. Payment is not the same status dimension as dispatch.
+- **Delivery state:** waybill missing / waybill entered / physical handover confirmed are distinct facts. «Накладну не додано» is a compact warning only while the number is absent; hide it after entry. «Відправлено» cannot be selected before a waybill exists, and adding the number alone is not dispatch.
+- **Outcome / exception:** include a separate refusal action/outcome. Orders do not all end in successful delivery. Cancellation/return and their exact rules/labels are not yet decided; do not invent them.
+
+The card should show these groups clearly and compactly, rather than forcing unrelated facts into one status selector. Preserve order total, prepayment and remaining balance as separate financial facts. A previous question about recording the full order amount in «Приход» when only a prepayment was received remains unresolved; do not change that rule by assumption.
+
+This correction is a documentation requirement only. Order implementation remains deferred while the current focus is product cards.
