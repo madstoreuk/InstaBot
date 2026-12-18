@@ -39,3 +39,17 @@ These are two independent future capabilities, not one combined integration phas
 - Do not touch Production or MadStore 2.0.
 - Do not start external account/API configuration or database-destructive work.
 - Keep the interface simple and mobile-friendly; refine it from the user's feedback rather than imposing a large redesign.
+
+
+## Latest order-card clarification — concise waybill warning (18 December 2026)
+
+The latest user clarification narrows the waybill/status presentation described above:
+
+- A saved order **exists even without a waybill number**. Missing waybill does not mean there is no order.
+- The visible status stays **«Очікує відправлення»** until physical dispatch is confirmed. Entering a waybill number does not change this status.
+- While the number is missing, show only a compact red warning triangle/exclamation icon and a short natural Ukrainian label, with **«Накладну не додано»** as the current wording candidate. Do not use awkward «Потребує накладну» or a long next-step instruction.
+- Once the number is entered, hide the warning. No verbose replacement message is needed.
+- Disable/prevent **«Відправлено»** until a waybill number exists. After the number is entered, dispatch still requires a separate confirmation of physical handover to the carrier.
+- Use concise labels and small, unobtrusive contextual hints/tooltips only where useful; no large hidden text blocks.
+
+This clarification supersedes the earlier idea of changing the visible status when the waybill is entered or showing a long «create waybill and enter number» instruction. Order cards are still deferred; the current implementation focus remains products.
