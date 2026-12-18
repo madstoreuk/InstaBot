@@ -225,3 +225,32 @@ These are supplementary totals shown near the main table or in its summary area 
 ### Deliberately not specified yet
 
 The user will explain the detailed table logic when implementation begins. Until then, do not invent formulas, order-triggered entries, refund allocation rules, or accounting interpretations. This record captures the visible structure and requested category/summary changes only.
+
+
+## Order payment routing and FOP classification — user clarification (18 December 2026)
+
+The order card must capture how incoming money is classified for the combined financial register. This is a recording/classification choice, not a bank connection: the administrator/mother chooses the receiving card/account herself (including through NovaPay/private card arrangements). Do not integrate NovaPay or attempt to detect the destination automatically at this stage.
+
+### Payment scenarios described by the user
+
+1. **Full amount sent in advance.** The customer may transfer the entire order amount. The receiving route/classification must be recorded as **ФОП** or **Не ФОП**.
+2. **A small amount / delivery-sized amount is sent in advance.** The user mentioned around **100 ₴**, often comparable to the delivery cost. Its route is not invariably ФОП; it must be possible to record whether this amount went through **ФОП** or **Не ФОП**.
+3. **A fixed prepayment is collected.** The user described a usual prepayment of around **150 ₴**. This prepayment is always classified as **ФОП**, regardless of where the remaining amount will later be received.
+4. **No prepayment; payment on delivery (наложенный платёж).** This is handled through NovaPay and, according to the user's current description, is routed through **ФОП**.
+
+### Required order-card information
+
+- Preserve the actual amount received as prepayment separately from the remaining amount due.
+- Always classify the fixed prepayment (the user's usual ~150 ₴ example) as **ФОП**.
+- For the remaining amount, provide a simple **ФОП / Не ФОП** selector so the administrator can record the intended receiving route. This is a small, clear control; a compact two-position toggle/segmented selector is acceptable.
+- Keep the full-amount and ~100 ₴ advance-payment scenarios capable of recording the route actually chosen by the administrator.
+- For cash-on-delivery with no prepayment, record the current stated NovaPay / ФОП route. Do not add a payment-provider integration.
+
+### Clarifications deliberately left open
+
+- The user mentioned both a ~100 ₴ delivery-sized advance and a usual ~150 ₴ prepayment; do not merge these into one fixed business rule. The exact amount is not hard-coded by this note.
+- The user also mentioned a ФОП / Не ФОП selector in connection with cash-on-delivery, then stated that NovaPay COD is always routed through ФОП. Preserve the stated current rule (COD via NovaPay / ФОП) and flag the selector behaviour for this case for confirmation during order-card implementation; do not silently create a non-ФОП COD option.
+- Whether the selector records the intended destination at order creation or the actual route after money is received should be decided during implementation discussion. Do not claim the app verifies transfers.
+- These classifications must feed the later combined financial register and its ФОП / Не ФОП totals. Exact timing, row creation, formulas and refund handling remain unimplemented and must be explained by the user before automation.
+
+This is a future order-card and finance-register requirement only. Do not build it during the current product-card stage.
