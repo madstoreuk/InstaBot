@@ -82,7 +82,6 @@ export default function ProductsWorkspace() {
   };
   useEffect(()=>{load().catch(e=>setError(e.message)).finally(()=>setLoading(false));},[]);
 
-  const totalIncoming = (rows:AdminBalance[]) => rows.reduce((sum,row)=>sum+row.in_transit,0);
   const emptyInventory = ():AdminBalance[] => adminAccounts.map(admin=>({admin_user_id:admin.user_id,label:admin.label,physical:0,in_transit:0}));
   const inventoryTotals = (p:Product) => {
     const targets=p.colors.length?p.colors.flatMap(color=>color.sizes.length?color.sizes.map(size=>size.inventory):[color.inventory]):p.sizes.length?p.sizes.map(size=>size.inventory):[p.inventory];
