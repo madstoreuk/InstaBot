@@ -268,3 +268,23 @@ This section supersedes the preceding payment-scenario wording wherever it confl
 - The delivery prepayment amount and the actual delivery charge are different values and both matter. The actual carrier delivery cost may be lower or higher than the amount collected (for example, collect 100 ₴ while delivery costs 80 ₴, leaving +20 ₴; or delivery costs 130 ₴, requiring the mother to cover 30 ₴). The future finance logic must account for this difference. Do not assume a fixed delivery price or invent the exact ledger formula; the user will explain the detailed calculation when implementation begins.
 
 The previous wording about a separate usual ~150 ₴ prepayment, a separate ~100 ₴ delivery advance, and NovaPay COD being always ФОП is incorrect and must not be used as requirements.
+
+
+## Simplified order-card payment calculation — latest user confirmation (18 December 2026)
+
+The user confirmed that the **ФОП / Не ФОП selector belongs in the order card**, never in the product card.
+
+Keep the order-card payment UI to these inputs:
+1. **Повна сума** — the full order amount entered by the administrator.
+2. **Передоплата** — the amount actually received in advance, entered by the administrator.
+3. **ФОП / Не ФОП selector** — applies to the calculated remaining amount, not to the prepayment.
+
+Calculation:
+- **Залишок = Повна сума − Передоплата**.
+- The entire amount entered in **Передоплата** is always classified as **ФОП** in the finance register.
+- The calculated **Залишок** is classified according to the order-card **ФОП / Не ФОП** selector.
+- If prepayment is zero, the remaining amount equals the full amount and its classification follows the selector (including the no-prepayment / COD case).
+
+Example: full amount 750 ₴, prepayment 100 ₴ → 100 ₴ counted as ФОП; remaining 650 ₴ counted according to the selector.
+
+This replaces the need for separate UI flows for full advance / delivery-sized advance / COD. Do not add a payment-route selector to the product card. No bank/NovaPay integration or automatic payment verification is requested. Actual delivery-cost difference handling (collected delivery prepayment versus carrier charge) remains a later finance-table logic detail to be explained by the user.
