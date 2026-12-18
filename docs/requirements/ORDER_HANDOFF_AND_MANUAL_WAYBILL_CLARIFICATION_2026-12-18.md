@@ -144,3 +144,17 @@ Do not treat the 100 ₴ delivery-sized advance and the 150 ₴ usual prepayment
 The user also mentioned a ФОП / Не ФОП selector for cash-on-delivery, but immediately clarified that NovaPay cash-on-delivery is always routed through ФОП. Preserve ФОП as the current COD route and confirm at implementation whether any selector is needed in that case. Do not expose a contradictory non-ФОП COD option by assumption.
 
 The exact moment when the route is selected (intended destination versus actual received route), ledger row timing, formulas and refund accounting remain for the user's later explanation. Do not implement or invent them now.
+
+
+## Superseding correction — delivery prepayment and route classification (18 December 2026)
+
+This section supersedes the immediately preceding payment-scenario section wherever they conflict.
+
+- There is **one delivery prepayment**. Its amount is entered manually by the administrator and is not fixed (do not hard-code 100 ₴ or 150 ₴). It is collected to cover delivery if the customer refuses the parcel, so the mother does not have to pay that delivery cost herself.
+- The delivery prepayment is **always counted as ФОП**. The prepayment field itself has no ФОП / Не ФОП selector.
+- The remaining balance has a compact **ФОП / Не ФОП** selector because the family chooses where the remainder will be received.
+- If the **full order amount is paid in advance**, use a **ФОП / Не ФОП** selector for that incoming amount.
+- If there is **no prepayment** (prepayment = 0) and payment is by **наложенный платёж**, use a **ФОП / Не ФОП** selector for the incoming COD amount too. Do not assume COD is always ФОП; it may be either.
+- The amount collected as delivery prepayment and the actual carrier delivery cost are separate values. The actual delivery cost varies: e.g. collect 100 ₴ and pay 80 ₴ (20 ₴ remains), or pay 130 ₴ (mother covers 30 ₴). The future financial table must account for this difference. Exact calculations and ledger entries are deliberately deferred until the user explains them during implementation.
+
+The previous section's distinction between a ~100 ₴ advance and a ~150 ₴ usual prepayment, and its assertion that NovaPay COD is always ФОП, are incorrect and superseded.
