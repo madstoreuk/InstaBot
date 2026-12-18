@@ -167,3 +167,12 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Preserve partial receipt semantics: «Доставлено» reduces that administrator's incoming quantity and increases that same administrator's physical quantity. It must not alter another administrator's balance.
 - Existing aggregate products/product_colors/product_sizes stock_quantity and expected_quantity fields do not satisfy this requirement. The live schema inspection on 18 December 2026 confirmed there is no administrator dimension in inventory. This is a schema/API/RPC gap, not just a missing UI control.
 - Before declaring this complete, implement and test an account-keyed inventory model, including account creation/default balance initialization and authenticated ownership/authorization. Preserve product, colour, size, order and inventory history references. Do not silently reinterpret the old aggregate fields as administrator-specific balances.
+
+
+## Work completed after the user's latest phone review — 18 December 2026
+- Product form photo heading is «Фото», with repeatable URL rows added only through «＋ Додати фото».
+- Each colour can have multiple photo URLs; photos are attached to the colour, never to a size.
+- Removed example/placeholder text from all product-form inputs.
+- Added database support for product-level photo galleries and separate colour photo galleries; first product photo remains the representative card image.
+- Applied migration `20261218190000_add_multiple_product_and_color_photos` to the InstaBot Supabase project. Rollback-only RPC test confirmed 2 product photos and 2 colour photos are saved correctly and left no test product.
+- Per-administrator inventory is a confirmed requirement and a verified implementation gap. Current live stock columns remain aggregate. The Preview deployment is intentionally held until the account-keyed inventory model, UI and movement/receipt behaviour are completed, so the next phone review does not use a misleading stock screen.
