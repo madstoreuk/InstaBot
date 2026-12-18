@@ -20,7 +20,7 @@ export default function SetupPage() {
     setError("");
     setMessage("");
     if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
-      setError("Початковий обліковий запис можна створити лише для призначеної адреси власника.");
+      setError("Початковий обліковий запис можна створити лише для призначеної адреси адміністратора.");
       return;
     }
     if (password.length < 8) {
@@ -57,7 +57,7 @@ export default function SetupPage() {
     <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f5f6f8"}}>
       <section style={{width:"100%",maxWidth:440,background:"#fff",padding:28,borderRadius:20,boxShadow:"0 12px 40px rgba(20,30,50,.08)"}}>
         <h1 style={{fontSize:25,margin:"0 0 8px",color:"#202b45"}}>Початкове налаштування</h1>
-        <p style={{fontSize:14,color:"#737d8e",margin:"0 0 22px"}}>Створення першого облікового запису власника InstaBot.</p>
+        <p style={{fontSize:14,color:"#737d8e",margin:"0 0 22px"}}>Створення першого облікового запису адміністратора Fayniy Admin.</p>
         <form onSubmit={submit} style={{display:"grid",gap:14}}>
           <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Електронна пошта
             <input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} style={fieldStyle}/>
