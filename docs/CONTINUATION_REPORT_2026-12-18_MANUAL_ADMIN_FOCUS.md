@@ -204,3 +204,10 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - The authentication page was checked through the live Preview response: it now says «Вхід адміністратора» and «Fayniy Admin», with no «менеджер» or old «InstaBot» brand text on that screen.
 - Product cards now show a separate physical and in-transit quantity for every existing administrator account; detail and edit screens also show account-specific balances. Account rows remain dynamic and are not hard-coded to two.
 - Manual phone/browser visual acceptance is still pending. Production and MadStore were not changed.
+
+
+### Production deployment audit — 18 December 2026
+- A GitHub file-create call accidentally omitted the target branch and wrote a temporary SQL migration to `main`. Vercel automatically attempted a Production build for that commit. The file was then deleted from `main`, which triggered a second Production build attempt.
+- Both attempts ended in `ERROR` before deployment: `NEXT_NO_VERSION` because the `main` branch did not contain a detectable Next.js dependency/package root. No new Production deployment reached `READY` and no successful deployment was promoted.
+- The last successful Production deployment record remains `dpl_9FUb49Ec4L6NenrG7Ytu58CLBZ1L` (`4b88a0e`, Initial commit). A direct check of its Vercel URL returned 404, so a functioning Production app endpoint is not confirmed; this is not a newly successful deployment from this work.
+- The accidental file is deleted from `main`. All actual application and migration work remains on `feature/admin-foundation`; all Supabase migrations were applied to the InstaBot Supabase project. Do not make any further changes or deployments to Production or MadStore.
