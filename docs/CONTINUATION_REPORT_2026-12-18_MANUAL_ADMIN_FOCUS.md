@@ -194,3 +194,13 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Vercel build passed: Next.js compilation, lint/type validation, static page generation (11/11), and deployment packaging. Only the existing lockfile/SWC dependency warning remained.
 - This is the first Preview build containing the repeatable product/colour photo URLs and dynamic account-scoped stock UI/API, plus account-attributed order reservation/shipment logic.
 - No phone/browser visual acceptance test has been performed yet. Next step is the user's manual review of this new Preview. Production and MadStore were not changed.
+
+
+### Latest Preview deployment — 18 December 2026 (supersedes earlier Preview build)
+- Current Preview deployment: https://instabot-ghop2c65u-mad-project.vercel.app
+- Stable branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app
+- Deployment ID: `dpl_3oLZAGGvEQo9AVTZqgQXkZDwg6mm`; state `READY`; branch `feature/admin-foundation`; source commit `f3c5d0ed8bad4031af5d22a28369eda3a043ba9d`.
+- Build passed compilation, lint/type validation, all 11 static pages, and deployment packaging. Only the existing lockfile/SWC dependency warning remains.
+- The authentication page was checked through the live Preview response: it now says «Вхід адміністратора» and «Fayniy Admin», with no «менеджер» or old «InstaBot» brand text on that screen.
+- Product cards now show a separate physical and in-transit quantity for every existing administrator account; detail and edit screens also show account-specific balances. Account rows remain dynamic and are not hard-coded to two.
+- Manual phone/browser visual acceptance is still pending. Production and MadStore were not changed.
