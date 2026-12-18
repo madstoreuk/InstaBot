@@ -131,3 +131,9 @@ This is the confirmed compact UI model; do not add a selector to product cards o
 ## Latest product-form decision — remove product source entirely (18 December 2026)
 
 The user explicitly rejected any separate product-source concept. The product form, product API, database and current product requirements must not expose, require or store a source/platform field. Products may have any number of plain supplier/product URLs, including multiple AliExpress and Temu links mixed in one card. The URL list starts empty; «＋ Додати посилання» is always below the rows and each press adds one row. No parsers or supplier APIs are involved. A tiny AliExpress/Temu mark may be derived locally from a clearly matching URL hostname as a visual convenience only; omit it if unreliable or unnecessarily complex. Product facts are approved and must not be changed. Order development remains deferred.
+
+
+## UI simplicity clarification — 18 December 2026
+
+- Do not add microphone icons, tooltip bubbles, onboarding hints or explanatory popovers beside ordinary, clearly labelled controls such as «＋ Додати характеристику».
+- The admin will personally explain the interface to the two administrators. Keep the interface uncluttered; add contextual help only if real use reveals a specific point of confusion.
