@@ -1,6 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { isAdminEmail } from "@/lib/admin-identity";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -37,7 +36,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(destination);
   }
 
-  if (!isAdminEmail(user.email)) {
+  const { data: adminProfile, error: profileError } = await supabase
+    .from("admin_profiles").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (profileError || !adminProfile) {
     const destination = request.nextUrl.clone();
     destination.pathname = "/login";
     destination.search = "";
