@@ -914,3 +914,16 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Preserve partial receipt semantics: «Доставлено» reduces that administrator's incoming quantity and increases that same administrator's physical quantity. It must not alter another administrator's balance.
 - Existing aggregate products/product_colors/product_sizes stock_quantity and expected_quantity fields do not satisfy this requirement. The live schema inspection on 18 December 2026 confirmed there is no administrator dimension in inventory. This is a schema/API/RPC gap, not just a missing UI control.
 - Before declaring this complete, implement and test an account-keyed inventory model, including account creation/default balance initialization and authenticated ownership/authorization. Preserve product, colour, size, order and inventory history references. Do not silently reinterpret the old aggregate fields as administrator-specific balances.
+
+
+## Account-scoped stock — implementation details (18 December 2026)
+
+- The administrator dimension is the authenticated Supabase account ID (`auth.users.id`), not a fixed Admin 1/Admin 2 enum and not a warehouse/location field.
+- `admin_profiles` is provisioned automatically by an `auth.users` trigger. Each newly created auth account receives an administrator profile and independent balances for every existing product/colour/size target. The trigger also runs for future accounts; no fixed two-account schema exists.
+- `admin_inventory_balances` stores `physical_quantity` and `in_transit_quantity` per account and per inventory target. Products remain shared catalogue records.
+- The product API returns the currently existing admin accounts and account-specific balances. The UI displays one pair of values per existing account. If only one account exists, only one row is shown; do not seed or fabricate extra admins for layout/testing.
+- Product editing saves account-specific balances. Stock movements are attributed to the signed-in account. Receipt transfers quantity from that account's in-transit balance into its physical balance.
+- Catalog orders are attributed to the creating admin account. Reservations are checked against that account's stock; shipment deducts from the same account and writes an account-attributed movement.
+- Legacy aggregate stock columns remain for compatibility only and are not the source of truth for the admin UI/order workflow.
+- Verified on 18 December 2026: one real admin profile exists in the connected project, zero inventory rows exist because the product catalogue is empty, and the auth-user trigger is installed. Do not create a second dummy account just to show a second row.
+- Rollback-only database tests passed for product-level stock save, order attribution, shipment deduction, movement attribution, colour-level stock, size-level stock, and multiple colour photo URLs.
