@@ -652,10 +652,10 @@ The user explicitly reset the working approach: stop expanding the future roadma
 - Mobile catalogue uses two columns. Tablet uses three; wide screens use four. Product tiles and the add tile share the same grid/card footprint.
 - Added compact slide-out navigation so the menu does not occupy permanent catalogue space.
 - Product creation and editing use the same card/sheet editing surface.
-- Product form now includes required name and AliExpress/Temu source, optional supplier URL/photo URL/description, and initial physical plus expected quantities when the product has no variants.
+- Product form includes a required name, optional photo URL/description, and an optional repeatable list of plain product URLs. No product-source field or selector exists.
 - Added hierarchical manual variant editing: colour groups with optional per-colour sizes and stock; standalone sizes for size-only products. Product-level stock is not duplicated when variants exist.
 - Added an actual-quantity prompt to the «Доставлено» receipt action so partial arrivals can be recorded.
-- Product cards display supplier source, total physical stock and expected stock.
+- Product cards display total physical stock and expected stock. Tiny platform marks are derived from clearly recognized URL domains only; they are not saved product data.
 - Selling price remains absent from the product catalogue; it is entered per order line.
 
 ### Database and API safety
@@ -704,3 +704,12 @@ Additional requirements recorded for the next product/data-model pass:
 - First stock entry must support two separate locations and allow the other location to remain explicitly unknown/not counted until its administrator confirms the opening quantity. Do not treat unknown as zero.
 
 The existing app and data must remain in use. Do not create a separate prototype, account, key set, or database. Preserve current API and product data while making visual changes. Backend changes for the additional requirements require schema/API/Storage review first.
+
+
+### Latest product form correction — 18 December 2026
+- Product source selection and stored source values were removed from the product form, API, database schema and current implementation requirements.
+- The products table no longer has a `supplier_source` column. A forward migration replaces the product-save function and drops that column. Historical migration files are intentionally left unchanged.
+- Supplier/product URLs remain optional, repeatable and independent of one another. A single product can contain multiple AliExpress and Temu URLs mixed together.
+- The URL list starts empty; «＋ Додати посилання» is placed below the list and adds one row per press.
+- No supplier parser, scraper or platform API is part of this flow. Optional tiny platform marks are derived locally from each URL hostname only.
+- Product characteristics remain unchanged. Orders remain deferred.
