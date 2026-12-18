@@ -770,3 +770,12 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Catalog orders now record their creating admin. Reservation checks are account-specific, and shipment decrements the stock of the account that created the order.
 - Database rollback-only tests passed for product stock persistence, order creation and shipment deduction, movement attribution, colour/size balances, and multi-photo colour persistence.
 - Current account-specific inventory is the source of truth. Legacy aggregate stock columns are no longer used by the admin form or the new order flow.
+
+
+### Preview build after account-scoped inventory and photo updates — 18 December 2026
+- Preview deployment: https://instabot-1kkd64mw6-mad-project.vercel.app
+- Stable branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app
+- Deployment ID: `dpl_7FHmhwwKGLCrYdddGMREJw9Tmm7L`; state `READY`; branch `feature/admin-foundation`; source commit `b59d557fe19578b8bf381130ff8f63e1f37e5b8c`.
+- Vercel build passed: Next.js compilation, lint/type validation, static page generation (11/11), and deployment packaging. Only the existing lockfile/SWC dependency warning remained.
+- This is the first Preview build containing the repeatable product/colour photo URLs and dynamic account-scoped stock UI/API, plus account-attributed order reservation/shipment logic.
+- No phone/browser visual acceptance test has been performed yet. Next step is the user's manual review of this new Preview. Production and MadStore were not changed.
