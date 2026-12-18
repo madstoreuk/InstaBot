@@ -6,7 +6,8 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     if (!Array.isArray(body.lines) || body.lines.length < 1 || body.lines.length > 50) {
       return NextResponse.json({ error: "Додайте від 1 до 50 позицій." }, { status: 400 });
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
     const { data, error } = await supabaseAdmin.rpc("create_catalog_order", {
       p_lines: lines,
       p_prepayment: prepayment,
+      p_admin_user_id: adminUser.id,
     });
     if (error) throw error;
     return NextResponse.json({ order: data?.[0] ?? null }, { status: 201 });
@@ -65,7 +67,8 @@ export async function GET(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     if (typeof body.id !== "string" || !/^[0-9a-f-]{36}$/i.test(body.id)) {
       return NextResponse.json({ error: "Некоректний номер замовлення." }, { status: 400 });
@@ -81,6 +84,7 @@ export async function PATCH(request: Request) {
       p_order_id: body.id,
       p_status: status,
       p_tracking_number: trackingNumber || null,
+      p_admin_user_id: adminUser.id,
     });
     if (error) throw error;
     return NextResponse.json({ order: data?.[0] ?? null });
