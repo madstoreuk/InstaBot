@@ -4,7 +4,7 @@ create index if not exists orders_created_by_admin_status_idx
   on public.orders(created_by_admin_id,status);
 
 create or replace function public.create_catalog_order(
-  p_lines jsonb,p_prepayment numeric default 0,p_admin_user_id uuid
+  p_lines jsonb,p_prepayment numeric default 0,p_admin_user_id uuid default null
 )
 returns table(order_id uuid,order_number bigint,total_amount numeric,prepayment_amount numeric,remaining_amount numeric)
 language plpgsql
