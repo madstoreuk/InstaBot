@@ -254,3 +254,17 @@ The order card must capture how incoming money is classified for the combined fi
 - These classifications must feed the later combined financial register and its ФОП / Не ФОП totals. Exact timing, row creation, formulas and refund handling remain unimplemented and must be explained by the user before automation.
 
 This is a future order-card and finance-register requirement only. Do not build it during the current product-card stage.
+
+
+## Superseding correction — delivery prepayment and payment-route selector (18 December 2026)
+
+This section supersedes the preceding payment-scenario wording wherever it conflicts.
+
+- There is **one delivery prepayment**, not separate "100 ₴ advance" and "150 ₴ prepayment" product rules. The administrator enters its amount manually; it is not hard-coded. It is collected to cover delivery if the customer refuses the parcel, so the mother does not have to pay that delivery cost herself.
+- This delivery prepayment is **always classified as ФОП** in the financial register. No ФОП / Не ФОП selector is needed for the prepayment field itself.
+- The order card still needs a compact **ФОП / Не ФОП** selector for the **remaining amount**: the family chooses where that balance will be received.
+- If the customer pays the **full order amount in advance**, classify that incoming amount using a **ФОП / Не ФОП** selector.
+- If there is **no prepayment** (prepayment stays zero) and the order is paid by **наложенный платёж**, classify that incoming amount using the same **ФОП / Не ФОП** selector. Do not hard-code this scenario as ФОП; the user explicitly says it can be either.
+- The delivery prepayment amount and the actual delivery charge are different values and both matter. The actual carrier delivery cost may be lower or higher than the amount collected (for example, collect 100 ₴ while delivery costs 80 ₴, leaving +20 ₴; or delivery costs 130 ₴, requiring the mother to cover 30 ₴). The future finance logic must account for this difference. Do not assume a fixed delivery price or invent the exact ledger formula; the user will explain the detailed calculation when implementation begins.
+
+The previous wording about a separate usual ~150 ₴ prepayment, a separate ~100 ₴ delivery advance, and NovaPay COD being always ФОП is incorrect and must not be used as requirements.
