@@ -158,3 +158,23 @@ This section supersedes the immediately preceding payment-scenario section where
 - The amount collected as delivery prepayment and the actual carrier delivery cost are separate values. The actual delivery cost varies: e.g. collect 100 ₴ and pay 80 ₴ (20 ₴ remains), or pay 130 ₴ (mother covers 30 ₴). The future financial table must account for this difference. Exact calculations and ledger entries are deliberately deferred until the user explains them during implementation.
 
 The previous section's distinction between a ~100 ₴ advance and a ~150 ₴ usual prepayment, and its assertion that NovaPay COD is always ФОП, are incorrect and superseded.
+
+
+## Latest clarification — minimal payment fields in the order card (18 December 2026)
+
+The user confirmed the selector is in the **order card**, not the product card.
+
+Keep the UI concise:
+- Enter **Повна сума**.
+- Enter **Передоплата**.
+- Show/use a **ФОП / Не ФОП** selector for the calculated remainder.
+
+Rules:
+- **Залишок = Повна сума − Передоплата**.
+- Whatever amount is entered as **Передоплата** is always counted as **ФОП**.
+- The remainder is counted as **ФОП** or **Не ФОП** according to the selector in the order card.
+- If prepayment is zero, the full amount is the remainder and follows the selector. This also covers the no-prepayment / COD case.
+
+Example: total 750 ₴; prepayment 100 ₴ → 100 ₴ is ФОП, remaining 650 ₴ follows the selector.
+
+This compact calculation replaces separate UI variants for full advance, delivery prepayment and COD. Do not put the selector in the product card. No bank or NovaPay integration. Delivery-cost variance handling remains a later finance-table detail.
