@@ -761,3 +761,12 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - The newest user requirement is documented above: each administrator account must have independent physical and in-transit quantities at product/colour/size level, dynamically provisioned as accounts are added.
 - Live schema inspection confirms this is not implemented yet: current `stock_quantity` and `expected_quantity` fields are aggregate and have no administrator key. Do not treat the current inventory display as satisfying the requirement.
 - Do not deploy the current product-form pass as the new review version until the per-administrator inventory model and UI are implemented and verified; otherwise the user would be reviewing a page that still contradicts the confirmed stock model.
+
+
+### Account-scoped inventory and order attribution — 18 December 2026
+- Implemented `admin_profiles` and `admin_inventory_balances`, keyed to actual Supabase auth user IDs. An `auth.users` trigger automatically creates the administrator profile and initializes per-product/colour/size balances whenever a new account is created; existing accounts are backfilled.
+- The UI/API now load the actual account list and render a physical + in-transit pair for each existing administrator. The labels are dynamically generated (currently «Адміністратор 1»); no second/fake account is created. Live DB check: 1 real admin profile, 0 stock-balance rows because the catalogue is empty, 1 account-creation trigger.
+- Product form now saves balances by account at product, colour or size level. Receipt and adjustment movements are attributed to the signed-in account. Receipt moves quantity from that account's in-transit balance to physical stock.
+- Catalog orders now record their creating admin. Reservation checks are account-specific, and shipment decrements the stock of the account that created the order.
+- Database rollback-only tests passed for product stock persistence, order creation and shipment deduction, movement attribution, colour/size balances, and multi-photo colour persistence.
+- Current account-specific inventory is the source of truth. Legacy aggregate stock columns are no longer used by the admin form or the new order flow.
