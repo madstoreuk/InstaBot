@@ -61,3 +61,8 @@ Read [Latest Decisions Continuation Report — 17 December 2026](CONTINUATION_RE
 ## Resume protocol and historical handoffs
 
 When resuming, start with `PROJECT_STATUS.md` and `CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md`. The latest report is a consolidated checkpoint, not a replacement for detailed requirements or historical evidence. All earlier dated handoffs remain in this folder and must be consulted when their subject is relevant; their old “next step” instructions are historical unless reaffirmed by the latest user decision. See the authoritative resume protocol in `MASTER_PROJECT_PROMPT.md`.
+
+
+## Latest continuation point — 18 December 2026
+
+Read [Manual Admin Focus — 18 December 2026](CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md) before resuming. The active direction is fully manual shop management through the admin, with Products and visual refinement as the immediate work. Orders come later. Nova Poshta API and Instagram integration are two separate capabilities postponed for an unspecified period; neither is cancelled.
