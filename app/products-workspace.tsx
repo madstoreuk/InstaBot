@@ -75,7 +75,9 @@ export default function ProductsWorkspace() {
       const sizes=(p.product_sizes||[]).filter((x:any)=>!x.color_id&&x.is_active!==false).map((size:any)=>{
         const inventory=balances(size.inventory);return {id:size.id,name:size.name,inventory,stock:physical(inventory),expected:incoming(inventory)};
       });
-      return {id:p.id,name:p.name,photo:p.product_images?.find((x:any)=>x.is_primary)?.image_url||"",photos:(p.product_images||[]).sort((a:any,b:any)=>a.sort_order-b.sort_order).map((x:any)=>x.image_url).filter(Boolean),description:p.description||p.short_description||"",supplierUrl:p.supplier_url||"",inventory:productInventory,stock:physical(productInventory),expected:incoming(productInventory),colors,sizes,facts:Array.isArray(p.product_facts)?p.product_facts:[]};
+      const photos=(p.product_images||[]).sort((a:any,b:any)=>a.sort_order-b.sort_order).map((x:any)=>x.image_url).filter(Boolean);
+      const representativePhoto=p.product_images?.find((x:any)=>x.is_primary)?.image_url||photos[0]||colors[0]?.photos[0]||"";
+      return {id:p.id,name:p.name,photo:representativePhoto,photos,description:p.description||p.short_description||"",supplierUrl:p.supplier_url||"",inventory:productInventory,stock:physical(productInventory),expected:incoming(productInventory),colors,sizes,facts:Array.isArray(p.product_facts)?p.product_facts:[]};
     }));
   };
   useEffect(()=>{load().catch(e=>setError(e.message)).finally(()=>setLoading(false));},[]);
