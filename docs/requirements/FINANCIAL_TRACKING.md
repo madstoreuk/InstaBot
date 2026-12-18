@@ -191,3 +191,37 @@ The confirmed 15 December order-to-money-register behaviour remains recorded and
 - How should ФОП / Не ФОП supplementary amounts be derived when the order's full amount and actual received money occur at different times?
 
 The currently recorded order-to-register rule remains a confirmed user requirement until clarified; this note does not change it. Do not implement financial automation or label the entry as actual cash received until this semantic distinction is resolved. The website visual prototype may explore clear labels and layouts, but must not invent or silently alter accounting behaviour.
+
+
+## User-provided spreadsheet photo — structure reconfirmed (18 December 2026)
+
+The user has now supplied a photograph of the mother's November spreadsheet. Treat this actual spreadsheet layout as the visual/source reference for the future admin money table. This reconfirms the previously documented structure; it does not authorise implementation of calculations or automation.
+
+### Main daily table
+
+Keep the familiar structure and existing categories, with the one requested category replacement:
+
+- **Число** — day of the month.
+- **Приход**.
+- **Возврат**.
+- **Расход**:
+  - **Товар**.
+  - **Реклама**.
+  - **Доставка возврата** — this takes the place of the old **Налог** column.
+  - **Другие расходы**.
+
+Keep the daily expense total column at the right of the expense categories, as in the supplied spreadsheet. The rest of the table remains substantially as shown; do not redesign its accounting structure based on assumptions.
+
+The exact concise Ukrainian heading for the return-delivery expense can be refined during UI implementation, but its meaning is the cost of return delivery in a returned/refused-parcel situation. It is distinct from ordinary **Другие расходы**.
+
+### FOP / non-FOP income summary
+
+Show the overall income split into:
+- income routed through **ФОП**;
+- income routed **Не ФОП**.
+
+These are supplementary totals shown near the main table or in its summary area below it. Keep the main daily table combined; do not split it into two separate tables. The user has not yet specified the precise placement, calculation rules, or whether the split should be shown daily, monthly, or both. Confirm those details during the later table-logic discussion rather than guessing.
+
+### Deliberately not specified yet
+
+The user will explain the detailed table logic when implementation begins. Until then, do not invent formulas, order-triggered entries, refund allocation rules, or accounting interpretations. This record captures the visible structure and requested category/summary changes only.
