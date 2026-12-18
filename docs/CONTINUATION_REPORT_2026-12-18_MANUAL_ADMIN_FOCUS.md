@@ -176,3 +176,12 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Added database support for product-level photo galleries and separate colour photo galleries; first product photo remains the representative card image.
 - Applied migration `20261218190000_add_multiple_product_and_color_photos` to the InstaBot Supabase project. Rollback-only RPC test confirmed 2 product photos and 2 colour photos are saved correctly and left no test product.
 - Per-administrator inventory is a confirmed requirement and a verified implementation gap. Current live stock columns remain aggregate. The Preview deployment is intentionally held until the account-keyed inventory model, UI and movement/receipt behaviour are completed, so the next phone review does not use a misleading stock screen.
+
+
+## Account-based stock implementation completed — 18 December 2026
+- Correct model: admin accounts are dynamic; no fixed two-admin fields. Each Supabase auth user is provisioned into `admin_profiles` by a database trigger, and receives separate physical/in-transit balances for each inventory target.
+- The product API sends the actual account list and account-scoped balances. The form displays two quantities per existing account. Only one actual account currently exists in the database, so only one row should appear; do not create fake accounts to fill a second row.
+- Product-level, colour-level and size-level stock edits persist against the account ID. Inventory receipt/adjustment movements use the signed-in account. New catalog orders are attributed to their creator; stock reservation and shipment deduction stay within that account.
+- Applied migrations: `20261218193000_admin_scoped_inventory`, `20261218194500_save_admin_inventory_balances`, `20261218200000_admin_profile_self_access`, `20261218201000_admin_scoped_orders`, `20261218201500_grant_admin_profile_self_select`.
+- Verified DB state: one admin profile, zero balances because there are currently no products, account-creation trigger present, authenticated self-profile SELECT privilege and RLS policy active.
+- Rollback-only DB checks passed for product-level inventory save, account-attributed order creation/shipment, movement history, and variant-specific colour/size inventory. These checks created no persistent test records.
