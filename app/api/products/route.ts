@@ -81,7 +81,7 @@ export async function GET() {
       admins.map((admin: any) => {
         const balance = (balances ?? []).find((item: any) =>
           item.admin_user_id === admin.user_id && item.product_id === productId &&
-          item.color_id === colorId && item.size_id === sizeId
+          (sizeId ? item.size_id === sizeId : colorId ? item.color_id === colorId && item.size_id === null : item.color_id === null && item.size_id === null)
         );
         return {
           admin_user_id: admin.user_id,
