@@ -6,11 +6,12 @@ export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { searchParams } = new URL(request.url);
     const productId = searchParams.get("product_id");
     let query = supabaseAdmin.from("inventory_movements")
-      .select("id,product_id,color_id,size_id,movement_type,quantity_delta,note,created_at,products(name)")
+      .select("id,product_id,color_id,size_id,admin_user_id,movement_type,quantity_delta,note,created_at,products(name)")
       .order("created_at", { ascending: false }).limit(100);
     if (productId) query = query.eq("product_id", productId);
     const { data, error } = await query;
@@ -37,16 +38,17 @@ export async function POST(request: Request) {
     if (!["receipt", "adjustment", "sale", "return"].includes(type) || !Number.isSafeInteger(delta) || delta === 0) {
       return NextResponse.json({ error: "Перевірте тип операції та кількість." }, { status: 400 });
     }
-    const { data, error } = await supabaseAdmin.rpc("apply_inventory_movement", {
+    const { data, error } = await supabaseAdmin.rpc("record_admin_inventory_movement", {
       p_product_id: productId,
-      p_color_id: colorId,
-      p_size_id: sizeId,
+      p_admin_user_id: adminUser.id,
       p_movement_type: type,
       p_quantity_delta: delta,
+      p_color_id: colorId,
+      p_size_id: sizeId,
       p_note: note,
     });
     if (error) throw error;
-    return NextResponse.json({ movement: data?.[0] ?? null }, { status: 201 });
+    return NextResponse.json({ movement_id: data }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося змінити залишок." }, { status: 400 });
   }
