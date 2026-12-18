@@ -748,3 +748,16 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Preserve partial receipt semantics: «Доставлено» reduces that administrator's incoming quantity and increases that same administrator's physical quantity. It must not alter another administrator's balance.
 - Existing aggregate products/product_colors/product_sizes stock_quantity and expected_quantity fields do not satisfy this requirement. The live schema inspection on 18 December 2026 confirmed there is no administrator dimension in inventory. This is a schema/API/RPC gap, not just a missing UI control.
 - Before declaring this complete, implement and test an account-keyed inventory model, including account creation/default balance initialization and authenticated ownership/authorization. Preserve product, colour, size, order and inventory history references. Do not silently reinterpret the old aggregate fields as administrator-specific balances.
+
+
+### Product photo gallery implementation — 18 December 2026
+- Product form now uses a «Фото» section with an initially empty repeatable URL list and «＋ Додати фото» button.
+- Each colour block now has its own initially empty repeatable photo URL list; size rows have no photo controls.
+- Product and colour photo galleries are persisted separately. Product first photo remains the representative catalogue image.
+- Removed all input placeholder/example strings from the product form.
+- Added migration `20261218190000_add_multiple_product_and_color_photos`; it creates `product_color_images` and updates the transactional product-save function. Applied to the InstaBot Supabase project. A rollback-only SQL test confirmed two product photos and two colour photos persist through the RPC, then rolled back the test product.
+
+### Per-administrator inventory implementation gap — 18 December 2026
+- The newest user requirement is documented above: each administrator account must have independent physical and in-transit quantities at product/colour/size level, dynamically provisioned as accounts are added.
+- Live schema inspection confirms this is not implemented yet: current `stock_quantity` and `expected_quantity` fields are aggregate and have no administrator key. Do not treat the current inventory display as satisfying the requirement.
+- Do not deploy the current product-form pass as the new review version until the per-administrator inventory model and UI are implemented and verified; otherwise the user would be reviewing a page that still contradicts the confirmed stock model.
