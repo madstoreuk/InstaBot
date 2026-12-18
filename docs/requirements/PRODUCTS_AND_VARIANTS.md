@@ -776,7 +776,7 @@ The first release still does not require supplier scraping, AI, screenshots, var
 
 ## Current code/schema reconciliation — 15 December 2026
 
-- The current app/schema already contains product facts, primary product images, AliExpress/Temu source fields, hierarchical colour/size records, and product/variant physical plus aggregate expected quantities. Keep these confirmed capabilities; do not revert to a name-only product record.
+- The current app/schema contains product facts, primary product images, supplier URL storage, hierarchical colour/size records, and product/variant physical plus aggregate expected quantities. There is no product-source field.
 - The database currently has aggregate expected_quantity fields, but the confirmed recipient-specific in-transit workflow (mother/aunt balances, partial receipts and receipt history) is not represented in the inspected live schema. This is a real implementation gap, not a UI-only omission. Design a forward migration that preserves current quantities and records before claiming recipient-specific tracking works.
 - Product create/edit currently persists the product row, image row and variant rows in separate statements. A failure after the product row update can leave a partial save. Product save must become transaction-safe (single RPC/transaction or explicit rollback-safe service) before being called reliable.
 - The product edit form now sends the edited colour/size arrays and product photo URL; API persistence was added for the primary image. These edits are in code but have not yet been runtime-tested in Preview.
@@ -814,7 +814,7 @@ This dated section is the current implementation direction and supersedes earlie
 
 ### Active product form and data
 - Required product name.
-- Required source selection: AliExpress or Temu. No «власний товар» or generic «інше» source in this inventory workflow.
+- No product-source field or selector. The administrator adds plain product URLs as optional links; a product may have multiple links from any combination of websites.
 - Optional supplier URL, representative photo URL and description.
 - Opening physical quantity and expected/in-transit quantity are entered during creation when the product has no variants.
 - Hierarchical variants are active for this stage: colours are primary groups; each colour can have its own stock and expected quantity, or its own sizes with separate physical/expected quantities. Size-only products are supported. Do not create flat colour-size combinations or mix standalone sizes with colour groups.
@@ -857,7 +857,7 @@ The user has reviewed the current Preview catalogue and supplied the following a
 - The main navigation must be visible directly in the header, not hidden in a slide-out drawer.
 - Admin product name/brand in the interface: **Fayniy Admin**.
 - Use a softer, smoother visual language with more rounded cards, panels, fields and controls, including on tablet layouts. Avoid square-looking surfaces.
-- Remove the separate supplier-source badge/field from the user-facing product presentation. Supplier origin can be inferred from the supplier link/domain. Preserve existing stored source values for backward compatibility until the data/API migration is reviewed.
+- Do not add a product-source field, selector, badge, or source concept to the product record. Optional tiny AliExpress/Temu marks may be shown only when a saved URL hostname clearly matches that website; they are derived per link, not stored as product data. If domain recognition is uncertain, show no mark.
 - A product may have multiple supplier links, with the ability to add additional link rows. The same item may be purchased from more than one supplier. This requires a proper persisted multi-link model; do not silently overwrite the existing single `supplier_url` field or discard old links.
 - Product photography should be selectable/uploadable directly from the phone/tablet photo library, not limited to pasting an AliExpress image URL. Review existing Supabase Storage setup and permissions before implementation; do not create a bucket or change Storage policy without inspection.
 - Replace the single generic description field with structured product-information blocks. Initial candidate blocks: Description, Material, Dimensions/size, and other seller-provided specifications where applicable. Keep facts separate, optional and editable; do not invent missing values. The product detail card must offer one-tap copy for each individual block, so the administrator can copy only the information needed for a customer.
@@ -872,3 +872,15 @@ The user has reviewed the current Preview catalogue and supplied the following a
 - Exact first-entry UI and the treatment of opening balances need to be reviewed before implementation. Existing generic `stock_quantity` and `expected_quantity` must not be misrepresented as location-specific balances.
 
 These are product/UI requirements. Multi-link persistence, image upload, structured fact persistence and location-specific opening balances require separate schema/API/storage review before implementation.
+
+
+## Final correction — product links, no source field (18 December 2026)
+
+This is the current authoritative requirement and supersedes every earlier product-source, single-platform, source-selector, and source-badge proposal in this document:
+
+- A product has **no source/platform field**. Do not ask the administrator where the product comes from and do not store or require a source value.
+- Product links are optional, start with zero rows, and are added only through the button **«＋ Додати посилання»** placed below the current rows. Each click appends one new row. A product can have any number of links, including multiple AliExpress and multiple Temu links in the same product card.
+- Links are ordinary URLs. No scraper, parser, platform API, or supplier-specific workflow is part of this feature.
+- Optional visual convenience only: inspect the URL hostname locally and show a tiny AliExpress/Temu mark next to the link or on the product card when the domain is an unambiguous match. This must not create or imply a product-source field. If it adds complexity or cannot be detected reliably, omit the mark and keep the URL unchanged.
+- The database and product API must not contain or require a product-source column/value. The old column has been removed by a forward migration; historical migration files remain immutable history.
+- Product facts/characteristics remain unchanged. Orders are deferred and are not part of this product-form task.
