@@ -86,3 +86,39 @@ The order card should present these as clearly separated, compact pieces of info
 Known related context: order records already need to preserve the total, prepayment and remaining balance; amounts received and the payment state must remain distinguishable. A prior finance clarification about how the full order sum is recorded in «Приход» even when only a prepayment has been received was left unresolved and must not be silently reinterpreted here.
 
 This correction supersedes any wording in the preceding waybill clarification that could be read as saying the order's overall status is always «Очікує відправлення». That phrase applies only to the delivery/dispatch dimension. Detailed lifecycle stages, refusal flow, payment labels/calculation presentation, and how these groups appear in the UI still need a dedicated design pass before order implementation.
+
+
+## User clarification — one operational order flow with payment amounts and queues (18 December 2026)
+
+This clarification refines the previous section about separate lifecycle/payment/delivery dimensions. **Do not present the order card as several unrelated status systems or independent status selectors.** The user wants one understandable operational progression: the order moves through the work that actually needs to happen. Payment and delivery facts inform that progression; they should not look like competing overall statuses.
+
+### Main order flow and work queues
+
+- The primary status / queue should communicate the order's current operational stage and what work is pending.
+- Use practical work queues (tabs/views) to group orders that need the same next kind of attention. Candidate examples for design: **«Очікують оплати»**, **«До відправлення»**, **«Відправлені»**, **«Доставлені»**, with refusal shown as a separate outcome/view. These are design candidates, not a final approved complete list.
+- A transition from the payment queue to the dispatch queue should happen when the responsible administrator confirms that the order is ready to proceed, based on the agreement with the customer in Instagram Direct. The admin is not expected to verify a bank transaction or connect to a payment provider.
+- Do not make «Оплачено» / «Не оплачено» a second competing master status that sits beside the order's operational stage. Payment progress is reflected by recorded amounts and can inform whether the order is eligible to move to the next queue.
+- A partially paid order must be representable. Whether a particular partial prepayment is enough to release an order to dispatch is a business decision/administrator confirmation, not an assumed universal rule.
+
+### Amounts and financial records
+
+- Preserve the order total, amount received as prepayment / payments, and remaining amount due.
+- Example presentation inside the order card: total **750 ₴**, prepayment received **150 ₴**, remaining **600 ₴**. The exact visual treatment should be compact and immediately readable.
+- Payment confirmation happens between the customer and administrator in Instagram Direct. The admin records the agreed/received amount and deliberately moves the order forward when appropriate; do not imply that the app independently verifies the payment.
+- The user expects financial data to be collected in a **separate table** for later accounting/reporting. The exact table structure, event granularity, links to orders, and accounting rules have **not yet been specified or implemented by this clarification**. Do not assume that a single prepayment field on the order replaces the separate financial records requirement.
+- Existing project context already includes order total, prepayment and remaining balance on order records. This new clarification adds the need to preserve a separate financial-records dataset/table; before implementation, inspect the current schema and docs to determine what exists and design the missing part without duplicating or overwriting existing data.
+- A previously raised question about whether the full order total should appear in «Приход» when only a prepayment has actually been received remains unresolved. Do not record the unpaid balance as money received or decide this accounting rule by assumption.
+
+### Card and list presentation
+
+- The order list should primarily help the administrator process work: queues/views show which orders need attention now.
+- The order card should show the current stage, concise next action, and compact payment breakdown (total / received / remaining). The payment figures are information, not a pile of extra independent statuses.
+- Delivery details remain part of the same order journey: missing waybill shows the compact **«Накладну не додано»** warning; adding a waybill removes the warning but does not mark the parcel sent; physical handover must be confirmed separately.
+- Keep refusal as a distinct outcome/action. Do not assume every order ends in delivery. Exact refusal, cancellation and return rules remain open.
+- Small contextual hints/tooltips are welcome when they clarify an action; avoid long hidden explanations and clutter.
+
+### Reference pattern researched
+
+Shopify's order administration is a useful UX reference, not a template to copy literally: it offers saved order views based on filters (including unpaid and unfulfilled queues), while payment and fulfillment information remain visible in order lists/details. This supports the proposed pattern of **work queues + one order card with payment amounts and delivery facts**, rather than forcing administrators to manage several unrelated status selectors. See Shopify Help Center: [Filtering orders](https://help.shopify.com/en/manual/fulfillment/managing-orders/viewing-orders/filtering-orders), [How order statuses work](https://help.shopify.com/en/manual/fulfillment/managing-orders/order-status), and [Searching and viewing orders](https://help.shopify.com/en/manual/fulfillment/managing-orders/viewing-orders/searching-orders).
+
+This remains requirements/design documentation only. Order-card implementation is deferred while the current development focus remains product cards.
