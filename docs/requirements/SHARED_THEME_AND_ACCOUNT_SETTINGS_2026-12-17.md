@@ -102,3 +102,13 @@ Do not invent these decisions or build a complex enterprise permissions console.
 7. Implement and verify coherent batches in Preview only. Keep Production and MadStore untouched.
 
 The audit and its report are the first planned work phase. No broad destructive cleanup before the inventory, dependency checks and data-preservation plan.
+
+
+## Implementation audit — 21 December 2026
+
+- Shared Fayniy theme tokens have been added to `app/globals.css`.
+- Login and first-account setup now use the cream surface, pastel-pink brand band and brown text/accent treatment; the previous blue/navy identity and login subtitle have been removed.
+- Products and Orders headers now use the pastel-pink brand band with the exact title «Fayniy Admin».
+- The product detail/editor sheet now opens as a near-full-screen overlay on desktop and phone.
+- The Products component still contains several historical CSS override layers, and the global stylesheet still contains legacy prototype rules. The visual direction is partially aligned, but the requested full theme-token/shared-component consolidation is not complete.
+- A signed-in visual review on phone/tablet is still required. Do not mark the theme accepted solely because the Preview build succeeds.
