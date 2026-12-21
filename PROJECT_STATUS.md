@@ -30,8 +30,8 @@ The current task is to finish **manual Products and product-card refinement**. O
 - Extra photos are stored in the existing `product_images` rows, separately from colour primary photos. For uncoloured products, the first `product_images` item remains the primary photo and following items are additional; for products with colours, `product_images` are all additional photos while each colour keeps its own single primary photo.
 - Expanded product card shows extra photos in a compact horizontal scroll slider. Catalogue tiles remain photo-free.
 - API no longer truncates the product photo array to one item. No migration, upload feature, storage bucket, or deployment was performed.
-- Code commits: `f45345dd96fb330b2b33f0e6ea1d78a6877113be` (editor/detail UI) and `fcfdc210a08411b5258de9da5ea2ed0864e054df` (API persistence).
-- Build and runtime behaviour have not yet been verified; this change remains un-deployed until the user asks to inspect it.
+- Code commits: `f45345dd96fb330b2b33f0e6ea1d78a6877113be` (initial editor/detail UI), `fcfdc210a08411b5258de9da5ea2ed0864e054df` (initial API support), `f79da496d6c8436084517a1252464c93e4a14563` (keep primary and additional photo payloads separate), and `e14f73ca8f7dbd70fd02a96360ee0b4383b2fffc` (persist primary and extra rows independently, including extras when no primary photo is set).
+- Build and runtime behaviour have not yet been verified; this change remains un-deployed until the user asks to inspect it. The API saves the product/variant data through the existing RPC, then synchronises `product_images` rows for primary/additional photos; this photo-row sync is a separate API step, not part of the database RPC transaction.
 
 ### Deferred until Production preparation
 
