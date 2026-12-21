@@ -77,7 +77,7 @@ async function saveProduct(body: any, adminUserId: string) {
       description: typeof body.description === "string" ? body.description : "",
       supplier_url: typeof body.supplier_url === "string" ? body.supplier_url.trim() : "",
       photo: typeof body.photo === "string" ? body.photo.trim() : "",
-      photos: (Array.isArray(body.photos) ? body.photos : (body.photo ? [body.photo] : [])).slice(0, 1).map((url: unknown) => String(url).trim()).filter(Boolean),
+      photos: (Array.isArray(body.photos) ? body.photos : (body.photo ? [body.photo] : [])).map((url: unknown) => String(url).trim()).filter(Boolean),
       stock_quantity: Math.max(0, Math.floor(Number(body.stock_quantity) || 0)),
       expected_quantity: Math.max(0, Math.floor(Number(body.expected_quantity) || 0)),
       colors: Array.isArray(scopedBody.colors) ? scopedBody.colors.map((color: any) => {
