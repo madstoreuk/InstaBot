@@ -54,28 +54,29 @@ export default function SetupPage() {
   }
 
   return (
-    <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f5f6f8"}}>
-      <section style={{width:"100%",maxWidth:440,background:"#fff",padding:28,borderRadius:20,boxShadow:"0 12px 40px rgba(20,30,50,.08)"}}>
-        <h1 style={{fontSize:25,margin:"0 0 8px",color:"#202b45"}}>Початкове налаштування</h1>
-        <p style={{fontSize:14,color:"#737d8e",margin:"0 0 22px"}}>Створення першого облікового запису адміністратора Fayniy Admin.</p>
+    <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"var(--fayniy-page)"}}>
+      <section style={{width:"100%",maxWidth:440,background:"var(--fayniy-surface)",padding:28,borderRadius:22,border:"1px solid var(--fayniy-input-border)",boxShadow:"0 12px 40px rgba(80,60,40,.10)"}}>
+        <div style={{background:"var(--fayniy-pink)",border:"1px solid var(--fayniy-pink-border)",borderRadius:16,padding:"15px 18px",marginBottom:26,textAlign:"center",boxShadow:"0 5px 14px rgba(121,79,91,.10)"}}><strong style={{fontSize:21,color:"var(--fayniy-text)",fontFamily:"Georgia,serif"}}>Fayniy Admin</strong></div>
+        <h1 style={{fontSize:25,margin:"0 0 8px",color:"var(--fayniy-text)"}}>Початкове налаштування</h1>
+        <p style={{fontSize:14,color:"var(--fayniy-muted)",margin:"0 0 22px"}}>Створення першого облікового запису адміністратора Fayniy Admin.</p>
         <form onSubmit={submit} style={{display:"grid",gap:14}}>
-          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Електронна пошта
+          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"var(--fayniy-text)"}}>Електронна пошта
             <input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)} style={fieldStyle}/>
           </label>
-          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Створи пароль
+          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"var(--fayniy-text)"}}>Створи пароль
             <input type="password" autoComplete="new-password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} style={fieldStyle}/>
           </label>
-          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"#344054"}}>Повтори пароль
+          <label style={{display:"grid",gap:6,fontSize:13,fontWeight:600,color:"var(--fayniy-text)"}}>Повтори пароль
             <input type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={e=>setConfirmPassword(e.target.value)} style={fieldStyle}/>
           </label>
           {error && <p role="alert" style={{fontSize:13,color:"#b42318",margin:0}}>{error}</p>}
           {message && <p role="status" style={{fontSize:13,color:"#176b45",margin:0}}>{message}</p>}
-          <button disabled={busy} type="submit" style={{border:0,borderRadius:12,padding:14,background:"#263653",color:"#fff",fontWeight:700,fontSize:15,opacity:busy?0.6:1}}>{busy?"Створюємо…":"Створити обліковий запис"}</button>
+          <button disabled={busy} type="submit" style={{border:0,borderRadius:12,padding:14,background:"var(--fayniy-accent)",color:"#fff",fontWeight:700,fontSize:15,opacity:busy?0.6:1}}>{busy?"Створюємо…":"Створити обліковий запис"}</button>
         </form>
-        <p style={{marginTop:18,fontSize:13,color:"#737d8e"}}><Link href="/login" style={{color:"#263653",fontWeight:600}}>Повернутися до входу</Link></p>
+        <p style={{marginTop:18,fontSize:13,color:"var(--fayniy-muted)"}}><Link href="/login" style={{color:"var(--fayniy-accent)",fontWeight:600}}>Повернутися до входу</Link></p>
       </section>
     </main>
   );
 }
 
-const fieldStyle = {width:"100%",padding:"13px 14px",border:"1px solid #d7dce5",borderRadius:10,fontSize:16,outlineColor:"#52678d",boxSizing:"border-box" as const};
+const fieldStyle = {width:"100%",padding:"13px 14px",border:"1px solid var(--fayniy-input-border)",borderRadius:14,fontSize:16,outlineColor:"var(--fayniy-accent)",background:"var(--fayniy-surface)",color:"var(--fayniy-text)",boxSizing:"border-box" as const};
