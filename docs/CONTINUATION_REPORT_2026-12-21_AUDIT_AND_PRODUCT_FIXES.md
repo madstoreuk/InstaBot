@@ -139,11 +139,11 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 
 ## Current Preview after this pass
 
-- URL: `https://instabot-hhtl5izf9-mad-project.vercel.app`.
+- URL: `https://instabot-6y828cz1z-mad-project.vercel.app`.
 - Branch alias: `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`.
-- Deployment: `dpl_9ZdyAJW7zBexEWf7PWoMs9y1gTig`.
+- Deployment: `dpl_3Ezza3wtPuSSpqNizZMMkyt82YJ6`.
 - Status: `READY`.
-- Source commit: `55d036f9a0125fc0d06ae62adc7c4038b87e658f` (`feature/admin-foundation`).
+- Source commit: `5184f64d892579413f6d022e0d56bffc06bb7c34` (`feature/admin-foundation`).
 - Build completed successfully: Next.js compilation, lint/type validation, static page generation and serverless output collection all completed. A non-blocking warning remains that the lockfile is missing SWC dependencies.
 - This is a Preview deployment only. Production was not changed.
 
@@ -158,8 +158,11 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 - `3fd4605b80723312c47b4f9ce339e6b90504d4ba` — preserve account filtering for nested colour/size inventory payloads.
 - `665abdb0aa0648d51e85bd26584f48af2717532c` — keep colour-only photos out of the product-level gallery.
 - `55d036f9a0125fc0d06ae62adc7c4038b87e658f` — require a complete product/variant snapshot before save, preventing partial payloads from deactivating omitted variants.
+- `b8d469ed4ac18377ed7a419fe23a9fca7c85fa6d` — simplify product photos to one optional photo per product or colour and remove catalogue tile photos.
+- `bcb3816c3b2b0b49dc46c8228284ebe1954c5493` — retain a legacy single colour image when reading existing colour records.
+- `5184f64d892579413f6d022e0d56bffc06bb7c34` — enforce one optional photo per product or colour in the save API.
 
-All nine application-code commits are on `feature/admin-foundation`. Vercel Preview build is verified READY; runtime browser acceptance tests remain pending.
+All twelve application-code commits are on `feature/admin-foundation`. Vercel Preview build is verified READY; runtime browser acceptance tests remain pending.
 
 
 ## User correction and implementation update — 22 December 2026
