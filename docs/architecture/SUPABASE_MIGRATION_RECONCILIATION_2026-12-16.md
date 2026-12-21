@@ -85,3 +85,50 @@ The test transaction was rolled back; no test rows were left in the database. Th
 Migration `20261216142522_remove_catalog_price_requirement` is applied and committed. The legacy `products.price` column is now nullable and explicitly documented as unused; the product API no longer reads, validates or writes it, and the product editor no longer sends it. Actual selling price remains required per order line and is stored in `order_items.unit_price`.
 
 The live database now has eleven migration records. The branch has eight migration files (four historical files plus four new 16 December files). The same three 15 December SQL files are still absent, and the supplier-facts version-prefix mismatch remains.
+
+
+## Re-audit — 21 December 2026
+
+The 16 December snapshot above is historical and must not be used as the current migration count or as evidence of the current schema.
+
+The live Supabase project `pycwcdtvuqvtgekponkq` currently reports **22 applied migration records**. The seven 18 December migrations in live history are:
+
+| Live version | Live migration name |
+|---|---|
+| `20261218160435` | `remove_product_source` |
+| `20261218171706` | `add_multiple_product_and_color_photos` |
+| `20261218172103` | `admin_scoped_inventory` |
+| `20261218172211` | `save_admin_inventory_balances` |
+| `20261218172222` | `admin_profile_self_access` |
+| `20261218172608` | `admin_scoped_orders` |
+| `20261218172638` | `grant_admin_profile_self_select` |
+
+The corresponding checked-in SQL files on `feature/admin-foundation` use different version prefixes:
+
+- `20261218170000_remove_product_source.sql`
+- `20261218190000_add_multiple_product_and_color_photos.sql`
+- `20261218193000_admin_scoped_inventory.sql`
+- `20261218194500_save_admin_inventory_balances.sql`
+- `20261218200000_admin_profile_self_access.sql`
+- `20261218201000_admin_scoped_orders.sql`
+- `20261218201500_grant_admin_profile_self_select.sql`
+
+The names/purposes correspond, but the version prefixes do not. Treat this as migration-history drift. **Do not replay these files, rename live migration records, delete migration history, or apply a guessed reconciliation migration.**
+
+Before the next schema change:
+1. Retrieve/compare the exact SQL that was applied for each live version.
+2. Compare it with the checked-in file content and document any differences.
+3. Reconstruct missing or mismatched historical files using the exact live version prefixes only after the SQL has been verified.
+4. Confirm the repository migration set matches the live migration history.
+5. Only then create and apply a new forward migration.
+
+No schema change was made during the 21 December audit.
+
+## Live project state — 21 December 2026
+
+- Project status: `ACTIVE_HEALTHY`; PostgreSQL 17.12; region `eu-west-1`.
+- Row counts: 1 auth user, 1 admin profile, 0 products, 0 account inventory balances and 0 orders.
+- `admin_inventory_balances` now holds `admin_user_id`, `product_id`, optional `color_id`/`size_id`, `physical_quantity` and `in_transit_quantity`.
+- The `on_auth_user_admin_inventory_created` trigger runs on INSERT and UPDATE of `auth.users`.
+- `admin_profiles` has a self-select policy. Other application tables have RLS enabled and no direct authenticated policies; current app access is server-side through the service-role client.
+- Supabase security advisors flag `public.handle_admin_auth_user_inventory()` as a SECURITY DEFINER function with PUBLIC/anon/authenticated EXECUTE grants. It is used by the auth-user trigger. Revoke unnecessary grants in a verified forward migration after reconciling history; preserve the trigger.
