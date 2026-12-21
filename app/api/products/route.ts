@@ -62,9 +62,10 @@ function scopeInventoryToAdmin(body: any, adminUserId: string) {
 }
 
 async function saveProduct(body: any, adminUserId: string) {
+  const scopedBody = scopeInventoryToAdmin(body, adminUserId);
   const { data, error } = await supabaseAdmin.rpc("save_catalog_product", {
     p_payload: {
-      ...scopeInventoryToAdmin(body, adminUserId),
+      ...scopedBody,
       name: typeof body.name === "string" ? body.name.trim() : "",
       short_description: typeof body.short_description === "string" ? body.short_description : "",
       description: typeof body.description === "string" ? body.description : "",
@@ -73,8 +74,8 @@ async function saveProduct(body: any, adminUserId: string) {
       photos: Array.isArray(body.photos) ? body.photos.map((url: unknown) => String(url).trim()).filter(Boolean) : (body.photo ? [String(body.photo).trim()] : []),
       stock_quantity: Math.max(0, Math.floor(Number(body.stock_quantity) || 0)),
       expected_quantity: Math.max(0, Math.floor(Number(body.expected_quantity) || 0)),
-      colors: Array.isArray(body.colors) ? body.colors : [],
-      sizes: Array.isArray(body.sizes) ? body.sizes : [],
+      colors: Array.isArray(scopedBody.colors) ? scopedBody.colors : [],
+      sizes: Array.isArray(scopedBody.sizes) ? scopedBody.sizes : [],
     },
   });
   if (error) throw error;
