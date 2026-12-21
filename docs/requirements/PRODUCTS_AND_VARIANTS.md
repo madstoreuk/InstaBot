@@ -951,6 +951,6 @@ This section records implementation status, not new user requirements. The lates
 
 ### Verification still required
 
-A successful Preview build and signed-in browser review are still required before treating these changes as accepted. Test product-level photos and colour photos together, then edit and save repeatedly to confirm neither gallery is deleted or reassigned. Test that the signed-in administrator can change only their own physical/in-transit quantities while other account balances remain visible and unchanged.
+The Preview build completed successfully and is READY. A signed-in browser review on phone/tablet is still required before treating these changes as accepted. Test product-level photos and colour photos together, then edit and save repeatedly to confirm neither gallery is deleted or reassigned. Test that the signed-in administrator can change only their own physical/in-transit quantities while other account balances remain visible and unchanged.
 
 No binary photo upload or Supabase Storage integration is included. Do not create a Storage bucket. Orders remain deferred until the product-card stage is complete.
