@@ -88,3 +88,10 @@ This supersedes the opening description of “the two administrators” as a per
 
 Nova Poshta waybill creation belongs in the same order-creation workflow, with manual TTN entry retained. See the 17 December latest-decision continuation report and the authoritative order/integration requirements. The 16 December external/manual-only description is superseded.
 
+
+
+## Current stage and integration timing correction — 18 December 2026
+
+The immediate implementation stage is manual Products and product-card refinement, as recorded in [Manual Admin Focus — 18 December 2026](CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md). Order cards follow only after Products is complete.
+
+Nova Poshta API waybill creation and Instagram integration are both postponed for an unspecified period and are independent future capabilities. Manual TTN entry remains required in the future order card; recording a TTN is not proof of physical dispatch. This supersedes any wording above that could be read as authorising current Nova Poshta API implementation.
