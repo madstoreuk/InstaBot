@@ -59,10 +59,8 @@ Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATI
 Read [Latest Decisions Continuation Report — 17 December 2026](CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md) before resuming. It supersedes conflicting 16 December Nova Poshta/manual-only wording and fixed-two-user inventory assumptions. It records the scalable N-user inventory ownership model, Nova Poshta waybill creation in the same order workflow with manual TTN fallback, current boundaries and the next audit sequence.
 
 
-## Latest audit and resume protocol — 21 December 2026
+## Current resume point — 22 December 2026
 
-For the current technical state, start with `PROJECT_STATUS.md` and [Current Audit and Product Corrections — 21 December 2026](CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md). That report records the verified repository, live Supabase state, migration-history mismatch, security findings and product fixes.
+Start with `PROJECT_STATUS.md` and [Current Audit and Product Corrections — 21 December 2026, updated 22 December](CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md). The latest user correction to photo behaviour is authoritative: one optional photo per uncoloured product, or one optional photo per colour; no extra product gallery; no photo on catalogue tiles; photo visible inside expanded product card. Broader Production security hardening is deferred.
 
-The latest user-directed feature scope remains [Manual Admin Focus — 18 December 2026](CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md): refine and complete the existing manual product creation/editing and product cards. Order-card work is deferred until Products is complete. For the future order stage, use [Order Handoff and Manual Waybill Clarification — 18 December 2026](requirements/ORDER_HANDOFF_AND_MANUAL_WAYBILL_CLARIFICATION_2026-12-18.md). Nova Poshta API and Instagram integration are separate postponed capabilities; neither is cancelled.
-
-Older 16–17 December audits and continuation reports remain historical evidence. Their next-task instructions must not override the 18 December product focus or the 21 December verified technical audit.
+Continue the manual Products/product-card stage. Order-card work follows only after Products is complete. For future order requirements, read [Order Handoff and Manual Waybill Clarification — 18 December 2026](requirements/ORDER_HANDOFF_AND_MANUAL_WAYBILL_CLARIFICATION_2026-12-18.md). Nova Poshta API and Instagram integration remain separately postponed.
