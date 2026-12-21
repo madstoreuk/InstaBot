@@ -111,4 +111,4 @@ The audit and its report are the first planned work phase. No broad destructive 
 - Products and Orders headers now use the pastel-pink brand band with the exact title «Fayniy Admin».
 - The product detail/editor sheet now opens as a near-full-screen overlay on desktop and phone.
 - The Products component still contains several historical CSS override layers, and the global stylesheet still contains legacy prototype rules. The visual direction is partially aligned, but the requested full theme-token/shared-component consolidation is not complete.
-- A signed-in visual review on phone/tablet is still required. Do not mark the theme accepted solely because the Preview build succeeds.
+- The Preview build is READY; a signed-in visual review on phone/tablet is still required. Do not mark the theme accepted solely because the Preview build succeeds.
