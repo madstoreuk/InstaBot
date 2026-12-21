@@ -39,6 +39,9 @@ function validateProduct(body: any, requireId = false) {
       (Array.isArray(body.sizes) && body.sizes.some((size: any) => !validInventory(size.inventory)))) {
     return "Перевірте фізичний залишок і кількість у дорозі для кожного адміністратора.";
   }
+  if (Array.isArray(body.extra_photos) && body.extra_photos.some((url: unknown) => typeof url !== "string" || !/^https?:\/\//i.test(url.trim()))) {
+    return "Кожне додаткове фото має містити коректне посилання http:// або https://.";
+  }
   if (body.supplier_url && (typeof body.supplier_url !== "string" || body.supplier_url.split(/\r?\n/).map((url: string) => url.trim()).filter(Boolean).some((url: string) => !/^https?:\/\//i.test(url)))) {
     return "Кожне посилання має починатися з https:// або http://.";
   }
@@ -88,7 +91,20 @@ async function saveProduct(body: any, adminUserId: string) {
     },
   });
   if (error) throw error;
-  return data as string;
+  const productId = data as string;
+  const primaryPhoto = Array.isArray(body.colors) && body.colors.length > 0 ? "" : (typeof body.photo === "string" ? body.photo.trim() : "");
+  const extraPhotos = Array.isArray(body.extra_photos) ? body.extra_photos.map((url: unknown) => String(url).trim()).filter(Boolean) : [];
+  const imageRows = [
+    ...(primaryPhoto ? [{ product_id: productId, image_url: primaryPhoto, is_primary: true, sort_order: 0 }] : []),
+    ...extraPhotos.map((image_url: string, index: number) => ({ product_id: productId, image_url, is_primary: false, sort_order: index + (primaryPhoto ? 1 : 0) })),
+  ];
+  const { error: clearImagesError } = await supabaseAdmin.from("product_images").delete().eq("product_id", productId);
+  if (clearImagesError) throw clearImagesError;
+  if (imageRows.length) {
+    const { error: insertImagesError } = await supabaseAdmin.from("product_images").insert(imageRows);
+    if (insertImagesError) throw insertImagesError;
+  }
+  return productId;
 }
 
 export async function GET() {
