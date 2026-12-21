@@ -139,11 +139,11 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 
 ## Current Preview after this pass
 
-- URL: `https://instabot-owpy5yayj-mad-project.vercel.app`.
+- URL: `https://instabot-hhtl5izf9-mad-project.vercel.app`.
 - Branch alias: `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`.
-- Deployment: `dpl_3pxiskLQFZbL61XnHjzTbCdM2bQg`.
+- Deployment: `dpl_9ZdyAJW7zBexEWf7PWoMs9y1gTig`.
 - Status: `READY`.
-- Source commit: `665abdb0aa0648d51e85bd26584f48af2717532c` (`feature/admin-foundation`).
+- Source commit: `55d036f9a0125fc0d06ae62adc7c4038b87e658f` (`feature/admin-foundation`).
 - Build completed successfully: Next.js compilation, lint/type validation, static page generation and serverless output collection all completed. A non-blocking warning remains that the lockfile is missing SWC dependencies.
 - This is a Preview deployment only. Production was not changed.
 
@@ -157,5 +157,6 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 - `938aafb5038765dcd9cacd650982bcf158509d8b` — align Orders header with Fayniy theme.
 - `3fd4605b80723312c47b4f9ce339e6b90504d4ba` — preserve account filtering for nested colour/size inventory payloads.
 - `665abdb0aa0648d51e85bd26584f48af2717532c` — keep colour-only photos out of the product-level gallery.
+- `55d036f9a0125fc0d06ae62adc7c4038b87e658f` — require a complete product/variant snapshot before save, preventing partial payloads from deactivating omitted variants.
 
-All eight application-code commits are on `feature/admin-foundation`. Vercel Preview build is verified READY; runtime browser acceptance tests remain pending.
+All nine application-code commits are on `feature/admin-foundation`. Vercel Preview build is verified READY; runtime browser acceptance tests remain pending.
