@@ -95,3 +95,12 @@ This supersedes any statement in the 16 December technical checkpoint that Nova 
 - The API key remains server-only and Preview/active-branch scoped during development. No Production credentials or deployment.
 - The feature is in the confirmed order-module scope, but implementation must follow the project's visual-first stage sequence: design/review the order list/card and required data flow first, then implement the connected API/database workflow as a coherent stage.
 
+
+
+## Latest scope correction — 18 December 2026
+
+The user postponed Nova Poshta API integration for an unspecified period. Do not configure API credentials, connect an account, implement waybill creation, or make it a dependency of the current manual admin stage.
+
+The future order card must still support manual TTN entry for parcels created externally or under another sender account. Saving an order without a TTN is valid. Entering a TTN only records that the waybill exists; it must not automatically mark the parcel physically dispatched. Physical handover is a separate confirmation.
+
+This postponement does not cancel the integration or invalidate the research above. Resume API feasibility and implementation only when the user reopens the order/delivery integration stage. Current development focus remains Products/product cards.
