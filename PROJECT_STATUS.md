@@ -7,8 +7,8 @@ The current task is still **manual Products and product-card refinement**, follo
 ### Verified state
 
 - Repository: `madstoreuk/InstaBot`; work branch: `feature/admin-foundation`.
-- Application code after this pass: `938aafb5038765dcd9cacd650982bcf158509d8b`. The 21 December audit report is [here](docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
-- Last existing Preview before the current code batch: `https://instabot-ghop2c65u-mad-project.vercel.app`, deployment `dpl_3oLZAGGvEQo9AVTZqgQXkZDwg6mm`, READY, source `f3c5d0e`. A new Preview build for the current code batch is pending.
+- Latest application code commit: `665abdb0aa0648d51e85bd26584f48af2717532c`. The 21 December audit report is [here](docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
+- Current Preview: `https://instabot-owpy5yayj-mad-project.vercel.app` (branch alias: `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`), deployment `dpl_3pxiskLQFZbL61XnHjzTbCdM2bQg`, READY, source `665abdb`.
 - Live Supabase project `pycwcdtvuqvtgekponkq` is ACTIVE_HEALTHY in `eu-west-1`. Current counts: 1 auth user, 1 admin profile, 0 products, 0 inventory balances and 0 orders.
 - Account-scoped inventory tables and RPCs are present. The product UI now shows all administrator balances but disables editing of other accounts; the product API filters every product/colour/size inventory payload to the authenticated administrator before calling the service-role save RPC.
 - Product-level photos and colour-level photos are now kept separate during edit/save. Product-level photos remain editable when colour variants exist.
