@@ -113,7 +113,7 @@ export default function ProductsWorkspace() {
         ...(old?{id:old.id}:{}),name:form.name.trim(),short_description:form.description,description:form.description,
         product_facts:formFacts.filter(f=>f.label.trim()&&f.value.trim()).map(f=>({label:f.label.trim(),value:f.value.trim()})),
         stock_quantity:0,expected_quantity:0,inventory:form.inventory.map(x=>({admin_user_id:x.admin_user_id,physical:number(x.physical),in_transit:number(x.in_transit)})),supplier_url:formSupplierLinks.map(x=>x.trim()).filter(Boolean).join("\n"),
-        photo:editColors.length?"":(formPhotos[0]||"").trim(),photos:(editColors.length?[]:[formPhotos[0]||""]).concat(formExtraPhotos).map(x=>x.trim()).filter(Boolean),
+        photo:editColors.length?"":(formPhotos[0]||"").trim(),photos:editColors.length?[]:formPhotos.slice(0,1).map(x=>x.trim()).filter(Boolean),extra_photos:formExtraPhotos.map(x=>x.trim()).filter(Boolean),
         colors:editColors.map(c=>({id:c.id,name:c.name,imageUrl:(c.photos[0]||"").trim(),photos:c.photos.slice(0,1).map(x=>x.trim()).filter(Boolean),stock:0,expected:0,inventory:c.inventory.map(x=>({admin_user_id:x.admin_user_id,physical:number(x.physical),in_transit:number(x.in_transit)})),sizes:c.sizes.map(s=>({...s,stock:0,expected:0,inventory:s.inventory.map(x=>({admin_user_id:x.admin_user_id,physical:number(x.physical),in_transit:number(x.in_transit)}))}))})),
         sizes:editSizes.map(s=>({...s,stock:0,expected:0,inventory:s.inventory.map(x=>({admin_user_id:x.admin_user_id,physical:number(x.physical),in_transit:number(x.in_transit)}))}))
       })});
