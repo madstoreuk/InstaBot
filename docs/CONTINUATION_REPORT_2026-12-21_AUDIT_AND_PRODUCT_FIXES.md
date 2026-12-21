@@ -120,7 +120,7 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 - Nova Poshta API creation is postponed; manual waybill entry is the future required path.
 - Instagram integration is postponed and must feed the same eventual order model.
 - Passkey enforcement and final account-management/security setup remain deferred to the Production-readiness stage.
-- No runtime browser acceptance test of the changes from this pass has yet been completed.
+- The Preview build for the current application code completed successfully and is READY. Runtime browser acceptance on phone/tablet is still pending.
 
 ## Next development sequence
 
@@ -137,6 +137,16 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 3. Correct any issues found in that product-card review and finish the product section.
 4. Only after Products is accepted, resume the order-card visual/data-flow stage from the 18 December requirements. Do not implement Nova Poshta API or Instagram integration in the current stage.
 
+## Current Preview after this pass
+
+- URL: `https://instabot-owpy5yayj-mad-project.vercel.app`.
+- Branch alias: `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`.
+- Deployment: `dpl_3pxiskLQFZbL61XnHjzTbCdM2bQg`.
+- Status: `READY`.
+- Source commit: `665abdb0aa0648d51e85bd26584f48af2717532c` (`feature/admin-foundation`).
+- Build completed successfully: Next.js compilation, lint/type validation, static page generation and serverless output collection all completed. A non-blocking warning remains that the lockfile is missing SWC dependencies.
+- This is a Preview deployment only. Production was not changed.
+
 ## Code commits from this pass
 
 - `38993bda1f54182e0ae8aeebfc2f11f92e348c68` — preserve product photos and restrict inventory editing in the UI.
@@ -145,5 +155,7 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 - `e58dc3870fbe29bd72d9edbbac9bc8630b6191f8` — align login screen with Fayniy theme.
 - `a0cf53bd66516bb9f89dff43c4839941abf71936` — align account setup screen with Fayniy theme.
 - `938aafb5038765dcd9cacd650982bcf158509d8b` — align Orders header with Fayniy theme.
+- `3fd4605b80723312c47b4f9ce339e6b90504d4ba` — preserve account filtering for nested colour/size inventory payloads.
+- `665abdb0aa0648d51e85bd26584f48af2717532c` — keep colour-only photos out of the product-level gallery.
 
-All six commits are on `feature/admin-foundation`. Build/runtime verification remains pending until the Preview build is completed.
+All eight application-code commits are on `feature/admin-foundation`. Vercel Preview build is verified READY; runtime browser acceptance tests remain pending.
