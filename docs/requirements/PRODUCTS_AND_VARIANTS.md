@@ -4,6 +4,14 @@
 
 **Status:** requirements captured on 8 December 2026. This document records the confirmed direction and a proposed implementation model. It does not authorize public Shop publication or any MadStore changes.
 
+
+
+### Additional product photos — confirmed 22 December 2026
+
+- Keep one optional primary photo for an uncoloured product, or one optional primary photo per colour when colours exist.
+- In addition, provide a separate optional **Дополнительні фото** section in the product create/edit form. Add each item with a plus control (`＋ Додати фото`), using the same repeatable-row interaction as product characteristics. Each row is a photo URL for now; do not assume or implement file upload.
+- Additional photos are independent of the primary product/colour photo. They are intended as reference photos administrators can show when customers ask for another view or detail.
+- Show them only inside the expanded product card in a compact horizontal slider. Never show them on catalogue tiles and do not combine them with the primary-photo display.
 ## Confirmed by user
 
 - InstaBot must not calculate a selling price using a multiplier or other automatic pricing formula.
