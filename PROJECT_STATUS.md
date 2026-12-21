@@ -1,6 +1,39 @@
 # InstaBot — Current Project Status
 
-## Latest authoritative continuation checkpoint — 17 December 2026
+## Authoritative checkpoint — 21 December 2026
+
+The current task is still **manual Products and product-card refinement**, following [Manual Admin Focus — 18 December 2026](docs/CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md). Order-card implementation is deferred until the product stage is complete. Nova Poshta API and Instagram integration are postponed separately.
+
+### Verified state
+
+- Repository: `madstoreuk/InstaBot`; work branch: `feature/admin-foundation`.
+- Application code after this pass: `938aafb5038765dcd9cacd650982bcf158509d8b`. The 21 December audit report is [here](docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
+- Last existing Preview before the current code batch: `https://instabot-ghop2c65u-mad-project.vercel.app`, deployment `dpl_3oLZAGGvEQo9AVTZqgQXkZDwg6mm`, READY, source `f3c5d0e`. A new Preview build for the current code batch is pending.
+- Live Supabase project `pycwcdtvuqvtgekponkq` is ACTIVE_HEALTHY in `eu-west-1`. Current counts: 1 auth user, 1 admin profile, 0 products, 0 inventory balances and 0 orders.
+- Account-scoped inventory tables and RPCs are present. The product UI now shows all administrator balances but disables editing of other accounts; the product API filters every product/colour/size inventory payload to the authenticated administrator before calling the service-role save RPC.
+- Product-level photos and colour-level photos are now kept separate during edit/save. Product-level photos remain editable when colour variants exist.
+- Login/setup and Products/Orders headers have been moved toward the confirmed cream + pastel-pink Fayniy theme. The product detail/editor now uses a near-full-screen overlay.
+- The 18 December live migrations are present in Supabase, but their version prefixes differ from the checked-in SQL filenames. Do not replay or apply those files. Reconcile the migration history before any further schema change.
+- Production and MadStore remain untouched. No database migration or destructive database operation was performed.
+
+### Immediate next work
+
+1. Build a deliberate Preview from the current branch HEAD and confirm READY.
+2. Test the product flow on phone/tablet: no variants, colour-only, colour + sizes, size-only, product and colour photos together, multiple supplier links, optional facts, current-account stock editing, other-account read-only balances, partial receipt and stock adjustment.
+3. Fix any issues found and finish the product-card stage.
+4. Only then resume the order-card design/implementation. Do not build Nova Poshta API or Instagram integration during this stage.
+
+### Known blockers outside the current Products slice
+
+- The Supabase advisor flags the auth-user trigger function as SECURITY DEFINER with unnecessary PUBLIC/anon/authenticated EXECUTE grants. Reconcile migration history, then revoke the unnecessary grants in a forward migration while preserving the trigger.
+- The current first-account setup restriction is client-side only; account creation needs server-controlled authorization before real multi-user/Production use.
+- Existing order code is partial and conflicts with the latest waybill rule: entering a tracking number currently marks an order shipped and deducts stock. Do not treat the current Orders screen as an accepted workflow; it will be redesigned after Products.
+- The current CSS still contains historical override layers. Full consolidation is not yet complete.
+
+This checkpoint supersedes older conflicting “next task” instructions below. Dated historical requirements remain useful only where they do not conflict with the 18–21 December decisions.
+
+
+## Historical checkpoint — 17 December 2026 (superseded by 18–21 December decisions)
 
 The latest confirmed decisions are recorded in [docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md](docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md). This dated checkpoint supersedes conflicting older text in this long status file and historical technical reports.
 
@@ -32,7 +65,7 @@ This is a documentation/status update only. It does not mean these requirements 
 **Last recorded branch HEAD in the 15 December status snapshot:** `82b1dea749e1697e79832d328a0ad19ac1e8a495`
 
 
-## Current project stage — 17 December 2026 (authoritative)
+## Historical project stage — 17 December 2026 (superseded by 18 December product focus)
 
 **The active stage is project-structure alignment followed by visual-first design.** This update supersedes older dated instructions later in this file that direct immediate implementation of Active Orders, product backend work or other server-side features.
 
@@ -127,21 +160,9 @@ The administrator UI must be very simple, calm and legible. Avoid a permanently 
 
 The project is not in live use and this is a development Preview. There is no need for a special isolated test-order mode. Create ordinary test orders in Preview/current development data, exercise the real workflow, then clean only the known test records after testing. Do not create a parallel test architecture.
 
-## Current next task — resume here
+## Superseded next-task snapshot — Active Orders
 
-**Implement the complete Active Orders section and manual order-card lifecycle**, integrated with the existing catalogue and Supabase schema. This is the next task, not a new planning discussion.
-
-Implementation sequence:
-1. Re-read the continuation report and current code/API/schema definitions.
-2. Verify the current product save fixes and finish transaction-safe product + image + hierarchical variant persistence.
-3. Build the Active Orders list and complete order detail/card UI.
-4. Implement order creation/editing with product/variant selection, qty, manual unit price, prepayment, totals and remaining amount.
-5. Correct stock handling: no physical decrement at card creation; calculate active commitments and prevent overselling safely.
-6. Implement manual status transitions and tracking-number → Sent behavior.
-7. Implement idempotent Delivered/Refused resolution and the minimum daily money register persistence required by the confirmed rules.
-8. Remove the temporary order card only after the financial resolution transaction succeeds.
-9. Update this status and the relevant requirement/architecture documents alongside every meaningful code change.
-10. Finish the complete implementation stage before proposing a manual Preview deployment. Do not trigger Preview automatically.
+The following Active Orders instruction came from an earlier 15 December snapshot. It is **not the current task**. The 18 December continuation report moved the immediate focus back to Products and explicitly deferred order-card work until product cards are complete. Preserve the order requirements for their later stage; do not start that implementation now.
 
 ## Working rules
 
