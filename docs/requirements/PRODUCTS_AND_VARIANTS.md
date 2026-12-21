@@ -927,3 +927,30 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Legacy aggregate stock columns remain for compatibility only and are not the source of truth for the admin UI/order workflow.
 - Verified on 18 December 2026: one real admin profile exists in the connected project, zero inventory rows exist because the product catalogue is empty, and the auth-user trigger is installed. Do not create a second dummy account just to show a second row.
 - Rollback-only database tests passed for product-level stock save, order attribution, shipment deduction, movement attribution, colour-level stock, size-level stock, and multiple colour photo URLs.
+
+
+
+## Current implementation audit — 21 December 2026
+
+This section records implementation status, not new user requirements. The latest confirmed product-form rules remain the 18 December sections above.
+
+### Implemented in the current branch
+
+- The product source/platform field has been removed from the live schema and current product form. Supplier references are optional repeatable URLs; the current API stores the entered list as newline-separated text in the existing `supplier_url` field.
+- Product-level photo URLs and colour-level photo URLs have separate database tables and are saved separately. Sizes do not have photo fields.
+- Product facts remain optional repeatable label/value entries.
+- Colour/size structure is hierarchical. Product-level, colour-level and size-level inventory balances are stored by administrator account.
+- The catalogue reads and displays balances for all existing administrator accounts. It must not fabricate accounts to fill a layout.
+
+### Corrections made on 21 December
+
+- Other administrators' inventory fields are now read-only in the product editor.
+- The product API now filters product-level, colour-level and size-level inventory rows to the authenticated administrator before passing the payload to the service-role save RPC. This is required because hiding/disabling fields in the browser alone is not an authorization boundary.
+- Product-level photos are no longer moved into the first colour during edit. They remain available in the product form even when colours exist, and the save payload preserves the product gallery independently from colour galleries.
+- The expanded product card shows the product gallery and, when both exist, the selected colour's own gallery separately.
+
+### Verification still required
+
+A successful Preview build and signed-in browser review are still required before treating these changes as accepted. Test product-level photos and colour photos together, then edit and save repeatedly to confirm neither gallery is deleted or reassigned. Test that the signed-in administrator can change only their own physical/in-transit quantities while other account balances remain visible and unchanged.
+
+No binary photo upload or Supabase Storage integration is included. Do not create a Storage bucket. Orders remain deferred until the product-card stage is complete.
