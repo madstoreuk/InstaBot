@@ -459,3 +459,10 @@ Inventory balances are visible to authorised workspace users but are owned/scope
 
 The Nova Poshta order-creation requirement is recorded in the order, inventory and integration requirement documents: create an API waybill within the same order workflow when recipient/parcel details are available, while always retaining manual TTN entry. Saving the order must not depend on API success. This is a requirement, not evidence that the integration is implemented or configured.
 
+
+
+## Current development-stage correction — 18 December 2026
+
+The current stage is manual Products/product cards. Order-card implementation is deferred until the product stage is complete.
+
+Nova Poshta API waybill creation and Instagram integration are separately postponed for an unspecified period. Manual TTN entry remains a future order-card requirement. Entering a TTN records the waybill only; physical carrier handover remains a separate event. This supersedes the 17 December API timing described above without cancelling the future integration.
