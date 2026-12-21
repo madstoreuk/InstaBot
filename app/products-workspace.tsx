@@ -70,7 +70,7 @@ export default function ProductsWorkspace() {
         const sizes=(color.product_sizes||[]).filter((x:any)=>x.is_active!==false).map((size:any)=>{
           const inventory=balances(size.inventory);return {id:size.id,name:size.name,inventory,stock:physical(inventory),expected:incoming(inventory)};
         });
-        return {id:color.id,name:color.name,imageUrl:color.image_url||"",photos:(color.product_color_images||[]).sort((a:any,b:any)=>a.sort_order-b.sort_order).map((x:any)=>x.image_url).filter(Boolean).slice(0,1),inventory:colorInventory,stock:physical(colorInventory),expected:incoming(colorInventory),sizes};
+        return {id:color.id,name:color.name,imageUrl:color.image_url||"",photos:((color.product_color_images||[]).sort((a:any,b:any)=>a.sort_order-b.sort_order).map((x:any)=>x.image_url).filter(Boolean)[0]||color.image_url)?[((color.product_color_images||[]).sort((a:any,b:any)=>a.sort_order-b.sort_order).map((x:any)=>x.image_url).filter(Boolean)[0]||color.image_url)]:[],inventory:colorInventory,stock:physical(colorInventory),expected:incoming(colorInventory),sizes};
       });
       const sizes=(p.product_sizes||[]).filter((x:any)=>!x.color_id&&x.is_active!==false).map((size:any)=>{
         const inventory=balances(size.inventory);return {id:size.id,name:size.name,inventory,stock:physical(inventory),expected:incoming(inventory)};
