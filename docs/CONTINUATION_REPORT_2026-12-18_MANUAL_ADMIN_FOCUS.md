@@ -211,3 +211,8 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Both attempts ended in `ERROR` before deployment: `NEXT_NO_VERSION` because the `main` branch did not contain a detectable Next.js dependency/package root. No new Production deployment reached `READY` and no successful deployment was promoted.
 - The last successful Production deployment record remains `dpl_9FUb49Ec4L6NenrG7Ytu58CLBZ1L` (`4b88a0e`, Initial commit). A direct check of its Vercel URL returned 404, so a functioning Production app endpoint is not confirmed; this is not a newly successful deployment from this work.
 - The accidental file is deleted from `main`. All actual application and migration work remains on `feature/admin-foundation`; all Supabase migrations were applied to the InstaBot Supabase project. Do not make any further changes or deployments to Production or MadStore.
+
+
+## Superseding photo correction — 22 December 2026
+
+The earlier photo bullets in this 18 December snapshot that mention multiple photo rows or repeatable product/colour photo galleries are superseded. The user clarified that the intended rule is one optional photo for a product with no colours, or one optional photo per colour when colours exist. There is no separate product gallery alongside colour photos. Photos are not shown on catalogue tiles; they are viewed inside the expanded product card. File upload is a possible later enhancement, not current scope. See the authoritative correction in `docs/requirements/PRODUCTS_AND_VARIANTS.md` and the 22 December update in `docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md`.
