@@ -112,3 +112,8 @@ The audit and its report are the first planned work phase. No broad destructive 
 - The product detail/editor sheet now opens as a near-full-screen overlay on desktop and phone.
 - The Products component still contains several historical CSS override layers, and the global stylesheet still contains legacy prototype rules. The visual direction is partially aligned, but the requested full theme-token/shared-component consolidation is not complete.
 - The Preview build is READY; a signed-in visual review on phone/tablet is still required. Do not mark the theme accepted solely because the Preview build succeeds.
+
+
+## Preview-stage security scope correction — 22 December 2026
+
+The user confirmed that this is a private Preview environment and asked to keep it simple. Do not add complex Production-grade setup authorization, security workflows or hardening as a blocker to current development. Preserve only the basic account separation required by the actual inventory workflow. Revisit broader authorization, secrets and security-advisor findings when preparing Production. This does not authorize Production deployment or changes.
