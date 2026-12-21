@@ -160,3 +160,30 @@ The 16 RLS-enabled tables without policies are not by themselves proof of a publ
 - `55d036f9a0125fc0d06ae62adc7c4038b87e658f` — require a complete product/variant snapshot before save, preventing partial payloads from deactivating omitted variants.
 
 All nine application-code commits are on `feature/admin-foundation`. Vercel Preview build is verified READY; runtime browser acceptance tests remain pending.
+
+
+## User correction and implementation update — 22 December 2026
+
+The previous photo-gallery correction in this report was based on an incorrect interpretation and is superseded. The user clarified the actual requirement:
+
+- Product with no colours: zero or one optional product photo.
+- Product with colours: zero or one optional photo for each colour; no separate product-level photo gallery.
+- One-colour product: one optional photo for that colour.
+- Do not show photos on catalogue tiles. Show the relevant single photo only inside the expanded product card.
+- Photo upload can be considered later. It is not mandatory and no Storage bucket is required now.
+
+### Code changes on 22 December
+
+- Removed repeatable photo rows from the product and colour editor. Replaced them with one optional URL field per applicable product/colour.
+- If the first colour is added to a product that already has a product photo, that photo is carried into the first colour. If the last colour is removed, its photo is returned to the product-level field.
+- Product and colour photos are capped at one item in the API payload; legacy extra rows are not displayed and will be reduced to the first image on the next save.
+- Removed the photo from catalogue tiles. The expanded card shows the single photo for the selected colour, or the product photo when the product has no colours.
+- Existing product/colour image tables are reused. No schema migration, destructive data operation, or Storage setup was performed.
+
+The user also clarified that this is still Preview. Keep the basic per-account inventory ownership rule because it is part of the business workflow, but defer Production-grade account-creation authorization and broad security hardening until Production preparation. Do not block product development on security-advisor cleanup or speculative hardening. Keep the Preview setup simple.
+
+### Current next work
+
+Build and verify Preview from the latest branch HEAD. Test product with no colours/photo, one colour/photo, multiple colours/photo per colour, no photos, and edit/save cycles. Confirm photos are absent from catalogue tiles and visible only inside the expanded card. Then finish the remaining product/inventory scenarios before starting order cards.
+
+No Production deployment or Supabase schema change was made for this correction.
