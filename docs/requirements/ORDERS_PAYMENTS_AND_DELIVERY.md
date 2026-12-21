@@ -334,3 +334,17 @@ This section is the latest confirmed direction and supersedes the 16 December au
 - Use the mother's configured Nova Poshta business account for API creation unless the user later changes this. Do not add or assume API access to another person's account. Never assume sender refs or credentials are interchangeable.
 - This is a confirmed requirement for the order module, not permission to implement it during the current visual-foundation stage. Follow the visual-first development process before changing code, database, credentials or deploying.
 
+
+
+## Superseding order scope correction — 18 December 2026
+
+Use [Manual Admin Focus — 18 December 2026](../CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md) as the latest user-confirmed order/delivery decision. It supersedes the 17 December Nova Poshta API-in-order-creation wording above.
+
+- Order-card implementation is deferred until the Products/product-card stage is complete.
+- Nova Poshta API creation is postponed for an unspecified period. Do not build or configure it now.
+- Manual TTN entry remains required. A saved order may have no TTN. Adding a TTN only records that a waybill exists; it does not confirm physical handover or change the order to shipped.
+- «Відправлено» requires a separate physical handover confirmation and cannot be inferred from a TTN.
+- Order responsibility can be transferred between administrators; after transfer, the former owner should no longer continue working on the order.
+- Preserve one operational order progression with work queues, payment amounts, delivery facts and refusal outcome. Do not build competing master status systems.
+- Delivery prepayment is manually entered and always counted as ФОП. The remaining balance uses the ФОП / Не ФОП selector. Full prepayment and zero-prepayment/COD follow the selector. Do not assume fixed deposit amounts or automatic payment verification.
+- Instagram integration is separately postponed; manual order work must not depend on it.
