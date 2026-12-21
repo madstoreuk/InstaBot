@@ -954,3 +954,21 @@ This section records implementation status, not new user requirements. The lates
 The Preview build completed successfully and is READY. A signed-in browser review on phone/tablet is still required before treating these changes as accepted. Test product-level photos and colour photos together, then edit and save repeatedly to confirm neither gallery is deleted or reassigned. Test that the signed-in administrator can change only their own physical/in-transit quantities while other account balances remain visible and unchanged.
 
 No binary photo upload or Supabase Storage integration is included. Do not create a Storage bucket. Orders remain deferred until the product-card stage is complete.
+
+
+
+## User correction — 22 December 2026 (authoritative photo rule)
+
+This section explicitly supersedes every earlier requirement or implementation note in this document that describes multiple product photos, separate product and colour galleries, or photo galleries intended for catalogue display. The earlier 18 December repeatable photo-row wording was not the intended final behaviour and must not be followed.
+
+- If a product has **no colour variants**, it may have one optional product photo.
+- If a product has colour variants, it may have **one optional photo per colour**. There is no additional general/product gallery alongside the colour photos.
+- If there is only one colour, that colour has one optional photo.
+- A photo is never mandatory. A product and any of its colours can be saved without a photo.
+- Catalogue tiles do not display product photos. The photo is viewed inside the expanded product card; when a colour is selected, show that colour's photo.
+- Photo file upload / storage may be considered later as a separate enhancement. It is not required now; the current optional URL field is sufficient for this stage.
+- Reuse the existing product/colour image storage tables. Do not create a migration or storage bucket just to implement this rule.
+
+### Current code correction
+
+The product editor now has one optional URL field for a product without colours, or one optional URL field inside each colour block. The save API caps product and colour photo arrays at one entry. The catalogue tile image has been removed. The expanded card renders only the selected product/colour image, if present.
