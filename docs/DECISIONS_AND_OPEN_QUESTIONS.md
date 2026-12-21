@@ -652,3 +652,15 @@ This supersedes the later 16 December technical-audit note that described Nova P
 
 See docs/CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md for the complete resume point.
 
+
+
+## Superseding user corrections — 18 December 2026
+
+This section supersedes conflicting 17 December order/delivery and payment-routing wording above. The full decision record is [Manual Admin Focus — 18 December 2026](CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md).
+
+- **Current implementation focus:** finish manual Products and product cards first. Order-card implementation is deferred.
+- **Nova Poshta API:** postponed for an unspecified period. Do not configure credentials or implement API waybill creation now. This does not cancel the future integration.
+- **Manual TTN:** remains required in the future order card. An order can be saved without a TTN; entering a TTN does not mean the parcel was physically handed to the carrier and must not automatically mark it shipped. Physical handover is a separate confirmation.
+- **Instagram integration:** separately postponed. It is not a dependency for manual orders and is not being implemented in this stage.
+- **Order responsibility:** cards can later be handed from one administrator to another; transfer moves working responsibility/access to the recipient rather than allowing unrestricted simultaneous editing.
+- **Payment correction:** one manually entered delivery prepayment is always counted as ФОП. The remaining balance has a ФОП / Не ФОП selector. Full prepayment and zero-prepayment/COD amounts follow the selector. Do not hard-code a deposit amount or classify all COD as ФОП. Exact finance-register posting rules remain for the future finance stage.
