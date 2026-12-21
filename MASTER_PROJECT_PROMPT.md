@@ -1,6 +1,6 @@
 # InstaBot — Master Project Prompt
 
-**Last updated:** 17 December 2026  
+**Last updated:** 21 December 2026  
 **Repository:** `madstoreuk/InstaBot`  
 **Active branch:** `feature/admin-foundation`
 
@@ -253,7 +253,7 @@ The older continuation reports are retained intentionally as historical technica
 
 Use historical reports for their recorded code/schema/security/deployment evidence and decision chronology only. Their old next-step instructions are not automatically current. Later explicit user decisions and the latest continuation report take precedence. Never erase detailed requirements merely because their feature is postponed; keep active, postponed, superseded, cancelled and open statuses distinct.
 
-The 17 December continuation report is an index/checkpoint, not a substitute for reading relevant detailed specifications or the historical audit evidence. The next task remains a read-only full audit followed by a dependency-ordered correction plan. Do not implement or clean up before that audit and plan.
+The read-only re-audit requested in the 17 December checkpoint was completed on 21 December 2026. Its verified findings and the product corrections made in the current branch are recorded in `docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md`. The current implementation focus remains the Products area under the 18 December continuation report; order-card work is deferred until product cards are complete.
 
 
 ## Authoritative product-form and per-administrator inventory correction — 18 December 2026
@@ -284,3 +284,13 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Preserve partial receipt semantics: «Доставлено» reduces that administrator's incoming quantity and increases that same administrator's physical quantity. It must not alter another administrator's balance.
 - Existing aggregate products/product_colors/product_sizes stock_quantity and expected_quantity fields do not satisfy this requirement. The live schema inspection on 18 December 2026 confirmed there is no administrator dimension in inventory. This is a schema/API/RPC gap, not just a missing UI control.
 - Before declaring this complete, implement and test an account-keyed inventory model, including account creation/default balance initialization and authenticated ownership/authorization. Preserve product, colour, size, order and inventory history references. Do not silently reinterpret the old aggregate fields as administrator-specific balances.
+
+
+## Current work checkpoint — 21 December 2026
+
+- Continue the existing manual Products/product-card stage; do not switch to Orders yet.
+- Use `PROJECT_STATUS.md`, `docs/CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md` and `docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md` as the current continuation set.
+- Account stock is visible across administrator accounts but each administrator may edit only their own balance. Enforce this in server code, not only in the UI.
+- Keep product-level photos separate from colour-level photos.
+- Build and verify Preview deliberately after a coherent implementation batch. Never deploy to Production or modify MadStore.
+- Do not apply further Supabase schema changes until the 18 December migration-version mismatch is reconciled against the live migration history.
