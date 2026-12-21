@@ -48,6 +48,7 @@ Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATI
 
 ## Current technical handoffs
 
+- [Current Audit and Product Corrections — 21 December 2026](CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md) — latest verified code/database/Preview audit and current product corrections.
 - [Full project audit — 16 December 2026](CONTINUATION_REPORT_2026-12-16_FULL_PROJECT_AUDIT.md)
 - [Supabase migration reconciliation](architecture/SUPABASE_MIGRATION_RECONCILIATION_2026-12-16.md)
 - [Nova Poshta API research](requirements/NOVA_POSHTA_INTEGRATION_RESEARCH.md)
@@ -58,11 +59,10 @@ Before implementation, read [Full Project Audit — 16 December 2026](CONTINUATI
 Read [Latest Decisions Continuation Report — 17 December 2026](CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md) before resuming. It supersedes conflicting 16 December Nova Poshta/manual-only wording and fixed-two-user inventory assumptions. It records the scalable N-user inventory ownership model, Nova Poshta waybill creation in the same order workflow with manual TTN fallback, current boundaries and the next audit sequence.
 
 
-## Resume protocol and historical handoffs
+## Latest audit and resume protocol — 21 December 2026
 
-When resuming, start with `PROJECT_STATUS.md` and `CONTINUATION_REPORT_2026-12-17_LATEST_DECISIONS.md`. The latest report is a consolidated checkpoint, not a replacement for detailed requirements or historical evidence. All earlier dated handoffs remain in this folder and must be consulted when their subject is relevant; their old “next step” instructions are historical unless reaffirmed by the latest user decision. See the authoritative resume protocol in `MASTER_PROJECT_PROMPT.md`.
+For the current technical state, start with `PROJECT_STATUS.md` and [Current Audit and Product Corrections — 21 December 2026](CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md). That report records the verified repository, live Supabase state, migration-history mismatch, security findings and product fixes.
 
+The latest user-directed feature scope remains [Manual Admin Focus — 18 December 2026](CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md): refine and complete the existing manual product creation/editing and product cards. Order-card work is deferred until Products is complete. For the future order stage, use [Order Handoff and Manual Waybill Clarification — 18 December 2026](requirements/ORDER_HANDOFF_AND_MANUAL_WAYBILL_CLARIFICATION_2026-12-18.md). Nova Poshta API and Instagram integration are separate postponed capabilities; neither is cancelled.
 
-## Latest continuation point — 18 December 2026
-
-Read [Manual Admin Focus — 18 December 2026](CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md) before resuming. The immediate work is to inspect and refine the existing manual product-creation flow and product-card UI, then continue completing product cards. Order cards come later. For that stage, read [Order Handoff and Manual Waybill Clarification — 18 December 2026](requirements/ORDER_HANDOFF_AND_MANUAL_WAYBILL_CLARIFICATION_2026-12-18.md): orders are shared across administrator accounts, can be handed over before a waybill exists, and accept manual waybill entry. Nova Poshta API and Instagram integration are separate capabilities postponed for an unspecified period; neither is cancelled.
+Older 16–17 December audits and continuation reports remain historical evidence. Their next-task instructions must not override the 18 December product focus or the 21 December verified technical audit.
