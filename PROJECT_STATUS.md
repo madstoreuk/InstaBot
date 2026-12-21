@@ -7,8 +7,8 @@ The current task is to finish **manual Products and product-card refinement**. O
 ### Verified state
 
 - Repository: `madstoreuk/InstaBot`; work branch: `feature/admin-foundation`.
-- Latest application code: `72286971d756afdf422b023f3910546393df9b31`. The 21 December technical audit and 22 December correction are recorded in [the continuation report](docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
-- Latest code changes simplify photos to **one optional photo per product when there are no colours, or one optional photo per colour when colours exist**. No separate product gallery alongside colour photos. Catalogue tiles do not display product photos; the photo is shown inside the expanded product card. Photo upload is a possible later enhancement, not part of the current scope.
+- Latest application code before the current extra-photo change: `72286971d756afdf422b023f3910546393df9b31`. Current un-deployed branch changes are recorded in the continuation note below.
+- Primary photos remain **one optional photo per uncoloured product, or one optional photo per colour when colours exist**. Separately, products now have an optional **Дополнительні фото** section: repeatable URL rows added with `＋ Додати фото`, saved separately from the primary photo(s), and displayed only inside the expanded product card as a compact horizontal slider. They are never shown on catalogue tiles. No file upload is implemented or assumed; this is URL-based for now.
 - The existing database photo tables are reused; no migration or database reset is needed for this UI/data-shape correction. The API also limits saved photo arrays to one item. Obsolete photo-gallery CSS and unused supplier-parser styling were removed; no parser functionality was reintroduced.
 - Preview deployment `dpl_DNhSV2c4TZaZZRTbbaisuRDc4yit` is READY at `https://instabot-iwzcmnjja-mad-project.vercel.app`; branch alias `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`. Source code commit: `7228697`.
 - Account-scoped inventory remains: all administrator balances are visible; each administrator edits their own. Keep this basic application rule, but do not spend this Preview phase on Production-grade account hardening.
@@ -18,11 +18,20 @@ The current task is to finish **manual Products and product-card refinement**. O
 
 ### Immediate next work
 
-1. Current corrected-photo Preview is already READY. After the next coherent application-code batch, build Preview from that code commit and confirm READY.
+1. Current corrected-primary-photo Preview is READY, but the extra-photo implementation below is not deployed. Do not deploy automatically; wait until the user wants to inspect the new changes.
 2. Check the product form on phone/tablet: no-colour product with one optional photo; one colour with one optional photo; multiple colours with one photo each; blank photo; edit/reopen/save without losing or multiplying photos.
 3. Confirm catalogue tiles show product details/stock without a product photo, and the expanded card shows only the currently selected product/colour photo.
-4. Test the rest of the product flow: colour/size combinations, multiple supplier links, optional facts, own-account stock editing, other-account read-only balances, partial receipt and stock adjustment.
+4. Test the rest of the product flow: primary and extra photos, colour/size combinations, multiple supplier links, optional facts, own-account stock editing, other-account read-only balances, partial receipt and stock adjustment.
 5. Finish Products before starting the order-card stage.
+
+### Current un-deployed code update — extra product photos
+
+- Added a separate repeatable `Дополнительні фото` section to the product editor, using URL inputs and `＋ Додати фото` / `Прибрати` controls, matching the existing characteristics pattern.
+- Extra photos are stored in the existing `product_images` rows, separately from colour primary photos. For uncoloured products, the first `product_images` item remains the primary photo and following items are additional; for products with colours, `product_images` are all additional photos while each colour keeps its own single primary photo.
+- Expanded product card shows extra photos in a compact horizontal scroll slider. Catalogue tiles remain photo-free.
+- API no longer truncates the product photo array to one item. No migration, upload feature, storage bucket, or deployment was performed.
+- Code commits: `f45345dd96fb330b2b33f0e6ea1d78a6877113be` (editor/detail UI) and `fcfdc210a08411b5258de9da5ea2ed0864e054df` (API persistence).
+- Build and runtime behaviour have not yet been verified; this change remains un-deployed until the user asks to inspect it.
 
 ### Deferred until Production preparation
 
