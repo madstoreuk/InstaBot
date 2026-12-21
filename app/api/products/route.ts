@@ -11,6 +11,12 @@ function validateProduct(body: any, requireId = false) {
   if (typeof body.name !== "string" || !body.name.trim()) {
     return "Вкажіть назву товару.";
   }
+  if (!Array.isArray(body.inventory) || !Array.isArray(body.colors) || !Array.isArray(body.sizes) ||
+      body.colors.some((color: any) => !Array.isArray(color.inventory) || !Array.isArray(color.sizes) ||
+        color.sizes.some((size: any) => !Array.isArray(size.inventory))) ||
+      body.sizes.some((size: any) => !Array.isArray(size.inventory))) {
+    return "Оновіть картку товару перед збереженням: не вистачає даних про варіанти або залишки.";
+  }
   const photoUrls = Array.isArray(body.photos) ? body.photos : (body.photo ? [body.photo] : []);
   if (photoUrls.some((url: unknown) => typeof url !== "string" || !/^https?:\/\//i.test(url.trim()))) {
     return "Кожне посилання на фото має починатися з https:// або http://.";
