@@ -7,9 +7,10 @@ The current task is to finish **manual Products and product-card refinement**. O
 ### Verified state
 
 - Repository: `madstoreuk/InstaBot`; work branch: `feature/admin-foundation`.
-- The 21 December technical audit and this 22 December correction are recorded in [the continuation report](docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
+- Latest application code: `5184f64d892579413f6d022e0d56bffc06bb7c34`. The 21 December technical audit and 22 December correction are recorded in [the continuation report](docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
 - Latest code changes simplify photos to **one optional photo per product when there are no colours, or one optional photo per colour when colours exist**. No separate product gallery alongside colour photos. Catalogue tiles do not display product photos; the photo is shown inside the expanded product card. Photo upload is a possible later enhancement, not part of the current scope.
 - The existing database photo tables are reused; no migration or database reset is needed for this UI/data-shape correction. The API also limits saved photo arrays to one item.
+- Preview deployment `dpl_3Ezza3wtPuSSpqNizZMMkyt82YJ6` is READY at `https://instabot-6y828cz1z-mad-project.vercel.app`; branch alias `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`. Source code commit: `5184f64`.
 - Account-scoped inventory remains: all administrator balances are visible; each administrator edits their own. Keep this basic application rule, but do not spend this Preview phase on Production-grade account hardening.
 - Current Supabase project: `pycwcdtvuqvtgekponkq`, ACTIVE_HEALTHY, `eu-west-1`; last verified counts were 1 auth user, 1 admin profile, 0 products, 0 inventory balances and 0 orders.
 - The 18 December live migrations have version prefixes that differ from checked-in SQL filenames. Do not replay or apply them. No schema change is required for the current photo correction.
