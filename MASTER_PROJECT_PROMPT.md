@@ -286,11 +286,11 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Before declaring this complete, implement and test an account-keyed inventory model, including account creation/default balance initialization and authenticated ownership/authorization. Preserve product, colour, size, order and inventory history references. Do not silently reinterpret the old aggregate fields as administrator-specific balances.
 
 
-## Current work checkpoint — 21 December 2026
+## Current work checkpoint — 22 December 2026
 
-- Continue the existing manual Products/product-card stage; do not switch to Orders yet.
-- Use `PROJECT_STATUS.md`, `docs/CONTINUATION_REPORT_2026-12-18_MANUAL_ADMIN_FOCUS.md` and `docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md` as the current continuation set.
-- Account stock is visible across administrator accounts but each administrator may edit only their own balance. Enforce this in server code, not only in the UI.
-- Keep product-level photos separate from colour-level photos.
-- Build and verify Preview deliberately after a coherent implementation batch. Never deploy to Production or modify MadStore.
-- Do not apply further Supabase schema changes until the 18 December migration-version mismatch is reconciled against the live migration history.
+- Continue the manual Products/product-card stage; order-card work follows only after Products is complete.
+- Current source of truth: `PROJECT_STATUS.md` and `docs/CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md` (updated 22 December).
+- Photo rule: one optional photo for a product with no colours, or one optional photo per colour when colours exist. No additional product gallery. Do not show photos on catalogue tiles; show the relevant photo inside the expanded product card only. Photo uploads are a possible later enhancement.
+- Account stock is visible across administrator accounts; each administrator edits only their own balance. Keep this basic workflow rule, but defer Production-grade account-creation authorization and broader security hardening until Production preparation.
+- Build and verify Preview after a coherent implementation batch. Never deploy to Production or modify MadStore.
+- Do not apply Supabase schema changes unless actually required; reconcile the 18 December migration-version mismatch before any future schema migration.
