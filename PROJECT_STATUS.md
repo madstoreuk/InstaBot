@@ -18,7 +18,7 @@ The current task is to finish **manual Products and product-card refinement**. O
 
 ### Immediate next work
 
-1. Build Preview from the latest `feature/admin-foundation` HEAD and confirm READY.
+1. Current corrected-photo Preview is already READY. After the next coherent application-code batch, build Preview from that code commit and confirm READY.
 2. Check the product form on phone/tablet: no-colour product with one optional photo; one colour with one optional photo; multiple colours with one photo each; blank photo; edit/reopen/save without losing or multiplying photos.
 3. Confirm catalogue tiles show product details/stock without a product photo, and the expanded card shows only the currently selected product/colour photo.
 4. Test the rest of the product flow: colour/size combinations, multiple supplier links, optional facts, own-account stock editing, other-account read-only balances, partial receipt and stock adjustment.
