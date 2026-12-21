@@ -39,10 +39,32 @@ function validateProduct(body: any, requireId = false) {
   return null;
 }
 
-async function saveProduct(body: any) {
+function scopeInventoryToAdmin(body: any, adminUserId: string) {
+  const ownRows = (rows: any) => Array.isArray(rows)
+    ? rows.filter((row: any) => row?.admin_user_id === adminUserId)
+    : [];
+  return {
+    ...body,
+    inventory: ownRows(body.inventory),
+    colors: Array.isArray(body.colors) ? body.colors.map((color: any) => ({
+      ...color,
+      inventory: ownRows(color.inventory),
+      sizes: Array.isArray(color.sizes) ? color.sizes.map((size: any) => ({
+        ...size,
+        inventory: ownRows(size.inventory),
+      })) : [],
+    })) : [],
+    sizes: Array.isArray(body.sizes) ? body.sizes.map((size: any) => ({
+      ...size,
+      inventory: ownRows(size.inventory),
+    })) : [],
+  };
+}
+
+async function saveProduct(body: any, adminUserId: string) {
   const { data, error } = await supabaseAdmin.rpc("save_catalog_product", {
     p_payload: {
-      ...body,
+      ...scopeInventoryToAdmin(body, adminUserId),
       name: typeof body.name === "string" ? body.name.trim() : "",
       short_description: typeof body.short_description === "string" ? body.short_description : "",
       description: typeof body.description === "string" ? body.description : "",
@@ -114,11 +136,12 @@ export async function GET() {
 
 export async function PATCH(request: Request) {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     const validationError = validateProduct(body, true);
     if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
-    const id = await saveProduct(body);
+    const id = await saveProduct(body, adminUser.id);
     return NextResponse.json({ product: { id } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося оновити товар." }, { status: 500 });
@@ -127,11 +150,12 @@ export async function PATCH(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    if (!await requireAdminUser()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const adminUser = await requireAdminUser();
+    if (!adminUser) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const body = await request.json();
     const validationError = validateProduct(body);
     if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
-    const id = await saveProduct(body);
+    const id = await saveProduct(body, adminUser.id);
     return NextResponse.json({ product: { id } }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося зберегти товар." }, { status: 500 });
