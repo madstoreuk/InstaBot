@@ -372,3 +372,15 @@ Read this section together with docs/requirements/SHARED_THEME_AND_ACCOUNT_SETTI
 - API-created and manually entered TTNs use the same order tracking field/workflow. Do not mark a parcel physically dispatched merely because a waybill has been generated.
 - This supersedes the 16 December audit's temporary description of the process as external/manual only. It does not authorise implementation before the agreed visual-first order-card design stage.
 
+
+
+## Superseding implementation and scope update — 21 December 2026
+
+The current account-scoped inventory implementation is recorded in [Current Audit and Product Corrections — 21 December 2026](../CONTINUATION_REPORT_2026-12-21_AUDIT_AND_PRODUCT_FIXES.md).
+
+- The shared catalogue remains one product record. Inventory is account-scoped for an arbitrary number of administrator accounts, with physical and in-transit quantities per product/colour/size target.
+- All authorised administrators may view the relevant account balances; each administrator may change only their own. The current product UI/API now enforces this rule. Do not reintroduce shared aggregate editing or fixed two-user fields.
+- New accounts receive their own inventory scope. Do not fabricate administrator accounts to fill the UI.
+- Current work remains Products/product cards. Order-card implementation is deferred until Products is accepted.
+- Nova Poshta API creation is postponed. Manual TTN entry remains a future order-card requirement. Adding a TTN must not count as physical dispatch; the actual handover is separate.
+- Instagram integration is separately postponed and is not required for the current manual admin.
