@@ -192,3 +192,13 @@ The user also clarified that this is still Preview. Keep the basic per-account i
 Build and verify Preview from the latest branch HEAD. Test product with no colours/photo, one colour/photo, multiple colours/photo per colour, no photos, and edit/save cycles. Confirm photos are absent from catalogue tiles and visible only inside the expanded card. Then finish the remaining product/inventory scenarios before starting order cards.
 
 No Production deployment or Supabase schema change was made for this correction.
+
+
+## 22 December follow-up — required primary photos and account-level owner access
+
+- User clarified that the main product photo is mandatory: one for a product without colours, one for each colour when colours exist. Additional photos remain a separate optional URL list/slider in the expanded card.
+- UI and API now validate the primary-photo requirement for both no-colour products and each colour. Additional photo links remain optional.
+- Account inventory ownership remains tied to the Supabase auth account UUID in `admin_user_id`, not a person's identity or fixed family role. Normal admins can change only their own balance rows; all balances remain visible.
+- Added owner-level access using `SUPER_ADMIN_USER_IDS` (comma-separated auth UUIDs). An allowlisted account can edit all admin balance rows and target stock movements for another admin. The allowlist is not configured until the future owner account is created. No database schema change was made.
+- Current database snapshot has one auth user and one admin profile, so multi-account behaviour is not yet testable with two live sessions. A second account can be created later; the existing auth trigger will create its admin profile and zero-balance rows automatically.
+- No deployment was run during this change batch; Preview deployment and real UI testing remain the next requested steps.
