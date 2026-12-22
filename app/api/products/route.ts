@@ -187,7 +187,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const validationError = validateProduct(body);
     if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
-    const id = await saveProduct(body, adminUser.id);
+    const id = await saveProduct(body, adminUser.id, isSuperAdminUser(adminUser.id));
     return NextResponse.json({ product: { id } }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося зберегти товар." }, { status: 500 });
