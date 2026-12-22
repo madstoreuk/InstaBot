@@ -987,3 +987,20 @@ The product editor now has one optional URL field for a product without colours,
 - Primary photo is required: exactly one primary photo for a product without colour variants, or exactly one primary photo for every colour variant. Products with colours do not use a product-level primary photo.
 - The editor must prevent saving when the required primary photo URL is missing or invalid. The server validates this too; client-side required attributes alone are not sufficient.
 - Additional photos remain optional and separate from the primary photo. Add them as repeatable URL rows in the dedicated `Дополнительні фото` section. Show them only in the expanded product card in a horizontal slider; never on catalogue tiles.
+
+
+## Product-card stock presentation correction — 22 December 2026
+
+This is a Products-area display requirement. It does not authorise implementation or redesign of Orders.
+
+- The product card must distinguish **physically available**, **reserved**, and **incoming / in-transit** quantities. These are separate figures and must never be presented as one undifferentiated stock number.
+- The available quantity is the physical quantity minus the quantity currently reserved. Example: physical quantity 5, reserved quantity 3 → show 2 available and 3 reserved; do not show 5 as freely available. Incoming quantity is displayed separately and is not included in available stock.
+- Apply the same distinction to the relevant product / colour / size selection, rather than showing a misleading product-level number when variants have different balances.
+- The reservation figure depends on the future Orders workflow and its reservation rules. Orders are explicitly postponed; do not implement, modify or test order creation, reservation, reassignment or stock deduction as part of the current Products work. For now, record this as a required product-card presentation outcome for the later Orders stage.
+- Existing Products UI currently displays physical and in-transit quantities by administrator but does not yet display a reserved quantity or derive a free-available quantity. This is an implementation gap, not a reason to start Orders work now.
+
+## Cross-module account model — principle recorded, implementation postponed — 22 December 2026
+
+The shared architectural principle for future modules is a **common model of accounts, permissions and responsibility for actions**. Account scope must not be reduced to visibility/editability of inventory balances. It will eventually govern ownership, responsibility, allowed actions and handoff/transfer workflows across the application.
+
+Examples to design in their own implementation stages include transferring responsibility for an order between administrators and transferring stock between administrator accounts. These are separate workflows under the common model, not features to implement in the current Products slice. No order code, existing database functions or schema are to be changed during the current product-card work.
