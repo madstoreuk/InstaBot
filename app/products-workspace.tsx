@@ -11,6 +11,7 @@ type Product = { id: string; name: string; photo: string; photos: string[]; extr
 type Line = { key:string; productId:string; colorId:string|null; sizeId:string|null; name:string; variant:string; stock:number; quantity:number; price:string };
 
 const number = (v: unknown) => Math.max(0, Number(v) || 0);
+const validPhotoUrl = (value: string) => { try { const url = new URL(value.trim()); return url.protocol === "http:" || url.protocol === "https:"; } catch { return false; } };
 const money = (v: number) => new Intl.NumberFormat("uk-UA").format(v) + " ₴";
 const COLOR_PALETTE = [
   { name: "Білий", hex: "#F7F5EF" }, { name: "Чорний", hex: "#292929" },
