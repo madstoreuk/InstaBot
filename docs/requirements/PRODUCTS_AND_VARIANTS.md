@@ -8,7 +8,7 @@
 
 ### Additional product photos — confirmed 22 December 2026
 
-- Keep one optional primary photo for an uncoloured product, or one optional primary photo per colour when colours exist.
+- Keep one required primary photo for an uncoloured product, or one required primary photo per colour when colours exist.
 - In addition, provide a separate optional **Дополнительні фото** section in the product create/edit form. Add each item with a plus control (`＋ Додати фото`), using the same repeatable-row interaction as product characteristics. Each row is a photo URL for now; do not assume or implement file upload.
 - Additional photos are independent of the primary product/colour photo. They are intended as reference photos administrators can show when customers ask for another view or detail.
 - Show them only inside the expanded product card in a compact horizontal slider. Never show them on catalogue tiles and do not combine them with the primary-photo display.
@@ -980,3 +980,10 @@ This section explicitly supersedes every earlier requirement or implementation n
 ### Current code correction
 
 The product editor now has one optional URL field for a product without colours, or one optional URL field inside each colour block. The save API caps product and colour photo arrays at one entry. The catalogue tile image has been removed. The expanded card renders only the selected product/colour image, if present.
+
+
+### Mandatory primary photo and separate extra photos — 22 December 2026
+
+- Primary photo is required: exactly one primary photo for a product without colour variants, or exactly one primary photo for every colour variant. Products with colours do not use a product-level primary photo.
+- The editor must prevent saving when the required primary photo URL is missing or invalid. The server validates this too; client-side required attributes alone are not sufficient.
+- Additional photos remain optional and separate from the primary photo. Add them as repeatable URL rows in the dedicated `Дополнительні фото` section. Show them only in the expanded product card in a horizontal slider; never on catalogue tiles.
