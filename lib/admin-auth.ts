@@ -20,3 +20,9 @@ export async function requireAdminUser() {
     .from("admin_profiles").select("user_id").eq("user_id", user.id).maybeSingle();
   return !profileError && profile ? user : null;
 }
+
+
+export function isSuperAdminUser(userId: string) {
+  const allowed = (process.env.SUPER_ADMIN_USER_IDS || "").split(",").map(value => value.trim()).filter(Boolean);
+  return allowed.includes(userId);
+}
