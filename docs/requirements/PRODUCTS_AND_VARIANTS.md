@@ -991,7 +991,7 @@ The product editor now has one optional URL field for a product without colours,
 
 ## Product-card stock presentation correction — 22 December 2026
 
-This is a Products-area display requirement. It does not authorise implementation or redesign of Orders.
+This is a Products-area display requirement. It supersedes any earlier wording that could be read as saying reserved quantity must never appear in Products: the reservation workflow and its rules remain in Orders, but the resulting reserved quantity must be displayed in the product card. It does not authorise implementation or redesign of Orders.
 
 - The product card must distinguish **physically available**, **reserved**, and **incoming / in-transit** quantities. These are separate figures and must never be presented as one undifferentiated stock number.
 - The available quantity is the physical quantity minus the quantity currently reserved. Example: physical quantity 5, reserved quantity 3 → show 2 available and 3 reserved; do not show 5 as freely available. Incoming quantity is displayed separately and is not included in available stock.
