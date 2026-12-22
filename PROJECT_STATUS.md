@@ -845,3 +845,11 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - The cross-module architectural principle is the **common model of accounts, permissions and responsibility for actions**. It is a documented future architecture direction, not a request to implement account/ownership workflows now. Future examples include order handoff and stock transfer between administrator accounts; keep them as separate workflows under that common model.
 - Leave existing legacy database functions and current order implementation untouched during the Products stage. The final database model can be designed after the relevant screens and workflows are agreed.
 - Current UI inspection: catalogue tiles show product name, supplier-platform marks, per-admin physical and in-transit quantities, and a variant count. Expanded product cards show the selected primary photo, supplier links, optional extra-photo slider, description, copyable characteristics, colour/size selectors, and per-admin physical/in-transit quantities. The editor supports these product fields and stock inputs. Reserved/free-available display is not yet implemented.
+
+
+### Product creation and colour-picker first pass — 22 December 2026
+
+- Current Products-only change: the colour palette is now hidden until the user presses «Створити кольори». After the palette opens, selecting a swatch and pressing «Додати колір» creates the colour block. Adding another colour uses the same reveal-on-demand pattern.
+- Swatches were reduced to a compact 26–28 px square grid with tighter spacing. This is a minimal first pass; visual acceptance remains with the user.
+- No database schema or data changes. No Orders changes. Production untouched.
+- Next: user reviews the colour picker in Preview when the build is ready; continue product creation work from there.
