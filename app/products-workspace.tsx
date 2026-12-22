@@ -106,8 +106,8 @@ export default function ProductsWorkspace() {
   const addSizeToColor=(colorId:string)=>{const name=(colorSizeDrafts[colorId]||"").trim();if(!name)return;setEditColors(current=>current.map(color=>color.id===colorId?{...color,stock:0,expected:0,sizes:[...color.sizes,{id:crypto.randomUUID(),name,stock:0,expected:0,inventory:emptyInventory()}]}:color));setColorSizeDrafts(current=>({...current,[colorId]:""}));};
   const saveProduct=async()=>{
     if(!form.name.trim()){setFormError("Вкажіть назву товару.");return;}
-    if(editColors.length===0&&!/^https?:\\/\\//i.test((formPhotos[0]||"").trim())){setFormError("Додайте основне фото товару.");return;}
-    if(editColors.some(c=>!/^https?:\\/\\//i.test((c.photos[0]||"").trim()))){setFormError("Додайте основне фото для кожного кольору.");return;}
+    if(editColors.length===0&&!validPhotoUrl(formPhotos[0]||"")){setFormError("Додайте основне фото товару.");return;}
+    if(editColors.some(c=>!validPhotoUrl(c.photos[0]||""))){setFormError("Додайте основне фото для кожного кольору.");return;}
     if(editColors.some(c=>!COLOR_PALETTE.some(p=>p.name===c.name))){setFormError("Оберіть колір у палітрі для кожного кольорового блоку.");return;}
     if(new Set(editColors.map(c=>c.name)).size!==editColors.length){setFormError("Кожен кольоровий блок має мати окремий колір.");return;}
     setBusy(true);setFormError("");
