@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { requireAdminUser } from "@/lib/admin-auth";
+import { isSuperAdminUser, requireAdminUser } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 
@@ -26,6 +26,11 @@ function validateProduct(body: any, requireId = false) {
   )) {
     return "Кожне посилання на фото кольору має починатися з https:// або http://.";
   }
+  if (Array.isArray(body.colors) && body.colors.length > 0) {
+    if (body.colors.some((color: any) => !Array.isArray(color.photos) || !color.photos.some((url: unknown) => typeof url === "string" && /^https?:\/\//i.test(url.trim())))) return "Додайте основне фото для кожного кольору.";
+  } else if (!photoUrls.some((url: unknown) => typeof url === "string" && /^https?:\/\//i.test(url.trim()))) {
+    return "Додайте основне фото товару.";
+  }
   const validInventory = (rows: any) => !Array.isArray(rows) || rows.every((row: any) =>
     typeof row.admin_user_id === "string" && /^[0-9a-f-]{36}$/i.test(row.admin_user_id) &&
     Number.isSafeInteger(Number(row.physical)) && Number(row.physical) >= 0 &&
@@ -48,7 +53,8 @@ function validateProduct(body: any, requireId = false) {
   return null;
 }
 
-function scopeInventoryToAdmin(body: any, adminUserId: string) {
+function scopeInventoryToAdmin(body: any, adminUserId: string, allowAllAdmins = false) {
+  if (allowAllAdmins) return body;
   const ownRows = (rows: any) => Array.isArray(rows)
     ? rows.filter((row: any) => row?.admin_user_id === adminUserId)
     : [];
@@ -70,8 +76,8 @@ function scopeInventoryToAdmin(body: any, adminUserId: string) {
   };
 }
 
-async function saveProduct(body: any, adminUserId: string) {
-  const scopedBody = scopeInventoryToAdmin(body, adminUserId);
+async function saveProduct(body: any, adminUserId: string, allowAllAdmins = false) {
+  const scopedBody = scopeInventoryToAdmin(body, adminUserId, allowAllAdmins);
   const { data, error } = await supabaseAdmin.rpc("save_catalog_product", {
     p_payload: {
       ...scopedBody,
@@ -154,7 +160,7 @@ export async function GET() {
         ...size, inventory: inventoryFor(product.id, null, size.id),
       })),
     }));
-    return NextResponse.json({ products, admins, currentAdminUserId: adminUser.id });
+    return NextResponse.json({ products, admins, currentAdminUserId: adminUser.id, isSuperAdmin: isSuperAdminUser(adminUser.id) });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося завантажити товари." }, { status: 500 });
   }
@@ -167,7 +173,7 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const validationError = validateProduct(body, true);
     if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
-    const id = await saveProduct(body, adminUser.id);
+    const id = await saveProduct(body, adminUser.id, isSuperAdminUser(adminUser.id));
     return NextResponse.json({ product: { id } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Не вдалося оновити товар." }, { status: 500 });
