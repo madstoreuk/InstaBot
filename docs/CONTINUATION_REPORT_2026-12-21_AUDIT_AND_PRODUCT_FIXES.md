@@ -202,3 +202,12 @@ No Production deployment or Supabase schema change was made for this correction.
 - Added owner-level access using `SUPER_ADMIN_USER_IDS` (comma-separated auth UUIDs). An allowlisted account can edit all admin balance rows and target stock movements for another admin. The allowlist is not configured until the future owner account is created. No database schema change was made.
 - Current database snapshot has one auth user and one admin profile, so multi-account behaviour is not yet testable with two live sessions. A second account can be created later; the existing auth trigger will create its admin profile and zero-balance rows automatically.
 - No deployment was run during this change batch; Preview deployment and real UI testing remain the next requested steps.
+
+
+## Preview deployment verification — 22 December 2026
+
+- First build attempt exposed an incorrectly escaped client-side URL regex; corrected to a `URL`-based validator and rebuilt.
+- Final application code commit: `21422661874c5181bd05a12ec388a1e81bbdb9d6`.
+- Preview deployment: `dpl_6WWL4geFrxqZgRGfXuEmMHUG9Shs`, state **READY**. Branch alias: https://instabot-git-feature-admin-foundation-mad-project.vercel.app ; direct deployment: https://instabot-1x0i9n1wl-mad-project.vercel.app.
+- Build log confirms compile success, lint/type checking, static page generation and build trace completion. This does not prove authenticated UI behaviour; product and multi-account workflows still need hands-on testing.
+- Production remains untouched.
