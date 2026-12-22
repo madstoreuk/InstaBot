@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase-admin";
-import { requireAdminUser } from "@/lib/admin-auth";
+import { isSuperAdminUser, requireAdminUser } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
 
@@ -33,6 +33,9 @@ export async function POST(request: Request) {
     const type = body.movement_type;
     const delta = Number(body.quantity_delta);
     const note = typeof body.note === "string" ? body.note.trim().slice(0, 500) : null;
+    const requestedAdminUserId = typeof body.admin_user_id === "string" ? body.admin_user_id : adminUser.id;
+    const targetAdminUserId = isSuperAdminUser(adminUser.id) ? requestedAdminUserId : adminUser.id;
+    if (!/^[0-9a-f-]{36}$/i.test(targetAdminUserId)) return NextResponse.json({ error: "Некоректний обліковий запис адміністратора." }, { status: 400 });
     if (!/^[0-9a-f-]{36}$/i.test(productId) || (colorId && !/^[0-9a-f-]{36}$/i.test(colorId)) || (sizeId && !/^[0-9a-f-]{36}$/i.test(sizeId))) {
       return NextResponse.json({ error: "Некоректний товар або варіант." }, { status: 400 });
     }
@@ -41,7 +44,7 @@ export async function POST(request: Request) {
     }
     const { data, error } = await supabaseAdmin.rpc("record_admin_inventory_movement", {
       p_product_id: productId,
-      p_admin_user_id: adminUser.id,
+      p_admin_user_id: targetAdminUserId,
       p_movement_type: type,
       p_quantity_delta: delta,
       p_color_id: colorId,
