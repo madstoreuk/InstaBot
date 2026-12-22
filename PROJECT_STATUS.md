@@ -7,7 +7,7 @@ The current task is to finish **manual Products and product-card refinement**. O
 ### Verified state
 
 - Repository: `madstoreuk/InstaBot`; work branch: `feature/admin-foundation`.
-- Latest application code before the current extra-photo change: `72286971d756afdf422b023f3910546393df9b31`. Current un-deployed branch changes are recorded in the continuation note below.
+- Latest application code deployed to Preview: `21422661874c5181bd05a12ec388a1e81bbdb9d6`.
 - Primary photos are **mandatory: one photo per uncoloured product, or one photo per colour when colours exist**. Separately, products now have an optional **Дополнительні фото** section: repeatable URL rows added with `＋ Додати фото`, saved separately from the primary photo(s), and displayed only inside the expanded product card as a compact horizontal slider. They are never shown on catalogue tiles. No file upload is implemented or assumed; this is URL-based for now.
 - The existing database photo tables are reused; no migration or database reset is needed for this UI/data-shape correction. The API also limits saved photo arrays to one item. Obsolete photo-gallery CSS and unused supplier-parser styling were removed; no parser functionality was reintroduced.
 - Preview deployment `dpl_DNhSV2c4TZaZZRTbbaisuRDc4yit` is READY at `https://instabot-iwzcmnjja-mad-project.vercel.app`; branch alias `https://instabot-git-feature-admin-foundation-mad-project.vercel.app`. Source code commit: `7228697`.
@@ -18,13 +18,13 @@ The current task is to finish **manual Products and product-card refinement**. O
 
 ### Immediate next work
 
-1. A new Preview deployment is required for the current mandatory-primary-photo and super-admin changes. Deploy only when the user needs to inspect the build; this checkpoint records the user-requested deployment step.
+1. Preview deployment `dpl_6WWL4geFrxqZgRGfXuEmMHUG9Shs` is READY at `https://instabot-git-feature-admin-foundation-mad-project.vercel.app` (direct URL `https://instabot-1x0i9n1wl-mad-project.vercel.app`). Build completed, lint/type check and static page generation passed. This is build verification only; authenticated UI and real data workflows still need user testing.
 2. Check the product form on phone/tablet: no-colour product with exactly one required primary photo; one colour with one required primary photo; multiple colours with one required photo each; additional photos optional; edit/reopen/save without losing or multiplying photos.
 3. Confirm catalogue tiles show product details/stock without a product photo, and the expanded card shows only the currently selected product/colour photo.
 4. Test the rest of the product flow: primary and extra photos, colour/size combinations, multiple supplier links, optional facts, own-account stock editing, other-account read-only balances, partial receipt and stock adjustment.
 5. Finish Products before starting the order-card stage.
 
-### Current un-deployed code update — extra product photos
+### Deployed code update — required primary and extra product photos
 
 - Added a separate repeatable `Дополнительні фото` section to the product editor, using URL inputs and `＋ Додати фото` / `Прибрати` controls, matching the existing characteristics pattern.
 - Extra photos are stored in the existing `product_images` rows, separately from colour primary photos. For uncoloured products, the first `product_images` item remains the primary photo and following items are additional; for products with colours, `product_images` are all additional photos while each colour keeps its own single primary photo.
@@ -32,7 +32,7 @@ The current task is to finish **manual Products and product-card refinement**. O
 - API no longer truncates the product photo array to one item. No migration, upload feature, storage bucket, or deployment was performed.
 - Code commits for the extra-photo feature: `f45345dd96fb330b2b33f0e6ea1d78a6877113be`, `fcfdc210a08411b5258de9da5ea2ed0864e054df`, `f79da496d6c8436084517a1252464c93e4a14563`, `e14f73ca8f7dbd70fd02a96360ee0b4383b2fffc`.
 - Follow-up commits: `bbaf6c0af896d68e9bc0fe9ab8dcd3fb10f8b759` (mandatory primary-photo validation and super-admin helper), `c51b9b23c3e1ac607843a1162464ca68bcca484c` (server-side photo requirement), `98d014c08922c8e03d22acd27b390084296842ca` (editor fields and super-admin inventory UI), `643f89bd5f138709274bdcfacaf30da13e9e6991` (super-admin inventory movement target), `2e01c270365ee317f1bbd7347ea113fd76a86a86` (super-admin access applied to all inventory fields), and `7396a7fac561d4cd67b72e35d89b7fcd69bb8f22` (super-admin scope applied to product create and edit).
-- Build and runtime behaviour have not yet been verified; this change remains un-deployed until the user asks to inspect it. The API saves the product/variant data through the existing RPC, then synchronises `product_images` rows for primary/additional photos; this photo-row sync is a separate API step, not part of the database RPC transaction.
+- Preview build is READY at deployment `dpl_6WWL4geFrxqZgRGfXuEmMHUG9Shs`. Build passed; browser-level authenticated UI and real data workflows are not yet verified. The API saves product/variant data through the existing RPC, then synchronises `product_images` rows for primary/additional photos; this photo-row sync is a separate API step, not part of the database RPC transaction.
 
 ### Account ownership and owner-level access — current implementation
 
