@@ -836,3 +836,12 @@ This section is the latest user-confirmed direction and supersedes conflicting o
 - Both attempts ended in `ERROR` before deployment: `NEXT_NO_VERSION` because the `main` branch did not contain a detectable Next.js dependency/package root. No new Production deployment reached `READY` and no successful deployment was promoted.
 - The last successful Production deployment record remains `dpl_9FUb49Ec4L6NenrG7Ytu58CLBZ1L` (`4b88a0e`, Initial commit). A direct check of its Vercel URL returned 404, so a functioning Production app endpoint is not confirmed; this is not a newly successful deployment from this work.
 - The accidental file is deleted from `main`. All actual application and migration work remains on `feature/admin-foundation`; all Supabase migrations were applied to the InstaBot Supabase project. Do not make any further changes or deployments to Production or MadStore.
+
+
+## Scope clarification — 22 December 2026
+
+- Current development focus remains the Products module: product creation, editing, product-card contents, variants, photos, supplier links, characteristics and inventory display.
+- The product card must eventually show available physical quantity, reserved quantity and incoming/in-transit quantity separately. Available = physical minus reserved. Example: physical 5 and reserved 3 means 2 available plus 3 reserved; incoming is separate. The reservation source/rules belong to the later Orders stage. Do not implement or modify Orders now.
+- The cross-module architectural principle is the **common model of accounts, permissions and responsibility for actions**. It is a documented future architecture direction, not a request to implement account/ownership workflows now. Future examples include order handoff and stock transfer between administrator accounts; keep them as separate workflows under that common model.
+- Leave existing legacy database functions and current order implementation untouched during the Products stage. The final database model can be designed after the relevant screens and workflows are agreed.
+- Current UI inspection: catalogue tiles show product name, supplier-platform marks, per-admin physical and in-transit quantities, and a variant count. Expanded product cards show the selected primary photo, supplier links, optional extra-photo slider, description, copyable characteristics, colour/size selectors, and per-admin physical/in-transit quantities. The editor supports these product fields and stock inputs. Reserved/free-available display is not yet implemented.
