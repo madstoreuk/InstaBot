@@ -1004,3 +1004,14 @@ This is a Products-area display requirement. It supersedes any earlier wording t
 The shared architectural principle for future modules is a **common model of accounts, permissions and responsibility for actions**. Account scope must not be reduced to visibility/editability of inventory balances. It will eventually govern ownership, responsibility, allowed actions and handoff/transfer workflows across the application.
 
 Examples to design in their own implementation stages include transferring responsibility for an order between administrators and transferring stock between administrator accounts. These are separate workflows under the common model, not features to implement in the current Products slice. No order code, existing database functions or schema are to be changed during the current product-card work.
+
+
+## Product-card and colour-picker refinement — 22 December 2026
+
+- A collapsed catalogue tile shows exactly one primary photo: the photo belonging to its currently selected colour. The colour can be switched directly on the collapsed tile, before opening it; the tile photo updates with that selection. The expanded card follows the same selected-colour photo rule.
+- Collapsed tiles show a compact aggregate stock summary across administrators. Physical available stock, quantity in processing, and incoming/in-transit quantity are calculated as distinct components, but the visual treatment should remain compact rather than turning each into a large standalone panel.
+- Expanded cards show the per-administrator breakdown of those quantities.
+- Avoid the UI word “reserved”. Use a more natural label for stock currently held/in processing; exact wording remains open.
+- Additional photos must be hidden by default behind a compact expandable/sliding control. They appear only after the user taps the control; do not render an always-visible horizontal gallery.
+- Current immediate priority is completing product creation and refining collapsed/expanded product cards. Orders remain out of scope.
+- The colour picker should not be visible before the user asks to create colours. First show a “Створити кольори” action; reveal the palette only after it is pressed. Use a compact grid of smaller, closely spaced square swatches. This is an initial visual pass, not a final approved design.
